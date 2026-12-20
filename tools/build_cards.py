@@ -119,6 +119,11 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.txt"))):
                           "front": fr, "back": en, "exFR": "", "exEN": "", "notes": notes, "gender": "",
                           "image": "", "hint": "", "speakFront": False})
             continue
+        if norev:
+            cards.append({"id": cid("lesson", key), "note": note_id, "deck": code, "kind": "lesson", "emoji": emo,
+                          "front": fr, "back": en, "exFR": exfr, "exEN": exen, "notes": notes, "gender": "",
+                          "image": image, "hint": "", "speakFront": False})
+            continue
         cards.append({"id": cid("rec", key), "note": note_id, "deck": code, "kind": "rec", "emoji": emo,
                       "front": fr, "back": en, "exFR": exfr, "exEN": exen, "notes": notes,
                       "gender": gender(fr) if typ == "vocab" else "", "image": image, "hint": "",

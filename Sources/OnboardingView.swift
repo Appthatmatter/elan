@@ -6,6 +6,7 @@ struct OnboardingView: View {
     @State private var knowsDate = false
     @State private var examDate = Calendar.current.date(byAdding: .month, value: 3, to: Date()) ?? Date()
     @State private var perDay = 15
+    @AppStorage(UILang.key) private var uiEnglish = false
     @State private var reminder = Calendar.current.date(bySettingHour: 19, minute: 0, second: 0, of: Date()) ?? Date()
 
     var body: some View {
@@ -13,23 +14,26 @@ struct OnboardingView: View {
             Form {
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Bienvenue 👋").font(.largeTitle.weight(.bold))
-                        Text("Élan t'aide à apprendre un peu chaque jour pour décrocher le NCLC 7. Quatre réglages, puis c'est parti.")
+                        Text(L("Bienvenue 👋", "Welcome 👋")).font(.largeTitle.weight(.bold))
+                        Text(L("Élan t'aide à apprendre un peu chaque jour pour décrocher le NCLC 7. Quatre réglages, puis c'est parti.", "Élan helps you learn a little every day to reach CLB 7. Four settings, then you're off."))
                             .foregroundColor(.secondary)
                     }
                     .padding(.vertical, 6)
                 }
-                Section("Ton examen") {
-                    Picker("Examen", selection: $exam) {
-                        ForEach(ExamType.allCases) { Text($0.rawValue).tag($0) }
+                Section {
+                    Toggle("English interface 🇬🇧", isOn: $uiEnglish)
+                }
+                Section(L("Ton examen", "Your exam")) {
+                    Picker(L("Examen", "Exam"), selection: $exam) {
+                        ForEach(ExamType.allCases) { Text($0.label).tag($0) }
                     }
-                    Toggle("Je connais la date", isOn: $knowsDate)
+                    Toggle(L("Je connais la date", "I know the date"), isOn: $knowsDate)
                     if knowsDate {
                         DatePicker("Date", selection: $examDate, in: Date()..., displayedComponents: .date)
                     }
                 }
                 Section {
-                    Picker("Nouvelles cartes par jour", selection: $perDay) {
+                    Picker(L("Nouvelles cartes par jour", "New cards per day"), selection: $perDay) {
                         Text("10").tag(10)
                         Text("15").tag(15)
                         Text("20").tag(20)
@@ -37,20 +41,20 @@ struct OnboardingView: View {
                     }
                     .pickerStyle(.segmented)
                 } header: {
-                    Text("Nouvelles cartes par jour")
+                    Text(L("Nouvelles cartes par jour", "New cards per day"))
                 } footer: {
-                    Text("15 par jour ≈ 10–15 minutes quotidiennes une fois lancé. Tu pourras changer ça à tout moment.")
+                    Text(L("15 par jour ≈ 10–15 minutes quotidiennes une fois lancé. Tu pourras changer ça à tout moment.", "15 a day ≈ 10–15 minutes daily once you're going. You can change this anytime."))
                 }
                 Section {
-                    DatePicker("Heure du rappel", selection: $reminder, displayedComponents: .hourAndMinute)
+                    DatePicker(L("Heure du rappel", "Reminder time"), selection: $reminder, displayedComponents: .hourAndMinute)
                 } header: {
-                    Text("Rappel quotidien")
+                    Text(L("Rappel quotidien", "Daily reminder"))
                 } footer: {
-                    Text("Un petit rappel par jour, plus un rappel le soir seulement si tu n'as pas encore révisé. Le chiffre rouge sur l'icône = cartes en attente.")
+                    Text(L("Un petit rappel par jour, plus un rappel le soir seulement si tu n'as pas encore révisé. Le chiffre rouge sur l'icône = cartes en attente.", "One small reminder a day, plus an evening one only if you haven't studied yet. The red number on the icon = cards waiting."))
                 }
                 Section {
                     Button(action: finish) {
-                        Text("C'est parti 🚀")
+                        Text(L("C'est parti 🚀", "Let's go 🚀"))
                             .font(.headline)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 8)

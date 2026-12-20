@@ -11,18 +11,18 @@ enum Reminders {
     }
 
     private static let morningLines = [
-        "5 minutes suffisent. Une carte, puis une autre. 🙂",
-        "Ton futur toi (NCLC 7) te remercie déjà. 🎯",
-        "Petit pas aujourd'hui, grand pas à l'examen. 🇨🇦",
-        "Juste 2 minutes ? Ouvre, réponds à 10 cartes, c'est tout.",
-        "Les cartes d'aujourd'hui sont prêtes. Allez, on y va ! 💪",
-        "Ta mémoire est au meilleur moment pour réviser ces cartes. ⏰",
+        L("5 minutes suffisent. Une carte, puis une autre. 🙂", "5 minutes is enough. One card, then another. 🙂"),
+        L("Ton futur toi (NCLC 7) te remercie déjà. 🎯", "Future you (CLB 7) says thanks already. 🎯"),
+        L("Petit pas aujourd'hui, grand pas à l'examen. 🇨🇦", "Small step today, big step on exam day. 🇨🇦"),
+        L("Juste 2 minutes ? Ouvre, réponds à 10 cartes, c'est tout.", "Just 2 minutes? Open, answer 10 cards, that's it."),
+        L("Les cartes d'aujourd'hui sont prêtes. Allez, on y va ! 💪", "Today's cards are ready. Let's go! 💪"),
+        L("Ta mémoire est au meilleur moment pour réviser ces cartes. ⏰", "Your memory is at the perfect moment to review these cards. ⏰"),
     ]
 
     private static let eveningLines = [
-        "Ta série de %d jours t'attend 🔥 Juste 10 cartes ?",
-        "Il reste du temps pour garder ta série (%d jours) 🔥",
-        "2 minutes avant de dormir ? Ta série de %d jours compte sur toi.",
+        L("Ta série de %d jours t'attend 🔥 Juste 10 cartes ?", "Your %d-day streak is waiting 🔥 Just 10 cards?"),
+        L("Il reste du temps pour garder ta série (%d jours) 🔥", "There's still time to keep your streak (%d days) 🔥"),
+        L("2 minutes avant de dormir ? Ta série de %d jours compte sur toi.", "2 minutes before bed? Your %d-day streak is counting on you."),
     ]
 
     /// - Parameters:
@@ -44,7 +44,7 @@ enum Reminders {
             if let fire = cal.date(bySettingHour: settings.reminderHour, minute: settings.reminderMinute, second: 0, of: day) {
                 if fire > now {
                     let content = UNMutableNotificationContent()
-                    content.title = due > 0 ? "\(due) cartes à réviser" : "Élan 🇫🇷"
+                    content.title = due > 0 ? L("\(due) cartes à réviser", "\(due) cards to review") : "Élan 🇫🇷"
                     content.body = morningLines[(dayOffset + cal.component(.day, from: day)) % morningLines.count]
                     content.sound = .default
                     content.badge = NSNumber(value: max(due, 0))
@@ -58,11 +58,11 @@ enum Reminders {
                 if nudgeHour <= 23, let fire = cal.date(bySettingHour: nudgeHour, minute: 30, second: 0, of: day), fire > now {
                     let content = UNMutableNotificationContent()
                     if dayOffset == 0 && streak > 0 {
-                        content.title = "Ne casse pas ta série 🔥"
+                        content.title = L("Ne casse pas ta série 🔥", "Don't break your streak 🔥")
                         content.body = String(format: eveningLines[cal.component(.day, from: day) % eveningLines.count], streak)
                     } else {
-                        content.title = "Tu n'as pas encore révisé aujourd'hui"
-                        content.body = "Juste 10 cartes, 2 minutes. Ça compte déjà. 🙂"
+                        content.title = L("Tu n'as pas encore révisé aujourd'hui", "You haven't studied yet today")
+                        content.body = L("Juste 10 cartes, 2 minutes. Ça compte déjà. 🙂", "Just 10 cards, 2 minutes. That already counts. 🙂")
                     }
                     content.sound = .default
                     add(center, id: "nudge-\(dayOffset)", content: content, date: fire)

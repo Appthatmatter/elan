@@ -15,24 +15,24 @@ struct PracticeView: View {
         NavigationView {
             List {
                 Section {
-                    Text("Entraîne-toi comme le jour J : vrai chronomètre, sujet au hasard, enregistrement de ta voix et compteur de mots.")
+                    Text(L("Entraîne-toi comme le jour J : vrai chronomètre, sujet au hasard, enregistrement de ta voix et compteur de mots.", "Practise like exam day: real timer, random topic, voice recording and word counter."))
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
                 ForEach(orderedExams, id: \.self) { exam in
-                    Section("\(exam) · Oral") {
+                    Section(L("\(exam) · Oral", "\(exam) · Speaking")) {
                         ForEach(PracticeData.tasks.filter { $0.exam == exam && $0.skill == .oral }) { t in
                             NavigationLink { OralTaskView(task: t) } label: { TaskRow(task: t) }
                         }
                     }
-                    Section("\(exam) · Écrit") {
+                    Section(L("\(exam) · Écrit", "\(exam) · Writing")) {
                         ForEach(PracticeData.tasks.filter { $0.exam == exam && $0.skill == .ecrit }) { t in
                             NavigationLink { WritingTaskView(task: t) } label: { TaskRow(task: t) }
                         }
                     }
                 }
             }
-            .navigationTitle("Examen")
+            .navigationTitle(L("Examen", "Exam"))
         }
         .navigationViewStyle(.stack)
     }
@@ -51,10 +51,10 @@ struct TaskRow: View {
 
     private var detail: String {
         if task.skill == .oral {
-            let prep = task.prepSeconds > 0 ? "préparation \(TimeFmt.mmss(task.prepSeconds)) · " : ""
-            return "⏱ \(prep)parole \(TimeFmt.mmss(task.talkSeconds))"
+            let prep = task.prepSeconds > 0 ? L("préparation \(TimeFmt.mmss(task.prepSeconds)) · ", "prep \(TimeFmt.mmss(task.prepSeconds)) · ") : ""
+            return L("⏱ \(prep)parole \(TimeFmt.mmss(task.talkSeconds))", "⏱ \(prep)speaking \(TimeFmt.mmss(task.talkSeconds))")
         }
-        let words = task.maxWords > 0 ? "\(task.minWords)–\(task.maxWords) mots" : "\(task.minWords) mots minimum"
+        let words = task.maxWords > 0 ? L("\(task.minWords)–\(task.maxWords) mots", "\(task.minWords)–\(task.maxWords) words") : L("\(task.minWords) mots minimum", "\(task.minWords) words minimum")
         return "✍️ \(words) · ~\(task.suggestedMinutes) min"
     }
 }
@@ -80,12 +80,12 @@ struct OralTaskView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Sujet").font(.caption).foregroundColor(.secondary)
+                    Text(L("Sujet", "Topic")).font(.caption).foregroundColor(.secondary)
                     Text(task.prompts[promptIndex]).font(.title3.weight(.semibold))
                     Button {
                         nextPrompt()
                     } label: {
-                        Label("Autre sujet", systemImage: "shuffle")
+                        Label(L("Autre sujet", "Another topic"), systemImage: "shuffle")
                     }
                     .buttonStyle(.bordered)
                     .disabled(phase == .prep || phase == .talk)
@@ -96,13 +96,13 @@ struct OralTaskView: View {
                 recorderCard
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Conseils").font(.headline)
+                    Text(L("Conseils", "Tips")).font(.headline)
                     ForEach(task.tips, id: \.self) { Text("• \($0)").font(.subheadline) }
                 }
                 .cardBackground()
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Phrases utiles").font(.headline)
+                    Text(L("Phrases utiles", "Useful phrases")).font(.headline)
                     ForEach(task.phrases, id: \.self) { p in
                         HStack {
                             Text(p).font(.subheadline)
@@ -141,7 +141,7 @@ struct OralTaskView: View {
                     Button {
                         begin()
                     } label: {
-                        Label(phase == .done ? "Recommencer" : "Démarrer", systemImage: "play.fill")
+                        Label(phase == .done ? L("Recommencer", "Restart") : L("Démarrer", "Start"), systemImage: "play.fill")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
@@ -150,14 +150,14 @@ struct OralTaskView: View {
                         Button {
                             startTalk()
                         } label: {
-                            Label("Je suis prêt", systemImage: "forward.fill").frame(maxWidth: .infinity)
+                            Label(L("Je suis prêt", "I'm ready"), systemImage: "forward.fill").frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered)
                     }
                     Button(role: .destructive) {
                         finish()
                     } label: {
-                        Label("Arrêter", systemImage: "stop.fill").frame(maxWidth: .infinity)
+                        Label(L("Arrêter", "Stop"), systemImage: "stop.fill").frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
                 }
@@ -169,15 +169,15 @@ struct OralTaskView: View {
 
     private var recorderCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Enregistre-toi").font(.headline)
-            Text("L'enregistrement démarre tout seul quand tu commences à parler. Réécoute-toi : c'est le meilleur moyen de repérer tes erreurs.")
+            Text(L("Enregistre-toi", "Record yourself")).font(.headline)
+            Text(L("L'enregistrement démarre tout seul quand tu commences à parler. Réécoute-toi : c'est le meilleur moyen de repérer tes erreurs.", "Recording starts automatically when you start speaking. Listen back: it's the best way to spot your mistakes."))
                 .font(.caption)
                 .foregroundColor(.secondary)
             HStack(spacing: 12) {
                 Button {
                     recorder.toggleRecording()
                 } label: {
-                    Label(recorder.isRecording ? "Stop" : "Enregistrer",
+                    Label(recorder.isRecording ? "Stop" : L("Enregistrer", "Record"),
                           systemImage: recorder.isRecording ? "stop.circle.fill" : "record.circle")
                         .frame(maxWidth: .infinity)
                 }
@@ -186,7 +186,7 @@ struct OralTaskView: View {
                 Button {
                     recorder.togglePlay()
                 } label: {
-                    Label(recorder.isPlaying ? "Pause" : "Réécouter",
+                    Label(recorder.isPlaying ? L("Pause", "Pause") : L("Réécouter", "Play back"),
                           systemImage: recorder.isPlaying ? "pause.fill" : "play.fill")
                         .frame(maxWidth: .infinity)
                 }
@@ -194,7 +194,7 @@ struct OralTaskView: View {
                 .disabled(!recorder.hasRecording || recorder.isRecording)
             }
             if recorder.permissionDenied {
-                Text("Micro refusé : autorise-le dans Réglages iPhone › Élan.").font(.caption).foregroundColor(Theme.red)
+                Text(L("Micro refusé : autorise-le dans Réglages iPhone › Élan.", "Microphone denied: allow it in iPhone Settings › Élan.")).font(.caption).foregroundColor(Theme.red)
             }
         }
         .cardBackground()
@@ -202,10 +202,10 @@ struct OralTaskView: View {
 
     private var phaseTitle: String {
         switch phase {
-        case .idle: return task.prepSeconds > 0 ? "Préparation puis parole" : "Temps de parole"
-        case .prep: return "Préparation : prends des notes"
-        case .talk: return "Parle ! 🎙️"
-        case .done: return "Terminé ✅"
+        case .idle: return task.prepSeconds > 0 ? L("Préparation puis parole", "Preparation, then speaking") : L("Temps de parole", "Speaking time")
+        case .prep: return L("Préparation : prends des notes", "Preparation: take notes")
+        case .talk: return L("Parle ! 🎙️", "Speak! 🎙️")
+        case .done: return L("Terminé ✅", "Finished ✅")
         }
     }
 
@@ -288,34 +288,34 @@ struct WritingTaskView: View {
     }
 
     private let checklist = [
-        "J'ai répondu à TOUS les points de la consigne",
-        "Registre cohérent (tu OU vous) du début à la fin",
-        "Des connecteurs variés (de plus, cependant, donc…)",
-        "Accords vérifiés (-e, -s, participes passés)",
-        "Accents et majuscules vérifiés",
-        "Plusieurs temps verbaux bien utilisés",
+        L("J'ai répondu à TOUS les points de la consigne", "I answered EVERY point of the task"),
+        L("Registre cohérent (tu OU vous) du début à la fin", "Consistent register (tu OR vous) from start to finish"),
+        L("Des connecteurs variés (de plus, cependant, donc…)", "Varied connectors (de plus, cependant, donc…)"),
+        L("Accords vérifiés (-e, -s, participes passés)", "Agreements checked (-e, -s, past participles)"),
+        L("Accents et majuscules vérifiés", "Accents and capitals checked"),
+        L("Plusieurs temps verbaux bien utilisés", "Several tenses used correctly"),
     ]
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Sujet").font(.caption).foregroundColor(.secondary)
+                    Text(L("Sujet", "Topic")).font(.caption).foregroundColor(.secondary)
                     Text(task.prompts[promptIndex]).font(.headline)
                     Button {
                         nextPrompt()
                     } label: {
-                        Label("Autre sujet", systemImage: "shuffle")
+                        Label(L("Autre sujet", "Another topic"), systemImage: "shuffle")
                     }
                     .buttonStyle(.bordered)
                 }
                 .cardBackground()
 
                 HStack {
-                    Text("\(wordCount) mots")
+                    Text(L("\(wordCount) mots", "\(wordCount) words"))
                         .font(.headline)
                         .foregroundColor(countColor)
-                    Text(task.maxWords > 0 ? "(\(task.minWords)–\(task.maxWords))" : "(min. \(task.minWords))")
+                    Text(task.maxWords > 0 ? "(\(task.minWords)–\(task.maxWords))" : L("(min. \(task.minWords))", "(min. \(task.minWords))"))
                         .font(.caption)
                         .foregroundColor(.secondary)
                     Spacer()
@@ -340,7 +340,7 @@ struct WritingTaskView: View {
                         UIPasteboard.general.string = text
                         copied = true
                     } label: {
-                        Label(copied ? "Copié ✓" : "Copier le texte", systemImage: "doc.on.doc")
+                        Label(copied ? L("Copié ✓", "Copied ✓") : L("Copier le texte", "Copy text"), systemImage: "doc.on.doc")
                     }
                     .buttonStyle(.bordered)
                     Spacer()
@@ -350,16 +350,16 @@ struct WritingTaskView: View {
                         running = false
                         checks = []
                     } label: {
-                        Label("Effacer", systemImage: "trash")
+                        Label(L("Effacer", "Erase"), systemImage: "trash")
                     }
                     .buttonStyle(.bordered)
                 }
-                Text("Astuce : copie ton texte et colle-le dans Claude avec « Corrige mon texte TCF/TEF et donne-moi un niveau NCLC estimé ».")
+                Text(L("Astuce : copie ton texte et colle-le dans Claude avec « Corrige mon texte TCF/TEF et donne-moi un niveau NCLC estimé ».", "Tip: copy your text and paste it into Claude with \"Correct my TCF/TEF text and estimate my CLB level\"."))
                     .font(.caption)
                     .foregroundColor(.secondary)
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Relecture avant de rendre").font(.headline)
+                    Text(L("Relecture avant de rendre", "Check before submitting")).font(.headline)
                     ForEach(Array(checklist.enumerated()), id: \.offset) { i, item in
                         Button {
                             if checks.contains(i) { checks.remove(i) } else { checks.insert(i) }
@@ -377,9 +377,9 @@ struct WritingTaskView: View {
                 .cardBackground()
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Conseils").font(.headline)
+                    Text(L("Conseils", "Tips")).font(.headline)
                     ForEach(task.tips, id: \.self) { Text("• \($0)").font(.subheadline) }
-                    Text("Phrases utiles").font(.headline).padding(.top, 6)
+                    Text(L("Phrases utiles", "Useful phrases")).font(.headline).padding(.top, 6)
                     ForEach(task.phrases, id: \.self) { Text("• \($0)").font(.subheadline) }
                 }
                 .cardBackground()

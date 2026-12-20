@@ -1,10 +1,13 @@
 @deck 02 🧱 Subjonctif
 @type grammar
-📊 | Subjonctif: when do you need it? (the big picture) | After "que" when the main clause expresses something SUBJECTIVE: a wish, emotion, necessity, doubt or judgement | | | [img:subjonctif.png] // 🧠 Memory trick WEIRDO: **W**ishes · **E**motions · **I**mpersonal expressions (il faut que…) · **R**ecommendations · **D**oubt / Denial · **O**rders. // Facts and certainty → indicatif.
+!📊 | Subjonctif: when do you need it? (the big picture) | After "que" when the main clause expresses something SUBJECTIVE: a wish, emotion, necessity, doubt or judgement | | | [img:subjonctif.png] // 🧠 Memory trick WEIRDO: **W**ishes · **E**motions · **I**mpersonal expressions (il faut que…) · **R**ecommendations · **D**oubt / Denial · **O**rders. // Facts and certainty → indicatif.
 🧩 | Subjonctif présent: how do you build it (regular verbs)? | Take the ILS form of the présent, drop -ent, add -e, -es, -e, -ions, -iez, -ent | ils finiss**ent** → que je finiss**e** | they finish → that I finish | For nous / vous, it looks like the imparfait: que nous finissions, que vous finissiez.
-🏛️ | être → subjonctif | que je **sois**, tu sois, il soit, nous **soyons**, vous **soyez**, ils soient | Il faut que tu **sois** à l'heure. | You must be on time. | ⚠️ soyons / soyez: no i after the y.
-🎒 | avoir → subjonctif | que j'**aie**, tu aies, il **ait**, nous **ayons**, vous **ayez**, ils aient | Je veux que tu **aies** confiance en toi. | I want you to have confidence in yourself. | ⚠️ "ait" (subjonctif) vs "a" (indicatif): qu'il ait ≠ il a.
-🚶 | aller → subjonctif | que j'**aille**, tu ailles, il aille, nous **allions**, vous **alliez**, ils aillent | Il faut que j'**aille** à la banque. | I have to go to the bank. | Two stems: aill- (je, tu, il, ils) and all- (nous, vous).
+🏛️ | que je ___ (être) | que je **sois** | Il faut que je **sois** à l'heure. | I have to be on time. | Same sound for tu sois, il soit, ils soient.
+🏛️ | que nous ___ (être) | que nous **soyons** | Il faut que nous **soyons** prêts. | We need to be ready. | ⚠️ No i after the y: soyons, soyez (never ✗ soyions).
+🎒 | qu'il ___ (avoir) | qu'il **ait** | Je doute qu'il **ait** le temps. | I doubt he has the time. | ⚠️ ait (subjonctif) ≠ a (indicatif). j'aie, tu aies, ils aient sound the same.
+🎒 | que nous ___ (avoir) | que nous **ayons** | Il faut que nous **ayons** une réponse. | We need to have an answer. | ⚠️ No i after the y: ayons, ayez.
+🚶 | que j'___ (aller) | que j'**aille** | Il faut que j'**aille** à la banque. | I have to go to the bank. | Same stem for tu ailles, il aille, ils aillent.
+🚶 | que nous ___ (aller) | que nous **allions** | Il faut que nous **allions** à la mairie. | We have to go to city hall. | nous / vous switch back to all-: allions, alliez.
 🛠️ | faire → subjonctif | que je **fasse**, nous **fassions**, ils fassent | Il faut que je **fasse** mes impôts avant avril. | I have to do my taxes before April. | One stem for all persons: fass-.
 💪 | pouvoir → subjonctif | que je **puisse**, nous **puissions**, ils puissent | Je doute qu'il **puisse** venir. | I doubt he can come. |
 🧠 | savoir → subjonctif | que je **sache**, nous **sachions**, ils sachent | Il faut que vous **sachiez** la vérité. | You need to know the truth. |

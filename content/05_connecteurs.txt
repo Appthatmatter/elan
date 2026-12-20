@@ -1,6 +1,6 @@
 @deck 05 🔗 Connecteurs & Argumentation
 @type phrase
-📊 | Connecteurs: the map (which family?) | Cause · Conséquence · Opposition · Concession · But · Addition · Illustration · Conclusion | | | [img:connecteurs.png] // 🧠 In TEF/TCF writing, using 2–3 connectors from DIFFERENT families in each paragraph is one of the fastest ways to look like CLB 7+.
+!📊 | Connecteurs: the map (which family?) | Cause · Conséquence · Opposition · Concession · But · Addition · Illustration · Conclusion | | | [img:connecteurs.png] // 🧠 In TEF/TCF writing, using 2–3 connectors from DIFFERENT families in each paragraph is one of the fastest ways to look like CLB 7+.
 # ---------- Opposition / concession ----------
 🔄 | pourtant | however / and yet (= something unexpected despite what was said) | Il a beaucoup étudié ; **pourtant**, il a échoué. | He studied a lot; yet he failed. | 🧠 pourtant = "and YET!" (surprise). Compare: cependant = neutral "however".
 ⚖️ | en revanche | on the other hand (a contrast between two facts) | Le loyer est élevé ; **en revanche**, le quartier est très sûr. | The rent is high; on the other hand, the neighbourhood is very safe. | 📝 Formal, perfect for writing. Spoken equivalent: par contre.

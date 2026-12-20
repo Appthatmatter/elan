@@ -31,6 +31,7 @@ struct Card: Codable, Identifiable, Hashable {
     var isRecognition: Bool { kind == "rec" }
     var isReverse: Bool { kind == "rev" }
     var isProduction: Bool { kind == "prod" }
+    var isLesson: Bool { kind == "lesson" }
 
     /// The French text of this card (what the voice should read).
     var frenchText: String {
@@ -54,10 +55,10 @@ enum Rating: Int, Codable, CaseIterable {
 
     var label: String {
         switch self {
-        case .again: return "Encore"
-        case .hard: return "Difficile"
-        case .good: return "Bien"
-        case .easy: return "Facile"
+        case .again: return L("Encore", "Again")
+        case .hard: return L("Difficile", "Hard")
+        case .good: return L("Bien", "Good")
+        case .easy: return L("Facile", "Easy")
         }
     }
 }
@@ -99,6 +100,10 @@ enum ExamType: String, Codable, CaseIterable, Identifiable {
     case tef = "TEF Canada"
     case unsure = "Pas encore décidé"
     var id: String { rawValue }
+    /// Name shown in pickers.
+    var label: String { self == .unsure ? L("Pas encore décidé", "Not decided yet") : rawValue }
+    /// Short name shown in badges ("Examen" when not decided).
+    var shortName: String { self == .unsure ? L("Examen", "Exam") : rawValue }
 }
 
 struct Settings: Codable, Equatable {
@@ -130,6 +135,13 @@ struct SavedData: Codable {
     var days: [String: DayStat] = [:]
     var settings: Settings = Settings()
     var practiceDrafts: [String: String] = [:]
+    var lessonsSeen: [String] = []
+}
+
+/// Decks imported from Anki (.apkg), saved next to the progress file.
+struct ImportedContent: Codable {
+    var decks: [Deck] = []
+    var cards: [Card] = []
 }
 
 // MARK: - Tolerant decoding
@@ -184,5 +196,6 @@ extension SavedData {
         days = try c.decodeIfPresent([String: DayStat].self, forKey: .days) ?? [:]
         settings = try c.decodeIfPresent(Settings.self, forKey: .settings) ?? Settings()
         practiceDrafts = try c.decodeIfPresent([String: String].self, forKey: .practiceDrafts) ?? [:]
+        lessonsSeen = (try? c.decodeIfPresent([String].self, forKey: .lessonsSeen)) ?? []
     }
 }

@@ -6,8 +6,13 @@ struct SettingsView: View {
     @EnvironmentObject var store: Store
     @State private var shareItem: ShareItem? = nil
     @State private var importing = false
+    @State private var importMode: ImportMode = .backup
+    @State private var importingDeck = false
+
+    enum ImportMode { case backup, apkg }
     @State private var confirmReset = false
     @State private var message: String? = nil
+    @AppStorage(UILang.key) private var uiEnglish = false
 
     private func bind<T>(_ kp: WritableKeyPath<Settings, T>) -> Binding<T> {
         Binding(get: { store.settings[keyPath: kp] },
@@ -48,7 +53,7 @@ struct SettingsView: View {
                     if on {
                         Reminders.requestPermission { granted in
                             store.updateSettings { $0.remindersOn = granted }
-                            if !granted { message = "Autorise les notifications dans Réglages iPhone › Élan." }
+                            if !granted { message = L("Autorise les notifications dans Réglages iPhone › Élan.", "Allow notifications in iPhone Settings › Élan.") }
                             store.refreshReminders()
                         }
                     } else {
@@ -61,27 +66,33 @@ struct SettingsView: View {
     var body: some View {
         NavigationView {
             Form {
+                Section {
+                    Toggle("English interface 🇬🇧 / Interface en anglais", isOn: $uiEnglish)
+                } footer: {
+                    Text(L("Les cartes restent en français avec leur traduction anglaise.", "Cards stay in French with their English translation."))
+                }
+                importSection
                 studySection
                 voiceSection
                 reminderSection
                 examSection
-                Section("Paquets") {
-                    NavigationLink("Choisir les paquets étudiés") { DeckToggleView() }
-                    Toggle("Cartes inverses (anglais → français)", isOn: bind(\.reverseEnabled))
+                Section(L("Paquets", "Decks")) {
+                    NavigationLink(L("Choisir les paquets étudiés", "Choose decks to study")) { DeckToggleView() }
+                    Toggle(L("Cartes inverses (anglais → français)", "Reverse cards (English → French)"), isOn: bind(\.reverseEnabled))
                 }
                 backupSection
                 aboutSection
             }
-            .navigationTitle("Réglages")
+            .navigationTitle(L("Réglages", "Settings"))
             .sheet(item: $shareItem) { item in ActivityView(items: [item.url]) }
-            .fileImporter(isPresented: $importing, allowedContentTypes: [UTType.json]) { result in
-                handleImport(result)
+            .fileImporter(isPresented: $importing, allowedContentTypes: [UTType.item]) { result in
+                if importMode == .apkg { handleApkg(result) } else { handleImport(result) }
             }
-            .alert("Effacer toute ta progression ?", isPresented: $confirmReset) {
-                Button("Effacer", role: .destructive) { store.resetAllProgress(); store.refreshReminders() }
-                Button("Annuler", role: .cancel) {}
+            .alert(L("Effacer toute ta progression ?", "Erase all your progress?"), isPresented: $confirmReset) {
+                Button(L("Effacer", "Erase"), role: .destructive) { store.resetAllProgress(); store.refreshReminders() }
+                Button(L("Annuler", "Cancel"), role: .cancel) {}
             } message: {
-                Text("Exporte une sauvegarde avant, si tu veux pouvoir revenir en arrière.")
+                Text(L("Exporte une sauvegarde avant, si tu veux pouvoir revenir en arrière.", "Export a backup first if you want to be able to go back."))
             }
             .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
                 Button("OK", role: .cancel) {}
@@ -92,75 +103,75 @@ struct SettingsView: View {
 
     private var studySection: some View {
         Section {
-            Stepper("Nouvelles cartes / jour : \(store.settings.newPerDay)", value: bind(\.newPerDay), in: 0...60, step: 5)
-            Stepper("Révisions max / jour : \(store.settings.maxReviewsPerDay)", value: bind(\.maxReviewsPerDay),
+            Stepper(L("Nouvelles cartes / jour : \(store.settings.newPerDay)", "New cards / day: \(store.settings.newPerDay)"), value: bind(\.newPerDay), in: 0...60, step: 5)
+            Stepper(L("Révisions max / jour : \(store.settings.maxReviewsPerDay)", "Max reviews / day: \(store.settings.maxReviewsPerDay)"), value: bind(\.maxReviewsPerDay),
                     in: 50...1000, step: 50)
-            Toggle("Ouvrir directement les cartes au lancement", isOn: bind(\.autoStart))
-            Toggle("4 boutons (Encore / Difficile / Bien / Facile)", isOn: bind(\.fourButtons))
-            Toggle("Afficher les intervalles sur les boutons", isOn: bind(\.showIntervals))
-            Picker("Mémorisation visée", selection: bind(\.desiredRetention)) {
-                Text("85 % (moins de révisions)").tag(0.85)
-                Text("90 % (recommandé)").tag(0.90)
+            Toggle(L("Ouvrir directement les cartes au lancement", "Open straight into cards at launch"), isOn: bind(\.autoStart))
+            Toggle(L("4 boutons (Encore / Difficile / Bien / Facile)", "4 buttons (Again / Hard / Good / Easy)"), isOn: bind(\.fourButtons))
+            Toggle(L("Afficher les intervalles sur les boutons", "Show intervals on buttons"), isOn: bind(\.showIntervals))
+            Picker(L("Mémorisation visée", "Target retention"), selection: bind(\.desiredRetention)) {
+                Text(L("85 % (moins de révisions)", "85% (fewer reviews)")).tag(0.85)
+                Text(L("90 % (recommandé)", "90% (recommended)")).tag(0.90)
                 Text("93 %").tag(0.93)
-                Text("95 % (beaucoup de révisions)").tag(0.95)
+                Text(L("95 % (beaucoup de révisions)", "95% (many reviews)")).tag(0.95)
             }
-            Picker("Intervalle maximum", selection: bind(\.maxIntervalDays)) {
-                Text("3 mois").tag(90)
-                Text("6 mois").tag(180)
-                Text("1 an").tag(365)
-                Text("2 ans").tag(730)
+            Picker(L("Intervalle maximum", "Maximum interval"), selection: bind(\.maxIntervalDays)) {
+                Text(L("3 mois", "3 months")).tag(90)
+                Text(L("6 mois", "6 months")).tag(180)
+                Text(L("1 an", "1 year")).tag(365)
+                Text(L("2 ans", "2 years")).tag(730)
             }
         } header: {
-            Text("Étude")
+            Text(L("Étude", "Study"))
         } footer: {
-            Text("Élan utilise FSRS-5, l'algorithme de répétition espacée le plus précis, que Anki propose aussi. Avec un examen proche, un intervalle maximum de 3 mois garde tout frais pour le jour J.")
+            Text(L("Élan utilise FSRS-5, l'algorithme de répétition espacée le plus précis, que Anki propose aussi. Avec un examen proche, un intervalle maximum de 3 mois garde tout frais pour le jour J.", "Élan uses FSRS-5, the most accurate spaced-repetition algorithm, also offered by Anki. With an exam coming up, a 3-month maximum interval keeps everything fresh for exam day."))
         }
     }
 
     private var voiceSection: some View {
         Section {
-            Toggle("Lecture automatique", isOn: bind(\.autoSpeak))
-            Picker("Accent", selection: bind(\.voiceLanguage)) {
-                Text("Québécois / Canada (fr-CA)").tag("fr-CA")
-                Text("France (fr-FR)").tag("fr-FR")
+            Toggle(L("Lecture automatique", "Auto-play audio"), isOn: bind(\.autoSpeak))
+            Picker(L("Accent", "Accent"), selection: bind(\.voiceLanguage)) {
+                Text(L("Québécois / Canada (fr-CA)", "Québec / Canada (fr-CA)")).tag("fr-CA")
+                Text(L("France (fr-FR)", "France (fr-FR)")).tag("fr-FR")
             }
             VStack(alignment: .leading) {
-                Text("Vitesse")
+                Text(L("Vitesse", "Speed"))
                 Slider(value: bind(\.speechRate), in: 0.3...0.6)
             }
             Button {
                 Speaker.shared.speak("Bonjour ! Je m'appelle Élan. On révise ensemble aujourd'hui ?",
                                      language: store.settings.voiceLanguage, rate: store.settings.speechRate)
             } label: {
-                Label("Tester la voix", systemImage: "speaker.wave.2.fill")
+                Label(L("Tester la voix", "Test the voice"), systemImage: "speaker.wave.2.fill")
             }
         } header: {
-            Text("Voix française")
+            Text(L("Voix française", "French voice"))
         } footer: {
-            Text("Pour une voix beaucoup plus naturelle : Réglages iPhone › Accessibilité › Contenu énoncé › Voix › Français (Canada) › télécharge une voix « Améliorée » ou « Premium ». Élan choisit automatiquement la meilleure voix installée.")
+            Text(L("Pour une voix beaucoup plus naturelle : Réglages iPhone › Accessibilité › Contenu énoncé › Voix › Français (Canada) › télécharge une voix « Améliorée » ou « Premium ». Élan choisit automatiquement la meilleure voix installée.", "For a much more natural voice: iPhone Settings › Accessibility › Spoken Content › Voices › French (Canada) › download an \"Enhanced\" or \"Premium\" voice. Élan picks the best installed voice automatically."))
         }
     }
 
     private var reminderSection: some View {
         Section {
-            Toggle("Rappels", isOn: remindersOn)
+            Toggle(L("Rappels", "Reminders"), isOn: remindersOn)
             if store.settings.remindersOn {
-                DatePicker("Heure", selection: reminderTime, displayedComponents: .hourAndMinute)
-                Toggle("Rappel du soir si pas encore révisé", isOn: bind(\.eveningNudge))
+                DatePicker(L("Heure", "Time"), selection: reminderTime, displayedComponents: .hourAndMinute)
+                Toggle(L("Rappel du soir si pas encore révisé", "Evening reminder if not studied yet"), isOn: bind(\.eveningNudge))
             }
         } header: {
-            Text("Rappels")
+            Text(L("Rappels", "Reminders"))
         } footer: {
-            Text("Aucun rappel si tu as déjà révisé ce jour-là.")
+            Text(L("Aucun rappel si tu as déjà révisé ce jour-là.", "No reminder if you've already studied that day."))
         }
     }
 
     private var examSection: some View {
-        Section("Examen") {
-            Picker("Examen", selection: bind(\.examType)) {
-                ForEach(ExamType.allCases) { Text($0.rawValue).tag($0) }
+        Section(L("Examen", "Exam")) {
+            Picker(L("Examen", "Exam"), selection: bind(\.examType)) {
+                ForEach(ExamType.allCases) { Text($0.label).tag($0) }
             }
-            Toggle("Date connue", isOn: hasExamDate)
+            Toggle(L("Date connue", "Date known"), isOn: hasExamDate)
             if store.settings.examDate != nil {
                 DatePicker("Date", selection: examDate, displayedComponents: .date)
             }
@@ -172,27 +183,28 @@ struct SettingsView: View {
             Button {
                 exportBackup()
             } label: {
-                Label("Exporter ma progression", systemImage: "square.and.arrow.up")
+                Label(L("Exporter ma progression", "Export my progress"), systemImage: "square.and.arrow.up")
             }
             Button {
+                importMode = .backup
                 importing = true
             } label: {
-                Label("Importer une sauvegarde", systemImage: "square.and.arrow.down")
+                Label(L("Importer une sauvegarde", "Import a backup"), systemImage: "square.and.arrow.down")
             }
             Button(role: .destructive) {
                 confirmReset = true
             } label: {
-                Label("Tout recommencer", systemImage: "trash")
+                Label(L("Tout recommencer", "Start over"), systemImage: "trash")
             }
         } header: {
-            Text("Sauvegarde")
+            Text(L("Sauvegarde", "Backup"))
         } footer: {
-            Text("Ta progression est enregistrée sur ton iPhone. Exporte-la de temps en temps (Fichiers, iCloud Drive…) : si l'app est supprimée par erreur, tu pourras tout récupérer.")
+            Text(L("Ta progression est enregistrée sur ton iPhone. Exporte-la de temps en temps (Fichiers, iCloud Drive…) : si l'app est supprimée par erreur, tu pourras tout récupérer.", "Your progress is saved on your iPhone. Export it now and then (Files, iCloud Drive…): if the app gets deleted by mistake, you can restore everything."))
         }
     }
 
     private var aboutSection: some View {
-        Section("À propos") {
+        Section(L("À propos", "About")) {
             HStack {
                 Text("Version")
                 Spacer()
@@ -200,11 +212,11 @@ struct SettingsView: View {
                     .foregroundColor(.secondary)
             }
             HStack {
-                Text("Cartes")
+                Text(L("Cartes", "Cards"))
                 Spacer()
                 Text("\(store.cards.count)").foregroundColor(.secondary)
             }
-            Text("Application libre et open source (licence MIT). Aucune publicité, aucun compte, aucune donnée envoyée.")
+            Text(L("Application libre et open source (licence MIT). Aucune publicité, aucun compte, aucune donnée envoyée.", "Free, open-source app (MIT licence). No ads, no account, no data sent anywhere."))
                 .font(.footnote)
                 .foregroundColor(.secondary)
         }
@@ -220,7 +232,81 @@ struct SettingsView: View {
             try payload.write(to: url, options: .atomic)
             shareItem = ShareItem(url: url)
         } catch {
-            message = "Export impossible : \(error.localizedDescription)"
+            message = L("Export impossible : \(error.localizedDescription)", "Export failed: \(error.localizedDescription)")
+        }
+    }
+
+    private var importSection: some View {
+        Section {
+            Button {
+                importMode = .apkg
+                importing = true
+            } label: {
+                Label(L("Importer un paquet Anki (.apkg)", "Import an Anki deck (.apkg)"), systemImage: "tray.and.arrow.down.fill")
+            }
+            .disabled(importingDeck)
+            if importingDeck {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text(L("Import en cours…", "Importing…"))
+                }
+            }
+            ForEach(store.imported.decks) { d in
+                HStack {
+                    Text("📥 \(d.name)")
+                    Spacer()
+                    Text("\(store.deckProgress(d.id).total)").foregroundColor(.secondary)
+                }
+                .swipeActions {
+                    Button(role: .destructive) {
+                        store.deleteImportedDeck(d.id)
+                    } label: {
+                        Label(L("Supprimer", "Delete"), systemImage: "trash")
+                    }
+                }
+            }
+        } header: {
+            Text(L("Paquets Anki", "Anki decks"))
+        } footer: {
+            Text(L("Les cartes importées s'ajoutent à tes révisions quotidiennes (même algorithme). Glisse un paquet vers la gauche pour le supprimer.",
+                   "Imported cards join your daily reviews (same algorithm). Swipe a deck left to delete it."))
+        }
+    }
+
+    private func handleApkg(_ result: Result<URL, Error>) {
+        switch result {
+        case .success(let url):
+            let scoped = url.startAccessingSecurityScopedResource()
+            let raw = try? Data(contentsOf: url)
+            if scoped { url.stopAccessingSecurityScopedResource() }
+            guard let fileData = raw else {
+                message = L("Impossible d'ouvrir ce fichier.", "Could not open this file.")
+                return
+            }
+            let name = url.lastPathComponent
+            importingDeck = true
+            Task {
+                let outcome: Swift.Result<ApkgImporter.Result, Error> = await Task.detached(priority: .userInitiated) {
+                    do {
+                        return .success(try ApkgImporter.parse(data: fileData, fileName: name))
+                    } catch {
+                        return .failure(error)
+                    }
+                }.value
+                importingDeck = false
+                switch outcome {
+                case .success(let parsed):
+                    let n = store.addImported(parsed)
+                    message = n > 0
+                        ? L("✅ \(n) cartes importées. Elles apparaîtront dans tes nouvelles cartes.", "✅ \(n) cards imported. They'll show up among your new cards.")
+                        : L("Ces cartes sont déjà dans Élan.", "These cards are already in Élan.")
+                    store.refreshReminders()
+                case .failure(let error):
+                    message = error.localizedDescription
+                }
+            }
+        case .failure(let error):
+            message = L("Import impossible : ", "Import failed: ") + error.localizedDescription
         }
     }
 
@@ -230,13 +316,13 @@ struct SettingsView: View {
             let scoped = url.startAccessingSecurityScopedResource()
             defer { if scoped { url.stopAccessingSecurityScopedResource() } }
             if let raw = try? Data(contentsOf: url), store.importProgress(from: raw) {
-                message = "Sauvegarde importée ✅"
+                message = L("Sauvegarde importée ✅", "Backup imported ✅")
                 store.refreshReminders()
             } else {
-                message = "Ce fichier n'est pas une sauvegarde Élan valide."
+                message = L("Ce fichier n'est pas une sauvegarde Élan valide.", "This file is not a valid Élan backup.")
             }
         case .failure(let error):
-            message = "Import impossible : \(error.localizedDescription)"
+            message = L("Import impossible : \(error.localizedDescription)", "Import failed: \(error.localizedDescription)")
         }
     }
 }
@@ -272,11 +358,11 @@ struct DeckToggleView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("\(deck.emoji) \(deck.name)")
                         let p = store.deckProgress(deck.id)
-                        Text("\(p.learned)/\(p.total) commencées").font(.caption).foregroundColor(.secondary)
+                        Text(L("\(p.learned)/\(p.total) commencées", "\(p.learned)/\(p.total) started")).font(.caption).foregroundColor(.secondary)
                     }
                 }
             }
         }
-        .navigationTitle("Paquets")
+        .navigationTitle(L("Paquets", "Decks"))
     }
 }

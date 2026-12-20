@@ -21,6 +21,10 @@ final class Store: ObservableObject {
     private var bonusNew: [String: Int] = [:]
     private var lastUndo: UndoInfo? = nil
     private let fileURL: URL
+    private let importedURL: URL
+    private var bundleDecks: [Deck] = []
+    private var bundleCards: [Card] = []
+    @Published private(set) var imported = ImportedContent()
     private let saveQueue = DispatchQueue(label: "elan.save", qos: .utility)
 
     struct StudyRequest: Identifiable, Equatable {
@@ -40,7 +44,9 @@ final class Store: ObservableObject {
     init() {
         let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         fileURL = docs.appendingPathComponent("elan-progress.json")
+        importedURL = docs.appendingPathComponent("elan-imported-decks.json")
         loadContent()
+        loadImported()
         loadProgress()
     }
 
@@ -54,20 +60,72 @@ final class Store: ObservableObject {
         do {
             let raw = try Data(contentsOf: url)
             let content = try JSONDecoder().decode(ContentFile.self, from: raw)
-            decks = content.decks.sorted { $0.order < $1.order }
-            cards = content.cards
-            var map: [String: Card] = [:]
-            var rec: [String: String] = [:]
-            for c in content.cards {
-                map[c.id] = c
-                if c.isRecognition { rec[c.note] = c.id }
-            }
-            cardsByID = map
-            recByNote = rec
-            rebuildNewOrder()
+            bundleDecks = content.decks
+            bundleCards = content.cards
+            rebuildContent()
         } catch {
             loadError = "Impossible de lire les cartes : \(error.localizedDescription)"
         }
+    }
+
+    /// Bundled cards + imported Anki decks.
+    private func rebuildContent() {
+        decks = (bundleDecks + imported.decks).sorted { $0.order < $1.order }
+        cards = bundleCards + imported.cards
+        var map: [String: Card] = [:]
+        var rec: [String: String] = [:]
+        for c in cards {
+            map[c.id] = c
+            if c.isRecognition { rec[c.note] = c.id }
+        }
+        cardsByID = map
+        recByNote = rec
+        rebuildNewOrder()
+    }
+
+    private func loadImported() {
+        guard let raw = try? Data(contentsOf: importedURL),
+              let content = try? JSONDecoder().decode(ImportedContent.self, from: raw) else { return }
+        imported = content
+        rebuildContent()
+    }
+
+    private func saveImported() {
+        guard let payload = try? JSONEncoder().encode(imported) else { return }
+        try? payload.write(to: importedURL, options: .atomic)
+    }
+
+    /// Adds decks parsed from an .apkg file. Returns the number of cards added.
+    func addImported(_ result: ApkgImporter.Result) -> Int {
+        var known = Set(cardsByID.keys)
+        let fresh = result.cards.filter { known.insert($0.id).inserted }
+        let usedDecks = Set(fresh.map { $0.deck })
+        let freshDecks = result.decks.filter { usedDecks.contains($0.id) && !imported.decks.contains($0) }
+        imported.decks += freshDecks
+        imported.cards += fresh
+        saveImported()
+        rebuildContent()
+        return fresh.count
+    }
+
+    func deleteImportedDeck(_ id: String) {
+        let ids = Set(imported.cards.filter { $0.deck == id }.map { $0.id })
+        imported.cards.removeAll { $0.deck == id }
+        imported.decks.removeAll { $0.id == id }
+        for i in ids { data.states.removeValue(forKey: i) }
+        saveImported()
+        rebuildContent()
+        save()
+    }
+
+    // MARK: Lessons
+
+    func isLessonSeen(_ id: String) -> Bool { data.lessonsSeen.contains(id) }
+
+    func markLessonSeen(_ id: String) {
+        guard !data.lessonsSeen.contains(id) else { return }
+        data.lessonsSeen.append(id)
+        save()
     }
 
     private func loadProgress() {
@@ -218,7 +276,7 @@ final class Store: ObservableObject {
         var reviews: [(String, Date)] = []
         var learning: [(String, Date)] = []
         for c in cards {
-            guard isDeckEnabled(c.deck) else { continue }
+            guard isDeckEnabled(c.deck), !c.isLesson else { continue }
             let s = state(c.id)
             if s.suspended { continue }
             switch s.phase {
@@ -245,11 +303,16 @@ final class Store: ObservableObject {
         if room > 0 {
             var picked: [String] = []
             let candidates = cards
-                .filter { isDeckEnabled($0.deck) && state($0.id).phase == .new && !state($0.id).suspended }
+                .filter { isDeckEnabled($0.deck) && state($0.id).phase == .new && !state($0.id).suspended
+                    && !($0.isLesson && isLessonSeen($0.id)) }
                 .sorted { (orderIndex[$0.id] ?? 0) < (orderIndex[$1.id] ?? 0) }
             var usedNotes = touched
             for c in candidates {
                 if picked.count >= room { break }
+                if c.isLesson {
+                    picked.append(c.id)
+                    continue
+                }
                 if usedNotes.contains(c.note) { continue }
                 if c.isReverse {
                     // Only produce a word after you've learned to recognise it.
@@ -401,7 +464,7 @@ final class Store: ObservableObject {
 
     func deckProgress(_ deckID: String) -> (learned: Int, total: Int) {
         var learned = 0, total = 0
-        for c in cards where c.deck == deckID {
+        for c in cards where c.deck == deckID && !c.isLesson {
             total += 1
             if state(c.id).phase != .new { learned += 1 }
         }

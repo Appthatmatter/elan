@@ -45,6 +45,7 @@ struct RootView: View {
     @State private var tab = 0
     @State private var lastBackground: Date? = nil
     @State private var didLaunchAutoStart = false
+    @AppStorage(UILang.key) private var uiEnglish = false
 
     var body: some View {
         Group {
@@ -60,6 +61,7 @@ struct RootView: View {
                 mainTabs
             }
         }
+        .id(uiEnglish)
         .fullScreenCover(item: $store.studyRequest) { req in
             StudyView(request: req)
                 .environmentObject(store)
@@ -89,19 +91,19 @@ struct RootView: View {
     private var mainTabs: some View {
         TabView(selection: $tab) {
             HomeView()
-                .tabItem { Label("Aujourd'hui", systemImage: "flame.fill") }
+                .tabItem { Label(L("Aujourd'hui", "Today"), systemImage: "flame.fill") }
                 .tag(0)
             PracticeView()
-                .tabItem { Label("Examen", systemImage: "mic.fill") }
+                .tabItem { Label(L("Examen", "Exam"), systemImage: "mic.fill") }
                 .tag(1)
             StatsView()
-                .tabItem { Label("Progrès", systemImage: "chart.bar.fill") }
+                .tabItem { Label(L("Progrès", "Progress"), systemImage: "chart.bar.fill") }
                 .tag(2)
             BrowseView()
-                .tabItem { Label("Cartes", systemImage: "rectangle.stack.fill") }
+                .tabItem { Label(L("Cartes", "Cards"), systemImage: "rectangle.stack.fill") }
                 .tag(3)
             SettingsView()
-                .tabItem { Label("Réglages", systemImage: "gearshape.fill") }
+                .tabItem { Label(L("Réglages", "Settings"), systemImage: "gearshape.fill") }
                 .tag(4)
         }
     }

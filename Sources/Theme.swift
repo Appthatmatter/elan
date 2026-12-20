@@ -1,6 +1,14 @@
 import SwiftUI
 import UIKit
 
+/// Interface language: French by default, English if the switch in Réglages / Settings is on.
+enum UILang {
+    static let key = "uiEnglish"
+    static var english: Bool { UserDefaults.standard.bool(forKey: key) }
+}
+
+func L(_ fr: String, _ en: String) -> String { UILang.english ? en : fr }
+
 enum Theme {
     static let blue = Color(red: 0.15, green: 0.39, blue: 0.92)
     static let red = Color(red: 0.78, green: 0.06, blue: 0.18)
@@ -34,11 +42,11 @@ struct GenderBadge: View {
     let gender: String
     var body: some View {
         if gender == "m" {
-            Label("masculin", systemImage: "circle.fill")
+            Label(L("masculin", "masculine"), systemImage: "circle.fill")
                 .font(.footnote.weight(.semibold))
                 .foregroundColor(Theme.blue)
         } else if gender == "f" {
-            Label("féminin", systemImage: "circle.fill")
+            Label(L("féminin", "feminine"), systemImage: "circle.fill")
                 .font(.footnote.weight(.semibold))
                 .foregroundColor(Theme.red)
         }

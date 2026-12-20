@@ -37,6 +37,17 @@ struct CardFaceView: View {
     @ViewBuilder
     private var question: some View {
         switch card.kind {
+        case "lesson":
+            VStack(spacing: 10) {
+                Text(L("📘 Mini-leçon : lis-la, pas besoin de tout mémoriser", "📘 Mini-lesson: read it, no need to memorise it all"))
+                    .font(.caption.weight(.semibold))
+                    .foregroundColor(Theme.purple)
+                    .multilineTextAlignment(.center)
+                if !card.emoji.isEmpty { Text(card.emoji).font(.system(size: 48)) }
+                rich(card.front)
+                    .font(.title2.weight(.bold))
+                    .multilineTextAlignment(.center)
+            }
         case "rev":
             VStack(spacing: 10) {
                 if !card.emoji.isEmpty { Text(card.emoji).font(.system(size: 54)) }
@@ -47,7 +58,7 @@ struct CardFaceView: View {
                     .font(.system(.title3, design: .monospaced))
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
-                Text("🗣️ Dis-le en français")
+                Text(L("🗣️ Dis-le en français", "🗣️ Say it in French"))
                     .font(.footnote)
                     .foregroundColor(.secondary)
             }
@@ -57,7 +68,7 @@ struct CardFaceView: View {
                 Text(verbatim: card.front)
                     .font(.title2.weight(.semibold))
                     .multilineTextAlignment(.center)
-                Text("🗣️ Dis-le à voix haute en français, puis vérifie")
+                Text(L("🗣️ Dis-le à voix haute en français, puis vérifie", "🗣️ Say it out loud in French, then check"))
                     .font(.footnote)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
@@ -79,6 +90,18 @@ struct CardFaceView: View {
     @ViewBuilder
     private var answer: some View {
         switch card.kind {
+        case "lesson":
+            VStack(spacing: 10) {
+                rich(card.back)
+                    .font(.title3.weight(.semibold))
+                    .foregroundColor(Theme.blue)
+                    .multilineTextAlignment(.center)
+                if !card.image.isEmpty {
+                    DiagramImage(name: card.image)
+                        .onTapGesture { zoomImage = card.image }
+                }
+                details
+            }
         case "rev":
             VStack(spacing: 10) {
                 rich(card.front)
@@ -186,7 +209,7 @@ struct SpeakButton: View {
                 .clipShape(Circle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Écouter")
+        .accessibilityLabel(L("Écouter", "Listen"))
     }
 }
 

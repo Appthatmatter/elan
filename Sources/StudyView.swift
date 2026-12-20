@@ -71,7 +71,18 @@ struct StudyView: View {
         dismiss()
     }
 
+    private func finishLesson() {
+        guard let id = queue.first else { return }
+        store.markLessonSeen(id)
+        Haptics.tap()
+        queue.removeFirst()
+        revealed = false
+        shownAt = Date()
+        if queue.isEmpty { finished = true } else { autoSpeakQuestion() }
+    }
+
     private func reveal() {
+        if let c = currentCard, c.isLesson { return }
         guard !revealed else { return }
         Haptics.soft()
         withAnimation(.easeOut(duration: 0.18)) { revealed = true }
@@ -150,20 +161,20 @@ struct StudyView: View {
                         Button {
                             Speaker.shared.speak(c.frenchText, language: store.settings.voiceLanguage,
                                                  rate: store.settings.speechRate)
-                        } label: { Label("Écouter le français", systemImage: "speaker.wave.2") }
+                        } label: { Label(L("Écouter le français", "Listen to the French"), systemImage: "speaker.wave.2") }
                         Button(role: .destructive) {
                             store.setSuspended(c.id, true)
                             queue.removeAll { $0 == c.id }
                             revealed = false
                             if queue.isEmpty { finished = true } else { autoSpeakQuestion() }
-                        } label: { Label("Masquer cette carte (je la connais)", systemImage: "eye.slash") }
+                        } label: { Label(L("Masquer cette carte (je la connais)", "Hide this card (I know it)"), systemImage: "eye.slash") }
                     } label: {
                         Image(systemName: "ellipsis.circle").font(.title3)
                     }
                 }
             }
             if !finished {
-                Text("\(remaining) restante\(remaining > 1 ? "s" : "")")
+                Text(L("\(remaining) restante\(remaining > 1 ? "s" : "")", "\(remaining) left"))
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
@@ -175,7 +186,7 @@ struct StudyView: View {
 
     private func cardArea(_ card: Card) -> some View {
         ScrollView {
-            CardFaceView(card: card, revealed: revealed)
+            CardFaceView(card: card, revealed: revealed || card.isLesson)
                 .padding(20)
                 .frame(maxWidth: .infinity, minHeight: 380)
                 .background(Theme.card)
@@ -198,7 +209,7 @@ struct StudyView: View {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .stroke(drag > 0 ? Theme.green : Theme.red, lineWidth: 4)
                 .overlay(
-                    Text(drag > 0 ? "JE SAIS ✓" : "OUBLIÉ ↺")
+                    Text(drag > 0 ? L("JE SAIS ✓", "I KNEW IT ✓") : L("OUBLIÉ ↺", "FORGOT ↺"))
                         .font(.title2.weight(.heavy))
                         .foregroundColor(drag > 0 ? Theme.green : Theme.red)
                         .padding(.top, 14),
@@ -228,9 +239,22 @@ struct StudyView: View {
     @ViewBuilder
     private func bottomBar(_ card: Card) -> some View {
         VStack(spacing: 8) {
-            if !revealed {
+            if card.isLesson {
+                Button(action: finishLesson) {
+                    Text(L("Compris ✓", "Got it ✓"))
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 18)
+                        .background(Theme.purple)
+                        .foregroundColor(.white)
+                        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                }
+                Text(L("Les cartes qui suivent testent chaque point séparément.", "The next cards test each point one at a time."))
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            } else if !revealed {
                 Button(action: reveal) {
-                    Text("Afficher la réponse")
+                    Text(L("Afficher la réponse", "Show answer"))
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 18)
@@ -238,7 +262,7 @@ struct StudyView: View {
                         .foregroundColor(.white)
                         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
-                Text("Dis la réponse à voix haute d'abord 🗣️")
+                Text(L("Dis la réponse à voix haute d'abord 🗣️", "Say the answer out loud first 🗣️"))
                     .font(.caption)
                     .foregroundColor(.secondary)
             } else {
@@ -278,7 +302,7 @@ struct RateButton: View {
 
     private var title: String {
         if fourButtons { return rating.label }
-        return rating == .again ? "Oublié" : "Je sais"
+        return rating == .again ? L("Oublié", "Forgot") : L("Je sais", "I knew it")
     }
 
     var body: some View {
@@ -310,19 +334,19 @@ struct FinishedView: View {
         VStack(spacing: 18) {
             Spacer()
             Text(answered == 0 ? "😌" : "🎉").font(.system(size: 72))
-            Text(answered == 0 ? "Rien à réviser pour l'instant" : "Bravo !")
+            Text(answered == 0 ? L("Rien à réviser pour l'instant", "Nothing to review right now") : L("Bravo !", "Well done!"))
                 .font(.largeTitle.weight(.bold))
             if answered > 0 {
                 let pct = min(100, correct * 100 / answered)
-                Text("\(answered) réponses · \(Int(minutes.rounded(.up))) min · \(pct) % réussies")
+                Text(L("\(answered) réponses · \(Int(minutes.rounded(.up))) min · \(pct) % réussies", "\(answered) answers · \(Int(minutes.rounded(.up))) min · \(pct)% correct"))
                     .foregroundColor(.secondary)
             }
             if store.streak > 0 {
-                Pill(text: "🔥 Série : \(store.streak) jour\(store.streak > 1 ? "s" : "")", color: Theme.amber)
+                Pill(text: L("🔥 Série : \(store.streak) jour\(store.streak > 1 ? "s" : "")", "🔥 Streak: \(store.streak) day\(store.streak > 1 ? "s" : "")"), color: Theme.amber)
             }
             Spacer()
             Button(action: onMore) {
-                Label("Encore 5 nouvelles cartes", systemImage: "plus.circle.fill")
+                Label(L("Encore 5 nouvelles cartes", "5 more new cards"), systemImage: "plus.circle.fill")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
@@ -331,7 +355,7 @@ struct FinishedView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
             Button(action: onClose) {
-                Text("Terminer")
+                Text(L("Terminer", "Done"))
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)

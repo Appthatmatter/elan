@@ -5,11 +5,16 @@
 🍰 | the pronoun "en": what does it replace? | de + a thing · or a QUANTITY (des, du, un, deux, beaucoup de…) | Tu as des enfants ? — Oui, j'**en** ai deux. | Do you have children? — Yes, I have two (of them). | ⚠️ Keep the number: j'en ai **deux**, j'en ai **beaucoup**. // 🧠 en = "of it / of them / some".
 👤 | répondre à la lettre vs répondre à Marie: which pronouns? | la lettre (thing) → j'**y** réponds · Marie (person) → je **lui** réponds | J'ai reçu son courriel ; je **lui** réponds tout de suite. | I got his email; I'm replying to him right away. | Thing → y. Person → lui / leur.
 💭 | penser à + a person → which pronoun? | à + stressed pronoun (à lui, à elle, à eux), NOT lui | Je pense souvent **à elle**. | I often think about her. | Same for: faire attention à, s'intéresser à, s'habituer à.
-📊 | Order of two object pronouns | me / te / se / nous / vous → le / la / les → lui / leur → y → en | Je **le lui** donne. · Il **y en** a. · Elle **me l'**a dit. | I give it to him. · There are some. · She told me (it). | [img:ordre_pronoms.png] // 🧠 "Il y en a" (there is / are some) is the most common combination in the language.
+!📊 | Order of two object pronouns | me / te / se / nous / vous → le / la / les → lui / leur → y → en | Je **le lui** donne. · Il **y en** a. · Elle **me l'**a dit. | I give it to him. · There are some. · She told me (it). | [img:ordre_pronoms.png] // 🧠 "Il y en a" (there is / are some) is the most common combination in the language.
+🧩 | Je donne le livre à Paul → Je ___ ___ donne. | Je **le lui** donne. | Je **le lui** donne demain. | I'm giving it to him tomorrow. | 🧠 le/la/les come BEFORE lui/leur.
+🧩 | Elle m'a dit ça → Elle ___ ___ a dit. | Elle **me l'**a dit. | Elle **me l'**a dit hier. | She told me (it) yesterday. | 🧠 me/te/nous/vous come BEFORE le/la/les.
+🧩 | Il y a des pommes ? — Oui, il ___ ___ a. | il **y en** a | Oui, il **y en** a trois. | Yes, there are three (of them). | 🧠 y always before en.
+🧩 | Tu envoies les documents à tes parents ? — Oui, je ___ ___ envoie. | je **les leur** envoie | Oui, je **les leur** envoie ce soir. | Yes, I'm sending them to them tonight. | les + leur (never ✗ leur les).
 🎯 | le / la / les vs lui / leur | le/la/les = DIRECT object (no à) · lui/leur = INDIRECT (à + person) | J'aide ma sœur → je **l'**aide. / Je parle à ma sœur → je **lui** parle. | I help her. / I talk to her. | ⚠️ Know the verb: aider qqn (direct), téléphoner à qqn (indirect), demander à qqn (indirect).
 📍 | Where does the pronoun go in the passé composé? | BEFORE the auxiliary | Je **l'**ai vu. / Je ne **l'**ai pas vu. | I saw him/it. / I didn't see him/it. |
 📍 | Where does the pronoun go with an infinitive? | BEFORE the infinitive | Je vais **le** faire. / Je veux **lui** parler. | I'm going to do it. / I want to speak to him. | ⚠️ Not before the conjugated verb: ✗ Je le vais faire.
-💪 | Stressed pronouns: which ones? | moi, toi, lui, elle, nous, vous, eux, elles | Chez **eux** · C'est à **moi** · **Moi**, je pense que… | At their place · It's mine · Me, I think that… | 🧠 Starting with "Moi, je trouve que…" sounds natural in oral opinion tasks.
+💪 | Stressed pronoun after chez / avec / pour: "at their place" (a group of men or mixed) | chez **eux** | Je dîne chez **eux** ce soir. | I'm having dinner at their place tonight. | Full set: moi, toi, lui, elle, nous, vous, eux, elles.
+💬 | How do you put strong emphasis on your own opinion at the start of a sentence? | **Moi**, je pense que… | **Moi**, je trouve que c'est une bonne idée. | Personally, I think it's a good idea. | 🧠 Very natural in oral opinion tasks.
 # ---------- Relatifs ----------
 🔗 | qui vs que | qui = SUBJECT of the relative clause (verb follows) · que = OBJECT (a subject follows) | L'homme **qui** parle… / L'homme **que** je vois… | The man who's speaking… / The man (whom) I see… | 🧠 After "qui" comes a verb. After "que" comes a subject (je, il, Marie…).
 📎 | dont | replaces "de + noun" (of which / about which / whose) | Le livre **dont** je t'ai parlé. | The book I told you about. | Because it's "parler DE". Other de-verbs: avoir besoin de, se souvenir de, avoir peur de. // C'est ce **dont** j'ai besoin. (That's what I need.)
@@ -58,5 +63,9 @@
 🇺🇸 | Plural country → "in / to" | **aux** | Il vit **aux** États-Unis. / **aux** Philippines | He lives in the United States. |
 🏙️ | City → "in / to" | **à** | Je suis né **à** Delhi. / J'habite **à** Toronto. | I was born in Delhi. / I live in Toronto. |
 🛫 | Coming FROM a country | de / d' (feminine) · du (masculine) · des (plural) | Je viens **d'**Inde, **du** Mexique, **des** États-Unis. | I come from India, Mexico, the US. |
-🍁 | Provinces: en or au? | **en** Ontario, Alberta, Colombie-Britannique, Saskatchewan, Nouvelle-Écosse · **au** Québec, Manitoba, Nouveau-Brunswick | Elle a déménagé **en** Alberta. | She moved to Alberta. | Feminine or vowel → en. Masculine consonant → au.
+🍁 | ___ Ontario (in Ontario) | **en** Ontario | J'habite **en** Ontario. | I live in Ontario. | Starts with a vowel → en.
+🍁 | ___ Québec (the province) | **au** Québec | Elle travaille **au** Québec. | She works in Quebec. | Masculine + consonant → au. (The CITY: à Québec.)
+🍁 | ___ Alberta | **en** Alberta | Il a déménagé **en** Alberta. | He moved to Alberta. |
+🍁 | ___ Colombie-Britannique | **en** Colombie-Britannique | Il pleut souvent **en** Colombie-Britannique. | It often rains in British Columbia. | Feminine → en.
+🍁 | ___ Manitoba / ___ Nouveau-Brunswick | **au** Manitoba · **au** Nouveau-Brunswick | Ma sœur vit **au** Manitoba. | My sister lives in Manitoba. | Masculine + consonant → au.
 🏡 | chez | at / to someone's place (or a professional's office) | **chez** moi · **chez** le médecin · **chez** le dentiste | at my place · at the doctor's · at the dentist's | ⚠️ ✗ à la maison de moi.
