@@ -1,0 +1,98 @@
+@deck 05 🔗 Connecteurs & Argumentation
+@type phrase
+📊 | Connecteurs: the map (which family?) | Cause · Conséquence · Opposition · Concession · But · Addition · Illustration · Conclusion | | | [img:connecteurs.png] // 🧠 In TEF/TCF writing, using 2–3 connectors from DIFFERENT families in each paragraph is one of the fastest ways to look like CLB 7+.
+# ---------- Opposition / concession ----------
+🔄 | pourtant | however / and yet (= something unexpected despite what was said) | Il a beaucoup étudié ; **pourtant**, il a échoué. | He studied a lot; yet he failed. | 🧠 pourtant = "and YET!" (surprise). Compare: cependant = neutral "however".
+⚖️ | en revanche | on the other hand (a contrast between two facts) | Le loyer est élevé ; **en revanche**, le quartier est très sûr. | The rent is high; on the other hand, the neighbourhood is very safe. | 📝 Formal, perfect for writing. Spoken equivalent: par contre.
+🗣️ | par contre | on the other hand (spoken) | J'aime la ville ; **par contre**, je déteste le bruit. | I like the city; on the other hand, I hate the noise. | 💬 Very common orally. In formal writing, prefer en revanche.
+🧷 | cependant | however | Cette solution est efficace ; **cependant**, elle coûte cher. | This solution is effective; however, it's expensive. | 📝 The neutral, safe "however" for any essay.
+🛡️ | néanmoins | nevertheless | Le projet est risqué ; **néanmoins**, il mérite d'être tenté. | The project is risky; nevertheless, it's worth trying. | 📝 Formal. "Even so, …".
+🎩 | toutefois | however (formal) | **Toutefois**, il faut rester prudent. | However, we must remain cautious. | 📝 Same as cependant, slightly more elegant.
+🤷 | pour autant | for all that / that doesn't mean that… | Il est riche, mais il n'est pas heureux **pour autant**. | He's rich, but that doesn't make him happy. | ⚠️ Almost always in a NEGATIVE sentence: ne… pas pour autant.
+🔀 | alors que | whereas / while (contrast) | Il travaille **alors que** sa sœur étudie. | He works whereas his sister studies. | Also means "while (time)". Context decides.
+↔️ | tandis que | whereas | Les jeunes préfèrent TikTok, **tandis que** leurs parents utilisent Facebook. | Young people prefer TikTok, whereas their parents use Facebook. |
+☔ | malgré + noun | despite | **Malgré** la pluie, le festival a eu lieu. | Despite the rain, the festival took place. | ⚠️ Followed by a NOUN. Never ✗ malgré que (considered incorrect in exams). Use bien que + subjonctif for a clause.
+🏰 | en dépit de | in spite of | **En dépit des** critiques, le maire a maintenu son projet. | In spite of the criticism, the mayor kept his project. | 📝 Formal version of malgré.
+🌈 | bien que + subjonctif | although | **Bien que** ce **soit** difficile, je ne renonce pas. | Although it's difficult, I'm not giving up. | 📝 Shows the examiner you master the subjonctif. Use it!
+🌦️ | même si + indicatif | even if / even though | **Même si** c'est cher, ça vaut la peine. | Even if it's expensive, it's worth it. | ⚠️ indicatif after même si (never subjonctif, never conditionnel).
+🏃 | quand même | still / anyway | Il pleuvait, mais on est sortis **quand même**. | It was raining, but we went out anyway. | 💬 Spoken.
+😤 | avoir beau + infinitive | no matter how much / however hard | J'**ai beau** essayer, je n'y arrive pas. | No matter how hard I try, I can't do it. | 🧠 Literally "I have it beautiful to try…". The wording is odd, but that oddness is exactly what makes it stick.
+✅ | certes… mais… | admittedly… but… | **Certes**, le télétravail a des avantages, **mais** il isole les employés. | Admittedly, remote work has advantages, but it isolates employees. | 📝 The perfect "concede then attack" structure for TEF Section B and TCF Tâche 3.
+🤝 | il est vrai que… cependant… | it's true that… however… | **Il est vrai que** la ville est chère ; **cependant**, les salaires y sont plus élevés. | It's true that the city is expensive; however, salaries are higher there. | Same concession structure, slightly simpler.
+🙃 | contrairement à | unlike / contrary to | **Contrairement à** ce qu'on pense, le français n'est pas si difficile. | Contrary to what people think, French isn't that hard. |
+🔁 | au contraire | on the contrary | Ce n'est pas une perte de temps ; **au contraire**, c'est un investissement. | It's not a waste of time; on the contrary, it's an investment. |
+🧐 | or | now / yet (introduces a fact that challenges what came before) | Il devait venir ; **or**, il n'est jamais arrivé. | He was supposed to come; yet he never arrived. | ⚠️ Not "gold" and not "or" (= ou). 📝 Very formal, frequent in reading texts.
+🌀 | quoi qu'il en soit | be that as it may / in any case | **Quoi qu'il en soit**, une décision s'impose. | In any case, a decision is needed. | 📝 Good way to close a discussion paragraph.
+# ---------- Cause ----------
+❓ | parce que | because (answers "pourquoi ?") | Je suis en retard **parce que** le métro était en panne. | I'm late because the subway broke down. | The basic one. Try to vary with car, puisque, étant donné que.
+🔧 | car | because / for (written, in the MIDDLE of a sentence) | Je reste chez moi, **car** il fait trop froid. | I'm staying home, for it's too cold. | ⚠️ Never start a sentence with "car". 📝 More formal than parce que.
+💡 | puisque | since (the reason is already known / obvious) | **Puisque** tu es là, aide-moi. | Since you're here, help me. | 🧠 puisque = "as we both know".
+➡️ | comme | as / since (cause at the START of a sentence) | **Comme** il pleuvait, nous sommes restés à la maison. | As it was raining, we stayed home. |
+📐 | étant donné que / vu que | given that | **Étant donné que** les prix augmentent, il faut économiser. | Given that prices are rising, we need to save. | 📝 étant donné que = formal · 💬 vu que = spoken.
+🚧 | en raison de + noun | due to / because of | Le magasin est fermé **en raison des** travaux. | The store is closed due to renovations. | 📝 Used in official notices. Expect it in reading and listening tests.
+🙏 | grâce à | thanks to (POSITIVE cause) | **Grâce à** ce programme, j'ai trouvé un emploi. | Thanks to this program, I found a job. | 🧠 grâce = grace = a gift → good things.
+⛈️ | à cause de | because of (NEGATIVE or neutral cause) | Le vol a été annulé **à cause de** la tempête. | The flight was cancelled because of the storm. | ⚠️ Never "grâce à la tempête" (unless you're being ironic).
+🫙 | faute de | for lack of | **Faute de** temps, je n'ai pas pu terminer. | For lack of time, I couldn't finish. | No article: faute de temps, faute d'argent.
+🎭 | sous prétexte que | on the pretext that | Il n'est pas venu **sous prétexte qu'**il était malade. | He didn't come, claiming he was sick. | Suggests the reason is doubtful.
+➕ | d'autant plus que | all the more so because | C'est difficile, **d'autant plus que** je travaille à temps plein. | It's hard, all the more so because I work full-time. | 🧠 Adds an extra reason on top. Sounds advanced!
+# ---------- Conséquence ----------
+➡️ | donc | so / therefore | Le métro est en grève ; je vais **donc** prendre l'autobus. | The subway is on strike, so I'm going to take the bus. | Can sit in the middle of the clause: je vais donc…
+🔚 | c'est pourquoi | that's why | Le loyer est trop cher ; **c'est pourquoi** je déménage. | The rent is too expensive; that's why I'm moving. | Very clear and safe in writing.
+📋 | par conséquent | consequently / as a result | Les ventes ont baissé ; **par conséquent**, l'entreprise a licencié des employés. | Sales dropped; consequently, the company laid off employees. | 📝 Formal.
+🧾 | c'est la raison pour laquelle | that's the reason why | **C'est la raison pour laquelle** j'appuie cette mesure. | That's the reason why I support this measure. | 📝 Impressive and easy to reuse.
+🌊 | si bien que | so that / with the result that (+ indicatif) | Il a beaucoup neigé, **si bien que** les écoles ont fermé. | It snowed a lot, so the schools closed. |
+🔥 | tellement… que / si… que | so… that | Il était **tellement** fatigué **qu'**il s'est endormi. | He was so tired that he fell asleep. |
+🪜 | ainsi | thus / in this way | **Ainsi**, chacun pourra participer. | In this way, everyone will be able to take part. | 📝 Often at the start of a sentence.
+🧨 | entraîner | to lead to / bring about | Cette décision **entraînera** des conséquences graves. | This decision will lead to serious consequences. | 🧠 A verb of consequence: more elegant than "causer".
+🌱 | découler de | to stem from | Ces problèmes **découlent d'**un manque de financement. | These problems stem from a lack of funding. | 📝
+# ---------- But ----------
+🎯 | afin de + infinitive | in order to | Il suit des cours **afin d'**améliorer son français. | He's taking classes in order to improve his French. | 📝 Formal "pour". Same subject → afin de. Different subjects → afin que + subjonctif.
+🏹 | dans le but de | with the aim of | **Dans le but de** réduire la pollution, la ville a créé des pistes cyclables. | With the aim of reducing pollution, the city created bike lanes. |
+🔭 | en vue de | with a view to | Il prend des cours **en vue d'**obtenir sa certification. | He's taking courses with a view to getting certified. | 📝
+😟 | de peur de / de crainte de | for fear of | Il n'a rien dit **de peur de** la vexer. | He said nothing for fear of upsetting her. |
+# ---------- Addition ----------
+➕ | de plus | furthermore / what's more | **De plus**, cette mesure est peu coûteuse. | Furthermore, this measure is inexpensive. | The safest "addition" word.
+📎 | en outre | moreover | **En outre**, elle favorise l'emploi local. | Moreover, it promotes local employment. | 📝 Formal.
+🔀 | par ailleurs | besides / moreover / on another note | **Par ailleurs**, il faut noter que les jeunes sont les plus touchés. | Besides, it should be noted that young people are the most affected. | 📝 Introduces a new, related point.
+💬 | d'ailleurs | besides / by the way / in fact | Il parle très bien français ; **d'ailleurs**, il a vécu à Paris. | He speaks French very well; in fact, he lived in Paris. | Adds a supporting detail.
+🎁 | non seulement… mais aussi… | not only… but also… | **Non seulement** c'est écologique, **mais** c'est **aussi** économique. | Not only is it ecological, it's also economical. | 🧠 Two arguments in one sentence = efficient and impressive.
+🧳 | sans oublier | not to mention | Il faut penser au coût, **sans oublier** l'impact sur la santé. | We need to think about the cost, not to mention the impact on health. |
+🍒 | qui plus est | what's more | C'est rapide et, **qui plus est**, gratuit. | It's fast and, what's more, free. | 📝
+# ---------- Organisation ----------
+1️⃣ | tout d'abord | first of all | **Tout d'abord**, je voudrais vous remercier de votre accueil. | First of all, I'd like to thank you for your welcome. |
+🥇 | en premier lieu | in the first place / firstly | **En premier lieu**, examinons les avantages. | Firstly, let's look at the advantages. | 📝 Pair: en second lieu… enfin.
+2️⃣ | ensuite | then / next | **Ensuite**, nous verrons les inconvénients. | Next, we'll look at the drawbacks. |
+🔚 | enfin | finally / lastly (last item in a list) | **Enfin**, il ne faut pas négliger l'aspect humain. | Lastly, we mustn't overlook the human side. | ⚠️ Also "at last!" (Enfin !) when you're relieved.
+🪞 | d'une part… d'autre part… | on the one hand… on the other hand… (two points that ADD up) | **D'une part**, c'est utile ; **d'autre part**, c'est bon marché. | On the one hand it's useful; on the other hand it's cheap. | ⚠️ Adds, doesn't oppose. For contrast use "d'un côté… de l'autre".
+📂 | en ce qui concerne | as far as… is concerned / regarding | **En ce qui concerne** le transport, la ville a fait des progrès. | As far as transport is concerned, the city has made progress. | 🧠 Perfect for opening a new paragraph.
+👉 | quant à | as for | **Quant à** moi, je préfère la campagne. | As for me, I prefer the countryside. | quant au + masc. · quant aux + plural.
+🔍 | il s'agit de | it is about / it's a matter of | Dans ce texte, **il s'agit de** la crise du logement. | This text is about the housing crisis. | ⚠️ The subject is ALWAYS "il": ✗ Le texte s'agit de…
+🔦 | Il ne s'agit pas de… mais de… | It's not about… but rather… | **Il ne s'agit pas de** punir, **mais de** prévenir. | It's not about punishing, but about preventing. | 🧠 A powerful way to reframe a debate in the oral exam.
+# ---------- Illustration ----------
+🖼️ | par exemple | for example | **Par exemple**, à Vancouver, les loyers ont doublé en dix ans. | For example, in Vancouver, rents doubled in ten years. |
+⭐ | notamment | notably / in particular | Plusieurs pays, **notamment** le Canada, accueillent beaucoup d'immigrants. | Several countries, notably Canada, welcome many immigrants. | 📝 More elegant than "par exemple" in the middle of a sentence.
+🧾 | à savoir | namely | Deux facteurs expliquent cette hausse, **à savoir** le coût et la demande. | Two factors explain this rise, namely cost and demand. |
+🟰 | c'est-à-dire | that is to say / i.e. | Le PIB, **c'est-à-dire** la richesse produite par un pays… | GDP, that is, the wealth a country produces… |
+🔁 | autrement dit | in other words | **Autrement dit**, il faut agir maintenant. | In other words, we must act now. |
+👍 | en effet | indeed (confirms AND explains what was just said) | Il est épuisé. **En effet**, il a travaillé toute la nuit. | He's exhausted. Indeed, he worked all night. | ⚠️ Not "in effect". It introduces the justification.
+# ---------- Conclusion ----------
+🏁 | en conclusion / pour conclure | in conclusion / to conclude | **Pour conclure**, je dirais que c'est une bonne initiative. | To conclude, I'd say it's a good initiative. |
+📦 | en somme | in short / all in all | **En somme**, il s'agit d'un choix personnel. | In short, it's a personal choice. | 📝
+✂️ | bref | anyway / in short | **Bref**, on a passé une belle soirée. | Anyway, we had a lovely evening. | 💬 Spoken, also to cut a story short.
+⚖️ | tout bien considéré / tout compte fait | all things considered | **Tout compte fait**, je préfère rester ici. | All things considered, I'd rather stay here. |
+🧮 | en définitive | ultimately / when all is said and done | **En définitive**, c'est au citoyen de décider. | Ultimately, it's up to the citizen to decide. | 📝
+🌍 | dans l'ensemble | on the whole | **Dans l'ensemble**, les résultats sont encourageants. | On the whole, the results are encouraging. |
+# ---------- Condition ----------
+📜 | à condition de + infinitive | provided that (same subject) | Tu réussiras **à condition de** travailler régulièrement. | You'll succeed provided you work regularly. |
+🚨 | en cas de + noun | in case of / in the event of | **En cas d'**urgence, composez le 911. | In case of emergency, dial 911. | Seen on every official sign and notice.
+🧭 | sinon | otherwise / or else | Dépêche-toi, **sinon** tu vas manquer l'autobus. | Hurry up, otherwise you'll miss the bus. |
+🤞 | pourvu que + subjonctif | let's hope that / provided that | **Pourvu qu'**il fasse beau samedi ! | Let's hope the weather is nice on Saturday! |
+# ---------- Temps ----------
+🕰️ | lorsque | when (formal) | **Lorsque** j'ai reçu la nouvelle, j'étais au travail. | When I got the news, I was at work. | 📝 Formal synonym of quand.
+🍳 | pendant que | while | **Pendant que** je cuisine, il fait la vaisselle. | While I cook, he does the dishes. |
+🪜 | au fur et à mesure | gradually / as one goes along | J'apprends du vocabulaire **au fur et à mesure**. | I learn vocabulary as I go along. | 🧠 Very idiomatic, and examiners notice it.
+🚪 | désormais | from now on / henceforth | **Désormais**, les paiements se font en ligne. | From now on, payments are made online. | 📝 Frequent in official announcements.
+🕯️ | auparavant | previously / beforehand | **Auparavant**, il fallait se déplacer au bureau. | Previously, you had to go to the office in person. |
+📱 | de nos jours | nowadays | **De nos jours**, presque tout le monde a un téléphone intelligent. | Nowadays almost everyone has a smartphone. | 🧠 Classic essay opener.
+⏰ | à l'heure actuelle | at present / currently | **À l'heure actuelle**, rien n'est confirmé. | At present, nothing is confirmed. | 📝
+📼 | autrefois | in the past / formerly | **Autrefois**, on écrivait des lettres. | In the past, people wrote letters. | Takes the imparfait (habit).

@@ -1,0 +1,44 @@
+@deck 14 🌱 Vocabulaire · Environnement & Climat
+@type vocab
+🌡️ | les changements climatiques (m.) | climate change | Les **changements climatiques** menacent les écosystèmes. | Climate change threatens ecosystems. | 🍁 Canada says "changements climatiques" · France says "le changement climatique". Both OK.
+🔥 | le réchauffement climatique | global warming | Le **réchauffement climatique** provoque la fonte des glaciers. | Global warming is causing glaciers to melt. | 🧠 chaud → réchauffer (to warm up) → réchauffement.
+🏭 | les gaz à effet de serre (GES) (m.) | greenhouse gases | Il faut réduire nos émissions de **gaz à effet de serre**. | We must reduce our greenhouse gas emissions. | une serre = a greenhouse.
+👣 | l'empreinte carbone (f.) | carbon footprint | Prendre l'avion augmente notre **empreinte carbone**. | Flying increases our carbon footprint. | une empreinte = a print / footprint (empreintes digitales = fingerprints).
+☀️ | les énergies renouvelables (f.) | renewable energy | Le Québec produit surtout de l'**énergie renouvelable**. | Quebec mainly produces renewable energy. | 🍁 hydroélectricité (Hydro-Québec).
+🌬️ | une éolienne | a wind turbine | Des **éoliennes** ont été installées le long de la côte. | Wind turbines were installed along the coast. | 🧠 Éole = the Greek god of wind.
+🔆 | un panneau solaire | a solar panel | Ils ont installé des **panneaux solaires** sur le toit. | They installed solar panels on the roof. |
+🛢️ | les combustibles fossiles (m.) | fossil fuels | Il faut réduire notre dépendance aux **combustibles fossiles**. | We must reduce our dependence on fossil fuels. | le pétrole = oil (⚠️ not "petrol" in the UK sense: gas = l'essence).
+🔄 | la transition énergétique | the energy transition | La **transition énergétique** coûtera cher, mais elle est nécessaire. | The energy transition will be costly, but it's necessary. |
+🔌 | une borne de recharge | an EV charging station | On **manque de bornes de recharge** en région. | There aren't enough charging stations in rural areas. | 
+♾️ | le développement durable | sustainable development | Le **développement durable** répond aux besoins du présent sans compromettre l'avenir. | Sustainable development meets present needs without compromising the future. | ⚠️ durable = sustainable / long-lasting.
+🌿 | écoresponsable | eco-friendly / environmentally responsible | L'entreprise adopte des pratiques **écoresponsables**. | The company is adopting eco-friendly practices. | 🍁 Very common in Canada.
+🦋 | la biodiversité | biodiversity | La pollution menace la **biodiversité**. | Pollution threatens biodiversity. |
+🐻‍❄️ | une espèce menacée | an endangered species | Le caribou est une **espèce menacée** au Canada. | The caribou is a threatened species in Canada. | en voie de disparition = endangered / on the way to extinction.
+🌲 | les feux de forêt (m.) | forest fires / wildfires | Les **feux de forêt** se multiplient chaque été. | Wildfires are becoming more frequent every summer. | 🍁 Big recent topic in Canada.
+🌊 | une inondation | a flood | Les **inondations** ont forcé des centaines de personnes à évacuer. | The floods forced hundreds of people to evacuate. | inonder = to flood.
+🏜️ | une sécheresse | a drought | La **sécheresse** a détruit les récoltes. | The drought destroyed the crops. | 🧠 sec (dry) → sécheresse.
+🥵 | une canicule | a heat wave | Pendant la **canicule**, buvez beaucoup d'eau. | During the heat wave, drink lots of water. | Synonym: une vague de chaleur.
+🗑️ | les déchets (m.) | waste / garbage | Chaque ménage produit trop de **déchets**. | Every household produces too much waste. | Always plural in this sense.
+🍞 | le gaspillage alimentaire | food waste | Le **gaspillage alimentaire** coûte des milliards chaque année. | Food waste costs billions every year. | gaspiller = to waste.
+🧃 | le compost | compost | La ville offre un bac brun pour le **compost**. | The city provides a brown bin for compost. | composter = to compost.
+♻️ | trier ses déchets | to sort one's waste | Il est important de **trier ses déchets**. | It's important to sort your waste. | le tri = sorting.
+🛍️ | le plastique à usage unique | single-use plastic | Le **plastique à usage unique** est de plus en plus interdit. | Single-use plastic is increasingly banned. |
+🔁 | réutilisable | reusable | J'apporte des sacs **réutilisables** à l'épicerie. | I bring reusable bags to the grocery store. |
+📦 | le suremballage | overpackaging | Le **suremballage** génère beaucoup de déchets inutiles. | Overpackaging creates a lot of unnecessary waste. | 🧠 sur (over) + emballage (packaging).
+🛒 | la surconsommation | overconsumption | La **surconsommation** épuise les ressources naturelles. | Overconsumption depletes natural resources. |
+🔄 | l'économie circulaire (f.) | the circular economy | L'**économie circulaire** vise à réutiliser au lieu de jeter. | The circular economy aims to reuse instead of throw away. |
+👗 | la mode éphémère | fast fashion | La **mode éphémère** pollue énormément. | Fast fashion pollutes enormously. | éphémère = short-lived.
+🧺 | l'achat local (m.) | buying local | L'**achat local** soutient l'économie de la région. | Buying local supports the regional economy. | acheter local = to buy local.
+🥕 | un produit biologique / bio | an organic product | Les **produits bio** coûtent plus cher. | Organic products cost more. |
+🚰 | l'eau potable (f.) | drinking water | Certaines communautés n'ont pas accès à l'**eau potable**. | Some communities don't have access to drinking water. | 🧠 potable = drinkable.
+🚗🚗 | le covoiturage | carpooling | Le **covoiturage** réduit le nombre de voitures sur la route. | Carpooling reduces the number of cars on the road. | 🧠 co + voiture.
+🚲 | une piste cyclable | a bike lane | La ville a ajouté 20 km de **pistes cyclables**. | The city added 20 km of bike lanes. |
+💲 | la taxe carbone | carbon tax | La **taxe carbone** suscite beaucoup de débats. | The carbon tax sparks a lot of debate. |
+📢 | sensibiliser (qqn à qqch) | to raise awareness (of something among someone) | Cette campagne **sensibilise** les jeunes **au** recyclage. | This campaign raises young people's awareness of recycling. | ⚠️ Not "sensitize". la sensibilisation = awareness raising. KEY essay verb!
+🛡️ | préserver | to preserve / protect | Il faut **préserver** les ressources pour les générations futures. | We must preserve resources for future generations. |
+📉 | aggraver | to worsen / aggravate | La pollution **aggrave** les problèmes respiratoires. | Pollution worsens breathing problems. | 🧠 grave = serious → aggraver = make more serious.
+🥊 | lutter contre | to fight against | Il faut **lutter contre** le réchauffement climatique. | We must fight global warming. | la lutte contre = the fight against.
+🎯 | un enjeu | an issue / what's at stake | L'environnement est un **enjeu** majeur de notre époque. | The environment is a major issue of our time. | 🧠 en jeu = "in play", what's on the line. Essential essay word!
+👶 | les générations futures (f.) | future generations | Nous avons une responsabilité envers les **générations futures**. | We have a responsibility to future generations. |
+😟 | l'écoanxiété (f.) | eco-anxiety | L'**écoanxiété** touche beaucoup de jeunes. | Eco-anxiety affects many young people. |
+🎭 | l'écoblanchiment (m.) | greenwashing | Cette publicité est un exemple d'**écoblanchiment**. | This ad is an example of greenwashing. | 🍁 Québec term · France: le greenwashing.

@@ -1,0 +1,41 @@
+@deck 02 🧱 Subjonctif
+@type grammar
+📊 | Subjonctif: when do you need it? (the big picture) | After "que" when the main clause expresses something SUBJECTIVE: a wish, emotion, necessity, doubt or judgement | | | [img:subjonctif.png] // 🧠 Memory trick WEIRDO: **W**ishes · **E**motions · **I**mpersonal expressions (il faut que…) · **R**ecommendations · **D**oubt / Denial · **O**rders. // Facts and certainty → indicatif.
+🧩 | Subjonctif présent: how do you build it (regular verbs)? | Take the ILS form of the présent, drop -ent, add -e, -es, -e, -ions, -iez, -ent | ils finiss**ent** → que je finiss**e** | they finish → that I finish | For nous / vous, it looks like the imparfait: que nous finissions, que vous finissiez.
+🏛️ | être → subjonctif | que je **sois**, tu sois, il soit, nous **soyons**, vous **soyez**, ils soient | Il faut que tu **sois** à l'heure. | You must be on time. | ⚠️ soyons / soyez: no i after the y.
+🎒 | avoir → subjonctif | que j'**aie**, tu aies, il **ait**, nous **ayons**, vous **ayez**, ils aient | Je veux que tu **aies** confiance en toi. | I want you to have confidence in yourself. | ⚠️ "ait" (subjonctif) vs "a" (indicatif): qu'il ait ≠ il a.
+🚶 | aller → subjonctif | que j'**aille**, tu ailles, il aille, nous **allions**, vous **alliez**, ils aillent | Il faut que j'**aille** à la banque. | I have to go to the bank. | Two stems: aill- (je, tu, il, ils) and all- (nous, vous).
+🛠️ | faire → subjonctif | que je **fasse**, nous **fassions**, ils fassent | Il faut que je **fasse** mes impôts avant avril. | I have to do my taxes before April. | One stem for all persons: fass-.
+💪 | pouvoir → subjonctif | que je **puisse**, nous **puissions**, ils puissent | Je doute qu'il **puisse** venir. | I doubt he can come. |
+🧠 | savoir → subjonctif | que je **sache**, nous **sachions**, ils sachent | Il faut que vous **sachiez** la vérité. | You need to know the truth. |
+🙏 | vouloir → subjonctif | que je **veuille**, nous **voulions**, ils veuillent | Bien qu'il **veuille** partir, il reste. | Although he wants to leave, he stays. | 🧠 "Veuillez…" (please…, in formal letters) uses the same veuill- stem.
+🚪 | venir → subjonctif | que je **vienne**, nous **venions**, ils viennent | Je suis content que tu **viennes**. | I'm glad you're coming. |
+✋ | prendre → subjonctif | que je **prenne**, nous **prenions**, ils prennent | Il faut que tu **prennes** une décision. | You need to make a decision. | Same pattern: comprendre → que je comprenne, apprendre → que j'apprenne.
+📌 | devoir → subjonctif | que je **doive**, nous **devions**, ils doivent | Je regrette que tu **doives** partir. | I'm sorry you have to leave. |
+❗ | il faut que + ? | + subjonctif (necessity) | **Il faut que** nous **trouvions** une solution. | We must find a solution. | 🧠 The most frequent subjonctif trigger in French. Learn this one first.
+💫 | vouloir / souhaiter / préférer que + ? | + subjonctif (wishes) | Je **souhaite que** vous **réussissiez** votre examen. | I hope you pass your exam. | ⚠️ espérer is the exception, see the next card.
+🌤️ | espérer que + ? | + INDICATIF (not subjonctif!) | J'**espère que** tu **viendras**. | I hope you'll come. | ⚠️ A classic trap. Espérer expresses confidence, so it takes the indicatif (often the futur).
+😊 | être content / triste / surpris / désolé que + ? | + subjonctif (emotions) | Je suis **ravi que** vous **soyez** là. | I'm delighted that you're here. |
+😨 | avoir peur que + ? | + subjonctif (often with a "ne" that is NOT negative) | J'ai peur qu'il (ne) **pleuve** demain. | I'm afraid it will rain tomorrow. | This "ne" is optional and formal. It does NOT mean "not".
+🤔 | Je pense que… vs Je ne pense pas que… | affirmative → indicatif · negative or question → subjonctif | Je pense qu'il **a** raison. / Je ne pense pas qu'il **ait** raison. | I think he's right. / I don't think he's right. | 🧠 Certainty → indicatif. Doubt → subjonctif. Same for croire, trouver, être sûr.
+❓ | douter que + ? | + subjonctif | Je **doute que** ce **soit** la meilleure solution. | I doubt that it's the best solution. | ⚠️ But "Je ne doute pas que…" (no doubt = certainty) can take either mood (indicatif or subjonctif).
+⚖️ | Il est important / essentiel / nécessaire que + ? | + subjonctif | Il est **essentiel que** chaque citoyen **puisse** voter. | It is essential that every citizen be able to vote. | Golden phrase for opinion essays.
+🎲 | Il est possible que vs Il est probable que | possible → subjonctif · probable → indicatif | Il est **possible** qu'il **vienne**. / Il est **probable** qu'il **viendra**. | He may come. / He'll probably come. | 🧠 Probable is close to certain → indicatif.
+🌈 | bien que / quoique | although (+ subjonctif) | **Bien qu'**il **soit** fatigué, il continue à travailler. | Although he's tired, he keeps working. | 📝 Formal and impressive in writing. Pair: même si + indicatif (also "even though").
+🎯 | pour que / afin que | so that (+ subjonctif) | Je parle lentement **pour que** tout le monde **comprenne**. | I speak slowly so that everyone understands. |
+🤝 | à condition que | provided that (+ subjonctif) | J'accepte, **à condition que** le salaire **soit** raisonnable. | I accept, provided that the salary is reasonable. |
+⏪ | avant que | before (+ subjonctif) | Partons **avant qu'**il (ne) **pleuve**. | Let's leave before it rains. |
+⏩ | après que + ? | + INDICATIF (officially) | **Après qu'**il **est parti**, nous avons mangé. | After he left, we ate. | ⚠️ Opposite of "avant que". Many French speakers wrongly use the subjonctif here.
+⏳ | jusqu'à ce que | until (+ subjonctif) | Attends ici **jusqu'à ce que** je **revienne**. | Wait here until I come back. |
+🚫 | sans que | without (+ subjonctif) | Il est parti **sans que** personne le **remarque**. | He left without anyone noticing. |
+⛔ | à moins que | unless (+ subjonctif) | Nous sortirons, **à moins qu'**il (ne) **neige**. | We'll go out unless it snows. |
+👤 | Same subject in both clauses → what do you use instead of the subjonctif? | the INFINITIVE | ✗ Je veux que je parte → ✓ Je veux **partir**. | I want to leave. | Je suis content **d'être** ici. / Je travaille **pour réussir**. (not "pour que je réussisse")
+🏆 | C'est le meilleur… que + ? | often subjonctif (subjective superlative) | C'est le meilleur livre que j'**aie** jamais lu. | It's the best book I've ever read. | Also after le seul, le premier, le dernier.
+✏️ | Il faut que tu ___ (faire) attention. | fasses | Il faut que tu **fasses** attention. | You have to be careful. |
+✏️ | Je suis content que vous ___ (pouvoir) venir. | puissiez | Je suis content que vous **puissiez** venir. | I'm glad you can come. |
+✏️ | Bien qu'il ___ (être) tard, ils travaillent encore. | soit | Bien qu'il **soit** tard, ils travaillent encore. | Although it's late, they're still working. |
+✏️ | J'espère qu'il ___ (faire) beau demain. | fera | J'espère qu'il **fera** beau demain. | I hope the weather will be nice tomorrow. | Espérer → indicatif!
+✏️ | Je ne crois pas que ce ___ (être) une bonne idée. | soit | Je ne crois pas que ce **soit** une bonne idée. | I don't think it's a good idea. | Negative opinion → subjonctif.
+✏️ | Il est essentiel que les jeunes ___ (avoir) accès à l'éducation. | aient | Il est essentiel que les jeunes **aient** accès à l'éducation. | It's essential that young people have access to education. |
+✏️ | Je t'explique pour que tu ___ (comprendre). | comprennes | Je t'explique pour que tu **comprennes**. | I'm explaining so that you understand. |
+✏️ | Je pense qu'il ___ (avoir) raison. | a | Je pense qu'il **a** raison. | I think he's right. | Affirmative opinion → indicatif.

@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Turn the human-editable card files in content/*.txt into Resources/cards.json for the app.
+
+Card line format:  emoji | front | back | example FR | example EN | notes
+  - '**x**' = bold, ' // ' = new line in notes, '[img:file.png]' = diagram
+  - a line starting with '!' never gets an EN -> FR card
+  - '@deck <name>' and '@type <vocab|phrase|grammar|production>' set the current deck
+Run:  python3 tools/build_cards.py
+"""
+import glob, hashlib, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "content")
+OUT = os.path.join(ROOT, "Resources", "cards.json")
+DIAG = os.path.join(ROOT, "Resources", "Diagrams")
+
+
+def gender(front):
+    f = front.strip()
+    low = f.lower()
+    if "(m./f.)" in f:
+        return ""
+    if "/" in low:
+        arts = re.findall(r"(?:^|/\s*)(le|la|un|une)\s", low)
+        if len({a in ("le", "un") for a in arts}) > 1:
+            return ""
+    if "(m.)" in f:
+        return "m"
+    if "(f.)" in f:
+        return "f"
+    if low.startswith(("un(e)", "le/la", "un/une")):
+        return ""
+    if low.startswith(("le ", "un ")):
+        return "m"
+    if low.startswith(("la ", "une ")):
+        return "f"
+    return ""
+
+
+SMALL = {"le", "la", "les", "l'", "un", "une", "de", "du", "des", "à", "au", "aux", "en", "et", "/", "se", "s'", "d'"}
+
+
+def mask(fr):
+    fr = re.sub(r"\s*\((m\.|f\.|m\./f\.)\)", "", fr).replace("**", "")
+    tail = ""
+    if " + " in fr:
+        fr, tail = fr.split(" + ", 1)
+        tail = " + " + tail
+
+    def m(w):
+        out, first = [], True
+        for ch in w:
+            if ch.isalpha():
+                out.append(ch if first else "_")
+                first = False
+            else:
+                out.append(ch)
+                if ch in "'’-":
+                    first = True
+        return "".join(out)
+
+    res = [w if w.lower() in SMALL else m(w) for w in fr.split()]
+    if len(res) > 7:
+        res = res[:4] + ["…"]
+    return " ".join(res) + tail
+
+
+def cid(*parts):
+    return hashlib.sha1("::".join(parts).encode()).hexdigest()[:12]
+
+
+decks, cards, seen = [], [], {}
+for path in sorted(glob.glob(os.path.join(SRC, "*.txt"))):
+    fname = os.path.basename(path)
+    code = fname[:2]
+    dname, typ = None, None
+    rev_for_deck = []
+    for ln, raw in enumerate(open(path, encoding="utf-8"), 1):
+        line = raw.rstrip("\n")
+        if not line.strip() or line.startswith("#"):
+            continue
+        if line.startswith("@deck "):
+            dname = line[6:].strip()
+            # "01 🧱 Futur & Conditionnel" -> emoji + title
+            m = re.match(r"^\d+\s+(\S+)\s+(.*)$", dname)
+            decks.append({"id": code, "emoji": m.group(1) if m else "", "name": m.group(2) if m else dname,
+                          "order": int(code)})
+            continue
+        if line.startswith("@type "):
+            typ = line[6:].strip()
+            decks[-1]["kind"] = typ
+            continue
+        norev = line.startswith("!")
+        if norev:
+            line = line[1:]
+        parts = [p.strip() for p in line.split("|")]
+        if len(parts) < 3 or len(parts) > 6:
+            sys.exit(f"Bad field count {fname}:{ln}")
+        parts += [""] * (6 - len(parts))
+        emo, fr, en, exfr, exen, note = parts
+        if not fr or not en:
+            sys.exit(f"Empty field {fname}:{ln}")
+        key = re.sub(r"\s+", " ", fr.lower())
+        if key in seen:
+            print(f"  duplicate skipped: {fname}:{ln} '{fr}' (already in {seen[key]})")
+            continue
+        seen[key] = fname
+        imgs = re.findall(r"\[img:([^\]]+)\]", note)
+        note = re.sub(r"\[img:[^\]]+\]", "", note)
+        notes = [p.strip() for p in note.split("//") if p.strip()]
+        for i in imgs:
+            if not os.path.exists(os.path.join(DIAG, i)):
+                sys.exit(f"Missing diagram {i}")
+        image = imgs[0] if imgs else ""
+        note_id = cid(code, key)
+        is_french_front = typ in ("vocab", "phrase") or code == "27" or "(faux ami)" in fr
+        if typ == "production":
+            cards.append({"id": cid("prod", key), "note": note_id, "deck": code, "kind": "prod", "emoji": emo,
+                          "front": fr, "back": en, "exFR": "", "exEN": "", "notes": notes, "gender": "",
+                          "image": "", "hint": "", "speakFront": False})
+            continue
+        cards.append({"id": cid("rec", key), "note": note_id, "deck": code, "kind": "rec", "emoji": emo,
+                      "front": fr, "back": en, "exFR": exfr, "exEN": exen, "notes": notes,
+                      "gender": gender(fr) if typ == "vocab" else "", "image": image, "hint": "",
+                      "speakFront": bool(is_french_front and not norev)})
+        if typ in ("vocab", "phrase") and not norev and "___" not in fr and not image:
+            rev_for_deck.append({"id": cid("rev", key), "note": note_id, "deck": "99", "kind": "rev", "emoji": emo,
+                                 "front": fr, "back": en, "exFR": exfr, "exEN": exen, "notes": notes,
+                                 "gender": gender(fr) if typ == "vocab" else "", "image": "", "hint": mask(fr),
+                                 "speakFront": False})
+    cards.extend(rev_for_deck)
+
+decks.append({"id": "99", "emoji": "🔁", "name": "Inverse · EN → FR (produire)", "order": 99, "kind": "reverse"})
+json.dump({"version": 1, "decks": decks, "cards": cards}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False,
+          separators=(",", ":"))
+assert len({d["id"] for d in decks}) == len(decks), "duplicate deck ids"
+ids = [c["id"] for c in cards]
+assert len(ids) == len(set(ids)), "duplicate ids"
+print(f"{len(decks)} decks, {len(cards)} cards -> {OUT} ({os.path.getsize(OUT)//1024} KB)")

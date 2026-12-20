@@ -1,0 +1,107 @@
+@deck 28 🎤 Production · Dis-le en français (EN → FR)
+@type production
+# Front = English. SAY the French out loud before flipping. Back = model answer + the structure it trains.
+💭 | In my opinion, remote work should be encouraged. | À mon avis, le télétravail devrait être encouragé. | | | 🔑 À mon avis + conditionnel (devrait) + passive (être encouragé).
+💯 | I'm convinced that education is the key to integration. | Je suis convaincu(e) que l'éducation est la clé de l'intégration. | | | 🔑 être convaincu que + indicatif.
+🔦 | It's not about banning cars, but about offering alternatives. | Il ne s'agit pas d'interdire les voitures, mais d'offrir des solutions de rechange. | | | 🔑 Il ne s'agit pas de… mais de… · solution de rechange = alternative.
+🪞 | On the one hand, it's practical; on the other, it's expensive. | D'un côté, c'est pratique ; de l'autre, c'est cher. | | | 🔑 Contrast = d'un côté… de l'autre (d'une part… d'autre part ADDS).
+✅ | Admittedly, technology has advantages, but it also isolates people. | Certes, la technologie a des avantages, mais elle isole aussi les gens. | | | 🔑 Concession: certes… mais…
+☔ | Despite the cold, I love living in Canada. | Malgré le froid, j'adore vivre au Canada. | | | 🔑 malgré + NOUN.
+🌈 | Although it's difficult, I won't give up. | Bien que ce soit difficile, je n'abandonnerai pas. | | | 🔑 bien que + subjonctif (soit) · futur négatif.
+2️⃣ | If I had more time, I would volunteer. | Si j'avais plus de temps, je ferais du bénévolat. | | | 🔑 Si + imparfait → conditionnel.
+3️⃣ | If I had known, I would have come earlier. | Si j'avais su, je serais venu(e) plus tôt. | | | 🔑 Si + plus-que-parfait → conditionnel passé.
+⏭️ | When I get my results, I'll apply for permanent residence. | Quand j'aurai mes résultats, je demanderai la résidence permanente. | | | 🔑 quand + FUTUR (not présent).
+🔁 | I've been living in Toronto for three years. | J'habite à Toronto depuis trois ans. | | | 🔑 depuis + PRÉSENT.
+⏪ | I arrived in Canada two years ago. | Je suis arrivé(e) au Canada il y a deux ans. | | | 🔑 il y a = ago · arriver → être.
+🆕 | I just received the confirmation email. | Je viens de recevoir le courriel de confirmation. | | | 🔑 venir de + infinitive.
+⚖️ | It is essential that everyone be able to find housing. | Il est essentiel que tout le monde puisse trouver un logement. | | | 🔑 Il est essentiel que + subjonctif (puisse).
+🙅 | I don't think this measure is fair. | Je ne pense pas que cette mesure soit juste. | | | 🔑 Negative opinion → subjonctif.
+🌤️ | I hope you'll come to the party. | J'espère que tu viendras à la fête. | | | 🔑 espérer → INDICATIF (futur).
+➕ | The government should invest more in public transit. | Le gouvernement devrait investir davantage dans les transports en commun. | | | 🔑 devrait + davantage.
+🤏 | Prices have risen slightly this year. | Les prix ont légèrement augmenté cette année. | | | 🔑 Adverb between auxiliary and participle.
+🚫🤲 | For many young people, buying a house is out of reach. | Pour beaucoup de jeunes, l'achat d'une maison est hors de portée. | | | 🔑 Nominalisation (l'achat) + hors de portée.
+🙏 | Thanks to this program, I found a job quickly. | Grâce à ce programme, j'ai trouvé un emploi rapidement. | | | 🔑 grâce à = positive cause.
+⛈️ | Because of the storm, all flights were cancelled. | À cause de la tempête, tous les vols ont été annulés. | | | 🔑 à cause de = negative cause · passive + agreement.
+🔄 | Instead of complaining, we should look for solutions. | Au lieu de nous plaindre, nous devrions chercher des solutions. | | | 🔑 au lieu de + infinitive.
+🥊 | Faced with rising rents, many families are moving to the suburbs. | Face à la hausse des loyers, beaucoup de familles déménagent en banlieue. | | | 🔑 face à + nominalisation.
+🧮 | We must take seniors' needs into account. | Il faut prendre en compte les besoins des aînés. | | | 🔑 prendre en compte.
+🔦 | This study highlights the benefits of sleep. | Cette étude met en avant les bienfaits du sommeil. | | | 🔑 mettre en avant · les bienfaits.
+🏗️ | The city has set up a new recycling program. | La ville a mis en place un nouveau programme de recyclage. | | | 🔑 mettre en place (PC: a mis).
+🧭 | More and more people are turning to online shopping. | De plus en plus de gens se tournent vers le magasinage en ligne. | | | 🔑 de plus en plus DE + se tourner vers.
+🪫 | Complaining isn't much use. | Se plaindre ne sert pas à grand-chose. | | | 🔑 Infinitive as subject.
+🏢 | Within the company, communication is essential. | Au sein de l'entreprise, la communication est essentielle. | | | 🔑 au sein de.
+🔄 | The more you practise, the more you improve. | Plus on pratique, plus on progresse. | | | 🔑 Plus…, plus… (no "le").
+📞 | I'm calling about the ad for the apartment. | Je vous appelle au sujet de l'annonce pour l'appartement. | | | 🔑 Section A opener.
+📦 | Does the rent include heating and electricity? | Est-ce que le loyer comprend le chauffage et l'électricité ? | | |
+🧾 | Are there any additional fees? | Y a-t-il des frais supplémentaires ? | | | 🔑 Inversion with -t-.
+📧 | Could you send me the details by email? | Pourriez-vous m'envoyer les détails par courriel ? | | | 🔑 Polite conditionnel.
+📄 | What documents do I need to provide? | Quels documents dois-je fournir ? | | | 🔑 Inversion: dois-je.
+💳 | Is it possible to pay in instalments? | Est-il possible de payer en plusieurs versements ? | | | un versement = an instalment / payment.
+🏠 | When could I come and see it? | Quand est-ce que je pourrais venir le visiter ? | | |
+🙏 | Thanks for the information; I'll think about it. | Merci pour ces renseignements ; je vais y réfléchir. | | | 🔑 y = à ça.
+🌿 | You know, it would do you good to get out a bit. | Tu sais, ça te ferait du bien de sortir un peu. | | | 🔑 Section B: conditionnel = gentle persuasion.
+😄 | You won't regret it, trust me! | Tu ne le regretteras pas, fais-moi confiance ! | | |
+💰 | If it's a question of money, I can help you. | Si c'est une question d'argent, je peux t'aider. | | | 🔑 Si + présent → présent.
+🎲 | At worst, you try it and you stop. | Au pire, tu essaies et tu arrêtes. | | |
+🧩 | I understand your point of view, but think of your health. | Je comprends ton point de vue, mais pense à ta santé. | | | 🔑 Impératif tu: pense (no s for -er verbs).
+🖋️ | I'm writing to you regarding your job offer. | Je vous écris au sujet de votre offre d'emploi. | | |
+📎 | Please find my CV attached. | Vous trouverez ci-joint mon curriculum vitæ. | | |
+🙇 | I would be grateful if you would reply quickly. | Je vous serais reconnaissant(e) de bien vouloir me répondre rapidement. | | |
+🫡 | I remain at your disposal for any further information. | Je reste à votre disposition pour tout renseignement complémentaire. | | |
+🎀 | Yours sincerely (formal closing) | Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées. | | |
+📬 | Despite my many follow-ups, I've received no reply. | Malgré mes nombreuses relances, je n'ai reçu aucune réponse. | | | 🔑 ne… aucune.
+📢 | I wish to express my dissatisfaction. | Je tiens à vous faire part de mon mécontentement. | | |
+🌃 | Last night, around 10 p.m., a fire broke out in a building. | Hier soir, vers 22 h, un incendie s'est déclaré dans un immeuble. | | | 🔑 Fait divers opener.
+😮‍💨 | Fortunately, nobody was injured. | Heureusement, personne n'a été blessé. | | | 🔑 personne ne (no pas).
+👁️ | According to witnesses, the driver was speeding. | Selon des témoins, le conducteur roulait trop vite. | | | 🔑 imparfait = background.
+📰 | According to police, the suspect reportedly fled. | Selon la police, le suspect aurait pris la fuite. | | | 🔑 Journalistic conditionnel = unconfirmed.
+📈 | Nowadays, more and more young people work remotely. | De nos jours, de plus en plus de jeunes travaillent à distance. | | |
+🔥 | This phenomenon sparks a lot of debate. | Ce phénomène suscite de nombreux débats. | | |
+📣 | Supporters of this measure claim it creates jobs. | Les partisans de cette mesure affirment qu'elle crée des emplois. | | |
+🗯️ | Its critics, on the other hand, maintain that it costs too much. | Ses détracteurs, en revanche, soutiennent qu'elle coûte trop cher. | | |
+🤔 | One may wonder whether this solution is really effective. | On peut se demander si cette solution est vraiment efficace. | | |
+⏰ | It's high time to act. | Il est grand temps d'agir. | | |
+🏁 | For all these reasons, I support this project. | Pour toutes ces raisons, j'appuie ce projet. | | | 🍁 appuyer = to support (Canada) · soutenir.
+⚖️ | All things considered, the advantages outweigh the drawbacks. | Tout bien considéré, les avantages l'emportent sur les inconvénients. | | |
+💼 | I work in IT. | Je travaille dans le domaine de l'informatique. | | |
+🎨 | In my free time, I like hiking and cooking. | Dans mes temps libres, j'aime faire de la randonnée et cuisiner. | | |
+🇫🇷 | I'm learning French because I want to settle in Quebec. | J'apprends le français parce que je veux m'installer au Québec. | | |
+💔 | I miss my family a lot. | Ma famille me manque beaucoup. | | | 🔑 manquer à is inverted!
+👂 | I'm having trouble understanding the Quebec accent. | J'ai du mal à comprendre l'accent québécois. | | |
+🥰 | I can't wait to see you. | J'ai hâte de te voir. | | |
+📍 | The meeting will take place on Monday at 9:30. | La réunion aura lieu lundi à 9 h 30. | | | 🔑 avoir lieu · 9 h 30.
+📲 | I'll keep you posted. | Je vous tiendrai au courant. | | |
+⏸️ | Don't hesitate to contact me. | N'hésitez pas à me contacter. | | |
+💡 | I realised I had made a mistake. | Je me suis rendu compte que j'avais fait une erreur. | | | 🔑 plus-que-parfait.
+🔄 | I need to renew my work permit before it expires. | Je dois renouveler mon permis de travail avant qu'il expire. | | | 🔑 avant que + subjonctif.
+⏳ | My application is being processed. | Ma demande est en cours de traitement. | | | 🔑 en cours de = in the process of.
+📈 | The cost of living keeps going up. | Le coût de la vie ne cesse d'augmenter. | | | 🔑 ne cesser de = to keep on (formal).
+🧵 | Many families struggle to make ends meet. | Beaucoup de familles ont du mal à joindre les deux bouts. | | |
+🏭 | We must reduce greenhouse gas emissions. | Nous devons réduire les émissions de gaz à effet de serre. | | |
+📱 | Social media can harm teenagers' mental health. | Les réseaux sociaux peuvent nuire à la santé mentale des adolescents. | | | 🔑 nuire À.
+📵 | Children's screen time should be limited. | Il faudrait limiter le temps d'écran des enfants. | | | 🔑 Il faudrait = it would be necessary.
+📚 | Learning a language takes time and patience. | Apprendre une langue demande du temps et de la patience. | | | 🔑 demander = to require.
+🃏 | Bilingualism is a real asset on the job market. | Le bilinguisme est un véritable atout sur le marché du travail. | | |
+🤨 | That's not necessarily true. | Ce n'est pas forcément vrai. | | |
+👓 | I see things differently. | Je vois les choses autrement. | | |
+✋ | That said, there are exceptions. | Cela dit, il y a des exceptions. | | |
+🔁 | In other words, we need to act now. | Autrement dit, il faut agir maintenant. | | |
+📂 | As far as housing is concerned, the situation is worrying. | En ce qui concerne le logement, la situation est préoccupante. | | |
+🙃 | Contrary to what people think, French isn't that hard. | Contrairement à ce qu'on pense, le français n'est pas si difficile. | | |
+😤 | No matter how hard I try, I can't do it. | J'ai beau essayer, je n'y arrive pas. | | | 🔑 avoir beau + infinitive.
+🛋️ | I'd rather stay home tonight. | Je préférerais rester à la maison ce soir. | | |
+👉 | You should compare several offers. | Vous devriez comparer plusieurs offres. | | |
+⚖️ | It would be better to book in advance. | Il vaudrait mieux réserver à l'avance. | | |
+😔 | I should have applied earlier. | J'aurais dû postuler plus tôt. | | | 🔑 conditionnel passé of devoir.
+☂️ | Take an umbrella in case it rains. | Prends un parapluie au cas où il pleuvrait. | | | 🔑 au cas où + conditionnel.
+⚡ | As soon as I've finished, I'll call you. | Dès que j'aurai fini, je t'appellerai. | | | 🔑 futur antérieur.
+🧾 | That's the reason why I chose Canada. | C'est la raison pour laquelle j'ai choisi le Canada. | | | 🔑 pour laquelle.
+📎 | That's exactly what I need. | C'est exactement ce dont j'ai besoin. | | | 🔑 ce dont (avoir besoin DE).
+💼 | What bothers me is the lack of public transit. | Ce qui me dérange, c'est le manque de transports en commun. | | | 🔑 Ce qui…, c'est…
+🎁 | Not only is it ecological, it's also economical. | Non seulement c'est écologique, mais c'est aussi économique. | | |
+👥 | Everyone agrees, but most people do nothing. | Tout le monde est d'accord, mais la plupart des gens ne font rien. | | | 🔑 tout le monde + singular · la plupart + plural.
+📮 | He asked me if I had a work permit. | Il m'a demandé si j'avais un permis de travail. | | | 🔑 Reported question: si + imparfait.
+🗣️ | She said she would come tomorrow. | Elle a dit qu'elle viendrait le lendemain. | | | 🔑 Reported speech: futur → conditionnel · demain → le lendemain.
+🏆 | It's the best decision I've ever made. | C'est la meilleure décision que j'aie jamais prise. | | | 🔑 superlative + subjonctif + agreement (prise).
+🚗 | I listen to podcasts while driving. | J'écoute des balados en conduisant. | | | 🔑 gérondif.
+🔧 | I'm having my car repaired. | Je fais réparer ma voiture. | | | 🔑 faire + infinitive.

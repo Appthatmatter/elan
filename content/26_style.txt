@@ -1,0 +1,56 @@
+@deck 26 ✨ Enrichir son style (B2)
+@type grammar
+# ---------- Weak word → strong word ----------
+🗣️ | Upgrade « dire » | affirmer · déclarer · expliquer · préciser · souligner · indiquer · ajouter | Le ministre a **déclaré** que… / L'auteur **souligne** que… | The minister stated that… / The author stresses that… | 🧠 Summarising a document (TCF Tâche 3)? Never use "dit" twice: rotate these.
+🔨 | Upgrade « faire » (+ noun) | commettre une erreur · effectuer un paiement · réaliser un projet · fournir un effort · mener une enquête | Il a **commis** une erreur. / La police **mène** une enquête. | He made a mistake. / Police are conducting an investigation. |
+🎒 | Upgrade « avoir » | disposer de · posséder · bénéficier de · compter | La ville **dispose de** nombreux parcs. | The city has many parks. | 🧠 disposer de = to have available. Very elegant.
+👀 | Upgrade « voir » | constater · observer · remarquer | On **constate** une nette amélioration. | There's a clear improvement. |
+🎁 | Upgrade « donner » | offrir · fournir · accorder · attribuer | Le gouvernement **accorde** une aide aux familles. | The government grants aid to families. |
+📍 | Upgrade « il y a » | il existe · on compte · on observe · on trouve | **On compte** plus de 200 organismes dans la région. | There are over 200 organizations in the region. |
+📦 | Upgrade « chose » | un élément · un aspect · un facteur · une question · un enjeu | Un autre **aspect** important, c'est le coût. | Another important aspect is the cost. | ⚠️ "chose" in an essay = instant B1 feeling.
+➕ | Upgrade « beaucoup de » | de nombreux / nombreuses · bon nombre de · une multitude de | **De nombreux** citoyens s'y opposent. | Many citizens oppose it. | ⚠️ de nombreux agrees: de nombreuses familles.
+👥 | Upgrade « les gens » | les citoyens · les habitants · la population · les usagers · les consommateurs | Les **usagers** du métro se plaignent des retards. | Subway users are complaining about delays. | Pick the word that fits the topic.
+👍 | Upgrade « bon » | efficace · bénéfique · judicieux · pertinent · avantageux | C'est une solution **efficace**. | It's an effective solution. |
+👎 | Upgrade « mauvais » | néfaste · nuisible · inefficace · préjudiciable | Les effets **néfastes** de la pollution. | The harmful effects of pollution. |
+⭐ | Upgrade « important » | essentiel · primordial · crucial · majeur · capital | C'est un enjeu **majeur**. | It's a major issue. |
+🧱 | Upgrade « problème » | une difficulté · un obstacle · un défi · une préoccupation · un enjeu | Le logement est une **préoccupation** majeure. | Housing is a major concern. |
+🔥 | Upgrade « très » | extrêmement · particulièrement · fort (formal) · nettement | C'est **particulièrement** difficile. | It's particularly difficult. |
+# ---------- Nominalisation: verbe → nom ----------
+🔄 | Nominalisation: why does it matter? | Turning verbs into nouns makes writing more formal and compact, like newspaper style | Les prix augmentent → **L'augmentation** des prix inquiète les ménages. | Prices are rising → The rise in prices worries households. | 🧠 Typical headline style. Recognising it helps reading too.
+📈 | augmenter → nom | l'augmentation (f.) / la hausse | **L'augmentation** des loyers… | The rise in rents… |
+📉 | diminuer / réduire → nom | la diminution · la réduction · la baisse | **La réduction** des émissions… | The reduction in emissions… |
+🏗️ | créer → nom | la création | **La création** d'emplois… | Job creation… |
+🎯 | choisir → nom | le choix | **Le choix** d'une carrière… | The choice of a career… |
+🏆 | réussir → nom | la réussite | **La réussite** scolaire… | Academic success… |
+❌ | échouer → nom | l'échec (m.) | **L'échec** des négociations… | The failure of the negotiations… |
+🌱 | développer → nom | le développement | **Le développement** du télétravail… | The growth of remote work… |
+🛠️ | améliorer → nom | l'amélioration (f.) | **L'amélioration** des services… | The improvement of services… |
+💶 | investir → nom | l'investissement (m.) | **L'investissement** dans l'éducation… | Investment in education… |
+🤝 | accueillir → nom | l'accueil (m.) | **L'accueil** des réfugiés… | The welcoming of refugees… |
+📚 | apprendre → nom | l'apprentissage (m.) | **L'apprentissage** d'une langue… | Learning a language… |
+👴 | vieillir → nom | le vieillissement | **Le vieillissement** de la population… | Population aging… |
+🗑️ | gaspiller → nom | le gaspillage | **Le gaspillage** alimentaire… | Food waste… |
+🚫 | interdire → nom | l'interdiction (f.) | **L'interdiction** des sacs de plastique… | The ban on plastic bags… |
+💳 | payer → nom | le paiement | **Le paiement** en ligne… | Online payment… |
+🛒 | acheter → nom | l'achat (m.) | **L'achat** d'une maison… | Buying a house… |
+📦 | déménager → nom | le déménagement | **Le déménagement** coûte cher. | Moving is expensive. |
+🥊 | lutter → nom | la lutte | **La lutte** contre la pauvreté… | The fight against poverty… |
+😨 | craindre → nom | la crainte | **La crainte** du chômage… | The fear of unemployment… |
+🌅 | espérer → nom | l'espoir (m.) | **L'espoir** d'une vie meilleure… | The hope of a better life… |
+# ---------- Adjectif → nom ----------
+🪙 | pauvre → nom | la pauvreté | **La pauvreté** touche de nombreuses familles. | Poverty affects many families. |
+⚖️ | égal → nom | l'égalité (f.) | **L'égalité** des chances… | Equal opportunity… |
+🕊️ | libre → nom | la liberté | **La liberté** d'expression… | Freedom of expression… |
+🔒 | sûr → nom | la sécurité | **La sécurité** routière… | Road safety… |
+⚙️ | efficace → nom | l'efficacité (f.) | **L'efficacité** de cette mesure… | The effectiveness of this measure… |
+🌪️ | précaire → nom | la précarité | **La précarité** de l'emploi… | Job insecurity… |
+♿ | accessible → nom | l'accessibilité (f.) | **L'accessibilité** des soins… | Access to care… |
+😔 | seul → nom | la solitude | **La solitude** des aînés… | Loneliness among seniors… |
+# ---------- B2 sentence patterns ----------
+🧱 | Pattern: Ce qui… / Ce que…, c'est… | Puts focus on your key idea | **Ce qui** me dérange, **c'est** le manque de transparence. | What bothers me is the lack of transparency. | 🧠 Instant B2 sound in speaking AND writing.
+🧱 | Pattern: Non seulement… mais en plus… | Stacks two arguments | **Non seulement** c'est gratuit, **mais en plus** c'est rapide. | Not only is it free, it's also fast. |
+🧱 | Pattern: Plus…, plus… / moins… | Shows cause and effect | **Plus** on lit, **plus** on enrichit son vocabulaire. | The more you read, the richer your vocabulary gets. |
+🧱 | Pattern: Il est + adjective + de + infinitive | Impersonal judgement | **Il est essentiel de** protéger l'environnement. | It's essential to protect the environment. | With que → subjonctif: Il est essentiel que nous protégions…
+🧱 | Pattern: Si + imparfait…, conditionnel | Imagining a solution | **Si** le gouvernement **investissait** dans le transport, il y **aurait** moins de voitures. | If the government invested in transit, there would be fewer cars. | 🧠 Use at least one in every opinion essay.
+🧱 | Pattern: Certes…, mais… | Concede then counter-argue | **Certes**, la ville est chère, **mais** elle offre plus d'emplois. | Admittedly the city is expensive, but it offers more jobs. |
+🧱 | Pattern: Il ne s'agit pas de…, mais de… | Reframes the debate | **Il ne s'agit pas d'**interdire, **mais d'**encadrer. | It's not about banning, but about regulating. |

@@ -1,0 +1,58 @@
+@deck 25 ⚠️ Faux amis & Erreurs fréquentes
+@type grammar
+# ---------- Faux amis: front = French word, back = real meaning ----------
+🪤 | attendre (faux ami) | to WAIT (for) · "to attend" = assister à | J'**attends** l'autobus. / J'**assiste à** la conférence. | I'm waiting for the bus. / I'm attending the lecture. | No "pour": ✗ attendre pour le bus.
+🪤 | une librairie (faux ami) | a BOOKSTORE · "library" = une bibliothèque | | | 🧠 Libr-AIRIE you pay · Biblio-THÈQUE you borrow.
+🪤 | sensible (faux ami) | SENSITIVE · "sensible" = raisonnable / sensé | Elle est très **sensible** aux critiques. | She's very sensitive to criticism. |
+🪤 | large (faux ami) | WIDE · "large" = grand | Une rue **large**. / Une **grande** maison. | A wide street. / A large house. |
+🪤 | une location (faux ami) | a RENTAL · "location" = un emplacement / un endroit | La **location** d'une voiture coûte 60 $ par jour. | Renting a car costs $60 a day. |
+🪤 | rester (faux ami) | to STAY · "to rest" = se reposer | Je **reste** à la maison ce soir. | I'm staying home tonight. |
+🪤 | une journée (faux ami) | a DAY (its duration) · "journey" = un voyage / un trajet | Bonne **journée** ! | Have a nice day! |
+🪤 | une lecture (faux ami) | a READING · "lecture" = un cours magistral / une conférence | La **lecture** est mon loisir préféré. | Reading is my favourite pastime. |
+🪤 | supporter (faux ami) | to TOLERATE / stand · "to support" = soutenir / appuyer | Je ne **supporte** pas le bruit. / Je **soutiens** ce projet. | I can't stand noise. / I support this project. |
+🪤 | prétendre (faux ami) | to CLAIM · "to pretend" = faire semblant | Il **prétend** avoir 10 ans d'expérience. | He claims to have 10 years of experience. |
+🪤 | demander (faux ami) | to ASK (for) · "to demand" = exiger | Il m'a **demandé** de l'aide. | He asked me for help. | une demande = a request / application.
+🪤 | la monnaie (faux ami) | CHANGE (coins) / currency · "money" = l'argent | Avez-vous de la **monnaie** ? | Do you have change? |
+🪤 | blesser (faux ami) | to HURT / injure · "to bless" = bénir | Il s'est **blessé** au dos. | He hurt his back. |
+🪤 | la chance (faux ami) | LUCK (but also "chance": une deuxième chance, une chance sur deux) · "opportunity" = une occasion | Bonne **chance** ! / C'est une belle **occasion**. | Good luck! / It's a great opportunity. | 
+🪤 | une occasion (faux ami) | an OPPORTUNITY / a bargain (also "occasion": pour les grandes occasions, à l'occasion de…) | C'est une **occasion** à ne pas manquer. | It's an opportunity not to be missed. | Also: une voiture d'occasion = a used car (🍁 also: une voiture usagée).
+🪤 | excité(e) (faux ami) | often = overexcited / agitated (and can be sexual) · "excited" = enthousiaste / j'ai hâte | ✗ Je suis excité de commencer. → ✓ **J'ai hâte de** commencer. | I'm excited to start. | ⚠️ Avoid "excité" for excitement about a plan.
+🪤 | achever (faux ami) | to FINISH / complete · "to achieve" = réaliser / atteindre | Il a **achevé** ses études en 2020. | He completed his studies in 2020. |
+🪤 | contrôler (faux ami) | to CHECK / inspect (its everyday meaning; it can also mean "to control") · "to master / keep in check" = maîtriser | Le douanier a **contrôlé** mon passeport. | The customs officer checked my passport. | 
+🪤 | définitivement (faux ami) | PERMANENTLY / for good · "definitely" = certainement / absolument | Il a quitté le pays **définitivement**. | He left the country for good. |
+🪤 | un délai (faux ami) | a TIME FRAME / deadline · "delay" = un retard | Le **délai** de livraison est de cinq jours. | The delivery time is five days. |
+🪤 | introduire (faux ami) | to INSERT / bring in · "to introduce someone" = présenter | **Introduisez** votre carte dans le lecteur. / Je vous **présente** ma collègue. | Insert your card into the reader. / Let me introduce my colleague. | 
+🪤 | une conférence (faux ami) | a LECTURE / talk (also: conférence de presse, conférence internationale) · academic "conference" = un congrès / un colloque |  |  | 
+🪤 | un avertissement (faux ami) | a WARNING · "advertisement" = une publicité / une annonce | | | avertir = to warn.
+🪤 | rentable (faux ami) | PROFITABLE · "rentable" (can be rented) = qui peut se louer / à louer | Le projet n'est pas **rentable**. | The project isn't profitable. | la rentabilité = profitability.
+🪤 | une figure (faux ami) | a FACE / diagram · "figure (number)" = un chiffre | Il a reçu le ballon en pleine **figure**. / Les **chiffres** du chômage sont publiés aujourd'hui. | He got hit in the face by the ball. / The unemployment figures are published today. | 
+🪤 | la place (faux ami) | room / seat / square · "place" = un endroit / un lieu | Il reste deux **places**. / C'est un bel **endroit**. | There are two seats left. / It's a lovely place. |
+# ---------- Erreurs fréquentes: front = what English speakers want to say ----------
+❌ | "I'm 25 years old" | J'**ai** 25 ans. (avoir, never être) | | | Same for hunger, thirst, cold, heat: j'ai faim / soif / froid / chaud.
+❌ | "I'm right" / "I'm wrong" | J'ai raison. / J'ai tort. | | | ✗ Je suis raison.
+❌ | "It depends on…" | Ça dépend **de**… | | | ✗ dépend sur.
+❌ | "I passed the exam" | J'ai **réussi** l'examen. | | | passer un examen = to TAKE it.
+❌ | "I miss you" | Tu **me** manques. | | | 🧠 You are lacking to me. ✗ Je te manque = YOU miss ME.
+❌ | "to make a decision" | **prendre** une décision | | | ✗ faire une décision.
+❌ | "to ask a question" | **poser** une question | | | ✗ demander une question.
+❌ | "to look for / wait for / pay for" | chercher / attendre / payer (no "pour") | Je **cherche** un emploi. J'**attends** le bus. J'ai **payé** le repas. | I'm looking for a job. I'm waiting for the bus. I paid for the meal. | 🧠 The "for" is built into the French verb.
+❌ | "to listen to / look at" | écouter / regarder (no "à") | J'**écoute** la radio. Je **regarde** la télé. | | 🧠 The "to / at" is built in.
+❌ | "I visited my friend" | J'ai **rendu visite à** mon ami. | | | visiter = places only.
+❌ | "a lot of people" | beaucoup **de** gens | | | ✗ beaucoup des gens. Same: trop de, peu de, assez de.
+❌ | "more than 50 people" | **plus de** 50 personnes | | | With numbers → plus de / moins de.
+❌ | "I've lived here for three years" | J'habite ici **depuis** trois ans. (présent) | | | ✗ J'ai habité ici depuis…
+❌ | "When I arrive, I'll call you" | **Quand j'arriverai**, je t'appellerai. | | | Futur after quand.
+❌ | "If I would have…" | **Si j'avais**… | | | Never conditionnel after si.
+❌ | "I agree" | Je suis **d'accord**. | | | ✗ J'agree / ✗ Je suis agree.
+❌ | "to realise (become aware)" | **se rendre compte** que… | Je me suis rendu compte de mon erreur. | I realised my mistake. | "réaliser" in this sense is common but criticised: avoid it in exams.
+❌ | "everyone is…" | Tout le monde **est**… (singular) | | | 🧠 tout le monde = one "world".
+❌ | "most people think…" | La plupart des gens **pensent**… (plural) | | |
+❌ | "this man / this year" | **cet** homme / **cette** année | | | cet before a masculine word starting with a vowel or silent h.
+❌ | "good" vs "well" | bon (adjective) / bien (adverb) | C'est un **bon** plan. Il parle **bien**. | It's a good plan. He speaks well. | ⚠️ C'est bien = it's good (in general).
+❌ | "I'm excited!" | J'ai hâte ! / Je suis enthousiaste ! | J'**ai hâte de** commencer mon nouvel emploi. | I'm excited to start my new job. |
+# ---------- Écrit: format ----------
+✍️ | Capital letters and accents | Capitals KEEP their accents: État, Équipe, À bientôt | | | Missing accents on capitals = a spelling mistake.
+💲 | Money format in Canada | 1 500,50 $ (space for thousands, comma for decimals, $ AFTER with a space) | Le loyer est de **1 450 $** par mois. | The rent is $1,450 a month. |
+🕘 | Time format in writing | 9 h 30 · 14 h · 18 h 15 (24-hour clock) | La réunion commence à **14 h 30**. | The meeting starts at 2:30 p.m. | ✗ 2:30 PM.
+📅 | Dates | le 3 mars 2026 · lundi 3 mars (no capitals on days and months) | | | ✗ Lundi 3 Mars.
+« » | French quotation marks | « … » with spaces inside | Il a dit : « Je viendrai. » | He said, "I'll come." |

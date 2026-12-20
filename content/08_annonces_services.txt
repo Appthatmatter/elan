@@ -1,0 +1,44 @@
+@deck 08 📢 Annonces, services & documents du quotidien
+@type vocab
+# Words you'll meet in ads, notices and phone calls: TEF Section A, TCF Tâche 2, and reading tests
+🏷️ | une annonce | an ad / announcement / listing | J'ai lu l'**annonce** sur le babillard de l'épicerie. | I read the ad on the grocery store's bulletin board. | 🍁 un babillard = a bulletin board (Québec).
+📦 | un forfait | a package / plan / flat rate | Le **forfait** comprend l'hébergement et les repas. | The package includes accommodation and meals. | 🍁 Also a phone plan: un forfait cellulaire.
+💯 | tout inclus | all-inclusive | C'est un séjour **tout inclus** au Mexique. | It's an all-inclusive stay in Mexico. |
+➕ | en sus | extra / in addition | Les taxes sont **en sus**. | Taxes are extra. | 📝 Formal, frequent in Canadian ads. Synonym: en plus.
+🎟️ | le tarif | the rate / fare / price | Le **tarif** étudiant est de 15 $. | The student rate is $15. | un tarif réduit = a discounted rate.
+🆓 | gratuit(e) | free (of charge) | L'entrée est **gratuite** pour les enfants. | Admission is free for children. | ⚠️ "free" (freedom) = libre. gratuit = no cost.
+🧾 | les frais d'inscription (m.) | registration fees | Les **frais d'inscription** ne sont pas remboursables. | Registration fees are non-refundable. |
+📅 | une date limite | a deadline | La **date limite** d'inscription est le 15 mars. | The registration deadline is March 15. |
+📍 | sur place | on site / on the spot | Le stationnement est disponible **sur place**. | Parking is available on site. | Also: payer sur place = pay on arrival.
+👥 | les places sont limitées | spaces are limited | Inscrivez-vous vite : **les places sont limitées**. | Sign up quickly: spaces are limited. |
+🔖 | réserver / une réservation | to book / a booking | Il est conseillé de **réserver** à l'avance. | Booking in advance is recommended. |
+❌ | complet / complète | full / fully booked | Le cours du samedi est déjà **complet**. | The Saturday class is already full. | ⚠️ Not "complete". Hotel: "complet" = no vacancy.
+✅ | disponible | available | Le logement est **disponible** dès le 1er juillet. | The apartment is available as of July 1st. | la disponibilité = availability.
+⏩ | dès + date | as of / starting | **Dès** lundi, le bureau ouvrira à 8 h. | Starting Monday, the office will open at 8. | 📝 Very common in notices.
+🕘 | du lundi au vendredi | Monday to Friday | Le service est offert **du lundi au vendredi**. | The service is offered Monday to Friday. |
+🔒 | fermé(e) / ouvert(e) | closed / open | Le bureau est **fermé** les jours fériés. | The office is closed on statutory holidays. |
+🍽️ | une dégustation | a tasting | Venez à notre **dégustation** de vins locaux ! | Come to our local wine tasting! |
+🎓 | un atelier | a workshop | L'organisme offre un **atelier** de rédaction de CV. | The organization offers a CV-writing workshop. | ⚠️ Also: an artist's studio / a repair shop.
+🧑‍🏫 | une séance | a session | Le cours comprend dix **séances** de deux heures. | The course includes ten two-hour sessions. | une séance d'information = an info session.
+👶 | une halte-garderie | a drop-in daycare | Une **halte-garderie** est offerte pendant les cours. | Drop-in childcare is offered during classes. |
+🧑‍💼 | un(e) responsable | the person in charge | Pour plus d'informations, contactez la **responsable** du programme. | For more information, contact the program coordinator. | ⚠️ As a noun, it means a manager / contact person.
+☎️ | composer un numéro | to dial a number | **Composez** le 311 pour joindre la ville. | Dial 311 to reach the city. |
+📩 | un formulaire d'inscription | a registration form | Remplissez le **formulaire d'inscription** en ligne. | Fill out the registration form online. |
+⚠️ | Il est interdit de… | It is forbidden to… | **Il est interdit de** fumer dans l'immeuble. | Smoking is prohibited in the building. | 📝 Official signs. Also: Défense de… (formal signs).
+🙏 | Prière de… | Please… (formal notice) | **Prière de** ne pas déranger. | Please do not disturb. | 📝 Very formal, only seen on signs and notices.
+👉 | Veuillez… | Please… (formal) | **Veuillez** présenter une pièce d'identité. | Please show ID. | 🧠 Imperative of vouloir. Every official notice uses it.
+🧑‍🤝‍🧑 | les intéressés | interested people / those concerned | Les **intéressés** doivent s'inscrire avant vendredi. | Those interested must register before Friday. | 
+🔍 | recherché(e) | wanted / sought | Caissier **recherché** pour emploi à temps partiel. | Cashier wanted for part-time job. | 📝 Job-ad language.
+🧾 | exigé(e) | required | Expérience **exigée** : deux ans minimum. | Experience required: two years minimum. | exiger = to require. Also: requis(e).
+⭐ | un atout | an asset (in job ads) | Le bilinguisme est un **atout**. | Bilingualism is an asset. | 🍁 Classic job-ad phrase.
+🏠 | à louer / à vendre | for rent / for sale | Appartement **à louer**, libre immédiatement. | Apartment for rent, available immediately. | libre = vacant / available.
+🛋️ | rénové(e) | renovated | Cuisine entièrement **rénovée**. | Fully renovated kitchen. |
+🌞 | ensoleillé(e) | sunny / bright | Appartement **ensoleillé** avec grandes fenêtres. | Bright apartment with large windows. |
+🐾 | animaux non admis | no pets allowed | **Animaux non admis**, non-fumeurs seulement. | No pets, non-smokers only. |
+📞 | pour plus de renseignements | for more information | **Pour plus de renseignements**, communiquez avec nous. | For more information, contact us. | 🍁 communiquer avec = to contact (Canada).
+🧑‍⚕️ | sans frais | toll-free / free of charge | Appelez **sans frais** au 1 800… | Call toll-free at 1-800… | 🍁 Canadian phrase.
+💲 | un acompte | a deposit (down payment on a purchase) | Un **acompte** de 50 $ est demandé à la réservation. | A $50 deposit is required when booking. |
+🎁 | une promotion / une offre spéciale | a special offer / promotion | **Promotion** : deux pour le prix d'un ! | Special offer: two for the price of one! |
+🧑‍🔧 | un service de dépannage | a repair / roadside assistance service | Le **service de dépannage** est ouvert 24 heures sur 24. | The repair service is open 24 hours a day. | dépanner = to fix / help out.
+🚚 | la livraison à domicile | home delivery | La pharmacie offre la **livraison à domicile**. | The pharmacy offers home delivery. |
+📋 | les conditions (f.) / les modalités (f.) | terms / terms and conditions / arrangements | Consultez les **modalités** de paiement sur notre site. | See the payment terms on our website. | 📝 modalités = practical details / terms.

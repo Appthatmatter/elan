@@ -1,0 +1,62 @@
+@deck 04 🧱 Pronoms, Relatifs & Structures
+@type grammar
+# ---------- Pronoms y / en ----------
+📍 | the pronoun "y": what does it replace? | à + a THING or an IDEA · or a PLACE | Tu penses à ton examen ? — Oui, j'**y** pense. / Je vais à Montréal. → J'**y** vais. | Are you thinking about your exam? — Yes, I'm thinking about it. / I'm going there. | 🧠 y = "there / to it". ⚠️ For people, use lui / leur (or à lui / à elle).
+🍰 | the pronoun "en": what does it replace? | de + a thing · or a QUANTITY (des, du, un, deux, beaucoup de…) | Tu as des enfants ? — Oui, j'**en** ai deux. | Do you have children? — Yes, I have two (of them). | ⚠️ Keep the number: j'en ai **deux**, j'en ai **beaucoup**. // 🧠 en = "of it / of them / some".
+👤 | répondre à la lettre vs répondre à Marie: which pronouns? | la lettre (thing) → j'**y** réponds · Marie (person) → je **lui** réponds | J'ai reçu son courriel ; je **lui** réponds tout de suite. | I got his email; I'm replying to him right away. | Thing → y. Person → lui / leur.
+💭 | penser à + a person → which pronoun? | à + stressed pronoun (à lui, à elle, à eux), NOT lui | Je pense souvent **à elle**. | I often think about her. | Same for: faire attention à, s'intéresser à, s'habituer à.
+📊 | Order of two object pronouns | me / te / se / nous / vous → le / la / les → lui / leur → y → en | Je **le lui** donne. · Il **y en** a. · Elle **me l'**a dit. | I give it to him. · There are some. · She told me (it). | [img:ordre_pronoms.png] // 🧠 "Il y en a" (there is / are some) is the most common combination in the language.
+🎯 | le / la / les vs lui / leur | le/la/les = DIRECT object (no à) · lui/leur = INDIRECT (à + person) | J'aide ma sœur → je **l'**aide. / Je parle à ma sœur → je **lui** parle. | I help her. / I talk to her. | ⚠️ Know the verb: aider qqn (direct), téléphoner à qqn (indirect), demander à qqn (indirect).
+📍 | Where does the pronoun go in the passé composé? | BEFORE the auxiliary | Je **l'**ai vu. / Je ne **l'**ai pas vu. | I saw him/it. / I didn't see him/it. |
+📍 | Where does the pronoun go with an infinitive? | BEFORE the infinitive | Je vais **le** faire. / Je veux **lui** parler. | I'm going to do it. / I want to speak to him. | ⚠️ Not before the conjugated verb: ✗ Je le vais faire.
+💪 | Stressed pronouns: which ones? | moi, toi, lui, elle, nous, vous, eux, elles | Chez **eux** · C'est à **moi** · **Moi**, je pense que… | At their place · It's mine · Me, I think that… | 🧠 Starting with "Moi, je trouve que…" sounds natural in oral opinion tasks.
+# ---------- Relatifs ----------
+🔗 | qui vs que | qui = SUBJECT of the relative clause (verb follows) · que = OBJECT (a subject follows) | L'homme **qui** parle… / L'homme **que** je vois… | The man who's speaking… / The man (whom) I see… | 🧠 After "qui" comes a verb. After "que" comes a subject (je, il, Marie…).
+📎 | dont | replaces "de + noun" (of which / about which / whose) | Le livre **dont** je t'ai parlé. | The book I told you about. | Because it's "parler DE". Other de-verbs: avoir besoin de, se souvenir de, avoir peur de. // C'est ce **dont** j'ai besoin. (That's what I need.)
+👨‍👧 | dont = whose | noun + dont + subject + verb | C'est l'étudiante **dont** le père est médecin. | That's the student whose father is a doctor. |
+🗺️ | où (relative) | where (place) AND when (time) | La ville **où** j'habite… / Le jour **où** je suis arrivé… | The city where I live… / The day (when) I arrived… | ⚠️ "le jour où" (never ✗ le jour quand).
+🧾 | ce qui / ce que / ce dont | what (subject) / what (object) / what (+ de) | **Ce qui** m'inquiète, c'est le coût. / **Ce que** je veux, c'est… / **Ce dont** j'ai besoin, c'est… | What worries me is the cost. / What I want is… / What I need is… | 🧠 Great for emphasis in speaking: "Ce qui me plaît, c'est…"
+🎓 | lequel / laquelle / lesquels / lesquelles | which (after a preposition, for things) | La raison **pour laquelle** j'ai choisi le Canada, c'est la qualité de vie. | The reason why I chose Canada is the quality of life. | 🧠 "La raison pour laquelle…" is a high-level phrase for essays.
+🧲 | auquel / à laquelle / auxquels / auxquelles | à + lequel | Le projet **auquel** je participe… | The project I'm taking part in… | Because "participer À".
+🌳 | duquel / de laquelle / desquels | de + lequel (after près de, à côté de, au sujet de…) | Le parc **près duquel** j'habite… | The park near which I live… | ⚠️ With simple "de" verbs, use dont instead.
+# ---------- Négation ----------
+🚭 | ne… plus | no longer / not anymore | Je **ne** fume **plus**. | I don't smoke anymore. |
+🙅 | ne… jamais | never | Il **n'**est **jamais** en retard. | He's never late. |
+👻 | personne ne / ne… personne | nobody / not anyone | **Personne n'**est venu. / Je **ne** connais **personne**. | Nobody came. / I don't know anybody. | ⚠️ As subject: Personne NE… (no "pas"!).
+🕳️ | rien ne / ne… rien | nothing / not anything | **Rien n'**a changé. / Je **n'**ai **rien** compris. | Nothing has changed. / I didn't understand anything. |
+☝️ | ne… que | only (= seulement) | Je **n'**ai **que** dix dollars. | I only have ten dollars. | ⚠️ NOT negative! It means "only".
+0️⃣ | ne… aucun(e) | no / not a single | Il **n'**y a **aucun** problème. | There's no problem at all. | aucun agrees: aucune solution.
+🚫 | ne… ni… ni… | neither… nor | Je **ne** bois **ni** café **ni** thé. | I drink neither coffee nor tea. | No article after ni (in this pattern).
+⏳ | ne… pas encore | not yet | Je **n'**ai **pas encore** reçu de réponse. | I haven't received an answer yet. |
+🔤 | Negative infinitive: where do ne and pas go? | together, BEFORE the infinitive | Il est important de **ne pas** oublier. | It's important not to forget. | Very useful in advice and instructions.
+➖ | After a negation, des / du / de la become… | de / d' | J'ai **des** amis → Je n'ai pas **d'**amis. | I have friends → I don't have friends. | ⚠️ Except after être: Ce n'est pas **du** café.
+# ---------- Structures ----------
+🚗 | Gérondif: en + participe présent | while / by doing (same subject) | J'écoute la radio **en conduisant**. / C'est **en pratiquant** qu'on progresse. | I listen to the radio while driving. / It's by practising that you improve. | Participe présent = nous-form without -ons + -ant (finissons → finissant). Irregular: étant, ayant, sachant.
+🏗️ | Passive voice: how do you build it? | être (any tense) + past participle (+ par) | La loi **a été adoptée** par le Parlement. | The law was passed by Parliament. | The participle agrees with the subject (loi → adoptée).
+👥 | How French often avoids the passive | with "on" | **On** a construit un nouvel hôpital. | A new hospital was built. | 🧠 More natural in speech than the passive.
+🔧 | faire + infinitive (the causative) | to have something done | Je **fais réparer** ma voiture. | I'm having my car repaired. |
+🎒 | se faire + infinitive | to get (something done to oneself) | Il **s'est fait voler** son portefeuille. | He got his wallet stolen. | Common in news reports (faits divers).
+💬 | Reported speech: présent → ? | imparfait (when the main verb is in the past) | Il a dit : « Je suis fatigué. » → Il a dit qu'il **était** fatigué. | He said he was tired. |
+💬 | Reported speech: futur → ? | conditionnel | Elle a dit : « Je viendrai. » → Elle a dit qu'elle **viendrait**. | She said she would come. |
+💬 | Reported speech: passé composé → ? | plus-que-parfait | Il a dit : « J'ai fini. » → Il a dit qu'il **avait fini**. | He said he had finished. |
+❔ | Reported yes/no question: Est-ce que… ? → ? | si | « Est-ce que tu as un permis ? » → Il m'a demandé **si** j'avais un permis. | He asked me if I had a licence. |
+❔ | Reported question: Qu'est-ce que… ? → ? | ce que | « Qu'est-ce que tu veux ? » → Elle m'a demandé **ce que** je voulais. | She asked me what I wanted. |
+🎩 | Inversion questions (formal / TEF phone call) | verb-subject with a hyphen; add -t- between two vowels | **Pouvez-vous**… ? · **A-t-il**… ? · Où **habite-t-elle** ? | Can you…? · Does he have…? · Where does she live? | Sounds polished in Section A / Tâche 2.
+👩‍⚕️ | C'est vs Il / Elle est + profession | Elle est infirmière (no article) · C'est une infirmière dévouée (with article + adjective) | **Elle est** infirmière. / **C'est** une infirmière dévouée. | She's a nurse. / She's a dedicated nurse. | ⚠️ ✗ Elle est une infirmière.
+🔦 | Emphasis: C'est… qui / C'est… que | highlights one element | **C'est** le coût du logement **qui** pose problème. | It's the cost of housing that's the problem. | 🧠 Strong opening for an argument.
+# ---------- Comparaisons ----------
+⚖️ | Comparatives | plus / moins / aussi + adjective + que | Toronto est **plus** cher **que** Winnipeg. | Toronto is more expensive than Winnipeg. |
+🥇 | meilleur vs mieux | meilleur = ADJECTIVE (better + noun) · mieux = ADVERB (better + verb) | Ce plan est **meilleur**. / Il parle **mieux** que moi. | This plan is better. / He speaks better than me. | ⚠️ ✗ plus bon · ✗ plus bien.
+📉 | pire | worse (adjective) | La situation est **pire** qu'avant. | The situation is worse than before. |
+🟰 | autant de… que | as much / as many… as | Il y a **autant d'**emplois **qu'**avant. | There are as many jobs as before. |
+📈 | de plus en plus / de moins en moins | more and more / less and less | Les loyers sont **de plus en plus** chers. | Rents are more and more expensive. | 🧠 Essential for describing trends in essays.
+🔄 | Plus…, plus… | The more…, the more… | **Plus** on pratique, **plus** on progresse. | The more you practise, the more you improve. | No article (✗ le plus).
+🔢 | plus de vs plus que | plus de + NUMBER/quantity · plus que = comparison | **Plus de** 50 personnes sont venues. | More than 50 people came. | ⚠️ ✗ Plus que 50 personnes.
+# ---------- Prépositions de lieu ----------
+🌍 | Feminine country (mostly ending in -e) → "in / to" | **en** | J'habite **en** France. / Il est parti **en** Inde. | I live in France. / He went to India. | Also en + masculine country starting with a vowel: **en** Iran, **en** Ontario.
+🇨🇦 | Masculine country → "in / to" | **au** | Je travaille **au** Canada. / **au** Japon, **au** Mexique, **au** Québec | I work in Canada. | ⚠️ Le Mexique and le Cambodge end in -e but are masculine.
+🇺🇸 | Plural country → "in / to" | **aux** | Il vit **aux** États-Unis. / **aux** Philippines | He lives in the United States. |
+🏙️ | City → "in / to" | **à** | Je suis né **à** Delhi. / J'habite **à** Toronto. | I was born in Delhi. / I live in Toronto. |
+🛫 | Coming FROM a country | de / d' (feminine) · du (masculine) · des (plural) | Je viens **d'**Inde, **du** Mexique, **des** États-Unis. | I come from India, Mexico, the US. |
+🍁 | Provinces: en or au? | **en** Ontario, Alberta, Colombie-Britannique, Saskatchewan, Nouvelle-Écosse · **au** Québec, Manitoba, Nouveau-Brunswick | Elle a déménagé **en** Alberta. | She moved to Alberta. | Feminine or vowel → en. Masculine consonant → au.
+🏡 | chez | at / to someone's place (or a professional's office) | **chez** moi · **chez** le médecin · **chez** le dentiste | at my place · at the doctor's · at the dentist's | ⚠️ ✗ à la maison de moi.

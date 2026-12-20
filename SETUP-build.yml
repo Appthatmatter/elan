@@ -1,0 +1,61 @@
+name: Build Elan.ipa
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen || true
+
+      - name: Rebuild cards.json from content/*.txt
+        run: python3 tools/build_cards.py
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build (unsigned, AltStore signs it with your Apple ID)
+        run: |
+          set -o pipefail
+          xcodebuild -project Elan.xcodeproj -target Elan -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tee build.log | grep -E "error:|warning: unable|BUILD" || true
+          test -d build/Release-iphoneos/Elan.app || { echo "::error::Build failed. Open build.log in the artifact."; grep -n "error:" build.log | head -40; exit 1; }
+
+      - name: Package Elan.ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/Elan.app Payload/
+          zip -qry Elan.ipa Payload
+          ls -lh Elan.ipa
+
+      - name: Upload build log (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+
+      - name: Publish release (download Elan.ipa from the Releases page)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Élan 1.0 (build ${{ github.run_number }})
+          body: |
+            Download **Elan.ipa** below and open it with AltStore (Share → AltStore, or My Apps → +).
+            Installing a newer build over the old one normally keeps your progress (export a backup in Réglages first, to be safe).
+          files: Elan.ipa
+          make_latest: true

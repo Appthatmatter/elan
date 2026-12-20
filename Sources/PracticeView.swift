@@ -1,0 +1,409 @@
+import SwiftUI
+import UIKit
+
+struct PracticeView: View {
+    @EnvironmentObject var store: Store
+
+    private var orderedExams: [String] {
+        switch store.settings.examType {
+        case .tef: return ["TEF Canada", "TCF Canada"]
+        default: return ["TCF Canada", "TEF Canada"]
+        }
+    }
+
+    var body: some View {
+        NavigationView {
+            List {
+                Section {
+                    Text("Entraîne-toi comme le jour J : vrai chronomètre, sujet au hasard, enregistrement de ta voix et compteur de mots.")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                }
+                ForEach(orderedExams, id: \.self) { exam in
+                    Section("\(exam) · Oral") {
+                        ForEach(PracticeData.tasks.filter { $0.exam == exam && $0.skill == .oral }) { t in
+                            NavigationLink { OralTaskView(task: t) } label: { TaskRow(task: t) }
+                        }
+                    }
+                    Section("\(exam) · Écrit") {
+                        ForEach(PracticeData.tasks.filter { $0.exam == exam && $0.skill == .ecrit }) { t in
+                            NavigationLink { WritingTaskView(task: t) } label: { TaskRow(task: t) }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Examen")
+        }
+        .navigationViewStyle(.stack)
+    }
+}
+
+struct TaskRow: View {
+    let task: PracticeTask
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(task.title).font(.headline)
+            Text(task.summary).font(.caption).foregroundColor(.secondary)
+            Text(detail).font(.caption2.weight(.semibold)).foregroundColor(Theme.blue)
+        }
+        .padding(.vertical, 2)
+    }
+
+    private var detail: String {
+        if task.skill == .oral {
+            let prep = task.prepSeconds > 0 ? "préparation \(TimeFmt.mmss(task.prepSeconds)) · " : ""
+            return "⏱ \(prep)parole \(TimeFmt.mmss(task.talkSeconds))"
+        }
+        let words = task.maxWords > 0 ? "\(task.minWords)–\(task.maxWords) mots" : "\(task.minWords) mots minimum"
+        return "✍️ \(words) · ~\(task.suggestedMinutes) min"
+    }
+}
+
+enum TimeFmt {
+    static func mmss(_ s: Int) -> String { String(format: "%d:%02d", s / 60, s % 60) }
+}
+
+// MARK: - Oral
+
+struct OralTaskView: View {
+    let task: PracticeTask
+    @StateObject private var recorder = Recorder()
+    @State private var promptIndex = 0
+    @State private var phase: TimerPhase = .idle
+    @State private var remaining = 0
+    @State private var didPickPrompt = false
+    private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
+    enum TimerPhase { case idle, prep, talk, done }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Sujet").font(.caption).foregroundColor(.secondary)
+                    Text(task.prompts[promptIndex]).font(.title3.weight(.semibold))
+                    Button {
+                        nextPrompt()
+                    } label: {
+                        Label("Autre sujet", systemImage: "shuffle")
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(phase == .prep || phase == .talk)
+                }
+                .cardBackground()
+
+                timerCard
+                recorderCard
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Conseils").font(.headline)
+                    ForEach(task.tips, id: \.self) { Text("• \($0)").font(.subheadline) }
+                }
+                .cardBackground()
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Phrases utiles").font(.headline)
+                    ForEach(task.phrases, id: \.self) { p in
+                        HStack {
+                            Text(p).font(.subheadline)
+                            Spacer()
+                            SpeakButton(text: p, small: true)
+                        }
+                    }
+                }
+                .cardBackground()
+            }
+            .padding()
+        }
+        .navigationTitle(task.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            if !didPickPrompt {
+                promptIndex = Int.random(in: 0..<task.prompts.count)
+                didPickPrompt = true
+            }
+        }
+        .onReceive(ticker) { _ in tick() }
+        .onDisappear {
+            recorder.stopRecording()
+            recorder.stopPlaying()
+        }
+    }
+
+    private var timerCard: some View {
+        VStack(spacing: 12) {
+            Text(phaseTitle).font(.headline).foregroundColor(phaseColor)
+            Text(TimeFmt.mmss(phase == .idle ? (task.prepSeconds > 0 ? task.prepSeconds : task.talkSeconds) : remaining))
+                .font(.system(size: 56, weight: .bold, design: .rounded))
+                .monospacedDigit()
+            HStack(spacing: 12) {
+                if phase == .idle || phase == .done {
+                    Button {
+                        begin()
+                    } label: {
+                        Label(phase == .done ? "Recommencer" : "Démarrer", systemImage: "play.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                } else {
+                    if phase == .prep {
+                        Button {
+                            startTalk()
+                        } label: {
+                            Label("Je suis prêt", systemImage: "forward.fill").frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                    Button(role: .destructive) {
+                        finish()
+                    } label: {
+                        Label("Arrêter", systemImage: "stop.fill").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .cardBackground()
+    }
+
+    private var recorderCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Enregistre-toi").font(.headline)
+            Text("L'enregistrement démarre tout seul quand tu commences à parler. Réécoute-toi : c'est le meilleur moyen de repérer tes erreurs.")
+                .font(.caption)
+                .foregroundColor(.secondary)
+            HStack(spacing: 12) {
+                Button {
+                    recorder.toggleRecording()
+                } label: {
+                    Label(recorder.isRecording ? "Stop" : "Enregistrer",
+                          systemImage: recorder.isRecording ? "stop.circle.fill" : "record.circle")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .tint(Theme.red)
+                Button {
+                    recorder.togglePlay()
+                } label: {
+                    Label(recorder.isPlaying ? "Pause" : "Réécouter",
+                          systemImage: recorder.isPlaying ? "pause.fill" : "play.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .disabled(!recorder.hasRecording || recorder.isRecording)
+            }
+            if recorder.permissionDenied {
+                Text("Micro refusé : autorise-le dans Réglages iPhone › Élan.").font(.caption).foregroundColor(Theme.red)
+            }
+        }
+        .cardBackground()
+    }
+
+    private var phaseTitle: String {
+        switch phase {
+        case .idle: return task.prepSeconds > 0 ? "Préparation puis parole" : "Temps de parole"
+        case .prep: return "Préparation : prends des notes"
+        case .talk: return "Parle ! 🎙️"
+        case .done: return "Terminé ✅"
+        }
+    }
+
+    private var phaseColor: Color {
+        switch phase {
+        case .prep: return Theme.amber
+        case .talk: return Theme.red
+        case .done: return Theme.green
+        case .idle: return .primary
+        }
+    }
+
+    private func nextPrompt() {
+        guard task.prompts.count > 1 else { return }
+        var n = promptIndex
+        while n == promptIndex { n = Int.random(in: 0..<task.prompts.count) }
+        promptIndex = n
+    }
+
+    private func begin() {
+        if task.prepSeconds > 0 {
+            phase = .prep
+            remaining = task.prepSeconds
+        } else {
+            startTalk()
+        }
+    }
+
+    private func startTalk() {
+        phase = .talk
+        remaining = task.talkSeconds
+        Haptics.tap()
+        if !recorder.isRecording { recorder.startRecording() }
+    }
+
+    private func finish() {
+        phase = .done
+        recorder.stopRecording()
+        Haptics.success()
+    }
+
+    private func tick() {
+        guard phase == .prep || phase == .talk else { return }
+        if remaining > 0 { remaining -= 1 }
+        if remaining == 30 && phase == .talk { Haptics.soft() }
+        if remaining == 0 {
+            if phase == .prep { startTalk() } else { finish() }
+        }
+    }
+}
+
+// MARK: - Writing
+
+struct WritingTaskView: View {
+    let task: PracticeTask
+    @AppStorage private var text: String
+    @State private var promptIndex = 0
+    @State private var running = false
+    @State private var elapsed = 0
+    @State private var checks: Set<Int> = []
+    @State private var copied = false
+    private let ticker = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
+    init(task: PracticeTask) {
+        self.task = task
+        _text = AppStorage(wrappedValue: "", "draft-\(task.id)")
+        _promptIndex = State(initialValue: UserDefaults.standard.integer(forKey: "prompt-\(task.id)") % max(task.prompts.count, 1))
+    }
+
+    private var wordCount: Int {
+        text.components(separatedBy: CharacterSet.whitespacesAndNewlines).filter { word in
+            word.rangeOfCharacter(from: CharacterSet.letters.union(CharacterSet.decimalDigits)) != nil
+        }.count
+    }
+
+    private var countColor: Color {
+        if wordCount < task.minWords { return Theme.amber }
+        if task.maxWords > 0 && wordCount > task.maxWords { return Theme.red }
+        return Theme.green
+    }
+
+    private let checklist = [
+        "J'ai répondu à TOUS les points de la consigne",
+        "Registre cohérent (tu OU vous) du début à la fin",
+        "Des connecteurs variés (de plus, cependant, donc…)",
+        "Accords vérifiés (-e, -s, participes passés)",
+        "Accents et majuscules vérifiés",
+        "Plusieurs temps verbaux bien utilisés",
+    ]
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Sujet").font(.caption).foregroundColor(.secondary)
+                    Text(task.prompts[promptIndex]).font(.headline)
+                    Button {
+                        nextPrompt()
+                    } label: {
+                        Label("Autre sujet", systemImage: "shuffle")
+                    }
+                    .buttonStyle(.bordered)
+                }
+                .cardBackground()
+
+                HStack {
+                    Text("\(wordCount) mots")
+                        .font(.headline)
+                        .foregroundColor(countColor)
+                    Text(task.maxWords > 0 ? "(\(task.minWords)–\(task.maxWords))" : "(min. \(task.minWords))")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    Button {
+                        running.toggle()
+                    } label: {
+                        Label("\(TimeFmt.mmss(elapsed)) / \(task.suggestedMinutes):00",
+                              systemImage: running ? "pause.fill" : "timer")
+                            .font(.subheadline.monospacedDigit())
+                    }
+                    .buttonStyle(.bordered)
+                }
+
+                TextEditor(text: $text)
+                    .frame(minHeight: 260)
+                    .padding(8)
+                    .background(Theme.card)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+                HStack {
+                    Button {
+                        UIPasteboard.general.string = text
+                        copied = true
+                    } label: {
+                        Label(copied ? "Copié ✓" : "Copier le texte", systemImage: "doc.on.doc")
+                    }
+                    .buttonStyle(.bordered)
+                    Spacer()
+                    Button(role: .destructive) {
+                        text = ""
+                        elapsed = 0
+                        running = false
+                        checks = []
+                    } label: {
+                        Label("Effacer", systemImage: "trash")
+                    }
+                    .buttonStyle(.bordered)
+                }
+                Text("Astuce : copie ton texte et colle-le dans Claude avec « Corrige mon texte TCF/TEF et donne-moi un niveau NCLC estimé ».")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Relecture avant de rendre").font(.headline)
+                    ForEach(Array(checklist.enumerated()), id: \.offset) { i, item in
+                        Button {
+                            if checks.contains(i) { checks.remove(i) } else { checks.insert(i) }
+                        } label: {
+                            HStack(alignment: .top) {
+                                Image(systemName: checks.contains(i) ? "checkmark.square.fill" : "square")
+                                    .foregroundColor(checks.contains(i) ? Theme.green : .secondary)
+                                Text(item).foregroundColor(.primary).multilineTextAlignment(.leading)
+                            }
+                            .font(.subheadline)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .cardBackground()
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Conseils").font(.headline)
+                    ForEach(task.tips, id: \.self) { Text("• \($0)").font(.subheadline) }
+                    Text("Phrases utiles").font(.headline).padding(.top, 6)
+                    ForEach(task.phrases, id: \.self) { Text("• \($0)").font(.subheadline) }
+                }
+                .cardBackground()
+            }
+            .padding()
+        }
+        .navigationTitle(task.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .onReceive(ticker) { _ in
+            if running { elapsed += 1 }
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("OK") {
+                    UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                }
+            }
+        }
+    }
+
+    private func nextPrompt() {
+        guard task.prompts.count > 1 else { return }
+        promptIndex = (promptIndex + 1) % task.prompts.count
+        UserDefaults.standard.set(promptIndex, forKey: "prompt-\(task.id)")
+    }
+}
