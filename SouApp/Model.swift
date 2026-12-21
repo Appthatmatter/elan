@@ -21,6 +21,8 @@ struct Txn: Codable, Identifiable, Hashable {
     var note: String = ""
     var date: Date = Date()
     var recurringID: String? = nil
+    /// Identity of the CSV row this entry came from (see Import.swift). nil = made in Sou.
+    var importKey: String? = nil
 }
 
 enum Frequency: String, Codable, CaseIterable, Identifiable {
@@ -98,36 +100,8 @@ final class Ledger: ObservableObject {
     @Published var notice: String?
     /// Last deleted entry, for the Undo toast.
     @Published var lastDeleted: Txn?
-
-    func importFile(_ url: URL) {
-        let scoped = url.startAccessingSecurityScopedResource()
-        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        guard let raw = try? Data(contentsOf: url) else { notice = "Couldn't read “\(url.lastPathComponent)”."; return }
-        let text = (String(data: raw, encoding: .utf8) ?? String(data: raw, encoding: .isoLatin1) ?? "")
-            .replacingOccurrences(of: "\u{FEFF}", with: "")
-        let (added, skipped) = importCSV(text)
-        notice = added == 0 && skipped == 0
-            ? "No rows found. The file needs a header row with at least Date and Amount columns."
-            : importSummary(added: added, name: url.lastPathComponent)
-    }
-    private let url: URL
-    private let queue = DispatchQueue(label: "sou.save", qos: .utility)
-
-    init() {
-        url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("sou-data.json")
-        let dec = JSONDecoder()
-        dec.dateDecodingStrategy = .secondsSince1970
-        if let raw = try? Data(contentsOf: url) {
-            if let d = try? dec.decode(SouData.self, from: raw) {
-                data = d
-            } else {
-                // Never lose data silently: keep the unreadable file.
-                let bak = url.deletingLastPathComponent().appendingPathComponent("sou-data-unreadable-\(Int(Date().timeIntervalSince1970)).json")
-                try? FileManager.default.copyItem(at: url, to: bak)
-            }
-        }
-        applyRecurring()
-    }
+    /// Parsed file waiting for confirmation in the import preview.
+    @Published var pendingImport: ImportPlan?
 
     func save() {
         let snapshot = data
@@ -144,10 +118,19 @@ final class Ledger: ObservableObject {
     func category(_ id: String) -> Category? { data.categories.first { $0.id == id } }
     func categories(income: Bool) -> [Category] { data.categories.filter { $0.isIncome == income } }
 
+    private static var formatters: [String: NumberFormatter] = [:]
+
     func money(_ cents: Int, signed: Bool = false, isIncome: Bool = false) -> String {
-        let f = NumberFormatter()
-        f.numberStyle = .currency
-        f.currencyCode = data.settings.currency
+        let code = data.settings.currency
+        let f: NumberFormatter
+        if let cached = Ledger.formatters[code] {
+            f = cached
+        } else {
+            f = NumberFormatter()
+            f.numberStyle = .currency
+            f.currencyCode = code
+            Ledger.formatters[code] = f
+        }
         let s = f.string(from: NSNumber(value: Double(abs(cents)) / 100)) ?? "\(Double(cents) / 100)"
         if signed { return (isIncome ? "+" : "−") + s }
         return cents < 0 ? "−" + s : s
@@ -181,16 +164,46 @@ final class Ledger: ObservableObject {
         save()
     }
 
-    func addRecurring(_ r: Recurring) {
+    /// backfill = false: a start date in the past does NOT add every missed occurrence (that duplicated
+    /// imported rent/bills). includeFirst adds just the occurrence on the start date (the entry being typed).
+    func addRecurring(_ r: Recurring, backfill: Bool = false, includeFirst: Bool = true) {
+        var r = r
+        let today = Calendar.current.startOfDay(for: Date())
+        if !backfill && r.nextDate < today && r.frequency != .none {
+            if includeFirst {
+                data.txns.append(Txn(cents: r.cents, isIncome: r.isIncome, categoryID: r.categoryID, note: r.note,
+                                     date: r.nextDate, recurringID: r.id))
+                r.nextDate = r.frequency.next(after: r.nextDate)
+            }
+            var guardCount = 0
+            while r.nextDate < today && guardCount < 2000 { r.nextDate = r.frequency.next(after: r.nextDate); guardCount += 1 }
+        }
         data.recurring.append(r)
         applyRecurring()
         save()
     }
 
-    func upsertRecurring(_ r: Recurring) {
-        if let i = data.recurring.firstIndex(where: { $0.id == r.id }) { data.recurring[i] = r } else { data.recurring.append(r) }
+    func upsertRecurring(_ r: Recurring, backfill: Bool = false) {
+        guard let i = data.recurring.firstIndex(where: { $0.id == r.id }) else {
+            addRecurring(r, backfill: backfill, includeFirst: false)
+            return
+        }
+        var r = r
+        let today = Calendar.current.startOfDay(for: Date())
+        var guardCount = 0
+        while !backfill && r.nextDate < today && r.frequency != .none && guardCount < 2000 {
+            r.nextDate = r.frequency.next(after: r.nextDate); guardCount += 1
+        }
+        data.recurring[i] = r
         applyRecurring()
         save()
+    }
+
+    func entriesCount(of r: Recurring) -> Int { data.txns.filter { $0.recurringID == r.id }.count }
+
+    func deleteRecurring(_ r: Recurring, removeEntries: Bool) {
+        if removeEntries { data.txns.removeAll { $0.recurringID == r.id } }
+        deleteRecurring(r)
     }
 
     func deleteRecurring(_ r: Recurring) {
@@ -362,119 +375,7 @@ final class Ledger: ObservableObject {
         return s
     }
 
-    nonisolated static func splitCSV(_ line: String, sep: Character) -> [String] {
-        var out: [String] = [], cur = "", quoted = false
-        let chars = Array(line)
-        var i = 0
-        while i < chars.count {
-            let ch = chars[i]
-            if ch == "\"" {
-                if quoted && i + 1 < chars.count && chars[i + 1] == "\"" { cur.append("\""); i += 1 } else { quoted.toggle() }
-            } else if ch == sep && !quoted {
-                out.append(cur); cur = ""
-            } else {
-                cur.append(ch)
-            }
-            i += 1
-        }
-        out.append(cur)
-        return out.map { $0.trimmingCharacters(in: .whitespaces) }
-    }
-
-    /// Imports a CSV (this app's format, or most bank / Fin-style exports with Date + Amount columns).
-    /// Returns (imported, skipped duplicates or unreadable rows).
-    func importCSV(_ text: String) -> (Int, Int) {
-        let rows = text.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
-            .components(separatedBy: "\n").filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
-        guard let headerLine = rows.first else { return (0, 0) }
-        let sep: Character = headerLine.contains(";") && !headerLine.contains(",") ? ";" : (headerLine.contains("\t") ? "\t" : ",")
-        let header = Ledger.splitCSV(headerLine, sep: sep).map { $0.lowercased() }
-        func col(_ names: [String]) -> Int? { header.firstIndex { h in names.contains { h.contains($0) } } }
-        let hasHeader = col(["date"]) != nil
-        let dIdx = col(["date"]) ?? 0
-        let aIdx = col(["amount", "montant", "value", "sum"]) ?? 3
-        let tIdx = col(["type"])
-        let cIdx = col(["category", "catégorie", "categorie"])
-        let nIdx = col(["note", "description", "memo", "payee", "name"])
-        let body = hasHeader ? Array(rows.dropFirst()) : rows
-
-        // Files with no Type column: if no amount is negative, every row is an expense; otherwise the sign decides.
-        let anyNegative = body.contains { line in
-            let f = Ledger.splitCSV(line, sep: sep)
-            return aIdx < f.count && (Ledger.parseAmount(f[aIdx]) ?? 0) < 0
-        }
-        // Counts, not a set: two identical coffees on the same day are both kept,
-        // while re-importing the same file adds nothing twice.
-        // Category type from the file: mostly negative amounts = expense category, mostly positive = income category.
-        var catSign: [String: Int] = [:]
-        if let ci = cIdx {
-            for line in body {
-                let f = Ledger.splitCSV(line, sep: sep)
-                guard ci < f.count, aIdx < f.count, let v = Ledger.parseAmount(f[aIdx]) else { continue }
-                catSign[f[ci].trimmingCharacters(in: .whitespaces).lowercased(), default: 0] += v < 0 ? 1 : (v > 0 ? -1 : 0)
-            }
-        }
-        var existing: [String: Int] = [:]
-        let cal = Calendar.current
-        func dayKey(_ d: Date) -> String {
-            let c = cal.dateComponents([.year, .month, .day], from: d)
-            return "\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
-        }
-        for t in data.txns { existing["\(dayKey(t.date))|\(t.cents)|\(t.isIncome)|\(t.note)", default: 0] += 1 }
-        var added = 0, skipped = 0
-        lastImportDuplicates = 0
-        lastImportBadRows = []
-        for line in body {
-            let f = Ledger.splitCSV(line, sep: sep)
-            guard dIdx < f.count, aIdx < f.count, let date = Ledger.parseDate(f[dIdx]),
-                  let value = Ledger.parseAmount(f[aIdx]) else {
-                skipped += 1
-                if lastImportBadRows.count < 2 { lastImportBadRows.append(String(line.prefix(80))) }
-                continue
-            }
-            var isIncome = anyNegative ? value > 0 : false
-            if let ti = tIdx, ti < f.count {
-                let t = f[ti].lowercased()
-                isIncome = t.hasPrefix("inc") || t.hasPrefix("rev") || t.contains("credit") || t.contains("deposit")
-            }
-            let cents = Int((abs(value) * 100).rounded())
-            let catName = (cIdx.flatMap { $0 < f.count ? f[$0] : nil } ?? "").trimmingCharacters(in: .whitespaces)
-            let note = (nIdx.flatMap { $0 < f.count ? f[$0] : nil } ?? "").trimmingCharacters(in: .whitespaces)
-            let catIsIncome = anyNegative ? (catSign[catName.lowercased()].map { $0 < 0 } ?? isIncome) : isIncome
-            let catID = findOrCreateCategory(catName.isEmpty ? (isIncome ? "Other income" : "Other") : catName, income: catIsIncome)
-            let key = "\(dayKey(date))|\(cents)|\(isIncome)|\(note)"
-            if let n = existing[key], n > 0 {
-                existing[key] = n - 1
-                skipped += 1
-                lastImportDuplicates += 1
-                continue
-            }
-            data.txns.append(Txn(cents: cents, isIncome: isIncome, categoryID: catID, note: note, date: date))
-            added += 1
-        }
-        lastImportBadRowsCount = skipped - lastImportDuplicates
-        save()
-        return (added, skipped)
-    }
-
-    var lastImportDuplicates = 0
-    var lastImportBadRows: [String] = []
-
-    /// Human summary of the last import.
-    func importSummary(added: Int, name: String) -> String {
-        var msg = "Imported \(added) entries from \(name)."
-        if lastImportDuplicates > 0 { msg += "\n\(lastImportDuplicates) were already in Sou, so they were skipped." }
-        let bad = max(0, lastImportBadRowsCount)
-        if bad > 0 {
-            msg += "\n\(bad) rows had no readable date or amount"
-            if let ex = lastImportBadRows.first { msg += ", e.g.:\n“\(ex)”" }
-        }
-        return msg
-    }
-
-    var lastImportBadRowsCount = 0
-
-    private func findOrCreateCategory(_ name: String, income: Bool) -> String {
+    func findOrCreateCategory(_ name: String, income: Bool) -> String {
         let n = name.trimmingCharacters(in: .whitespaces)
         // Same name, preferably same type; otherwise the same-named category of the other type (refunds etc.).
         if let c = data.categories.first(where: { $0.isIncome == income && $0.name.lowercased() == n.lowercased() }) { return c.id }
@@ -497,16 +398,6 @@ final class Ledger: ObservableObject {
         ]
         for (k, e) in map where n.contains(k) { return e }
         return income ? "💰" : "🏷️"
-    }
-
-    /// Wipes entries, categories and repeating entries, imports the CSV, then drops unused default categories.
-    func replaceAll(withCSV text: String) -> (Int, Int) {
-        let keep = data.settings
-        data = SouData()
-        data.settings = keep
-        let r = importCSV(text)
-        removeUnusedCategories()
-        return r
     }
 
     nonisolated static func parseAmount(_ s: String) -> Double? {

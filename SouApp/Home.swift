@@ -578,6 +578,8 @@ struct RecurringEditor: View {
     @State private var amountText = ""
     @State private var hasEnd = false
     @State private var end = Date()
+    @State private var backfill = false
+    @State private var confirmStop = false
 
     var body: some View {
         NavigationStack {
@@ -606,19 +608,22 @@ struct RecurringEditor: View {
                         ForEach(Frequency.allCases.filter { $0 != .none }) { f in Text(f.rawValue).tag(f) }
                     }
                     DatePicker(isNew ? "First date" : "Next date", selection: $rec.nextDate, displayedComponents: .date)
+                    if rec.nextDate < Calendar.current.startOfDay(for: Date()) {
+                        Toggle("Also add the past dates", isOn: $backfill)
+                    }
                     Toggle("Ends", isOn: $hasEnd)
                     if hasEnd {
                         DatePicker("Last date", selection: $end, in: rec.nextDate..., displayedComponents: .date)
                     }
                 } footer: {
-                    Text(isNew ? "If the first date is today or earlier, it's added right away (and any missed ones since)." : "")
+                    Text(rec.nextDate < Calendar.current.startOfDay(for: Date())
+                         ? (backfill ? "Every date from \(rec.nextDate.formatted(date: .abbreviated, time: .omitted)) until today will be added now." :
+                            "Past dates are skipped (they're probably already in your history); it starts from the next date after today.")
+                         : "It's added automatically on each date.")
                 }
                 if !isNew {
                     Section {
-                        Button("Stop this recurring entry", role: .destructive) {
-                            ledger.deleteRecurring(rec)
-                            dismiss()
-                        }
+                        Button("Stop this recurring entry", role: .destructive) { confirmStop = true }
                     }
                 }
             }
@@ -630,10 +635,17 @@ struct RecurringEditor: View {
                     Button("Save") {
                         rec.cents = max(0, Int(((Ledger.parseAmount(amountText) ?? 0) * 100).rounded()))
                         rec.endDate = hasEnd ? end : nil
-                        ledger.upsertRecurring(rec)
+                        ledger.upsertRecurring(rec, backfill: backfill)
                         dismiss()
                     }
                     .disabled((Ledger.parseAmount(amountText) ?? 0) <= 0 || rec.categoryID.isEmpty)
+                }
+            }
+            .confirmationDialog("Stop “\(rec.note.isEmpty ? (ledger.category(rec.categoryID)?.name ?? "") : rec.note)”?",
+                                isPresented: $confirmStop, titleVisibility: .visible) {
+                Button("Stop, keep its \(ledger.entriesCount(of: rec)) entries") { ledger.deleteRecurring(rec); dismiss() }
+                Button("Stop and delete its \(ledger.entriesCount(of: rec)) entries", role: .destructive) {
+                    ledger.deleteRecurring(rec, removeEntries: true); dismiss()
                 }
             }
             .onAppear {
