@@ -444,7 +444,10 @@ final class Ledger: ObservableObject {
             let last = sorted.last!.date
             let sinceLast = Double(cal.dateComponents([.day], from: cal.startOfDay(for: last), to: cal.startOfDay(for: Date())).day ?? 0)
             guard sinceLast <= m * 1.6 + 3 else { continue }
+            if freq == .quarterly && sorted.count < 4 { continue }
             let recent = sorted.suffix(3).map { $0.cents }.sorted()
+            // Bills and salaries have steady amounts; snacks don't.
+            guard let lo = recent.first, let hi = recent.last, lo > 0, Double(hi) / Double(lo) <= 1.6 else { continue }
             out.append(Detected(name: name, categoryID: sorted.last!.categoryID, isIncome: sorted.last!.isIncome,
                                 cents: recent[recent.count / 2], frequency: freq, last: last, count: sorted.count))
         }
