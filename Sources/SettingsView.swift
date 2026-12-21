@@ -84,9 +84,6 @@ struct SettingsView: View {
             }
             .navigationTitle(L("Réglages", "Settings"))
             .sheet(item: $shareItem) { item in ActivityView(items: [item.url]) }
-            .fileImporter(isPresented: $importing, allowedContentTypes: [UTType.item]) { result in
-                if importMode == .apkg { handleApkg(result) } else { handleImport(result) }
-            }
             .alert(L("Effacer toute ta progression ?", "Erase all your progress?"), isPresented: $confirmReset) {
                 Button(L("Effacer", "Erase"), role: .destructive) { store.resetAllProgress(); store.refreshReminders() }
                 Button(L("Annuler", "Cancel"), role: .cancel) {}
@@ -187,8 +184,7 @@ struct SettingsView: View {
                 Label(L("Exporter ma progression", "Export my progress"), systemImage: "square.and.arrow.up")
             }
             Button {
-                importMode = .backup
-                importing = true
+                FilePicker.shared.pick { url in handleImport(.success(url)) }
             } label: {
                 Label(L("Importer une sauvegarde", "Import a backup"), systemImage: "square.and.arrow.down")
             }
@@ -240,8 +236,7 @@ struct SettingsView: View {
     private var importSection: some View {
         Section {
             Button {
-                importMode = .apkg
-                importing = true
+                FilePicker.shared.pick { url in store.importFile(url: url) }
             } label: {
                 Label(L("Importer un paquet Anki (.apkg, .txt, .csv)", "Import an Anki deck (.apkg, .txt, .csv)"), systemImage: "tray.and.arrow.down.fill")
             }

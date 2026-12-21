@@ -21,6 +21,12 @@ struct SouApp: App {
                 }
             }
             .environmentObject(ledger)
+            .onOpenURL { url in ledger.importFile(url) }
+            .alert("CSV import", isPresented: Binding(get: { ledger.notice != nil }, set: { if !$0 { ledger.notice = nil } })) {
+                Button("OK") { ledger.notice = nil }
+            } message: {
+                Text(ledger.notice ?? "")
+            }
             .onAppear {
                 if !didStart {
                     didStart = true
@@ -826,9 +832,30 @@ struct ExportFile: Identifiable {
 struct SettingsView: View {
     @EnvironmentObject var ledger: Ledger
     @State private var exportFile: ExportFile?
-    @State private var importing = false
     @State private var message: String?
     @State private var confirmErase = false
+
+    private func importCSV(from url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        guard let raw = try? Data(contentsOf: url) else { message = "Couldn't read “\(url.lastPathComponent)”."; return }
+        importText(String(data: raw, encoding: .utf8) ?? String(data: raw, encoding: .isoLatin1) ?? "", name: url.lastPathComponent)
+    }
+
+    private func importClipboard() {
+        guard let text = UIPasteboard.general.string, !text.isEmpty else {
+            message = "The clipboard is empty. Open the CSV somewhere (Files, Numbers, Notes), select all, copy, then tap this again."
+            return
+        }
+        importText(text, name: "clipboard")
+    }
+
+    private func importText(_ text: String, name: String) {
+        let (added, skipped) = ledger.importCSV(text.replacingOccurrences(of: "\u{FEFF}", with: ""))
+        message = added == 0 && skipped == 0
+            ? "No rows found in \(name). The file needs a header row with at least Date and Amount columns."
+            : "Imported \(added) entries from \(name)" + (skipped > 0 ? ", skipped \(skipped) (duplicates or unreadable rows)." : ".")
+    }
 
     private let currencies = ["CAD", "USD", "EUR", "GBP", "INR", "AUD", "NZD", "CHF", "JPY", "CNY", "PKR", "BDT", "NGN", "PHP", "MXN", "BRL", "AED", "SAR", "ZAR", "SGD", "HKD", "KRW", "TRY", "SEK", "NOK", "DKK", "PLN"]
 
@@ -875,7 +902,8 @@ struct SettingsView: View {
                     Button {
                         if let u = ledger.exportCSV() { exportFile = ExportFile(url: u) }
                     } label: { Label("Export CSV", systemImage: "square.and.arrow.up") }
-                    Button { importing = true } label: { Label("Import CSV", systemImage: "square.and.arrow.down") }
+                    Button { FilePicker.shared.pick { url in importCSV(from: url) } } label: { Label("Import CSV", systemImage: "square.and.arrow.down") }
+                    Button { importClipboard() } label: { Label("Paste CSV from clipboard", systemImage: "doc.on.clipboard") }
                 } header: {
                     Text("Backup & CSV")
                 } footer: {
@@ -890,21 +918,6 @@ struct SettingsView: View {
             }
             .navigationTitle("Settings")
             .sheet(item: $exportFile) { f in ShareSheet(url: f.url) }
-            .fileImporter(isPresented: $importing, allowedContentTypes: [.commaSeparatedText, .plainText, .text, .data]) { result in
-                switch result {
-                case .success(let url):
-                    let scoped = url.startAccessingSecurityScopedResource()
-                    defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-                    guard let raw = try? Data(contentsOf: url) else { message = "Couldn't read that file."; return }
-                    let text = String(data: raw, encoding: .utf8) ?? String(data: raw, encoding: .isoLatin1) ?? ""
-                    let (added, skipped) = ledger.importCSV(text.replacingOccurrences(of: "\u{FEFF}", with: ""))
-                    message = added == 0 && skipped == 0
-                        ? "No rows found. The file needs a header row with at least Date and Amount columns."
-                        : "Imported \(added) entries" + (skipped > 0 ? ", skipped \(skipped) (duplicates or unreadable rows)." : ".")
-                case .failure(let e):
-                    message = e.localizedDescription
-                }
-            }
             .alert("CSV import", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
                 Button("OK") { message = nil }
             } message: {

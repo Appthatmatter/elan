@@ -174,7 +174,7 @@ struct DeckListSection: View {
                 Divider()
             }
             Button {
-                importing = true
+                FilePicker.shared.pick { url in store.importFile(url: url) }
             } label: {
                 Label(L("Importer un paquet Anki (.apkg, .txt, .csv)", "Import an Anki deck (.apkg, .txt, .csv)"),
                       systemImage: "tray.and.arrow.down.fill")
@@ -194,9 +194,6 @@ struct DeckListSection: View {
             }
         }
         .cardBackground()
-        .fileImporter(isPresented: $importing, allowedContentTypes: [.item]) { result in
-            if case .success(let url) = result { store.importFile(url: url) }
-        }
     }
 
     /// Counts per deck from today's queue (new / learning / due).

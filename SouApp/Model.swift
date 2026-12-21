@@ -85,6 +85,20 @@ struct SouData: Codable {
 @MainActor
 final class Ledger: ObservableObject {
     @Published var data = SouData()
+    /// Result of an "Open in Sou" import, shown as an alert.
+    @Published var notice: String?
+
+    func importFile(_ url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        guard let raw = try? Data(contentsOf: url) else { notice = "Couldn't read “\(url.lastPathComponent)”."; return }
+        let text = (String(data: raw, encoding: .utf8) ?? String(data: raw, encoding: .isoLatin1) ?? "")
+            .replacingOccurrences(of: "\u{FEFF}", with: "")
+        let (added, skipped) = importCSV(text)
+        notice = added == 0 && skipped == 0
+            ? "No rows found. The file needs a header row with at least Date and Amount columns."
+            : "Imported \(added) entries" + (skipped > 0 ? ", skipped \(skipped) (duplicates or unreadable rows)." : ".")
+    }
     private let url: URL
     private let queue = DispatchQueue(label: "sou.save", qos: .utility)
 
