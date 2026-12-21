@@ -19,8 +19,8 @@ enum ApkgImporter {
             case .noCollection:
                 return L("Aucune collection trouvée dans ce paquet.", "No collection found in this package.")
             case .newFormatOnly:
-                return L("Ce paquet utilise le nouveau format d'Anki. Dans Anki (ordinateur) : Fichier › Exporter › coche « Prendre en charge les anciennes versions d'Anki », puis réimporte-le ici.",
-                         "This package uses Anki's newest format. In Anki (desktop): File › Export › tick \"Support older Anki versions\", then import it here again.")
+                return L("Ce paquet utilise le nouveau format compressé d'Anki, que l'iPhone ne sait pas lire. Deux solutions : 1) Dans Anki : Exporter › « Paquet de cartes (.apkg) » › coche « Prendre en charge les anciennes versions d'Anki ». 2) Ou Exporter › « Notes en texte brut (.txt) » : Élan l'importe aussi.",
+                         "This package uses Anki's new compressed format, which iPhones can't read. Two fixes: 1) In Anki: Export › \"Anki Deck Package (.apkg)\" › tick \"Support older Anki versions\". 2) Or Export › \"Notes in Plain Text (.txt)\": Élan imports that too.")
             case .database(let m):
                 return L("Lecture impossible : ", "Could not read the deck: ") + m
             case .empty:
@@ -31,11 +31,76 @@ enum ApkgImporter {
 
     // MARK: Entry point
 
+    /// Any supported file: .apkg / .colpkg (zip) or a plain-text export (.txt, .tsv, .csv).
+    static func parseAny(data: Data, fileName: String) throws -> Result {
+        let isZip = data.count > 4 && data[data.startIndex] == 0x50 && data[data.startIndex + 1] == 0x4B
+        if isZip { return try parse(data: data, fileName: fileName) }
+        return try parseText(data: data, fileName: fileName)
+    }
+
+    /// Anki "Notes in Plain Text" export, or any CSV / TSV: 1st column = front, 2nd = back, others = notes.
+    static func parseText(data: Data, fileName: String) throws -> Result {
+        guard let text = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) else {
+            throw ImportError.empty
+        }
+        let lines = text.components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
+        var sep: Character = "\t"
+        for l in lines where l.hasPrefix("#separator:") {
+            let v = l.dropFirst("#separator:".count).lowercased()
+            if v.hasPrefix("comma") || v == "," { sep = "," } else if v.hasPrefix("semicolon") || v == ";" { sep = ";" }
+        }
+        let body = lines.filter { !$0.hasPrefix("#") }
+        if !body.contains(where: { $0.contains("\t") }) {
+            if body.contains(where: { $0.contains(";") }) { sep = ";" } else if body.contains(where: { $0.contains(",") }) { sep = "," }
+        }
+        let stem = (fileName as NSString).deletingPathExtension
+        let deckID = "imp-\(String(UUID().uuidString.prefix(6)).lowercased())-0"
+        var cards: [Card] = []
+        for (i, line) in body.enumerated() {
+            let fields = splitLine(line, sep).map(clean)
+            guard let front = fields.first, !front.isEmpty else { continue }
+            let back = fields.count > 1 ? fields[1] : ""
+            let key = "imp-t-" + String(UInt64(bitPattern: Int64(truncatingIfNeeded: (stem + front).hashValueStable)), radix: 36)
+            cards.append(Card(id: key + "-\(i)", note: key, deck: deckID, kind: "rec", emoji: "",
+                              front: front, back: back.isEmpty ? "—" : back, exFR: "", exEN: "",
+                              notes: Array(fields.dropFirst(2).filter { !$0.isEmpty }.prefix(4)),
+                              gender: "", image: "", hint: "", speakFront: looksFrench(front)))
+            if cards.count >= 30_000 { break }
+        }
+        if cards.isEmpty { throw ImportError.empty }
+        return Result(decks: [Deck(id: deckID, emoji: "📥", name: stem, order: 100, kind: "imported")], cards: cards)
+    }
+
+    /// Splits one line on `sep`, honouring "quoted, fields".
+    private static func splitLine(_ line: String, _ sep: Character) -> [String] {
+        var out: [String] = []
+        var cur = ""
+        var quoted = false
+        var prev: Character = " "
+        for ch in line {
+            if ch == "\"" {
+                if quoted && prev == "\"" { cur.append("\"") }
+                quoted.toggle()
+            } else if ch == sep && !quoted {
+                out.append(cur)
+                cur = ""
+            } else {
+                cur.append(ch)
+            }
+            prev = ch
+        }
+        out.append(cur)
+        return out
+    }
+
     static func parse(data: Data, fileName: String) throws -> Result {
         let entries = try ZipReader.entries(of: data)
         let names = Set(entries.keys)
         let dbName: String
-        if names.contains("collection.anki21") {
+        if names.contains("collection.anki21b") && !names.contains("collection.anki21") {
+            // New-format package: the legacy file inside is only an "update Anki" stub.
+            throw ImportError.newFormatOnly
+        } else if names.contains("collection.anki21") {
             dbName = "collection.anki21"
         } else if names.contains("collection.anki2") {
             dbName = "collection.anki2"
@@ -290,5 +355,14 @@ enum ZipReader {
         guard written > 0 else { throw ApkgImporter.ImportError.notZip }
         output.count = written
         return output
+    }
+}
+
+extension String {
+    /// FNV-1a hash that stays the same between app launches (Swift's hashValue does not).
+    var hashValueStable: Int64 {
+        var h: UInt64 = 14695981039346656037
+        for b in utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
+        return Int64(bitPattern: h)
     }
 }

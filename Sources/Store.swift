@@ -25,12 +25,16 @@ final class Store: ObservableObject {
     private var bundleDecks: [Deck] = []
     private var bundleCards: [Card] = []
     @Published private(set) var imported = ImportedContent()
+    @Published var importBusy = false
+    @Published var importMessage: String? = nil
     private let saveQueue = DispatchQueue(label: "elan.save", qos: .utility)
 
     struct StudyRequest: Identifiable, Equatable {
         let id = UUID()
         var limit: Int? = nil
         var extraNew: Int = 0
+        /// Study only this deck (nil = all decks).
+        var deck: String? = nil
     }
 
     private struct UndoInfo {
@@ -106,6 +110,40 @@ final class Store: ObservableObject {
         saveImported()
         rebuildContent()
         return fresh.count
+    }
+
+    /// Imports an Anki deck (.apkg) or a text export (.txt / .csv / .tsv) — from Settings or "Open in Élan".
+    func importFile(url: URL) {
+        let scoped = url.startAccessingSecurityScopedResource()
+        let raw = try? Data(contentsOf: url)
+        if scoped { url.stopAccessingSecurityScopedResource() }
+        guard let fileData = raw, !fileData.isEmpty else {
+            importMessage = L("Impossible d'ouvrir ce fichier.", "Could not open this file.")
+            return
+        }
+        let name = url.lastPathComponent
+        importBusy = true
+        Task {
+            let outcome: Swift.Result<ApkgImporter.Result, Error> = await Task.detached(priority: .userInitiated) {
+                do {
+                    return .success(try ApkgImporter.parseAny(data: fileData, fileName: name))
+                } catch {
+                    return .failure(error)
+                }
+            }.value
+            importBusy = false
+            switch outcome {
+            case .success(let parsed):
+                let n = addImported(parsed)
+                importMessage = n > 0
+                    ? L("✅ \(n) cartes importées depuis « \(name) ». Elles apparaissent sur l'écran d'accueil.",
+                        "✅ \(n) cards imported from \"\(name)\". They're on the home screen.")
+                    : L("Ces cartes sont déjà dans Élan.", "These cards are already in Élan.")
+                refreshReminders()
+            case .failure(let error):
+                importMessage = error.localizedDescription
+            }
+        }
     }
 
     func deleteImportedDeck(_ id: String) {
@@ -269,14 +307,14 @@ final class Store: ObservableObject {
         var total: Int { learning.count + reviews.count + new.count }
     }
 
-    func currentQueue(now: Date = Date(), extraNew: Int = 0) -> Queue {
+    func currentQueue(now: Date = Date(), extraNew: Int = 0, deck: String? = nil) -> Queue {
         var q = Queue()
         let end = Store.endOfStudyDay(now)
         let touched = notesTouchedToday(now: now)
         var reviews: [(String, Date)] = []
         var learning: [(String, Date)] = []
         for c in cards {
-            guard isDeckEnabled(c.deck), !c.isLesson else { continue }
+            guard isDeckEnabled(c.deck), !c.isLesson, deck == nil || c.deck == deck else { continue }
             let s = state(c.id)
             if s.suspended { continue }
             switch s.phase {
@@ -303,7 +341,7 @@ final class Store: ObservableObject {
         if room > 0 {
             var picked: [String] = []
             let candidates = cards
-                .filter { isDeckEnabled($0.deck) && state($0.id).phase == .new && !state($0.id).suspended
+                .filter { isDeckEnabled($0.deck) && (deck == nil || $0.deck == deck) && state($0.id).phase == .new && !state($0.id).suspended
                     && !($0.isLesson && isLessonSeen($0.id)) }
                 .sorted { (orderIndex[$0.id] ?? 0) < (orderIndex[$1.id] ?? 0) }
             var usedNotes = touched
@@ -327,11 +365,11 @@ final class Store: ObservableObject {
     }
 
     /// Builds an ordered session: learning first, then reviews with a new card every 4th slot.
-    func buildSession(limit: Int? = nil, extraNew: Int = 0) -> [String] {
+    func buildSession(limit: Int? = nil, extraNew: Int = 0, deck: String? = nil) -> [String] {
         if extraNew > 0 {
             bonusNew[todayKey, default: 0] += extraNew
         }
-        let q = currentQueue()
+        let q = currentQueue(deck: deck)
         var out: [String] = q.learning
         var r = q.reviews[...]
         var n = q.new[...]

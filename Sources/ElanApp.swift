@@ -66,6 +66,13 @@ struct RootView: View {
             StudyView(request: req)
                 .environmentObject(store)
         }
+        .onOpenURL { url in
+            store.importFile(url: url)
+        }
+        .alert(store.importMessage ?? "", isPresented: Binding(get: { store.importMessage != nil },
+                                                               set: { if !$0 { store.importMessage = nil } })) {
+            Button("OK", role: .cancel) {}
+        }
         .onReceive(NotificationCenter.default.publisher(for: .elanOpenStudy)) { _ in
             if store.settings.onboarded && store.studyRequest == nil {
                 store.studyRequest = Store.StudyRequest()

@@ -82,3 +82,17 @@ enum Haptics {
     static func success() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
     static func soft() { UIImpactFeedbackGenerator(style: .soft).impactOccurred() }
 }
+
+extension Notification.Name {
+    static let elanShake = Notification.Name("elanShake")
+}
+
+/// Shake the phone → undo the last answer (like AnkiMobile).
+extension UIWindow {
+    open override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
+        if motion == .motionShake {
+            NotificationCenter.default.post(name: .elanShake, object: nil)
+        }
+        super.motionEnded(motion, with: event)
+    }
+}

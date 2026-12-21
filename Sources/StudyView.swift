@@ -16,6 +16,8 @@ struct StudyView: View {
     @State private var drag: CGFloat = 0
     @State private var initialTotal = 0
     @State private var lastWasCorrect: Bool? = nil
+    @State private var tick: Rating? = nil
+    @State private var toast: String? = nil
 
     private var currentCard: Card? {
         guard let id = queue.first else { return nil }
@@ -38,6 +40,33 @@ struct StudyView: View {
             }
         }
         .background(Color(uiColor: .systemBackground).ignoresSafeArea())
+        .overlay(alignment: .topTrailing) {
+            if let t = tick {
+                Image(systemName: t == .again ? "xmark.circle.fill" : "checkmark.circle.fill")
+                    .font(.system(size: 54))
+                    .foregroundColor(t == .again ? Theme.red : (t == .hard ? Theme.amber : Theme.green))
+                    .padding(.top, 70)
+                    .padding(.trailing, 24)
+                    .transition(.scale.combined(with: .opacity))
+            }
+        }
+        .overlay(alignment: .top) {
+            if let msg = toast {
+                Text(msg)
+                    .font(.headline)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 10)
+                    .background(.ultraThinMaterial)
+                    .clipShape(Capsule())
+                    .padding(.top, 60)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .elanShake)) { _ in
+            guard store.settings.shakeToUndo, store.canUndo else { return }
+            undo()
+            flashToast(L("↶ Réponse annulée", "↶ Answer undone"))
+        }
         .onAppear(perform: start)
         .onDisappear { Speaker.shared.stop() }
     }
@@ -47,7 +76,7 @@ struct StudyView: View {
     private func start() {
         guard !started else { return }
         store.clearUndo()
-        queue = store.buildSession(limit: request.limit, extraNew: request.extraNew)
+        queue = store.buildSession(limit: request.limit, extraNew: request.extraNew, deck: request.deck)
         initialTotal = queue.count
         sessionStart = Date()
         shownAt = Date()
@@ -56,7 +85,7 @@ struct StudyView: View {
     }
 
     private func loadMore() {
-        queue = store.buildSession(limit: nil, extraNew: 5)
+        queue = store.buildSession(limit: nil, extraNew: 5, deck: request.deck)
         initialTotal = answered + queue.count
         finished = queue.isEmpty
         revealed = false
@@ -101,6 +130,10 @@ struct StudyView: View {
         let seconds = Date().timeIntervalSince(shownAt)
         let next = store.answer(id, rating: r, seconds: seconds)
         if r == .again { Haptics.soft() } else { Haptics.tap() }
+        withAnimation(.easeOut(duration: 0.15)) { tick = r }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
+            withAnimation(.easeIn(duration: 0.2)) { tick = nil }
+        }
         answered += 1
         lastWasCorrect = (r != .again)
         if r != .again { correct += 1 }
@@ -124,6 +157,14 @@ struct StudyView: View {
             store.refreshReminders()
         } else {
             autoSpeakQuestion()
+        }
+    }
+
+    private func flashToast(_ text: String) {
+        Haptics.success()
+        withAnimation { toast = text }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) {
+            withAnimation { toast = nil }
         }
     }
 
@@ -307,14 +348,16 @@ struct RateButton: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 3) {
-                Text(title).font(.headline)
+            VStack(spacing: 2) {
                 if let p = preview {
-                    Text(p).font(.caption2).opacity(0.85)
+                    Text(p).font(.caption.weight(.semibold)).monospacedDigit()
                 }
+                Text(title).font(fourButtons ? .subheadline.weight(.bold) : .headline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
+            .padding(.vertical, 12)
             .background(color.opacity(0.15))
             .foregroundColor(color)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))

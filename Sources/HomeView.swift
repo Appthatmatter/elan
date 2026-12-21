@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct HomeView: View {
     @EnvironmentObject var store: Store
@@ -19,6 +20,7 @@ struct HomeView: View {
                         allDone
                     }
                     countsRow(q, today: today)
+                    DeckListSection(queue: q)
                     tipCard
                 }
                 .padding()
@@ -125,6 +127,98 @@ struct HomeView: View {
             Text(tips[i]).font(.subheadline).foregroundColor(.secondary)
         }
         .cardBackground()
+    }
+}
+
+/// Anki-style deck list: tap a deck to study only that deck. Blue = new, red = learning, green = due.
+struct DeckListSection: View {
+    @EnvironmentObject var store: Store
+    let queue: Store.Queue
+    @State private var importing = false
+
+    var body: some View {
+        let counts = deckCounts()
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text(L("Paquets", "Decks")).font(.title3.weight(.bold))
+                Spacer()
+                HStack(spacing: 10) {
+                    Text(L("Nouv.", "New")).foregroundColor(Theme.blue)
+                    Text(L("Appr.", "Learn")).foregroundColor(Theme.red)
+                    Text(L("À rév.", "Due")).foregroundColor(Theme.green)
+                }
+                .font(.caption2.weight(.semibold))
+            }
+            .padding(.bottom, 8)
+            ForEach(store.decks.filter { store.isDeckEnabled($0.id) }) { deck in
+                let c = counts[deck.id] ?? (0, 0, 0)
+                Button {
+                    Haptics.tap()
+                    store.studyRequest = Store.StudyRequest(limit: nil, extraNew: 0, deck: deck.id)
+                } label: {
+                    HStack(spacing: 10) {
+                        Text(deck.emoji).font(.title3)
+                        Text(deck.name)
+                            .font(.subheadline)
+                            .foregroundColor(.primary)
+                            .lineLimit(1)
+                        Spacer(minLength: 6)
+                        CountText(n: c.0, color: Theme.blue)
+                        CountText(n: c.1, color: Theme.red)
+                        CountText(n: c.2, color: Theme.green)
+                    }
+                    .padding(.vertical, 10)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                Divider()
+            }
+            Button {
+                importing = true
+            } label: {
+                Label(L("Importer un paquet Anki (.apkg, .txt, .csv)", "Import an Anki deck (.apkg, .txt, .csv)"),
+                      systemImage: "tray.and.arrow.down.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+            }
+            .buttonStyle(.bordered)
+            .padding(.top, 12)
+            .disabled(store.importBusy)
+            if store.importBusy {
+                HStack(spacing: 8) {
+                    ProgressView()
+                    Text(L("Import en cours…", "Importing…")).font(.caption)
+                }
+                .padding(.top, 6)
+            }
+        }
+        .cardBackground()
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.item]) { result in
+            if case .success(let url) = result { store.importFile(url: url) }
+        }
+    }
+
+    /// Counts per deck from today's queue (new / learning / due).
+    private func deckCounts() -> [String: (Int, Int, Int)] {
+        var out: [String: (Int, Int, Int)] = [:]
+        // Each deck shows what a deck-only session would contain.
+        for deck in store.decks where store.isDeckEnabled(deck.id) {
+            let q = store.currentQueue(deck: deck.id)
+            out[deck.id] = (q.new.filter { !(store.cardsByID[$0]?.isLesson ?? false) }.count, q.learning.count, q.reviews.count)
+        }
+        return out
+    }
+}
+
+struct CountText: View {
+    let n: Int
+    let color: Color
+    var body: some View {
+        Text("\(n)")
+            .font(.subheadline.weight(n > 0 ? .bold : .regular).monospacedDigit())
+            .foregroundColor(n > 0 ? color : Color.secondary.opacity(0.5))
+            .frame(minWidth: 26, alignment: .trailing)
     }
 }
 

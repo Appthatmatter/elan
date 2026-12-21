@@ -7,7 +7,6 @@ struct SettingsView: View {
     @State private var shareItem: ShareItem? = nil
     @State private var importing = false
     @State private var importMode: ImportMode = .backup
-    @State private var importingDeck = false
 
     enum ImportMode { case backup, apkg }
     @State private var confirmReset = false
@@ -109,6 +108,8 @@ struct SettingsView: View {
             Toggle(L("Ouvrir directement les cartes au lancement", "Open straight into cards at launch"), isOn: bind(\.autoStart))
             Toggle(L("4 boutons (Encore / Difficile / Bien / Facile)", "4 buttons (Again / Hard / Good / Easy)"), isOn: bind(\.fourButtons))
             Toggle(L("Afficher les intervalles sur les boutons", "Show intervals on buttons"), isOn: bind(\.showIntervals))
+            Toggle(L("Secouer pour annuler la dernière réponse", "Shake to undo the last answer"), isOn: bind(\.shakeToUndo))
+            Toggle(L("Toujours afficher les astuces et détails", "Always show tips & details"), isOn: bind(\.expandDetails))
             Picker(L("Mémorisation visée", "Target retention"), selection: bind(\.desiredRetention)) {
                 Text(L("85 % (moins de révisions)", "85% (fewer reviews)")).tag(0.85)
                 Text(L("90 % (recommandé)", "90% (recommended)")).tag(0.90)
@@ -242,10 +243,10 @@ struct SettingsView: View {
                 importMode = .apkg
                 importing = true
             } label: {
-                Label(L("Importer un paquet Anki (.apkg)", "Import an Anki deck (.apkg)"), systemImage: "tray.and.arrow.down.fill")
+                Label(L("Importer un paquet Anki (.apkg, .txt, .csv)", "Import an Anki deck (.apkg, .txt, .csv)"), systemImage: "tray.and.arrow.down.fill")
             }
-            .disabled(importingDeck)
-            if importingDeck {
+            .disabled(store.importBusy)
+            if store.importBusy {
                 HStack(spacing: 10) {
                     ProgressView()
                     Text(L("Import en cours…", "Importing…"))
@@ -276,35 +277,7 @@ struct SettingsView: View {
     private func handleApkg(_ result: Result<URL, Error>) {
         switch result {
         case .success(let url):
-            let scoped = url.startAccessingSecurityScopedResource()
-            let raw = try? Data(contentsOf: url)
-            if scoped { url.stopAccessingSecurityScopedResource() }
-            guard let fileData = raw else {
-                message = L("Impossible d'ouvrir ce fichier.", "Could not open this file.")
-                return
-            }
-            let name = url.lastPathComponent
-            importingDeck = true
-            Task {
-                let outcome: Swift.Result<ApkgImporter.Result, Error> = await Task.detached(priority: .userInitiated) {
-                    do {
-                        return .success(try ApkgImporter.parse(data: fileData, fileName: name))
-                    } catch {
-                        return .failure(error)
-                    }
-                }.value
-                importingDeck = false
-                switch outcome {
-                case .success(let parsed):
-                    let n = store.addImported(parsed)
-                    message = n > 0
-                        ? L("✅ \(n) cartes importées. Elles apparaîtront dans tes nouvelles cartes.", "✅ \(n) cards imported. They'll show up among your new cards.")
-                        : L("Ces cartes sont déjà dans Élan.", "These cards are already in Élan.")
-                    store.refreshReminders()
-                case .failure(let error):
-                    message = error.localizedDescription
-                }
-            }
+            store.importFile(url: url)
         case .failure(let error):
             message = L("Import impossible : ", "Import failed: ") + error.localizedDescription
         }

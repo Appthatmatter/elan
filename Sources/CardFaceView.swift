@@ -7,6 +7,7 @@ struct CardFaceView: View {
     let card: Card
     let revealed: Bool
     @State private var zoomImage: String? = nil
+    @State private var showMore = false
 
     var body: some View {
         VStack(alignment: .center, spacing: 14) {
@@ -142,7 +143,17 @@ struct CardFaceView: View {
         if !card.exFR.isEmpty {
             ExampleBox(fr: card.exFR, en: card.exEN)
         }
-        if !card.notes.isEmpty {
+        if !card.notes.isEmpty && !(showMore || store.settings.expandDetails || card.isLesson) {
+            Button {
+                withAnimation(.easeOut(duration: 0.15)) { showMore = true }
+            } label: {
+                Label(L("Astuce, piège & détails", "Tip, trap & details"), systemImage: "chevron.down.circle")
+                    .font(.subheadline.weight(.semibold))
+            }
+            .buttonStyle(.bordered)
+            .tint(Theme.purple)
+        }
+        if !card.notes.isEmpty && (showMore || store.settings.expandDetails || card.isLesson) {
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(Array(card.notes.enumerated()), id: \.offset) { _, n in
                     rich(n)

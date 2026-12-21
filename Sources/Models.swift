@@ -112,7 +112,7 @@ struct Settings: Codable, Equatable {
     var maxReviewsPerDay: Int = 250
     var desiredRetention: Double = 0.90
     var maxIntervalDays: Int = 365
-    var fourButtons: Bool = false
+    var fourButtons: Bool = true
     var autoSpeak: Bool = true
     var voiceLanguage: String = "fr-CA"
     var speechRate: Double = 0.45
@@ -126,6 +126,9 @@ struct Settings: Codable, Equatable {
     var examType: ExamType = .unsure
     var examDate: Date? = nil
     var showIntervals: Bool = true
+    var shakeToUndo: Bool = true
+    var expandDetails: Bool = false
+    var layoutVersion: Int = 2
 }
 
 /// Everything we persist to disk, in one JSON file.
@@ -170,6 +173,15 @@ extension Settings {
         examType = (try? c.decodeIfPresent(ExamType.self, forKey: .examType)) ?? d.examType
         examDate = try c.decodeIfPresent(Date.self, forKey: .examDate) ?? d.examDate
         showIntervals = try c.decodeIfPresent(Bool.self, forKey: .showIntervals) ?? d.showIntervals
+        shakeToUndo = (try? c.decodeIfPresent(Bool.self, forKey: .shakeToUndo)) ?? d.shakeToUndo
+        expandDetails = (try? c.decodeIfPresent(Bool.self, forKey: .expandDetails)) ?? d.expandDetails
+        layoutVersion = (try? c.decodeIfPresent(Int.self, forKey: .layoutVersion)) ?? 0
+        if layoutVersion < 2 {
+            // v1.1: Anki-style 4 answer buttons with times become the default.
+            fourButtons = true
+            showIntervals = true
+            layoutVersion = 2
+        }
     }
 }
 

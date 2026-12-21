@@ -1,7 +1,7 @@
 @deck 02 🧱 Subjonctif
 @type grammar
 !📊 | Subjonctif: when do you need it? (the big picture) | After "que" when the main clause expresses something SUBJECTIVE: a wish, emotion, necessity, doubt or judgement | | | [img:subjonctif.png] // 🧠 Memory trick WEIRDO: **W**ishes · **E**motions · **I**mpersonal expressions (il faut que…) · **R**ecommendations · **D**oubt / Denial · **O**rders. // Facts and certainty → indicatif.
-🧩 | Subjonctif présent: how do you build it (regular verbs)? | Take the ILS form of the présent, drop -ent, add -e, -es, -e, -ions, -iez, -ent | ils finiss**ent** → que je finiss**e** | they finish → that I finish | For nous / vous, it looks like the imparfait: que nous finissions, que vous finissiez.
+!🧩 | Subjonctif présent: how do you build it (regular verbs)? | Take the ILS form of the présent, drop -ent, add -e, -es, -e, -ions, -iez, -ent | ils finiss**ent** → que je finiss**e** | they finish → that I finish | For nous / vous, it looks like the imparfait: que nous finissions, que vous finissiez.
 🏛️ | que je ___ (être) | que je **sois** | Il faut que je **sois** à l'heure. | I have to be on time. | Same sound for tu sois, il soit, ils soient.
 🏛️ | que nous ___ (être) | que nous **soyons** | Il faut que nous **soyons** prêts. | We need to be ready. | ⚠️ No i after the y: soyons, soyez (never ✗ soyions).
 🎒 | qu'il ___ (avoir) | qu'il **ait** | Je doute qu'il **ait** le temps. | I doubt he has the time. | ⚠️ ait (subjonctif) ≠ a (indicatif). j'aie, tu aies, ils aient sound the same.
