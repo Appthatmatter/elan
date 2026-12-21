@@ -186,7 +186,7 @@ final class Ledger: ObservableObject {
 
     // MARK: Months
 
-    static func monthStart(_ d: Date) -> Date {
+    nonisolated static func monthStart(_ d: Date) -> Date {
         Calendar.current.date(from: Calendar.current.dateComponents([.year, .month], from: d)) ?? d
     }
 
@@ -231,14 +231,14 @@ final class Ledger: ObservableObject {
         } catch { return nil }
     }
 
-    static func csvField(_ s: String) -> String {
+    nonisolated static func csvField(_ s: String) -> String {
         if s.contains(",") || s.contains("\"") || s.contains("\n") {
             return "\"" + s.replacingOccurrences(of: "\"", with: "\"\"") + "\""
         }
         return s
     }
 
-    static func splitCSV(_ line: String, sep: Character) -> [String] {
+    nonisolated static func splitCSV(_ line: String, sep: Character) -> [String] {
         var out: [String] = [], cur = "", quoted = false
         let chars = Array(line)
         var i = 0
@@ -311,7 +311,7 @@ final class Ledger: ObservableObject {
         return c.id
     }
 
-    static func parseAmount(_ s: String) -> Double? {
+    nonisolated static func parseAmount(_ s: String) -> Double? {
         var t = s.replacingOccurrences(of: "[^0-9,.\\-−()]", with: "", options: .regularExpression)
         var negative = t.hasPrefix("-") || t.hasPrefix("−") || (t.hasPrefix("(") && t.hasSuffix(")"))
         t = t.replacingOccurrences(of: "[−\\-()]", with: "", options: .regularExpression)
@@ -330,7 +330,7 @@ final class Ledger: ObservableObject {
         return negative ? -v : v
     }
 
-    static func parseDate(_ s: String) -> Date? {
+    nonisolated static func parseDate(_ s: String) -> Date? {
         let formats = ["yyyy-MM-dd", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd'T'HH:mm:ssZ", "yyyy/MM/dd", "MM/dd/yyyy", "dd/MM/yyyy",
                        "M/d/yyyy", "d/M/yyyy", "dd.MM.yyyy", "MMM d, yyyy", "d MMM yyyy"]
         let f = DateFormatter()
