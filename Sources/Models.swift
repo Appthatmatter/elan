@@ -33,6 +33,11 @@ struct Card: Codable, Identifiable, Hashable {
     var isProduction: Bool { kind == "prod" }
     var isLesson: Bool { kind == "lesson" }
 
+    func with(front f: String, back b: String) -> Card {
+        Card(id: id, note: note, deck: deck, kind: kind, emoji: emoji, front: f, back: b, exFR: exFR, exEN: exEN,
+             notes: notes, gender: gender, image: image, hint: hint, speakFront: speakFront)
+    }
+
     /// The French text of this card (what the voice should read).
     var frenchText: String {
         switch kind {
@@ -78,6 +83,12 @@ struct CardState: Codable, Equatable {
     var suspended: Bool = false
     /// Day key (yyyy-MM-dd) when the card was first studied.
     var introducedOn: String? = nil
+    /// Index of the current (re)learning step.
+    var step: Int = 0
+    /// Day key on which the card was buried (hidden until the next study day).
+    var buriedOn: String? = nil
+    /// Anki "leech": failed again and again (8 lapses).
+    var leech: Bool = false
 }
 
 struct ReviewEntry: Codable {
@@ -90,9 +101,31 @@ struct ReviewEntry: Codable {
 }
 
 struct DayStat: Codable, Equatable {
+    /// Every answer given that day (all phases).
     var reviews: Int = 0
     var newCards: Int = 0
     var seconds: Double = 0
+    /// Review cards answered (counts against the review limit, like Anki).
+    var reviewCards: Int = 0
+    /// "Custom study: more new cards today".
+    var extraNew: Int = 0
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        reviews = (try? c.decodeIfPresent(Int.self, forKey: .reviews)) ?? 0
+        newCards = (try? c.decodeIfPresent(Int.self, forKey: .newCards)) ?? 0
+        seconds = (try? c.decodeIfPresent(Double.self, forKey: .seconds)) ?? 0
+        reviewCards = (try? c.decodeIfPresent(Int.self, forKey: .reviewCards)) ?? max(0, reviews - newCards)
+        extraNew = (try? c.decodeIfPresent(Int.self, forKey: .extraNew)) ?? 0
+    }
+}
+
+/// Your own correction of a card's text (Edit in the study screen).
+struct CardOverride: Codable, Equatable {
+    var front: String
+    var back: String
 }
 
 enum ExamType: String, Codable, CaseIterable, Identifiable {
@@ -129,6 +162,13 @@ struct Settings: Codable, Equatable {
     var shakeToUndo: Bool = true
     var expandDetails: Bool = false
     var layoutVersion: Int = 2
+    /// Anki deck options (one preset for all decks).
+    var learningSteps: [Double] = [1, 10]      // minutes
+    var relearningSteps: [Double] = [10]       // minutes
+    var dayStartHour: Int = 4                  // "Next day starts at"
+    var learnAheadMinutes: Double = 20
+    var newIgnoresReviewLimit: Bool = false
+    var burySiblings: Bool = true
 }
 
 /// Everything we persist to disk, in one JSON file.
@@ -139,6 +179,7 @@ struct SavedData: Codable {
     var settings: Settings = Settings()
     var practiceDrafts: [String: String] = [:]
     var lessonsSeen: [String] = []
+    var overrides: [String: CardOverride] = [:]
 }
 
 /// Decks imported from Anki (.apkg), saved next to the progress file.
@@ -176,6 +217,13 @@ extension Settings {
         shakeToUndo = (try? c.decodeIfPresent(Bool.self, forKey: .shakeToUndo)) ?? d.shakeToUndo
         expandDetails = (try? c.decodeIfPresent(Bool.self, forKey: .expandDetails)) ?? d.expandDetails
         layoutVersion = (try? c.decodeIfPresent(Int.self, forKey: .layoutVersion)) ?? 0
+        learningSteps = (try? c.decodeIfPresent([Double].self, forKey: .learningSteps)) ?? d.learningSteps
+        relearningSteps = (try? c.decodeIfPresent([Double].self, forKey: .relearningSteps)) ?? d.relearningSteps
+        dayStartHour = (try? c.decodeIfPresent(Int.self, forKey: .dayStartHour)) ?? d.dayStartHour
+        learnAheadMinutes = (try? c.decodeIfPresent(Double.self, forKey: .learnAheadMinutes)) ?? d.learnAheadMinutes
+        newIgnoresReviewLimit = (try? c.decodeIfPresent(Bool.self, forKey: .newIgnoresReviewLimit)) ?? d.newIgnoresReviewLimit
+        burySiblings = (try? c.decodeIfPresent(Bool.self, forKey: .burySiblings)) ?? d.burySiblings
+        if learningSteps.isEmpty { learningSteps = d.learningSteps }
         if layoutVersion < 2 {
             // v1.1: Anki-style 4 answer buttons with times become the default.
             fourButtons = true
@@ -197,6 +245,9 @@ extension CardState {
         lapses = try c.decodeIfPresent(Int.self, forKey: .lapses) ?? 0
         suspended = try c.decodeIfPresent(Bool.self, forKey: .suspended) ?? false
         introducedOn = try c.decodeIfPresent(String.self, forKey: .introducedOn)
+        step = (try? c.decodeIfPresent(Int.self, forKey: .step)) ?? 0
+        buriedOn = try? c.decodeIfPresent(String.self, forKey: .buriedOn)
+        leech = (try? c.decodeIfPresent(Bool.self, forKey: .leech)) ?? false
     }
 }
 
@@ -209,5 +260,6 @@ extension SavedData {
         settings = try c.decodeIfPresent(Settings.self, forKey: .settings) ?? Settings()
         practiceDrafts = try c.decodeIfPresent([String: String].self, forKey: .practiceDrafts) ?? [:]
         lessonsSeen = (try? c.decodeIfPresent([String].self, forKey: .lessonsSeen)) ?? []
+        overrides = (try? c.decodeIfPresent([String: CardOverride].self, forKey: .overrides)) ?? [:]
     }
 }

@@ -18,8 +18,7 @@ final class Store: ObservableObject {
     private(set) var cardsByID: [String: Card] = [:]
     private var orderIndex: [String: Int] = [:]
     private var recByNote: [String: String] = [:]
-    private var bonusNew: [String: Int] = [:]
-    private var lastUndo: UndoInfo? = nil
+    private var undoStack: [UndoInfo] = []
     private let fileURL: URL
     private let importedURL: URL
     private var bundleDecks: [Deck] = []
@@ -52,6 +51,8 @@ final class Store: ObservableObject {
         loadContent()
         loadImported()
         loadProgress()
+        Store.dayStartHour = data.settings.dayStartHour
+        rebuildContent()
     }
 
     // MARK: Loading & saving
@@ -75,7 +76,10 @@ final class Store: ObservableObject {
     /// Bundled cards + imported Anki decks.
     private func rebuildContent() {
         decks = (bundleDecks + imported.decks).sorted { $0.order < $1.order }
-        cards = bundleCards + imported.cards
+        cards = (bundleCards + imported.cards).map { c in
+            if let o = data.overrides[c.id] { return c.with(front: o.front, back: o.back) }
+            return c
+        }
         var map: [String: Card] = [:]
         var rec: [String: String] = [:]
         for c in cards {
@@ -189,11 +193,26 @@ final class Store: ObservableObject {
     func save() {
         let snapshot = data
         let url = fileURL
+        let key = todayKey
         saveQueue.async {
             let enc = JSONEncoder()
             enc.dateEncodingStrategy = .secondsSince1970
-            if let payload = try? enc.encode(snapshot) { try? payload.write(to: url, options: .atomic) }
+            guard let payload = try? enc.encode(snapshot) else { return }
+            try? payload.write(to: url, options: .atomic)
+            Store.dailyBackup(payload, key: key, next: url)
         }
+    }
+
+    /// One automatic copy per day in Documents/Backups (last 14 kept), so a year of progress can't vanish.
+    nonisolated static func dailyBackup(_ payload: Data, key: String, next url: URL) {
+        let fm = FileManager.default
+        let dir = url.deletingLastPathComponent().appendingPathComponent("Backups", isDirectory: true)
+        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        let file = dir.appendingPathComponent("elan-progress-\(key).json")
+        guard !fm.fileExists(atPath: file.path) else { return }
+        try? payload.write(to: file, options: .atomic)
+        let all = ((try? fm.contentsOfDirectory(atPath: dir.path)) ?? []).filter { $0.hasPrefix("elan-progress-") }.sorted()
+        for old in all.dropLast(14) { try? fm.removeItem(at: dir.appendingPathComponent(old)) }
     }
 
     /// Replace all progress with an exported backup. Returns false if the file is not a valid backup.
@@ -206,7 +225,8 @@ final class Store: ObservableObject {
         saved.settings.desiredRetention = min(max(saved.settings.desiredRetention, 0.70), 0.97)
         saved.settings.maxIntervalDays = max(saved.settings.maxIntervalDays, 1)
         data = saved
-        lastUndo = nil
+        undoStack.removeAll()
+        Store.dayStartHour = data.settings.dayStartHour
         rebuildNewOrder()
         save()
         return true
@@ -216,7 +236,7 @@ final class Store: ObservableObject {
         let keep = data.settings
         data = SavedData()
         data.settings = keep
-        lastUndo = nil
+        undoStack.removeAll()
         save()
     }
 
@@ -225,6 +245,7 @@ final class Store: ObservableObject {
     func updateSettings(_ change: (inout Settings) -> Void) {
         let oldOrderKey = data.settings.disabledDecks
         change(&data.settings)
+        Store.dayStartHour = data.settings.dayStartHour
         if oldOrderKey != data.settings.disabledDecks { rebuildNewOrder() }
         save()
     }
@@ -232,25 +253,29 @@ final class Store: ObservableObject {
     var settings: Settings { data.settings }
 
     var scheduler: Scheduler {
-        Scheduler(retention: data.settings.desiredRetention, maxIntervalDays: data.settings.maxIntervalDays)
+        Scheduler(retention: data.settings.desiredRetention, maxIntervalDays: data.settings.maxIntervalDays,
+                  learningSteps: data.settings.learningSteps, relearningSteps: data.settings.relearningSteps,
+                  dayStartHour: data.settings.dayStartHour)
     }
 
     // MARK: Days
 
-    /// A study "day" starts at 4 a.m., like Anki, so late-night sessions count for the same day.
+    /// "Next day starts at" (Anki default 4 a.m.), mirrored from settings for the static helpers.
+    static var dayStartHour = 4
+
     static func dayKey(_ date: Date) -> String {
-        let shifted = date.addingTimeInterval(-4 * 3600)
+        let shifted = date.addingTimeInterval(-Double(dayStartHour) * 3600)
         let c = Calendar.current.dateComponents([.year, .month, .day], from: shifted)
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
 
-    /// The moment the current study day ends (next 4 a.m.).
+    /// The moment the current study day ends (next day-start hour).
     static func endOfStudyDay(_ date: Date) -> Date {
         let cal = Calendar.current
-        let shifted = date.addingTimeInterval(-4 * 3600)
+        let shifted = date.addingTimeInterval(-Double(dayStartHour) * 3600)
         let start = cal.startOfDay(for: shifted)
         let next = cal.date(byAdding: .day, value: 1, to: start) ?? start.addingTimeInterval(86_400)
-        return next.addingTimeInterval(4 * 3600)
+        return cal.date(byAdding: .hour, value: dayStartHour, to: next) ?? next.addingTimeInterval(Double(dayStartHour) * 3600)
     }
 
     var todayKey: String { Store.dayKey(Date()) }
@@ -283,13 +308,9 @@ final class Store: ObservableObject {
         orderIndex = idx
     }
 
-    private func reviewedToday(_ s: CardState, now: Date) -> Bool {
-        guard let last = s.lastReview else { return false }
-        return Store.dayKey(last) == Store.dayKey(now)
-    }
-
-    /// Notes that already had a card studied today (so its sibling waits until tomorrow).
+    /// Notes with a card answered today: their other cards wait until tomorrow (Anki "bury siblings").
     private func notesTouchedToday(now: Date) -> Set<String> {
+        guard data.settings.burySiblings else { return [] }
         var set = Set<String>()
         let key = Store.dayKey(now)
         for (id, s) in data.states {
@@ -298,94 +319,113 @@ final class Store: ObservableObject {
         return set
     }
 
-    // MARK: Queues
+    // MARK: Queue (Anki v3 rules)
 
     struct Queue {
+        /// (Re)learning cards due today, earliest first.
         var learning: [String] = []
+        var learningDue: [Date] = []
         var reviews: [String] = []
         var new: [String] = []
-        var total: Int { learning.count + reviews.count + new.count }
+        /// Learning cards that are ready now or within the learn-ahead window (what Anki's red number shows).
+        var learnCount = 0
+        var total: Int { learnCount + reviews.count + new.count }
     }
 
-    func currentQueue(now: Date = Date(), extraNew: Int = 0, deck: String? = nil) -> Queue {
+    func currentQueue(now: Date = Date(), deck: String? = nil) -> Queue {
         var q = Queue()
         let end = Store.endOfStudyDay(now)
+        let key = Store.dayKey(now)
         let touched = notesTouchedToday(now: now)
+        let ahead = now.addingTimeInterval(data.settings.learnAheadMinutes * 60)
         var reviews: [(String, Date)] = []
         var learning: [(String, Date)] = []
         for c in cards {
             guard isDeckEnabled(c.deck), !c.isLesson, deck == nil || c.deck == deck else { continue }
             let s = state(c.id)
-            if s.suspended { continue }
+            if s.suspended || s.buriedOn == key { continue }
             switch s.phase {
             case .learning, .relearning:
-                learning.append((c.id, s.due))
+                if s.due < end { learning.append((c.id, s.due)) }
             case .review:
-                if s.due <= end {
-                    if !reviewedToday(s, now: now) && touched.contains(c.note) {
-                        // sibling studied today → wait
-                        continue
-                    }
-                    reviews.append((c.id, s.due))
-                }
+                guard s.due < end else { continue }
+                let answeredToday = s.lastReview.map { Store.dayKey($0) == key } ?? false
+                if !answeredToday && touched.contains(c.note) { continue }
+                reviews.append((c.id, s.due))
             case .new:
                 break
             }
         }
-        q.learning = learning.sorted { $0.1 < $1.1 }.map { $0.0 }
-        let reviewRoom = max(0, data.settings.maxReviewsPerDay - today.reviews)
-        q.reviews = Array(reviews.sorted { $0.1 < $1.1 }.prefix(reviewRoom)).map { $0.0 }
+        learning.sort { $0.1 < $1.1 }
+        q.learning = learning.map { $0.0 }
+        q.learningDue = learning.map { $0.1 }
+        q.learnCount = learning.filter { $0.1 <= ahead }.count
 
-        let bonus = (bonusNew[Store.dayKey(now)] ?? 0) + extraNew
-        let room = max(0, data.settings.newPerDay + bonus - today.newCards)
-        if room > 0 {
+        let day = data.days[key] ?? DayStat()
+        let reviewRoom = max(0, data.settings.maxReviewsPerDay - day.reviewCards)
+        // Most overdue first, then a stable shuffle so the order isn't always the same.
+        q.reviews = Array(reviews.sorted { a, b in
+            let da = Store.dayKey(a.1), db = Store.dayKey(b.1)
+            return da != db ? da < db : a.0.hashValueStable < b.0.hashValueStable
+        }.prefix(reviewRoom)).map { $0.0 }
+
+        var newRoom = max(0, data.settings.newPerDay + day.extraNew - day.newCards)
+        if !data.settings.newIgnoresReviewLimit {
+            // Anki v3 default: the review limit also caps new cards, so a backlog pauses new ones.
+            newRoom = min(newRoom, max(0, reviewRoom - q.reviews.count))
+        }
+        if newRoom > 0 {
             var picked: [String] = []
-            let candidates = cards
-                .filter { isDeckEnabled($0.deck) && (deck == nil || $0.deck == deck) && state($0.id).phase == .new && !state($0.id).suspended
-                    && !($0.isLesson && isLessonSeen($0.id)) }
-                .sorted { (orderIndex[$0.id] ?? 0) < (orderIndex[$1.id] ?? 0) }
             var usedNotes = touched
+            let candidates = cards
+                .filter { isDeckEnabled($0.deck) && (deck == nil || $0.deck == deck) && state($0.id).phase == .new
+                    && !state($0.id).suspended && state($0.id).buriedOn != key && !($0.isLesson && isLessonSeen($0.id)) }
+                .sorted { (orderIndex[$0.id] ?? 0) < (orderIndex[$1.id] ?? 0) }
             for c in candidates {
-                if picked.count >= room { break }
-                if c.isLesson {
-                    picked.append(c.id)
-                    continue
-                }
-                if usedNotes.contains(c.note) { continue }
-                if c.isReverse {
+                if picked.count >= newRoom { break }
+                if !c.isLesson {
+                    if usedNotes.contains(c.note) { continue }
                     // Only produce a word after you've learned to recognise it.
-                    if let sibID = recByNote[c.note], state(sibID).phase != .review { continue }
+                    if c.isReverse, let sib = recByNote[c.note], state(sib).phase != .review { continue }
+                    usedNotes.insert(c.note)
                 }
                 picked.append(c.id)
-                usedNotes.insert(c.note)
             }
             q.new = picked
         }
         return q
     }
 
-    /// Builds an ordered session: learning first, then reviews with a new card every 4th slot.
-    func buildSession(limit: Int? = nil, extraNew: Int = 0, deck: String? = nil) -> [String] {
-        if extraNew > 0 {
-            bonusNew[todayKey, default: 0] += extraNew
+    enum Kind { case new, learning, review }
+
+    func kind(of id: String) -> Kind {
+        switch state(id).phase {
+        case .new: return .new
+        case .learning, .relearning: return .learning
+        case .review: return .review
         }
-        let q = currentQueue(deck: deck)
-        var out: [String] = q.learning
-        var r = q.reviews[...]
-        var n = q.new[...]
-        var slot = 0
-        while !r.isEmpty || !n.isEmpty {
-            slot += 1
-            if slot % 4 == 0, let x = n.popFirst() {
-                out.append(x)
-            } else if let x = r.popFirst() {
-                out.append(x)
-            } else if let x = n.popFirst() {
-                out.append(x)
-            }
+    }
+
+    /// The next card to show, decided live after every answer (like Anki):
+    /// 1) learning cards that are due now, 2) reviews with new cards spread evenly among them,
+    /// 3) learning cards due within the learn-ahead window (20 min), 4) nothing.
+    func nextCard(deck: String?, reviewsSinceNew: Int, now: Date = Date()) -> String? {
+        let q = currentQueue(now: now, deck: deck)
+        if let i = q.learningDue.firstIndex(where: { $0 <= now }) { return q.learning[i] }
+        if !q.reviews.isEmpty || !q.new.isEmpty {
+            if q.new.isEmpty { return q.reviews.first }
+            if q.reviews.isEmpty { return q.new.first }
+            let every = max(1, q.reviews.count / (q.new.count + 1))
+            return reviewsSinceNew >= every ? q.new.first : q.reviews.first
         }
-        if let l = limit { return Array(out.prefix(l)) }
-        return out
+        let ahead = now.addingTimeInterval(data.settings.learnAheadMinutes * 60)
+        if let first = q.learningDue.first, first <= ahead { return q.learning.first }
+        return nil
+    }
+
+    /// When the next (re)learning card of today becomes due, if any.
+    func nextLearningDue(deck: String?, now: Date = Date()) -> Date? {
+        currentQueue(now: now, deck: deck).learningDue.first
     }
 
     // MARK: Answering
@@ -394,36 +434,52 @@ final class Store: ObservableObject {
         let key = Store.dayKey(now)
         let oldState = data.states[cardID]
         let old = oldState ?? CardState()
-        lastUndo = UndoInfo(cardID: cardID, oldState: oldState, dayKey: key, oldDay: data.days[key] ?? DayStat(),
-                            logCount: data.log.count)
+        undoStack.append(UndoInfo(cardID: cardID, oldState: oldState, dayKey: key, oldDay: data.days[key] ?? DayStat(),
+                                  logCount: data.log.count))
+        if undoStack.count > 50 { undoStack.removeFirst() }
         var next = scheduler.schedule(old, rating: rating, cardID: cardID, now: now)
         var day = data.days[key] ?? DayStat()
         day.reviews += 1
         day.seconds += min(seconds, 120)
-        if old.phase == .new {
+        switch old.phase {
+        case .new:
             day.newCards += 1
             next.introducedOn = key
+        case .review:
+            day.reviewCards += 1
+        default:
+            break
         }
         data.days[key] = day
         data.states[cardID] = next
         data.log.append(ReviewEntry(cardID: cardID, date: now, rating: rating.rawValue, phase: old.phase,
                                     seconds: min(seconds, 120)))
-        if data.log.count > 40_000 { data.log.removeFirst(data.log.count - 40_000) }
+        if data.log.count > 60_000 { data.log.removeFirst(data.log.count - 60_000) }
         save()
         return next
     }
 
-    var canUndo: Bool { lastUndo != nil }
+    /// "Got it" on a lesson: counts as one new card, like any other.
+    func completeLesson(_ id: String) {
+        undoStack.removeAll()
+        var day = today
+        day.newCards += 1
+        day.reviews += 1
+        data.days[todayKey] = day
+        if !data.lessonsSeen.contains(id) { data.lessonsSeen.append(id) }
+        save()
+    }
 
-    func clearUndo() { lastUndo = nil }
+    var canUndo: Bool { !undoStack.isEmpty }
 
-    /// Reverts the last answer. Returns the card id so the session can show it again.
+    func clearUndo() { undoStack.removeAll() }
+
+    /// Reverts the last answer (repeatable). Returns the card id so the session shows it again.
     func undo() -> String? {
-        guard let u = lastUndo else { return nil }
+        guard let u = undoStack.popLast() else { return nil }
         if let s = u.oldState { data.states[u.cardID] = s } else { data.states.removeValue(forKey: u.cardID) }
         data.days[u.dayKey] = u.oldDay
-        if let last = data.log.last, last.cardID == u.cardID { data.log.removeLast() }
-        lastUndo = nil
+        if data.log.count > u.logCount { data.log.removeLast(data.log.count - u.logCount) }
         save()
         return u.cardID
     }
@@ -431,6 +487,15 @@ final class Store: ObservableObject {
     func setSuspended(_ id: String, _ value: Bool) {
         var s = state(id)
         s.suspended = value
+        if value { s.buriedOn = nil }
+        data.states[id] = s
+        save()
+    }
+
+    /// Hide until tomorrow (Anki "Bury").
+    func bury(_ id: String) {
+        var s = state(id)
+        s.buriedOn = todayKey
         data.states[id] = s
         save()
     }
@@ -438,6 +503,39 @@ final class Store: ObservableObject {
     func resetCard(_ id: String) {
         data.states.removeValue(forKey: id)
         save()
+    }
+
+    /// Custom study: more new cards today (saved, so it survives closing the app).
+    func addExtraNew(_ n: Int) {
+        var day = today
+        day.extraNew += n
+        data.days[todayKey] = day
+        save()
+    }
+
+    // MARK: Editing & adding cards
+
+    func editCard(_ id: String, front: String, back: String) {
+        data.overrides[id] = CardOverride(front: front, back: back)
+        save()
+        rebuildContent()
+    }
+
+    /// Anki "Add": your own card in the "My cards" deck (optionally with its reverse).
+    func addCustomCard(front: String, back: String, reverse: Bool) {
+        let deckID = "mine"
+        if !imported.decks.contains(where: { $0.id == deckID }) {
+            imported.decks.append(Deck(id: deckID, emoji: "✍️", name: L("Mes cartes", "My cards"), order: 0, kind: "custom"))
+        }
+        let note = "mine-" + String(UUID().uuidString.prefix(8)).lowercased()
+        func make(_ kind: String) -> Card {
+            Card(id: note + "-" + kind, note: note, deck: deckID, kind: kind, emoji: "", front: front, back: back,
+                 exFR: "", exEN: "", notes: [], gender: "", image: "", hint: "", speakFront: true)
+        }
+        imported.cards.append(make("rec"))
+        if reverse { imported.cards.append(make("rev")) }
+        saveImported()
+        rebuildContent()
     }
 
     // MARK: Stats

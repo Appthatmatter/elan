@@ -72,6 +72,7 @@ struct SettingsView: View {
                 }
                 importSection
                 studySection
+                ankiSection
                 voiceSection
                 reminderSection
                 examSection
@@ -123,6 +124,64 @@ struct SettingsView: View {
             Text(L("Étude", "Study"))
         } footer: {
             Text(L("Élan utilise FSRS-5, l'algorithme de répétition espacée le plus précis, que Anki propose aussi. Avec un examen proche, un intervalle maximum de 3 mois garde tout frais pour le jour J.", "Élan uses FSRS-5, the most accurate spaced-repetition algorithm, also offered by Anki. With an exam coming up, a 3-month maximum interval keeps everything fresh for exam day."))
+        }
+    }
+
+    private func stepsBinding(_ kp: WritableKeyPath<Settings, [Double]>, allowEmpty: Bool) -> Binding<String> {
+        Binding(get: { store.settings[keyPath: kp].map(Self.stepText).joined(separator: " ") },
+                set: { text in
+                    let steps = text.split(whereSeparator: { $0 == " " || $0 == "," }).compactMap { Self.parseStep(String($0)) }
+                    if !steps.isEmpty || allowEmpty { store.updateSettings { $0[keyPath: kp] = steps } }
+                })
+    }
+
+    static func stepText(_ m: Double) -> String {
+        if m >= 1440, m.truncatingRemainder(dividingBy: 1440) == 0 { return "\(Int(m / 1440))d" }
+        if m >= 60, m.truncatingRemainder(dividingBy: 60) == 0 { return "\(Int(m / 60))h" }
+        return "\(Int(m))m"
+    }
+
+    /// "1m", "10m", "1h", "1d" (or a bare number = minutes), like Anki's step field.
+    static func parseStep(_ t: String) -> Double? {
+        let s = t.lowercased().trimmingCharacters(in: .whitespaces)
+        guard let unit = s.last else { return nil }
+        if unit.isNumber { return Double(s).flatMap { $0 > 0 ? $0 : nil } }
+        guard let v = Double(s.dropLast()), v > 0 else { return nil }
+        switch unit {
+        case "m": return v
+        case "h": return v * 60
+        case "d", "j": return v * 1440
+        case "s": return max(1, v / 60)
+        default: return nil
+        }
+    }
+
+    private var ankiSection: some View {
+        Section {
+            HStack {
+                Text(L("Étapes d'apprentissage", "Learning steps"))
+                Spacer()
+                TextField("1m 10m", text: stepsBinding(\.learningSteps, allowEmpty: false))
+                    .multilineTextAlignment(.trailing).frame(maxWidth: 130)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+            }
+            HStack {
+                Text(L("Étapes de réapprentissage", "Relearning steps"))
+                Spacer()
+                TextField("10m", text: stepsBinding(\.relearningSteps, allowEmpty: true))
+                    .multilineTextAlignment(.trailing).frame(maxWidth: 130)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+            }
+            Picker(L("Le jour suivant commence à", "Next day starts at"), selection: bind(\.dayStartHour)) {
+                ForEach(0..<12, id: \.self) { h in Text("\(h):00").tag(h) }
+            }
+            Toggle(L("Reporter les cartes sœurs au lendemain", "Bury sibling cards until tomorrow"), isOn: bind(\.burySiblings))
+            Toggle(L("Nouvelles cartes même en cas de retard", "New cards ignore review limit"), isOn: bind(\.newIgnoresReviewLimit))
+        } header: {
+            Text(L("Options du paquet (comme Anki)", "Deck options (like Anki)"))
+        } footer: {
+            Text(L("Mêmes réglages par défaut qu'Anki : étapes 1m 10m, réapprentissage 10m, nouveau jour à 4 h. Si tu as trop de révisions en retard, les nouvelles cartes se mettent en pause toutes seules jusqu'à ce que tu rattrapes (sauf si tu actives l'option ci-dessus). Une sauvegarde automatique est faite chaque jour (14 jours gardés).",
+                   "Same defaults as Anki: steps 1m 10m, relearning 10m, new day at 4 a.m. If reviews pile up, new cards pause on their own until you catch up (unless you turn on the option above). An automatic backup is made every day (last 14 kept)."))
         }
     }
 

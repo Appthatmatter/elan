@@ -3,29 +3,28 @@ import UniformTypeIdentifiers
 
 struct HomeView: View {
     @EnvironmentObject var store: Store
+    @State private var adding = false
 
     var body: some View {
         let q = store.currentQueue()
         let today = store.today
         NavigationView {
             ScrollView {
-                VStack(spacing: 18) {
+                VStack(spacing: 16) {
                     header
-                    ProgressRing(done: today.reviews, remaining: q.total)
-                        .frame(height: 190)
-                        .padding(.top, 4)
-                    if q.total > 0 {
-                        startButtons(q)
-                    } else {
-                        allDone
-                    }
-                    countsRow(q, today: today)
+                    todayCard(q, today: today)
                     DeckListSection(queue: q)
-                    tipCard
                 }
                 .padding()
             }
             .navigationTitle("Élan")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button { adding = true } label: { Image(systemName: "plus") }
+                        .accessibilityLabel(L("Ajouter une carte", "Add card"))
+                }
+            }
+            .sheet(isPresented: $adding) { AddCardSheet().environmentObject(store) }
         }
         .navigationViewStyle(.stack)
     }
@@ -45,88 +44,70 @@ struct HomeView: View {
         }
     }
 
-    private func startButtons(_ q: Store.Queue) -> some View {
-        VStack(spacing: 12) {
-            Button {
-                Haptics.tap()
-                store.studyRequest = Store.StudyRequest()
-            } label: {
-                VStack(spacing: 4) {
-                    Text(L("Commencer", "Start")).font(.title2.weight(.bold))
-                    Text(L("\(q.total) cartes · ~\(store.estimatedMinutes(q.total)) min", "\(q.total) cards · ~\(store.estimatedMinutes(q.total)) min"))
-                        .font(.subheadline)
-                        .opacity(0.9)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 18)
-                .background(Theme.blue)
-                .foregroundColor(.white)
-                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+    /// Anki's overview: the three numbers and one big button.
+    private func todayCard(_ q: Store.Queue, today: DayStat) -> some View {
+        VStack(spacing: 14) {
+            HStack(spacing: 0) {
+                bigCount(q.new.count, L("Nouvelles", "New"), Theme.blue)
+                bigCount(q.learnCount, L("En cours", "Learning"), Theme.red)
+                bigCount(q.reviews.count, L("À revoir", "To review"), Theme.green)
             }
-            if q.total > 10 {
+            if q.total > 0 {
                 Button {
                     Haptics.tap()
-                    store.studyRequest = Store.StudyRequest(limit: 10)
+                    store.studyRequest = Store.StudyRequest()
                 } label: {
-                    Label(L("Pas motivé ? Juste 10 cartes (2 min)", "Not motivated? Just 10 cards (2 min)"), systemImage: "bolt.fill")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .background(Theme.amber.opacity(0.15))
-                        .foregroundColor(Theme.amber)
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    VStack(spacing: 2) {
+                        Text(L("Étudier", "Study now")).font(.title2.weight(.bold))
+                        Text(L("~\(store.estimatedMinutes(q.total)) min", "~\(store.estimatedMinutes(q.total)) min")).font(.subheadline).opacity(0.85)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
+                    .background(Theme.blue)
+                    .foregroundColor(.white)
+                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                }
+                if q.total > 10 {
+                    Button {
+                        Haptics.tap()
+                        store.studyRequest = Store.StudyRequest(limit: 10)
+                    } label: {
+                        Label(L("Pas motivé ? Juste 10 cartes", "Not motivated? Just 10 cards"), systemImage: "bolt.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundColor(Theme.amber)
+                    }
+                }
+            } else {
+                Text(today.reviews > 0 ? L("✅ Fini pour aujourd'hui. Reviens demain.", "✅ Done for today. Come back tomorrow.")
+                                       : L("Rien à étudier pour l'instant.", "Nothing to study right now."))
+                    .font(.headline)
+                if let next = store.nextLearningDue(deck: nil) {
+                    Text(L("Une carte en apprentissage revient à \(next.formatted(date: .omitted, time: .shortened)).",
+                           "A learning card comes back at \(next.formatted(date: .omitted, time: .shortened))."))
+                        .font(.caption).foregroundColor(.secondary)
+                }
+                Button {
+                    Haptics.tap()
+                    store.studyRequest = Store.StudyRequest(limit: nil, extraNew: 5)
+                } label: {
+                    Label(L("Apprendre 5 cartes de plus", "Learn 5 more cards"), systemImage: "plus.circle.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundColor(Theme.green)
                 }
             }
-        }
-    }
-
-    private var allDone: some View {
-        VStack(spacing: 10) {
-            Text(L("✅ Tout est fait pour aujourd'hui !", "✅ All done for today!"))
-                .font(.title3.weight(.bold))
-            Text(L("Ta mémoire travaille maintenant en arrière-plan. Reviens demain.", "Your memory is working in the background now. Come back tomorrow."))
-                .font(.subheadline)
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
-            Button {
-                Haptics.tap()
-                store.studyRequest = Store.StudyRequest(limit: nil, extraNew: 5)
-            } label: {
-                Label(L("Apprendre 5 cartes de plus", "Learn 5 more cards"), systemImage: "plus.circle.fill")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(Theme.green.opacity(0.15))
-                    .foregroundColor(Theme.green)
-                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            }
+            Text(L("Aujourd'hui : \(today.reviews) réponses · \(Int(today.seconds / 60)) min", "Today: \(today.reviews) answers · \(Int(today.seconds / 60)) min"))
+                .font(.caption).foregroundColor(.secondary)
         }
         .cardBackground()
     }
 
-    private func countsRow(_ q: Store.Queue, today: DayStat) -> some View {
-        HStack(spacing: 10) {
-            StatBox(value: "\(q.new.count)", label: L("nouvelles", "new"), color: Theme.blue)
-            StatBox(value: "\(q.reviews.count + q.learning.count)", label: L("à réviser", "to review"), color: Theme.green)
-            StatBox(value: L("\(Int(today.seconds / 60)) min", "\(Int(today.seconds / 60)) min"), label: L("aujourd'hui", "today"), color: Theme.purple)
+    private func bigCount(_ n: Int, _ label: String, _ color: Color) -> some View {
+        VStack(spacing: 2) {
+            Text("\(n)").font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
+                .foregroundColor(n > 0 ? color : .secondary.opacity(0.5))
+            Text(label).font(.caption).foregroundColor(.secondary)
         }
-    }
-
-    private var tipCard: some View {
-        let tips = [
-            L("Dis la réponse À VOIX HAUTE avant de retourner la carte : c'est ce qui la fait rester.", "Say the answer OUT LOUD before flipping the card: that's what makes it stick."),
-            L("Glisse la carte vers la droite si tu savais, vers la gauche si tu as oublié.", "Swipe the card right if you knew it, left if you forgot."),
-            L("Oublier une carte, c'est normal : c'est justement là que la mémoire se renforce.", "Forgetting a card is normal: that's exactly when memory gets stronger."),
-            L("Pour une voix plus naturelle : Réglages iPhone › Accessibilité › Contenu énoncé › Voix › Français › télécharge une voix « Améliorée ».", "For a more natural voice: iPhone Settings › Accessibility › Spoken Content › Voices › French › download an \"Enhanced\" voice."),
-            L("L'onglet Examen te fait pratiquer l'oral et l'écrit avec un chronomètre, comme le jour J.", "The Exam tab lets you practise speaking and writing with a timer, just like exam day."),
-            L("Active les cartes « Inverse » dans Réglages quand les premières cartes deviennent faciles.", "Turn on \"Reverse\" cards in Settings once the first cards feel easy."),
-        ]
-        let i = Calendar.current.component(.day, from: Date()) % tips.count
-        return VStack(alignment: .leading, spacing: 6) {
-            Text(L("💡 Astuce", "💡 Tip")).font(.headline)
-            Text(tips[i]).font(.subheadline).foregroundColor(.secondary)
-        }
-        .cardBackground()
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -202,7 +183,7 @@ struct DeckListSection: View {
         // Each deck shows what a deck-only session would contain.
         for deck in store.decks where store.isDeckEnabled(deck.id) {
             let q = store.currentQueue(deck: deck.id)
-            out[deck.id] = (q.new.filter { !(store.cardsByID[$0]?.isLesson ?? false) }.count, q.learning.count, q.reviews.count)
+            out[deck.id] = (q.new.count, q.learnCount, q.reviews.count)
         }
         return out
     }
