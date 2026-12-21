@@ -1,0 +1,22 @@
+@deck 33 🔢 Nombres, dates & heures (à l'oral)
+@type grammar
+# Listening tests love numbers: prices, times, dates, phone numbers. These cards train your ear.
+🔢 | soixante-dix | 70 | Le billet coûte **soixante-dix** dollars. | The ticket costs 70 dollars. | 🧠 60 + 10. (In Belgium and Switzerland: septante.)
+🔢 | soixante-quinze | 75 | | | 60 + 15.
+🔢 | quatre-vingts | 80 | Il a **quatre-vingts** ans. | He's 80. | 🧠 4 × 20. Keeps the s unless another number follows: quatre-vingts ans, but quatre-vingt-deux.
+🔢 | quatre-vingt-dix | 90 | | | 4 × 20 + 10.
+🔢 | quatre-vingt-dix-neuf | 99 | Le prix est de **quatre-vingt-dix-neuf** dollars. | The price is 99 dollars. | 4 × 20 + 19. The hardest one for the ear!
+🔢 | mille deux cent cinquante | 1 250 | | | Written with a space: 1 250 (not a comma).
+🔢 | deux mille vingt-sept | 2027 | | | mille never takes an s.
+💲 | 19,99 $ — how do you say it? | dix-neuf dollars quatre-vingt-dix-neuf | | | 🍁 Often shortened to « dix-neuf quatre-vingt-dix-neuf ».
+🕐 | 14 h 30 | quatorze heures trente (= 2 h 30 de l'après-midi) | Le rendez-vous est à **14 h 30**. | The appointment is at 2:30 p.m. | Official times (announcements, schedules) use the 24-hour clock.
+🕐 | 8 h 45 (spoken, casual) | neuf heures moins le quart | | | moins le quart = quarter to.
+🕐 | 7 h 15 (spoken, casual) | sept heures et quart | | | et quart = quarter past · et demie = half past.
+🕛 | midi / minuit | noon / midnight | | | midi et demi (12:30), minuit et demi (00:30).
+📅 | le 1er juillet | le premier juillet | | | Only the 1st uses "premier"; then le deux, le trois…
+📅 | Which day? « mardi prochain » vs « mardi dernier » | next Tuesday vs last Tuesday | | |
+📅 | dans quinze jours | in two weeks | | | ⚠️ French counts "15 days" for two weeks (and "8 jours" for one week).
+☎️ | How are phone numbers read in French? | usually digit by digit or in groups (e.g. 514 → cinq-un-quatre) | | | 🧠 Write them down as you listen; they come fast in listening tests.
+📊 | la moitié / le tiers / le quart | half / a third / a quarter | **La moitié** des répondants sont d'accord. | Half of the respondents agree. | Common in reading texts with statistics.
+📊 | 25 % | vingt-cinq pour cent | | | Space before % in French writing.
+📊 | un millier / des milliers | about a thousand / thousands | **Des milliers** de personnes ont manifesté. | Thousands of people protested. | Also: une dizaine (about ten), une centaine (about a hundred).

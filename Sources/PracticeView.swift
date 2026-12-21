@@ -19,6 +19,21 @@ struct PracticeView: View {
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
+                Section {
+                    NCLCTargetCard(exam: store.settings.examType)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+                Section(L("🎧 Compréhension de l'oral", "🎧 Listening")) {
+                    ForEach(ComprehensionData.listening) { item in
+                        NavigationLink { ComprehensionView(item: item) } label: { CompRow(item: item) }
+                    }
+                }
+                Section(L("📖 Compréhension de l'écrit", "📖 Reading")) {
+                    ForEach(ComprehensionData.reading) { item in
+                        NavigationLink { ComprehensionView(item: item) } label: { CompRow(item: item) }
+                    }
+                }
                 ForEach(orderedExams, id: \.self) { exam in
                     Section(L("\(exam) · Oral", "\(exam) · Speaking")) {
                         ForEach(PracticeData.tasks.filter { $0.exam == exam && $0.skill == .oral }) { t in
@@ -35,6 +50,25 @@ struct PracticeView: View {
             .navigationTitle(L("Examen", "Exam"))
         }
         .navigationViewStyle(.stack)
+    }
+}
+
+struct CompRow: View {
+    let item: CompItem
+    var body: some View {
+        let best = UserDefaults.standard.object(forKey: "comp-\(item.id)") as? Int
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(item.title).font(.headline)
+                Text("\(item.level) · \(item.questions.count) " + L("questions", "questions")).font(.caption).foregroundColor(.secondary)
+            }
+            Spacer()
+            if let b = best {
+                Text("\(b)/\(item.questions.count)")
+                    .font(.caption.weight(.bold))
+                    .foregroundColor(b == item.questions.count ? Theme.green : Theme.amber)
+            }
+        }
     }
 }
 
@@ -68,6 +102,9 @@ enum TimeFmt {
 struct OralTaskView: View {
     let task: PracticeTask
     @StateObject private var recorder = Recorder()
+    @StateObject private var transcriber = Transcriber()
+    @EnvironmentObject var store: Store
+    @State private var spokenSeconds = 0
     @State private var promptIndex = 0
     @State private var phase: TimerPhase = .idle
     @State private var remaining = 0
@@ -196,6 +233,32 @@ struct OralTaskView: View {
             if recorder.permissionDenied {
                 Text(L("Micro refusé : autorise-le dans Réglages iPhone › Élan.", "Microphone denied: allow it in iPhone Settings › Élan.")).font(.caption).foregroundColor(Theme.red)
             }
+            if recorder.hasRecording && !recorder.isRecording {
+                Button {
+                    transcriber.transcribe(url: recorder.url, locale: store.settings.voiceLanguage)
+                } label: {
+                    Label(transcriber.working ? L("Transcription…", "Transcribing…") : L("📝 Transcrire et analyser ma réponse", "📝 Transcribe & check my answer"),
+                          systemImage: "text.bubble")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .disabled(transcriber.working)
+            }
+            if let e = transcriber.error {
+                Text(e).font(.caption).foregroundColor(Theme.red)
+            }
+            if !transcriber.text.isEmpty {
+                Text(transcriber.text)
+                    .font(.subheadline)
+                    .padding(10)
+                    .background(Color(uiColor: .tertiarySystemBackground))
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                AnalysisCard(analysis: TextAnalysis(transcriber.text), title: L("Analyse de ta réponse orale", "Check of your spoken answer"),
+                             minutes: spokenSeconds > 0 ? Double(spokenSeconds) / 60 : nil)
+                Text(L("Repère : un débit naturel tourne autour de 100–150 mots/min. Copie la transcription dans Claude pour une correction détaillée.",
+                       "Benchmark: natural speech is around 100–150 words/min. Paste the transcript into Claude for a detailed correction."))
+                    .font(.caption).foregroundColor(.secondary)
+            }
         }
         .cardBackground()
     }
@@ -242,6 +305,7 @@ struct OralTaskView: View {
     }
 
     private func finish() {
+        if phase == .talk { spokenSeconds = task.talkSeconds - remaining }
         phase = .done
         recorder.stopRecording()
         Haptics.success()
@@ -334,6 +398,10 @@ struct WritingTaskView: View {
                     .padding(8)
                     .background(Theme.card)
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+                if wordCount >= 20 {
+                    AnalysisCard(analysis: TextAnalysis(text))
+                }
 
                 HStack {
                     Button {

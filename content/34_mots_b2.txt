@@ -1,0 +1,46 @@
+@deck 34 📖 Mots fréquents des textes B2 (lecture & écoute)
+@type vocab
+# High-frequency words in TCF/TEF reading and listening documents: articles, reports, announcements.
+📢 | annoncer | to announce | La ville a **annoncé** de nouvelles mesures. | The city announced new measures. |
+📉 | diminuer / baisser | to decrease / to drop | Le nombre d'accidents a **diminué**. | The number of accidents has decreased. |
+📈 | augmenter / grimper | to increase / to climb | Les prix ont **grimpé** de 5 %. | Prices climbed 5%. | grimper = 💬 more vivid, used in news.
+📊 | doubler / tripler | to double / to triple | Le loyer a **doublé** en dix ans. | Rent doubled in ten years. |
+🔎 | révéler | to reveal | Une étude **révèle** que les jeunes dorment moins. | A study reveals that young people sleep less. | 📝 Very common in article openings.
+🧪 | une étude / une enquête | a study / a survey (or investigation) | Selon une **enquête** récente, … | According to a recent survey, … |
+👥 | les répondants (m.) | the respondents (of a survey) | 60 % des **répondants** sont d'accord. | 60% of respondents agree. |
+🧑‍🔬 | un(e) chercheur(-euse) | a researcher | Des **chercheurs** de l'Université Laval… | Researchers at Université Laval… |
+🗣️ | un(e) porte-parole | a spokesperson | Selon la **porte-parole** de la ville, … | According to the city's spokesperson, … |
+📰 | un(e) responsable | an official / the person in charge | Les **responsables** du projet sont optimistes. | Project officials are optimistic. |
+⚠️ | mettre en garde (contre) | to warn (against) | Les experts **mettent en garde contre** les arnaques. | Experts warn against scams. |
+🧭 | avoir pour objectif de | to aim to | Le programme **a pour objectif de** réduire la pauvreté. | The program aims to reduce poverty. |
+🧩 | entraîner | to lead to / cause | Cette décision pourrait **entraîner** des retards. | This decision could cause delays. |
+🔁 | remplacer | to replace | Les robots **remplacent** certains employés. | Robots are replacing some employees. |
+🧱 | un frein | an obstacle / brake | Le coût reste un **frein** majeur. | Cost remains a major obstacle. |
+🚀 | un essor | a boom / rapid growth | Le vélo connaît un véritable **essor**. | Cycling is booming. |
+📌 | à l'heure actuelle | at present | **À l'heure actuelle**, aucune décision n'a été prise. | At present, no decision has been made. |
+🕰️ | d'ici (2030) | by (2030) | **D'ici** 2030, la ville veut planter 10 000 arbres. | By 2030, the city wants to plant 10,000 trees. | ⚠️ d'ici + date = by / between now and.
+⏳ | à long terme / à court terme | in the long run / in the short term | **À long terme**, c'est rentable. | In the long run, it's profitable. |
+🔍 | en effet | indeed (introduces the explanation) | Les résultats sont bons. **En effet**, … | The results are good. Indeed, … |
+🔀 | toutefois | however (formal) | **Toutefois**, certains restent sceptiques. | However, some remain skeptical. |
+🧐 | sceptique | skeptical | Les commerçants restent **sceptiques**. | Shopkeepers remain skeptical. |
+😟 | s'inquiéter de | to be worried about | Les parents **s'inquiètent de** l'usage des écrans. | Parents are worried about screen use. |
+🙌 | se réjouir de | to be pleased about / welcome | Le maire **se réjouit de** cette décision. | The mayor welcomes this decision. | 📝 Frequent in official reactions.
+🗳️ | se prononcer (sur) | to give an opinion / to rule (on) | Le tribunal doit **se prononcer** la semaine prochaine. | The court must rule next week. |
+🤝 | parvenir à | to manage to / reach | Les deux parties sont **parvenues à** un accord. | The two parties reached an agreement. | 📝 Formal "réussir à".
+🧾 | faire état de | to report / mention | Le rapport **fait état de** plusieurs problèmes. | The report mentions several problems. | 📝
+🎯 | cibler | to target | La campagne **cible** les jeunes conducteurs. | The campaign targets young drivers. |
+🏁 | aboutir à | to lead to / result in | Les négociations ont **abouti à** un accord. | The negotiations led to an agreement. |
+🔓 | permettre à qqn de | to allow someone to | Ce service **permet aux** aînés **de** rester chez eux. | This service allows seniors to stay at home. |
+📍 | se situer | to be located / to stand at | Le taux de chômage **se situe** à 5 %. | The unemployment rate stands at 5%. |
+🧮 | s'élever à | to amount to | Les coûts **s'élèvent à** 2 millions de dollars. | Costs amount to $2 million. | 📝 Very frequent with numbers.
+➗ | représenter | to represent / account for | Les jeunes **représentent** 30 % des usagers. | Young people account for 30% of users. |
+⏸️ | suspendre | to suspend / put on hold | Le service est **suspendu** jusqu'à nouvel ordre. | The service is suspended until further notice. | jusqu'à nouvel ordre = until further notice.
+🔄 | reprendre | to resume | Les cours **reprendront** lundi. | Classes will resume on Monday. |
+🛑 | interrompre | to interrupt / halt | Les travaux ont été **interrompus**. | The work was halted. |
+📣 | rappeler | to remind / point out | Le ministère **rappelle** que la date limite est le 30 avril. | The ministry reminds people that the deadline is April 30. | ⚠️ Also "to call back".
+✅ | confirmer / démentir | to confirm / to deny | La police a **démenti** cette rumeur. | Police denied the rumour. | démentir = to deny a claim.
+🌍 | à l'échelle mondiale | on a global scale | | |
+🎓 | un(e) diplômé(e) | a graduate | Les jeunes **diplômés** trouvent vite un emploi. | Young graduates find jobs quickly. |
+🏙️ | un(e) citadin(e) | a city dweller | Les **citadins** utilisent moins la voiture. | City dwellers use the car less. | Opposite: un(e) rural(e) / les ruraux.
+👨‍👩‍👧 | un ménage | a household | Le nombre de **ménages** augmente chaque année. | The number of households increases every year. | ⚠️ Also "housework" (faire le ménage).
+💼 | un(e) employé(e) / le personnel | an employee / the staff | Le **personnel** est en grève. | The staff are on strike. | le personnel = singular noun in French.

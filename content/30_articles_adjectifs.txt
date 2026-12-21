@@ -1,0 +1,33 @@
+@deck 30 🧱 Articles, adjectifs & adverbes
+@type grammar
+✏️ | Je bois ___ café le matin. (some coffee) | **du** | Je bois **du** café le matin. | I drink coffee in the morning. | Partitive (some, an unspecified amount): du (m.) / de la (f.) / de l' / des.
+✏️ | J'adore ___ café. (coffee in general) | **le** | J'adore **le** café. | I love coffee. | ⚠️ After aimer, adorer, préférer, détester → le / la / les (general taste), never du.
+✏️ | Je ne bois pas ___ café. | **de** | Je ne bois pas **de** café. | I don't drink coffee. | After a negation, du / de la / des → de.
+✏️ | Il a beaucoup ___ amis. | **d'** | Il a beaucoup **d'**amis. | He has a lot of friends. | After a quantity (beaucoup, peu, trop, assez) → de / d'.
+✏️ | Il y a ___ belles maisons ici. (des / de) | **de** (formal) | Il y a **de** belles maisons ici. | There are beautiful houses here. | 📝 Before an adjective + plural noun, written French uses de (des is accepted in speech).
+✏️ | Elle est ___ infirmière. (no article / une) | no article: Elle est **infirmière**. | Elle est **infirmière** à l'hôpital. | She's a nurse at the hospital. | Profession after être → no article.
+✏️ | un ___ appartement (beau) | un **bel** appartement | C'est un **bel** appartement. | It's a beautiful apartment. | beau → bel before a masculine word starting with a vowel or silent h. Same: nouveau → nouvel, vieux → vieil.
+✏️ | une ___ voiture (nouveau) | une **nouvelle** voiture | Elle a acheté une **nouvelle** voiture. | She bought a new car. |
+✏️ | des femmes ___ (heureux) | des femmes **heureuses** | Ce sont des femmes **heureuses**. | They are happy women. | -eux → -euse(s).
+✏️ | une réponse ___ (actif) | une réponse **active** | Il faut une réponse **active**. | An active response is needed. | -if → -ive.
+✏️ | une ville ___ (canadien) | une ville **canadienne** | Halifax est une ville **canadienne**. | Halifax is a Canadian city. | -ien → -ienne. ⚠️ Nationalities as adjectives: no capital letter.
+✏️ | Nationality: noun vs adjective | **un Canadien** (person, capital) · **un film canadien** (adjective, no capital) | Les **Canadiens** aiment le hockey. | Canadians like hockey. | Languages never take a capital: le français.
+✏️ | Where do most adjectives go? | AFTER the noun | une solution **efficace**, un quartier **calme** | an effective solution, a quiet neighbourhood | 🧠 Exception: short common ones (BAGS) go before.
+✏️ | Which adjectives go BEFORE the noun? (BAGS) | **B**eauty, **A**ge, **G**oodness, **S**ize: beau, jeune, vieux, nouveau, bon, mauvais, grand, petit | un **petit** studio, une **bonne** idée | a small studio, a good idea | 🧠 BAGS.
+✏️ | mon ancien patron vs un bâtiment ancien | **ancien** before = former · after = old | Mon **ancien** patron m'a recommandé. | My former boss recommended me. | Meaning changes with position.
+✏️ | ma propre chambre vs une chambre propre | **propre** before = own · after = clean | J'ai enfin ma **propre** chambre. | I finally have my own room. |
+✏️ | le même jour vs le jour même | **même** before = same · after = very / exact | Il est parti le jour **même**. | He left that very day. |
+✏️ | lent → adverb | **lentement** | Parlez plus **lentement**, s'il vous plaît. | Please speak more slowly. | Feminine adjective + -ment (lente → lentement).
+✏️ | évident → adverb | **évidemment** | **Évidemment**, je suis d'accord. | Obviously, I agree. | -ent → -emment (pronounced "-amment").
+✏️ | courant → adverb | **couramment** | Elle parle **couramment** trois langues. | She speaks three languages fluently. | -ant → -amment.
+✏️ | vrai → adverb | **vraiment** | C'est **vraiment** important. | It's really important. | Adjective ending in a vowel → + ment (vrai → vraiment, poli → poliment).
+✏️ | tout / toute / tous / toutes: ___ les jours | **tous** les jours | Je cours **tous** les jours. | I run every day. | tous (m. pl.) — the s is silent here.
+✏️ | ___ la journée | **toute** la journée | J'ai travaillé **toute** la journée. | I worked all day. |
+✏️ | Tout le monde ___ (être) content. | **est** | Tout le monde **est** content. | Everyone is happy. | tout le monde = singular verb.
+✏️ | ___ étudiant doit s'inscrire. (chaque / chacun) | **Chaque** | **Chaque** étudiant doit s'inscrire. | Each student must register. | chaque + noun · chacun = pronoun (alone).
+✏️ | quelque chose + adjective | quelque chose **d'**intéressant | J'ai appris quelque chose **d'**intéressant. | I learned something interesting. | quelque chose / rien / personne + DE + masculine adjective.
+✏️ | rien de ___ (nouveau) | rien **de nouveau** | Il n'y a rien **de nouveau**. | There's nothing new. |
+✏️ | ce / cet / cette: ___ hôtel | **cet** hôtel | **Cet** hôtel est complet. | This hotel is full. | cet before a masculine word starting with a vowel or silent h.
+✏️ | Possessive before a feminine word starting with a vowel: ___ amie (my) | **mon** amie | **Mon** amie arrive demain. | My (female) friend arrives tomorrow. | ⚠️ ma → mon before a vowel (mon école, mon idée), for the sound.
+✏️ | celui / celle / ceux / celles: Ce livre est ___ de Marie. | **celui** | Ce livre est **celui** de Marie. | This book is Marie's (the one of Marie). | celui (m.) · celle (f.) · ceux (m. pl.) · celles (f. pl.).
+✏️ | le mien / la mienne: Ce n'est pas ta clé, c'est ___. (mine) | **la mienne** | Ce n'est pas ta clé, c'est **la mienne**. | It's not your key, it's mine. | Agrees with the THING owned (la clé → la mienne).

@@ -11,7 +11,7 @@ final class Recorder: NSObject, ObservableObject, AVAudioPlayerDelegate {
 
     private var recorder: AVAudioRecorder?
     private var player: AVAudioPlayer?
-    private let url = FileManager.default.temporaryDirectory.appendingPathComponent("elan-practice.m4a")
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent("elan-practice.m4a")
 
     func toggleRecording() {
         if isRecording { stopRecording() } else { startRecording() }
