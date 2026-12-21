@@ -18,6 +18,7 @@ final class Store: ObservableObject {
     private(set) var cardsByID: [String: Card] = [:]
     private var orderIndex: [String: Int] = [:]
     private var recByNote: [String: String] = [:]
+    private var firstOfNote: [String: String] = [:]
     private var undoStack: [UndoInfo] = []
     private let fileURL: URL
     private let importedURL: URL
@@ -88,6 +89,9 @@ final class Store: ObservableObject {
         }
         cardsByID = map
         recByNote = rec
+        var first: [String: String] = [:]
+        for c in cards where !c.isLesson && first[c.note] == nil { first[c.note] = c.id }
+        firstOfNote = first
         rebuildNewOrder()
     }
 
@@ -415,8 +419,9 @@ final class Store: ObservableObject {
                 if picked.count >= newRoom { break }
                 if !c.isLesson {
                     if usedNotes.contains(c.note) { continue }
-                    // Only produce a word after you've learned to recognise it.
-                    if c.isReverse, let sib = recByNote[c.note], state(sib).phase != .review { continue }
+                    // A note's later cards (EN → FR, reversed Anki cards) wait until its first card is learned:
+                    // you produce a word only after you can recognise it.
+                    if let first = firstOfNote[c.note], first != c.id, state(first).phase != .review { continue }
                     usedNotes.insert(c.note)
                 }
                 picked.append(c.id)

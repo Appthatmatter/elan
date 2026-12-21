@@ -3,7 +3,8 @@
 
 Anki legacy package (collection.anki2, schema 11) so it opens in Anki AND in Élan.
 One note type "Élan" (Front, Back, Example, Notes, Image), one subdeck per Élan deck, in order.
-The reverse deck (99) is left out: its cards only make sense after the matching FR→EN card is learned.
+Reverse (EN → FR) cards are card 2 of the same note, in their own subdeck "99 🔁 Inverse"; Élan shows each one
+only after its FR → EN card is learned (and Anki keeps them apart with bury siblings).
 """
 import hashlib, html, json, os, re, sqlite3, sys, tempfile, time, zipfile
 
@@ -38,7 +39,7 @@ decks_json = {"1": {"id": 1, "name": "Default", "mod": now, "usn": 0, "lrnToday"
 did_for = {}
 parent_id = 1700000000100
 decks_json[str(parent_id)] = dict(decks_json["1"], id=parent_id, name=PARENT)
-for i, d in enumerate(sorted([d for d in data["decks"] if d["id"] != "99"], key=lambda d: d["order"])):
+for i, d in enumerate(sorted(data["decks"], key=lambda d: d["order"])):
     did = parent_id + 1 + i
     did_for[d["id"]] = did
     decks_json[str(did)] = dict(decks_json["1"], id=did, name=f"{PARENT}::{d['id']} {d['emoji']} {d['name']}")
@@ -50,13 +51,18 @@ model = {
     "id": MID, "name": "Élan", "type": 0, "mod": now, "usn": 0, "sortf": 0, "did": parent_id, "tags": [], "vers": [],
     "css": css, "latexPre": "", "latexPost": "", "latexsvg": False, "req": [[0, "any", [0]]],
     "flds": [{"name": n, "ord": i, "sticky": False, "rtl": False, "font": "Arial", "size": 20, "media": []}
-             for i, n in enumerate(["Front", "Back", "Example", "Notes", "Image"])],
+             for i, n in enumerate(["Front", "Back", "Example", "Notes", "Image", "Hint"])],
     "tmpls": [{"name": "Card", "ord": 0, "did": None, "bqfmt": "", "bafmt": "",
                "qfmt": "{{Front}}",
                "afmt": "{{FrontSide}}<hr id=answer>{{Back}}"
                        "{{#Example}}<div class=ex>{{Example}}</div>{{/Example}}"
                        "{{#Notes}}<div class=notes>{{Notes}}</div>{{/Notes}}"
-                       "{{#Image}}<div>{{Image}}</div>{{/Image}}"}],
+                       "{{#Image}}<div>{{Image}}</div>{{/Image}}"},
+              {"name": "EN → FR", "ord": 1, "did": None, "bqfmt": "", "bafmt": "",
+               "qfmt": "{{#Hint}}{{Back}}<br><div class=ex>{{Hint}}</div>{{/Hint}}",
+               "afmt": "{{FrontSide}}<hr id=answer>{{Front}}"
+                       "{{#Example}}<div class=ex>{{Example}}</div>{{/Example}}"
+                       "{{#Notes}}<div class=notes>{{Notes}}</div>{{/Notes}}"}],
 }
 
 dconf = {"1": {"id": 1, "name": "Default", "mod": now, "usn": 0, "maxTaken": 60, "autoplay": True, "timer": 0,
@@ -90,10 +96,11 @@ db.execute("INSERT INTO col VALUES (1,?,?,?,11,0,0,0,?,?,?,?,?)",
            (now - now % 86400, now * 1000, now * 1000, json.dumps(conf), json.dumps({str(MID): model}),
             json.dumps(decks_json), json.dumps(dconf), "{}"))
 
+rev_of = {c["note"]: c for c in data["cards"] if c["kind"] == "rev"}
 images, n = set(), 0
 nid = 1700000000000
 for c in data["cards"]:
-    if c["deck"] not in did_for:
+    if c["deck"] not in did_for or c["kind"] == "rev":
         continue
     n += 1
     nid += 1
@@ -110,12 +117,17 @@ for c in data["cards"]:
     front, back = c["front"], c["back"]
     if c["kind"] == "lesson":
         front = "📘 " + front
-    fields = [md(front), md(back), ex, notes, img]
+    rev = rev_of.get(c["note"]) if c["kind"] == "rec" else None
+    fields = [md(front), md(back), ex, notes, img, md(rev["hint"] or "→ FR") if rev else ""]
     flds = "\x1f".join(fields)
     db.execute("INSERT INTO notes VALUES (?,?,?,?,0,?,?,?,?,0,'')",
                (nid, guid(c["id"]), MID, now, f" elan {c['kind']} ", flds, re.sub(r"<[^>]+>", "", fields[0]), csum(fields[0])))
     db.execute("INSERT INTO cards VALUES (?,?,?,0,?,0,0,0,?,0,0,0,0,0,0,0,0,'')",
-               (nid, nid, did_for[c["deck"]], now, n))
+               (nid * 10, nid, did_for[c["deck"]], now, n))
+    if rev:
+        n += 1
+        db.execute("INSERT INTO cards VALUES (?,?,?,1,?,0,0,0,?,0,0,0,0,0,0,0,0,'')",
+                   (nid * 10 + 1, nid, did_for["99"], now, n))
 db.commit()
 db.close()
 

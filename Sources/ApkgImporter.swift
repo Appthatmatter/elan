@@ -304,7 +304,7 @@ enum ApkgImporter {
             let id = "imp-c\(cid)"
             var card = Card(id: id, note: "imp-\(nid)", deck: deck, kind: "rec", emoji: "",
                             front: face.front, back: face.back, exFR: face.exFR, exEN: face.exEN, notes: face.extra,
-                            gender: "", image: face.backImage ?? "", hint: "", speakFront: face.frontAudio.isEmpty && looksFrench(face.front))
+                            gender: "", image: face.backImage ?? "", hint: "", speakFront: ord == 0 && face.frontAudio.isEmpty && looksFrench(face.front))
             card.frontAudio = face.frontAudio.isEmpty ? nil : face.frontAudio
             card.backAudio = face.backAudio.isEmpty ? nil : face.backAudio
             card.frontImage = face.frontImage
