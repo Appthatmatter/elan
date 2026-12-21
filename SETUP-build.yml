@@ -32,7 +32,10 @@ jobs:
             SYMROOT="$PWD/build" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build | tee build.log | grep -E "error:|warning: unable|BUILD" || true
-          test -d build/Release-iphoneos/Elan.app || { echo "::error::Build failed. Open build.log in the artifact."; grep -n "error:" build.log | head -40; exit 1; }
+          if [ ! -f build/Release-iphoneos/Elan.app/Elan ]; then
+            grep -E "error:" build.log | sort -u | head -30 | while IFS= read -r l; do echo "::error::$l"; done
+            exit 1
+          fi
 
       - name: Build Sou (money tracker)
         run: |
