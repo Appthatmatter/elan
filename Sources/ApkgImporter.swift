@@ -97,30 +97,41 @@ enum ApkgImporter {
         let entries = try ZipReader.entries(of: data)
         let names = Set(entries.keys)
         let dbName: String
-        if names.contains("collection.anki21b") && !names.contains("collection.anki21") {
-            // New-format package: the legacy file inside is only an "update Anki" stub.
-            throw ImportError.newFormatOnly
+        var compressed = false
+        if names.contains("collection.anki21b") {
+            // New-format package (Anki 2.1.50+): zstd-compressed collection. The legacy file is only a stub.
+            dbName = "collection.anki21b"
+            compressed = true
         } else if names.contains("collection.anki21") {
             dbName = "collection.anki21"
         } else if names.contains("collection.anki2") {
             dbName = "collection.anki2"
-        } else if names.contains("collection.anki21b") {
-            throw ImportError.newFormatOnly
         } else {
             throw ImportError.noCollection
         }
         guard let entry = entries[dbName] else { throw ImportError.noCollection }
-        let dbData = try ZipReader.extract(entry, from: data)
+        var dbData = try ZipReader.extract(entry, from: data)
+        if compressed { dbData = try zstdDecompress(dbData) }
 
         let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("import-\(UUID().uuidString).sqlite")
         try dbData.write(to: tmp)
         defer { try? FileManager.default.removeItem(at: tmp) }
 
         let result = try readCollection(at: tmp.path, fileName: fileName)
-        // Anki ≥ 2.1.50 puts a single "please update" note in the legacy file when anki21b is the real one.
-        if result.cards.count <= 1 && names.contains("collection.anki21b") { throw ImportError.newFormatOnly }
         if result.cards.isEmpty { throw ImportError.empty }
         return result
+    }
+
+    /// zstd → raw bytes, via the bundled facebook/zstd decoder (Sources/Zstd).
+    static func zstdDecompress(_ input: Data) throws -> Data {
+        var out: UnsafeMutableRawPointer? = nil
+        var size: Int = 0
+        let rc: Int32 = input.withUnsafeBytes { (buf: UnsafeRawBufferPointer) -> Int32 in
+            elan_zstd_decompress(buf.baseAddress, buf.count, &out, &size)
+        }
+        guard rc == 0, let p = out else { throw ImportError.database("zstd (\(rc))") }
+        defer { elan_zstd_free(p) }
+        return Data(bytes: p, count: size)
     }
 
     // MARK: SQLite
