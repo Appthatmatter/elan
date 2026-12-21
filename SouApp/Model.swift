@@ -103,6 +103,25 @@ final class Ledger: ObservableObject {
     /// Parsed file waiting for confirmation in the import preview.
     @Published var pendingImport: ImportPlan?
 
+    private let url: URL
+    private let queue = DispatchQueue(label: "sou.save", qos: .utility)
+
+    init() {
+        url = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("sou-data.json")
+        let dec = JSONDecoder()
+        dec.dateDecodingStrategy = .secondsSince1970
+        if let raw = try? Data(contentsOf: url) {
+            if let d = try? dec.decode(SouData.self, from: raw) {
+                data = d
+            } else {
+                // Never lose data silently: keep the unreadable file.
+                let bak = url.deletingLastPathComponent().appendingPathComponent("sou-data-unreadable-\(Int(Date().timeIntervalSince1970)).json")
+                try? FileManager.default.copyItem(at: url, to: bak)
+            }
+        }
+        applyRecurring()
+    }
+
     func save() {
         let snapshot = data
         let target = url
