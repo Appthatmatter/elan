@@ -34,6 +34,18 @@ jobs:
             build | tee build.log | grep -E "error:|warning: unable|BUILD" || true
           test -d build/Release-iphoneos/Elan.app || { echo "::error::Build failed. Open build.log in the artifact."; grep -n "error:" build.log | head -40; exit 1; }
 
+      - name: Build Sou (money tracker)
+        run: |
+          set -o pipefail
+          xcodebuild -project Elan.xcodeproj -target Sou -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tee build-sou.log | grep -E "error:|BUILD" || true
+          test -d build/Release-iphoneos/Sou.app || { echo "::error::Sou build failed"; grep -n "error:" build-sou.log | head -40; exit 1; }
+          rm -rf SouPayload && mkdir -p SouPayload/Payload && cp -R build/Release-iphoneos/Sou.app SouPayload/Payload/
+          (cd SouPayload && zip -qry ../Sou.ipa Payload)
+          ls -lh Sou.ipa
+
       - name: Package Elan.ipa
         run: |
           mkdir -p Payload
@@ -46,7 +58,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: build-log
-          path: build.log
+          path: |
+            build.log
+            build-sou.log
           if-no-files-found: ignore
 
       - name: Publish release (download Elan.ipa from the Releases page)
@@ -57,5 +71,7 @@ jobs:
           body: |
             Download **Elan.ipa** below and open it with AltStore (Share → AltStore, or My Apps → +).
             Installing a newer build over the old one normally keeps your progress (export a backup in Réglages first, to be safe).
-          files: Elan.ipa
+          files: |
+            Elan.ipa
+            Sou.ipa
           make_latest: true
