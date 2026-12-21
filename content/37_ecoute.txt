@@ -1,0 +1,26 @@
+@deck 37 👂 Écoute fine · Sons qui piègent
+@type phrase
+!👂 | Why the listening deck? | In the listening test, one tiny sound decides the answer: le / les, ils ont / ils sont, j'ai fait / je fais. Tap 🔊, listen with your eyes on the SOUND, then flip. | | | 🧠 Replay each card 2–3 times. Your ear learns by contrast.
+👂 | le livre / les livres | **le** [lə] = one · **les** [le] = several | Tu as lu **les** livres ? | Have you read the books? | 🎯 In speech the plural is heard ONLY in the article: livre and livres sound the same.
+👂 | de / des | **de** [də] · **des** [de] | Il mange **des** fruits. | He eats fruit. | Same short « e » vs open « é » contrast as le / les.
+👂 | ils ont / ils sont | **ils ont** [ilzɔ̃] (z sound) = they have · **ils sont** [ilsɔ̃] (s sound) = they are | **Ils ont** froid, mais **ils sont** contents. | They're cold, but they're happy. | 🎯 Classic trap: listen for z (avoir) vs s (être).
+👂 | il a / ils ont | **il a** [ila] · **ils ont** [ilzɔ̃] | **Il a** une voiture ; **ils ont** deux voitures. | He has one car; they have two cars. | Singular vs plural is heard in the verb, not in « il / ils ».
+👂 | il vient / ils viennent | **il vient** [vjɛ̃] (nasal) · **ils viennent** [vjɛn] (n sound) | **Ils viennent** ce soir. | They're coming tonight. | 🎯 A pronounced final consonant often signals the plural: il finit / ils finissent, il prend / ils prennent.
+👂 | je fais / j'ai fait | **je fais** [ʒəfɛ] = I do · **j'ai fait** [ʒefɛ] = I did | **J'ai fait** mes devoirs. | I did my homework. | 🎯 « je » vs « j'ai » = present vs past. Listen to the first vowel.
+👂 | je mange / j'ai mangé / je mangeais | present · passé composé · imparfait | Quand j'étais petit, **je mangeais** beaucoup de riz. | When I was little, I ate a lot of rice. | j'ai mangé ends in [e]; je mangeais ends in [ɛ] (a bit more open). Context helps: « quand j'étais… » → imparfait.
+👂 | il était / il a été | **il était** [iletɛ] = he was (description) · **il a été** [ilaete] = he was / has been (event) | **Il a été** malade toute la semaine. | He was sick all week. | Listen for the extra « a ».
+👂 | j'aurai / j'aurais | **j'aurai** = I will have · **j'aurais** = I would have | Si j'avais le temps, **j'aurais** plus d'amis. | If I had time, I'd have more friends. | ⚠️ Many speakers pronounce them almost the same. Use context: « si + imparfait » → conditionnel (-ais).
+👂 | dessus / dessous | **dessus** [dəsy] = on top · **dessous** [dəsu] = underneath | Les clés sont **dessous**, pas dessus. | The keys are underneath, not on top. | 🎯 [y] (lips round, tongue forward) vs [u] (like « you »). Same contrast: vu / vous, rue / roue, tu / tout.
+👂 | vu / vous | **vu** [vy] = seen · **vous** [vu] = you | Je vous ai **vu** hier. | I saw you yesterday. | The French « u » has no English equivalent: say « ee » with rounded lips.
+👂 | rue / roue | **rue** [ʁy] = street · **roue** [ʁu] = wheel | J'habite **rue** Sainte-Catherine. | I live on Sainte-Catherine Street. |
+👂 | vent / vin / vont | **vent** [vɑ̃] = wind · **vin** [vɛ̃] = wine · **vont** [vɔ̃] = (they) go | Le **vent** est fort aujourd'hui. | The wind is strong today. | 🎯 The three nasal vowels. vingt sounds like vin.
+👂 | cent / sans / sang | all three: [sɑ̃] | Il est parti **sans** payer. | He left without paying. | Same sound: only the context tells you (cent = 100, sans = without, sang = blood).
+👂 | poisson / poison | **poisson** [s] = fish · **poison** [z] = poison | J'aime le **poisson** grillé. | I like grilled fish. | One s between vowels = z sound; ss = s sound. Same: dessert [s] / désert [z].
+👂 | six livres / six amis / il y en a six | **six** [si] before a consonant · [siz] before a vowel · [sis] alone | J'ai **six** amis ici. | I have six friends here. | Same pattern for dix. Numbers change sound with what follows!
+👂 | neuf ans / neuf heures | **neuf** → [nœv] before ans and heures | J'ai vécu **neuf ans** en Inde. | I lived in India for nine years. | f becomes v only in neuf ans, neuf heures (and neuf hommes).
+👂 | Je n'en veux plus. / J'en veux plus. | **plus** [ply] = no more · **plus** [plys] = more | **J'en veux plus**, s'il vous plaît ! | I'd like more, please! | 🎯 In fast speech « ne » disappears: the final [s] is the clue for « more ».
+👂 | Ils sont tous là. / tous les jours | **tous** [tus] (pronoun, alone) · **tous** [tu] (before a noun) | Ils sont **tous** venus. | They all came. | s is pronounced when « tous » stands alone.
+👂 | un / en | **un** [œ̃] / [ɛ̃] · **en** [ɑ̃] | J'**en** veux **un**. | I want one (of them). | In Québec and much of France, « un » sounds like « in ».
+👂 | Je l'ai acheté. / Je les ai achetés. | **l'ai** [le] · **les ai** [lez e] (liaison z) | Ces chaussures ? Je **les ai** achetées hier. | These shoes? I bought them yesterday. | 🎯 The liaison z tells you the object is plural.
+👂 | deux / douze | **deux** [dø] · **douze** [duz] | Le rendez-vous est à **douze** heures. | The appointment is at twelve. | 🎯 Prices, times, room numbers: listen for the final z.
+👂 | soixante-dix / quatre-vingt-dix | 70 = 60 + 10 · 90 = 4 × 20 + 10 | Ça coûte **quatre-vingt-dix** dollars. | It costs ninety dollars. | 🧠 Write the number as you hear it: 4 × 20 + 10 = 90.

@@ -2,22 +2,22 @@
 @type vocab
 # Use ONE well-placed proverb in an oral opinion or an essay conclusion: it shows range (don't overdo it).
 🐦 | Petit à petit, l'oiseau fait son nid. | Little by little, the bird builds its nest. (Slow and steady progress) | Apprendre une langue, c'est long, mais **petit à petit, l'oiseau fait son nid**. | Learning a language takes time, but little by little you get there. | 🧠 Perfect for talking about your French journey.
-🐢 | Rien ne sert de courir, il faut partir à point. | There's no point running; you have to start on time. (Slow and steady wins the race) | | | From La Fontaine's fable about the hare and the tortoise.
-⚔️ | Vouloir, c'est pouvoir. | Where there's a will, there's a way. | | | 🧠 Literally "to want is to be able".
-🏛️ | Rome ne s'est pas faite en un jour. | Rome wasn't built in a day. | | | Same as in English.
-🔥 | Il n'y a pas de fumée sans feu. | There's no smoke without fire. | | |
+🐢 | Rien ne sert de courir, il faut partir à point. | There's no point running; you have to start on time. (Slow and steady wins the race) | Pour l'examen, **rien ne sert de courir, il faut partir à point** : un peu chaque jour vaut mieux qu'une nuit blanche. | For the exam, there's no point rushing: a little every day beats an all-nighter. | From La Fontaine's fable about the hare and the tortoise.
+⚔️ | Vouloir, c'est pouvoir. | Where there's a will, there's a way. | Beaucoup d'immigrants ont réussi grâce à leur persévérance : **vouloir, c'est pouvoir**. | Many immigrants succeeded thanks to their perseverance: where there's a will, there's a way. | 🧠 Literally "to want is to be able".
+🏛️ | Rome ne s'est pas faite en un jour. | Rome wasn't built in a day. | L'intégration prend du temps ; **Rome ne s'est pas faite en un jour**. | Integration takes time; Rome wasn't built in a day. | Same as in English.
+🔥 | Il n'y a pas de fumée sans feu. | There's no smoke without fire. | Si tant de clients se plaignent, **il n'y a pas de fumée sans feu**. | If so many customers complain, there's no smoke without fire.
 💤 | La nuit porte conseil. | Sleep on it. (The night brings advice) | Je ne sais pas encore ; **la nuit porte conseil**. | I don't know yet; I'll sleep on it. |
-🍳 | On ne fait pas d'omelette sans casser des œufs. | You can't make an omelette without breaking eggs. | | | Useful to defend a reform with costs.
-👀 | Loin des yeux, loin du cœur. | Out of sight, out of mind. | | | 🧠 Literally "far from the eyes, far from the heart".
+🍳 | On ne fait pas d'omelette sans casser des œufs. | You can't make an omelette without breaking eggs. | Toute réforme a un coût : **on ne fait pas d'omelette sans casser des œufs**. | Every reform has a cost: you can't make an omelette without breaking eggs. | Useful to defend a reform with costs.
+👀 | Loin des yeux, loin du cœur. | Out of sight, out of mind. | Garder le contact avec sa famille à l'étranger est difficile : **loin des yeux, loin du cœur**. | Keeping in touch with family abroad is hard: out of sight, out of mind. | 🧠 Literally "far from the eyes, far from the heart".
 🕊️ | Mieux vaut prévenir que guérir. | Prevention is better than cure. | En santé publique, **mieux vaut prévenir que guérir**. | In public health, prevention is better than cure. | 🧠 Excellent for health or environment essays.
-⏰ | Mieux vaut tard que jamais. | Better late than never. | | |
-🗣️ | Les paroles s'envolent, les écrits restent. | Spoken words fly away, written words remain. | | | Argument for putting things in writing (contracts, emails).
-👥 | L'union fait la force. | Unity is strength. | | | Belgium's motto. Good for teamwork or community topics.
-🎯 | Qui ne risque rien n'a rien. | Nothing ventured, nothing gained. | | | Perfect for TEF Section B (convincing a friend).
-🌱 | C'est en forgeant qu'on devient forgeron. | Practice makes perfect. | | | 🧠 Literally "it's by forging that you become a blacksmith".
-💰 | Le temps, c'est de l'argent. | Time is money. | | |
-🪞 | L'habit ne fait pas le moine. | Don't judge a book by its cover. (Lit. "The habit doesn't make the monk") |  |  | Also: Il ne faut pas se fier aux apparences. (« juger un livre à sa couverture » is a calque from English, heard especially in Québec.)
+⏰ | Mieux vaut tard que jamais. | Better late than never. | Il a commencé le français à 40 ans, mais **mieux vaut tard que jamais** ! | He started French at 40, but better late than never!
+🗣️ | Les paroles s'envolent, les écrits restent. | Spoken words fly away, written words remain. | Demandez toujours une confirmation par courriel : **les paroles s'envolent, les écrits restent**. | Always ask for confirmation by email: spoken words fly away, written ones remain. | Argument for putting things in writing (contracts, emails).
+👥 | L'union fait la force. | Unity is strength. | Si les voisins s'organisent ensemble, ils seront entendus : **l'union fait la force**. | If the neighbours organise together, they'll be heard: unity is strength. | Belgium's motto. Good for teamwork or community topics.
+🎯 | Qui ne risque rien n'a rien. | Nothing ventured, nothing gained. | Changer de carrière fait peur, mais **qui ne risque rien n'a rien**. | Changing careers is scary, but nothing ventured, nothing gained. | Perfect for TEF Section B (convincing a friend).
+🌱 | C'est en forgeant qu'on devient forgeron. | Practice makes perfect. | Parlez français tous les jours, même avec des erreurs : **c'est en forgeant qu'on devient forgeron**. | Speak French every day, even with mistakes: practice makes perfect. | 🧠 Literally "it's by forging that you become a blacksmith".
+💰 | Le temps, c'est de l'argent. | Time is money. | Pour une entreprise, chaque retard coûte cher : **le temps, c'est de l'argent**. | For a company, every delay is costly: time is money.
+🪞 | L'habit ne fait pas le moine. | Don't judge a book by its cover. (Lit. "The habit doesn't make the monk") | Ne jugez pas un candidat sur son apparence : **l'habit ne fait pas le moine**. | Don't judge a candidate by appearance: clothes don't make the man. | Also: Il ne faut pas se fier aux apparences. (« juger un livre à sa couverture » is a calque from English, heard especially in Québec.)
 🐺 | Quand on parle du loup, on en voit la queue. | Speak of the devil. | — Tiens, voilà Marc ! — **Quand on parle du loup…** | — Look, here's Marc! — Speak of the devil… | Often shortened to "Quand on parle du loup…".
-🌧️ | Après la pluie, le beau temps. | After the rain comes sunshine. (Every cloud has a silver lining) | | |
-🤐 | Le silence est d'or. | Silence is golden. | | |
-👣 | Chaque chose en son temps. | All in good time. / One thing at a time. | | |
+🌧️ | Après la pluie, le beau temps. | After the rain comes sunshine. (Every cloud has a silver lining) | La première année au Canada a été dure, mais **après la pluie, le beau temps**. | The first year in Canada was hard, but after the rain comes the sun.
+🤐 | Le silence est d'or. | Silence is golden. | Pendant une dispute, il vaut parfois mieux se taire : **le silence est d'or**. | During an argument, it's sometimes better to stay quiet: silence is golden.
+👣 | Chaque chose en son temps. | All in good time. / One thing at a time. | D'abord le travail, ensuite les vacances : **chaque chose en son temps**. | Work first, then holidays: all in good time.

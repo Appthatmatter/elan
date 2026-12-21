@@ -1,0 +1,39 @@
+@deck 35 ⚧️ Genre des noms (le ou la ?)
+@type grammar
+!⚧️ | Why gender matters at CLB 7 | Every wrong le/la, un/une or adjective ending is an error the examiner counts in speaking AND writing. A few endings predict gender most of the time; the traps below are the words learners get wrong most. | | | 🧠 Always learn a noun WITH its article: not "situation" but "une situation".
+✏️ | ___ situation (le / la) | **la** situation (f.) | **La** situation est grave. | The situation is serious. | Nouns ending in -tion / -sion are feminine: la décision, la profession, la télévision.
+✏️ | ___ société (le / la) | **la** société (f.) | **La** société change vite. | Society is changing fast. | -té → feminine: la santé, la ville… ⚠️ Exceptions: **le** côté, **l'**été (m.), **le** comité.
+✏️ | ___ voiture (le / la) | **la** voiture (f.) | **La** voiture est neuve. | The car is new. | -ure → feminine: la culture, la nature, la lecture.
+✏️ | ___ différence (le / la) | **la** différence (f.) | **La** différence est énorme. | The difference is huge. | -ence / -ance → feminine: la confiance, la chance. ⚠️ Exception: **le** silence.
+✏️ | ___ jeunesse (le / la) | **la** jeunesse (f.) | **La** jeunesse d'aujourd'hui est connectée. | Today's youth is connected. | -esse → feminine: la richesse, la vitesse, la tristesse.
+✏️ | ___ solitude (le / la) | **la** solitude (f.) | **La** solitude peut être difficile. | Loneliness can be hard. | -ude → feminine: l'habitude (f.), l'attitude (f.).
+✏️ | ___ fromage (le / la) | **le** fromage (m.) | **Le** fromage québécois est excellent. | Quebec cheese is excellent. | -age → masculine: le voyage, le message, le garage. ⚠️ Exceptions: **la** page, **la** plage, **l'**image (f.), **la** cage.
+✏️ | ___ gouvernement (le / la) | **le** gouvernement (m.) | **Le** gouvernement a annoncé une mesure. | The government announced a measure. | -ment → masculine: le logement, le paiement, l'environnement (m.).
+✏️ | ___ bureau (le / la) | **le** bureau (m.) | **Le** bureau ferme à 17 h. | The office closes at 5 p.m. | -eau → masculine: le niveau, le tableau. ⚠️ Exceptions: **l'**eau (f.), **la** peau.
+✏️ | ___ racisme (le / la) | **le** racisme (m.) | **Le** racisme est puni par la loi. | Racism is punished by law. | -isme → masculine: le tourisme, le réalisme.
+✏️ | ___ problème (le / la) | **le** problème (m.) | C'est **un** gros problème. | It's a big problem. | ⚠️ TRAP: ends in -e but masculine. Same for words in -ème from Greek: le système, le thème, le programme (m.).
+✏️ | ___ système (le / la) | **le** système (m.) | **Le** système de santé est public. | The health-care system is public. | Greek -ème → masculine (le problème, le thème).
+✏️ | ___ groupe (le / la) | **le** groupe (m.) | **Le** groupe est arrivé. | The group has arrived. | ⚠️ Masculine despite the final -e. Same: le modèle, le rôle, le reste, le risque, le site, le centre.
+✏️ | ___ musée (le / la) | **le** musée (m.) | **Le** musée est gratuit le dimanche. | The museum is free on Sundays. | ⚠️ -ée is usually feminine (l'idée, l'année) but le musée and le lycée are masculine.
+✏️ | ___ photo (le / la) | **la** photo (f.) | **La** photo est floue. | The photo is blurry. | ⚠️ Short for la photographie → feminine. Same: la radio, la moto, la météo.
+✏️ | ___ fin (le / la) | **la** fin (f.) | À **la** fin du mois… | At the end of the month… | ⚠️ Feminine. Common error: « le fin ».
+✏️ | ___ fois (le / la) | **la** fois (f.) | C'est **la** première fois. | It's the first time. | une fois, deux fois…
+✏️ | ___ voix (le / la) | **la** voix (f.) | Il a **une** belle voix. | He has a nice voice. | Feminine. Same sound as « voie » (way), also feminine.
+✏️ | ___ main (le / la) | **la** main (f.) | Lève **la** main. | Raise your hand. |
+✏️ | ___ lait (le / la) | **le** lait (m.) | **Le** lait est dans le frigo. | The milk is in the fridge. | Masculine. Same: le sel, le sucre.
+✏️ | ___ idée (un / une) | **une** idée (f.) | C'est **une** bonne idée. | It's a good idea. | 🧠 l' hides the gender: check with un/une or an adjective (une bonne idée).
+✏️ | ___ hôpital (un / une) | **un** hôpital (m.) | C'est **un** grand hôpital. | It's a big hospital. | l'hôpital hides the gender → un grand hôpital.
+✏️ | ___ emploi (un / une) | **un** emploi (m.) | J'ai trouvé **un** nouvel emploi. | I found a new job. | Masculine → nouvel (before a vowel), not « nouvelle ».
+✏️ | ___ expérience (un / une) | **une** expérience (f.) | J'ai **une** longue expérience en vente. | I have long experience in sales. | -ence → feminine.
+✏️ | ___ avenir (un / une) | **un** avenir (m.) | Je veux **un** meilleur avenir pour mes enfants. | I want a better future for my children. |
+✏️ | ___ eau (un / une) | l'eau (f.) → **une** eau | **L'**eau est **froide**. | The water is cold. | ⚠️ Feminine → froide, not froid.
+✏️ | ___ image (un / une) | **une** image (f.) | **Une** image vaut mille mots. | A picture is worth a thousand words. | ⚠️ -age but feminine.
+✏️ | ___ espace (un / une) | **un** espace (m.) | Il y a **un** grand espace vert. | There's a big green space. |
+✏️ | ___ horaire (un / une) | **un** horaire (m.) | J'ai **un** horaire flexible. | I have a flexible schedule. |
+✏️ | ___ erreur (un / une) | **une** erreur (f.) | J'ai fait **une** erreur. | I made a mistake. | Abstract -eur → usually feminine: la valeur, la peur, l'heure. ⚠️ But **le** bonheur, **le** malheur, **l'**honneur (m.).
+✏️ | ___ âge (un / une) | **un** âge (m.) | À **un** certain âge… | At a certain age… | -age → masculine.
+✏️ | ___ énergie (un / une) | **une** énergie (f.) | **L'**énergie solaire est **propre**. | Solar energy is clean. | -ie → feminine: la vie, la pluie. ⚠️ Exceptions: le génie, l'incendie (m.).
+✏️ | le poste / la poste | **le poste** = job, position · **la poste** = post office | J'ai postulé pour **le poste** de caissier. | I applied for the cashier position. | 🧠 Gender changes the meaning.
+✏️ | le tour / la tour | **le tour** = turn, tour · **la tour** = tower | C'est **ton tour** ! **La tour** CN est haute. | It's your turn! The CN Tower is tall. |
+✏️ | la mode / le mode | **la mode** = fashion · **le mode** = mode, method | **Le mode** de paiement : carte ou comptant ? | Payment method: card or cash? | le mode d'emploi = instructions for use.
+✏️ | le livre / la livre | **le livre** = book · **la livre** = pound (weight) | Une **livre** de beurre, s'il vous plaît. | A pound of butter, please. | Canada still uses pounds in shops.

@@ -303,7 +303,7 @@ enum ApkgImporter {
             let deck = deckID(for: did)
             let id = "imp-c\(cid)"
             var card = Card(id: id, note: "imp-\(nid)", deck: deck, kind: "rec", emoji: "",
-                            front: face.front, back: face.back, exFR: "", exEN: "", notes: face.extra,
+                            front: face.front, back: face.back, exFR: face.exFR, exEN: face.exEN, notes: face.extra,
                             gender: "", image: face.backImage ?? "", hint: "", speakFront: face.frontAudio.isEmpty && looksFrench(face.front))
             card.frontAudio = face.frontAudio.isEmpty ? nil : face.frontAudio
             card.backAudio = face.backAudio.isEmpty ? nil : face.backAudio
@@ -369,7 +369,14 @@ enum ApkgImporter {
         var backAudio: [String] = []
         var frontImage: String? = nil
         var backImage: String? = nil
+        var exFR = ""
+        var exEN = ""
     }
+
+    /// Fields shown in Élan's own places instead of the answer text: examples in the example box,
+    /// notes/extra behind the "Tip, trap & details" button (keeps answers short, like the built-in deck).
+    static let exampleFieldNames: Set<String> = ["example", "examples", "exemple", "exemples", "sentence", "example sentence"]
+    static let detailFieldNames: Set<String> = ["notes", "note", "extra", "back extra", "remarks", "details", "info", "comment", "comments"]
 
     static func renderCard(_ values: [String], type: NoteType?, ord: Int, tags: String, deck: String) -> Face? {
         guard let nt = type, let tmpl = nt.isCloze ? nt.templates[0] ?? nt.templates.values.first : nt.templates[ord],
@@ -394,12 +401,31 @@ enum ApkgImporter {
         fields["Card"] = tmpl.name
         let cloze = nt.isCloze ? ord + 1 : nil
         let qHTML = render(tmpl.q, fields, cloze: cloze, answer: false)
-        let aHTML = render(tmpl.a.replacingOccurrences(of: "{{FrontSide}}", with: ""), fields, cloze: cloze, answer: true)
+        let aTemplate = tmpl.a.replacingOccurrences(of: "{{FrontSide}}", with: "")
+        let aHTML = render(aTemplate, fields, cloze: cloze, answer: true)
+        // Example / notes fields used on the answer side (but not the front) go to their own places.
+        var backFields = fields
+        var exampleText = "", detailText: [String] = []
+        for name in nt.fields where !tmpl.q.contains(name) && aTemplate.contains(name) {
+            let key = name.lowercased().trimmingCharacters(in: .whitespaces)
+            if exampleFieldNames.contains(key) {
+                exampleText = clean(fields[name] ?? "")
+                backFields[name] = ""
+            } else if detailFieldNames.contains(key) {
+                detailText += clean(fields[name] ?? "").components(separatedBy: "\n").filter { !$0.isEmpty }
+                backFields[name] = ""
+            }
+        }
+        let backText = clean(render(aTemplate, backFields, cloze: cloze, answer: true))
         let front = clean(qHTML)
         // Anki doesn't make a card whose front is empty (and a cloze card whose number isn't in the text).
         guard !front.isEmpty || !images(qHTML).isEmpty || !sounds(qHTML).isEmpty else { return nil }
-        let back = clean(aHTML)
+        let back = backText
         var face = Face(front: front.isEmpty ? "🔊" : front, back: back.isEmpty ? "—" : back)
+        let exLines = exampleText.components(separatedBy: "\n").filter { !$0.isEmpty }
+        face.exFR = exLines.first ?? ""
+        face.exEN = exLines.dropFirst().joined(separator: " ")
+        face.extra = Array(detailText.prefix(8))
         face.frontAudio = sounds(qHTML)
         face.backAudio = sounds(aHTML)
         face.frontImage = images(qHTML).first

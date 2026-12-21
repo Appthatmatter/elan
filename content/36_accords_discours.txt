@@ -1,0 +1,51 @@
+@deck 36 🧩 Angles morts B2 · Accords, passif, discours rapporté
+@type grammar
+!🧩 | Why the blind-spots deck? | These points separate CLB 6 from CLB 7 in writing and speaking: past-participle agreement, the passive, reported speech, c'est / il est, negation and place prepositions. Each card tests ONE thing. | | | 🧠 Say the full sentence out loud before flipping.
+✏️ | Elle est ___ hier. (partir) | partie | Elle est **partie** hier. | She left yesterday. | With **être**, the participle agrees with the subject (feminine → -e).
+✏️ | Ils sont ___ à 8 h. (arriver) | arrivés | Ils sont **arrivés** à 8 h. | They arrived at 8. | être → agrees with the subject (plural → -s).
+✏️ | Elle a ___ une pomme. (manger) | mangé | Elle a **mangé** une pomme. | She ate an apple. | With **avoir**, NO agreement with the subject.
+✏️ | Les lettres que j'ai ___ (écrire) | écrites | Les lettres que j'ai **écrites** sont parties. | The letters I wrote have been sent. | avoir + direct object placed BEFORE the verb (que = les lettres) → agreement.
+✏️ | Ces photos ? Je les ai ___ hier. (prendre) | prises | Je **les** ai **prises** hier. | I took them yesterday. | les (= ces photos, f. pl.) comes before → prises.
+✏️ | Quelle robe as-tu ___ ? (choisir) | choisie | Quelle robe as-tu **choisie** ? | Which dress did you choose? | The object (quelle robe) comes first → agreement.
+✏️ | Des pommes ? J'en ai ___ trois. (acheter) | acheté | J'**en** ai **acheté** trois. | I bought three of them. | ⚠️ No agreement with **en**.
+✏️ | Elle s'est ___ . (laver) | lavée | Elle s'est **lavée**. | She washed (herself). | Reflexive: se = direct object, placed before → agreement.
+✏️ | Elle s'est ___ les mains. (laver) | lavé | Elle s'est **lavé** les mains. | She washed her hands. | ⚠️ The direct object (les mains) comes AFTER → no agreement.
+✏️ | Ils se sont ___ au téléphone. (parler) | parlé | Ils se sont **parlé** au téléphone. | They spoke on the phone. | ⚠️ parler à quelqu'un: se = indirect object → no agreement. Same: se téléphoner, se sourire.
+✏️ | Nous nous sommes ___ à Toronto. (rencontrer) | rencontrés | Nous nous sommes **rencontrés** à Toronto. | We met in Toronto. | rencontrer quelqu'un: se = direct → agreement (-es if both are women).
+✏️ | La loi ___ en 2020. (voter, passive, past) | a été votée | La loi **a été votée** en 2020. | The law was passed in 2020. | Passive = être (in the needed tense) + participle that agrees with the subject.
+✏️ | Le pont ___ l'an prochain. (construire, passive, future) | sera construit | Le pont **sera construit** l'an prochain. | The bridge will be built next year. | Future passive: sera + participle.
+✏️ | Le maire inaugure le parc. → passive | Le parc est inauguré par le maire. | Le parc **est inauguré par** le maire. | The park is opened by the mayor. | Object becomes subject; the doer is introduced by **par**.
+✏️ | « They cancelled the flight. » — the natural French | **On** a annulé le vol. / Le vol **a été annulé**. | **On** a annulé le vol à cause de la neige. | They cancelled the flight because of the snow. | 🧠 French often uses **on** instead of the passive in speech.
+✏️ | « He got his bike stolen. » | Il **s'est fait voler** son vélo. | Il s'est fait voler son vélo devant l'épicerie. | His bike was stolen in front of the grocery store. | se faire + infinitive = something happens to you (often bad).
+✏️ | Il est respecté ___ tous ses collègues. (par / de) | de | Il est respecté **de** tous ses collègues. | He's respected by all his colleagues. | With feelings (aimer, respecter, détester) the passive often uses **de**; par is also accepted.
+✏️ | Il dit : « Je suis fatigué. » → reported | Il dit qu'il **est** fatigué. | Il dit qu'**il est** fatigué. | He says he's tired. | Reporting verb in the PRESENT → tenses don't change.
+✏️ | Il a dit : « Je suis fatigué. » → reported | Il a dit qu'il **était** fatigué. | Il a dit qu'il **était** fatigué. | He said he was tired. | Reporting verb in the PAST: présent → **imparfait**.
+✏️ | Elle a dit : « J'ai fini. » → reported | Elle a dit qu'elle **avait fini**. | Elle a dit qu'elle **avait fini**. | She said she had finished. | Past: passé composé → **plus-que-parfait**.
+✏️ | Il a dit : « Je viendrai. » → reported | Il a dit qu'il **viendrait**. | Il a dit qu'il **viendrait**. | He said he would come. | Past: futur → **conditionnel présent**.
+✏️ | Il a dit : « Je vais partir. » → reported | Il a dit qu'il **allait** partir. | Il a dit qu'il **allait** partir. | He said he was going to leave. | aller (présent) → allait.
+✏️ | « Est-ce que tu viens ? » → Elle m'a demandé ___ | **si** je venais | Elle m'a demandé **si** je venais. | She asked me if I was coming. | Yes/no question → **si** (never « est-ce que » in reported speech).
+✏️ | « Qu'est-ce que tu veux ? » → Il m'a demandé ___ | **ce que** je voulais | Il m'a demandé **ce que** je voulais. | He asked me what I wanted. | qu'est-ce que → **ce que**; qu'est-ce qui → **ce qui**.
+✏️ | « Où habites-tu ? » → Il m'a demandé ___ | **où** j'habitais | Il m'a demandé **où** j'habitais. | He asked me where I lived. | Question words stay (où, quand, comment, pourquoi); normal word order, no inversion.
+✏️ | « Ferme la porte ! » → Il m'a dit ___ | **de** fermer la porte | Il m'a dit **de fermer** la porte. | He told me to close the door. | Imperative → **de + infinitive**.
+✏️ | « Je pars demain. » (said last week) → reported | Il a dit qu'il partait **le lendemain**. | Il a dit qu'il partait **le lendemain**. | He said he was leaving the next day. | demain → le lendemain · hier → la veille · aujourd'hui → ce jour-là · la semaine prochaine → la semaine suivante.
+✏️ | ___ médecin. (Il est / C'est) | **Il est** médecin. | **Il est** médecin à Brampton. | He's a doctor in Brampton. | Profession alone, no article → **il est / elle est**.
+✏️ | ___ un bon médecin. (Il est / C'est) | **C'est** un bon médecin. | **C'est** un très bon médecin. | He's a very good doctor. | Article (un, le, mon…) → **c'est**.
+✏️ | Ce film ? ___ génial ! (Il est / C'est) | **C'est** génial ! | Ce film ? **C'est** génial ! | That film? It's great! | Adjective alone that sums up a thing or situation → **c'est** (masculine form).
+✏️ | ___ important de dormir. (written, formal) | **Il est** important de dormir. | **Il est** important de bien dormir avant l'examen. | It's important to sleep well before the exam. | Writing: **il est** + adjective + de + infinitive. In speech, « c'est important de… » is fine.
+✏️ | « I only have ten dollars. » | Je **n'**ai **que** dix dollars. | Je **n'**ai **que** dix dollars sur moi. | I only have ten dollars on me. | ne… que = only (not a negation!). « que » goes right before the limited word.
+✏️ | « I didn't see anything. » | Je **n'**ai **rien** vu. | Je **n'**ai **rien** vu. | I didn't see anything. | Passé composé: rien, jamais, plus, pas go BEFORE the participle.
+✏️ | « I didn't see anyone. » | Je **n'**ai vu **personne**. | Je **n'**ai vu **personne**. | I didn't see anyone. | ⚠️ personne goes AFTER the participle (unlike rien).
+✏️ | « Nobody came. » | **Personne n'**est venu. | **Personne n'**est venu à la réunion. | Nobody came to the meeting. | As subject: Personne ne… / Rien ne… (no « pas »!).
+✏️ | « I drink neither coffee nor tea. » | Je **ne** bois **ni** café **ni** thé. | Je ne bois ni café ni thé le soir. | I drink neither coffee nor tea in the evening. | ne… ni… ni…: no article after ni (usually).
+✏️ | « He asked me not to smoke. » | Il m'a demandé de **ne pas** fumer. | Il m'a demandé de **ne pas** fumer ici. | He asked me not to smoke here. | Before an infinitive: **ne pas** together, in front.
+✏️ | « Tu ne viens pas ? » — « Yes I am! » | **Si**, je viens ! | — Tu ne viens pas ? — **Si** ! | — Aren't you coming? — Yes I am! | Answering YES to a negative question → **si**, not oui.
+✏️ | « Je n'aime pas ça. » — « Me neither. » | **Moi non plus.** | — Je n'aime pas le froid. — **Moi non plus.** | — I don't like the cold. — Me neither. | Agreeing with a negative → moi non plus (« moi aussi » agrees with a positive).
+✏️ | J'habite ___ Canada. | **au** Canada | J'habite **au** Canada depuis 2023. | I've lived in Canada since 2023. | Masculine country → **au**.
+✏️ | J'ai étudié ___ Inde. | **en** Inde | J'ai étudié **en** Inde. | I studied in India. | Feminine country (most end in -e) → **en**. Also any country starting with a vowel.
+✏️ | Je viens ___ Inde. / ___ Canada. | **d'**Inde · **du** Canada | Je viens **d'**Inde, mais j'habite au Canada. | I'm from India, but I live in Canada. | Coming FROM: feminine → de / d' · masculine → du · plural → des.
+✏️ | Ma famille habite ___ Pendjab. | **au** Pendjab | Ma famille habite **au** Pendjab. | My family lives in Punjab. | le Pendjab is masculine → au.
+✏️ | Il travaille ___ États-Unis. | **aux** États-Unis | Il travaille **aux** États-Unis. | He works in the United States. | Plural country → **aux**.
+✏️ | Je vis ___ Toronto, ___ Ontario. | **à** Toronto, **en** Ontario | Je vis **à** Toronto, **en** Ontario. | I live in Toronto, Ontario. | City → **à**. Province starting with a vowel → **en** (en Ontario, en Alberta).
+✏️ | Elle habite ___ Québec (the province) / ___ Québec (the city). | **au** Québec · **à** Québec | Elle habite **à** Québec, la capitale. | She lives in Quebec City, the capital. | The province is masculine → au Québec; the city → à Québec.
+✏️ | ___ Mexique (au / en) | **au** Mexique | Ils sont partis **au** Mexique. | They went to Mexico. | ⚠️ Ends in -e but masculine → au.
+✏️ | tu or vous? (exam role-play with an official, a landlord, a stranger) | **vous** | Excusez-moi, **pourriez-vous** m'aider ? | Excuse me, could you help me? | 🎯 TEF/TCF role-plays with strangers, employers or officials: always **vous**. Use tu only with a friend in the scenario, and never switch mid-conversation.

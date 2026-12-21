@@ -373,6 +373,20 @@ struct DeckToggleView: View {
 
     var body: some View {
         List {
+            Section {
+                let builtIn = store.decks.filter { $0.kind != "imported" && $0.kind != "custom" && $0.id != "99" }.map { $0.id }
+                let allOff = builtIn.allSatisfy { store.settings.disabledDecks.contains($0) }
+                Button(allOff ? L("Réactiver le paquet intégré d'Élan", "Turn the built-in Élan deck back on")
+                              : L("Désactiver tout le paquet intégré d'Élan", "Turn off the whole built-in Élan deck")) {
+                    store.updateSettings { s in
+                        if allOff { s.disabledDecks.removeAll { builtIn.contains($0) } }
+                        else { for id in builtIn where !s.disabledDecks.contains(id) { s.disabledDecks.append(id) } }
+                    }
+                }
+            } footer: {
+                Text(L("Si tu as importé « Élan CLB 7.apkg », désactive le paquet intégré : c'est le même contenu, sinon tu verrais chaque carte deux fois.",
+                       "If you imported \"Elan CLB 7.apkg\", turn off the built-in deck: it's the same content, otherwise you'd see every card twice."))
+            }
             ForEach(store.decks.filter { $0.id != "99" }) { deck in
                 Toggle(isOn: Binding(
                     get: { !store.settings.disabledDecks.contains(deck.id) },
