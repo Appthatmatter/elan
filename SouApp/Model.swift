@@ -23,6 +23,9 @@ struct Txn: Codable, Identifiable, Hashable {
     var recurringID: String? = nil
     /// Identity of the CSV row this entry came from (see Import.swift). nil = made in Sou.
     var importKey: String? = nil
+    /// true = kept in history but left out of totals, budgets and insights (transfers, settlements, one-offs).
+    var excluded: Bool? = nil
+    var isExcluded: Bool { excluded ?? false }
 }
 
 enum Frequency: String, Codable, CaseIterable, Identifiable {
@@ -102,6 +105,9 @@ final class Ledger: ObservableObject {
     @Published var lastDeleted: Txn?
     /// Parsed file waiting for confirmation in the import preview.
     @Published var pendingImport: ImportPlan?
+    /// Set by the sou://add link or the Home Screen quick action: opens the add sheet (true = income).
+    @Published var quickAdd: Bool?
+    @Published var tab = 0
 
     private let url: URL
     private let queue = DispatchQueue(label: "sou.save", qos: .utility)
@@ -308,7 +314,7 @@ final class Ledger: ObservableObject {
     func totals(_ list: [Txn]) -> (income: Int, expense: Int) {
         let expenseCats = Set(data.categories.filter { !$0.isIncome }.map { $0.id })
         var inc = 0, exp = 0
-        for t in list {
+        for t in list where !t.isExcluded {
             if !t.isIncome { exp += t.cents }
             else if expenseCats.contains(t.categoryID) { exp -= t.cents }
             else { inc += t.cents }
@@ -319,7 +325,7 @@ final class Ledger: ObservableObject {
     /// Net spending per expense category (refunds subtracted).
     func spentByCategory(_ list: [Txn]) -> [(Category, Int)] {
         var sums: [String: Int] = [:]
-        for t in list {
+        for t in list where !t.isExcluded {
             guard let c = category(t.categoryID), !c.isIncome else { continue }
             sums[c.id, default: 0] += t.isIncome ? -t.cents : t.cents
         }
@@ -361,6 +367,100 @@ final class Ledger: ObservableObject {
         }
         save()
         return removed
+    }
+
+    // MARK: Bulk edits
+
+    func setCategory(_ ids: Set<String>, to catID: String) {
+        for i in data.txns.indices where ids.contains(data.txns[i].id) { data.txns[i].categoryID = catID }
+        save()
+    }
+
+    func setExcluded(_ ids: Set<String>, _ value: Bool) {
+        for i in data.txns.indices where ids.contains(data.txns[i].id) { data.txns[i].excluded = value ? true : nil }
+        save()
+    }
+
+    func deleteMany(_ ids: Set<String>) {
+        data.txns.removeAll { ids.contains($0.id) }
+        save()
+    }
+
+    /// Moves every entry and repeating entry of `from` into `into`, then deletes `from`.
+    func merge(_ from: Category, into: Category) {
+        for i in data.txns.indices where data.txns[i].categoryID == from.id { data.txns[i].categoryID = into.id }
+        for i in data.recurring.indices where data.recurring[i].categoryID == from.id { data.recurring[i].categoryID = into.id }
+        if let i = data.categories.firstIndex(where: { $0.id == into.id }), into.budget == 0 {
+            data.categories[i].budget = from.budget
+        }
+        data.categories.removeAll { $0.id == from.id }
+        save()
+    }
+
+    // MARK: Spotting bills & subscriptions in the history
+
+    struct Detected: Identifiable {
+        var id: String { name.lowercased() + (isIncome ? "+" : "-") }
+        let name: String
+        let categoryID: String
+        let isIncome: Bool
+        let cents: Int
+        let frequency: Frequency
+        let last: Date
+        let count: Int
+    }
+
+    /// Same name, regular gaps (weekly … yearly), still active, not already tracked.
+    func detectedRecurring() -> [Detected] {
+        let tracked = Set(data.recurring.map { $0.note.trimmingCharacters(in: .whitespaces).lowercased() })
+        let cal = Calendar.current
+        let groups = Dictionary(grouping: data.txns.filter { !$0.isExcluded && !$0.note.trimmingCharacters(in: .whitespaces).isEmpty }) {
+            "\($0.note.trimmingCharacters(in: .whitespaces).lowercased())|\($0.isIncome)"
+        }
+        var out: [Detected] = []
+        for (_, list) in groups where list.count >= 3 {
+            let sorted = list.sorted { $0.date < $1.date }
+            let name = sorted.last!.note.trimmingCharacters(in: .whitespaces)
+            if tracked.contains(name.lowercased()) { continue }
+            var days: [Date] = []
+            for t in sorted {
+                let d = cal.startOfDay(for: t.date)
+                if days.last != d { days.append(d) }
+            }
+            guard days.count >= 3 else { continue }
+            let gaps = zip(days.dropFirst(), days).map { Double(cal.dateComponents([.day], from: $1, to: $0).day ?? 0) }.suffix(6)
+            let m = gaps.sorted()[gaps.count / 2]
+            let regular = gaps.filter { abs($0 - m) <= max(3, m * 0.3) }.count
+            guard Double(regular) >= Double(gaps.count) * 0.6 else { continue }
+            let freq: Frequency
+            switch m {
+            case 6...8: freq = .weekly
+            case 12...16: freq = .biweekly
+            case 26...35: freq = .monthly
+            case 84...98: freq = .quarterly
+            case 350...380: freq = .yearly
+            default: continue
+            }
+            let last = sorted.last!.date
+            let sinceLast = Double(cal.dateComponents([.day], from: cal.startOfDay(for: last), to: cal.startOfDay(for: Date())).day ?? 0)
+            guard sinceLast <= m * 1.6 + 3 else { continue }
+            let recent = sorted.suffix(3).map { $0.cents }.sorted()
+            out.append(Detected(name: name, categoryID: sorted.last!.categoryID, isIncome: sorted.last!.isIncome,
+                                cents: recent[recent.count / 2], frequency: freq, last: last, count: sorted.count))
+        }
+        return out.sorted { $0.cents > $1.cents }
+    }
+
+    func track(_ d: Detected) {
+        let r = Recurring(cents: d.cents, isIncome: d.isIncome, categoryID: d.categoryID, note: d.name,
+                          frequency: d.frequency, nextDate: d.frequency.next(after: d.last))
+        addRecurring(r, backfill: false, includeFirst: false)
+    }
+
+    /// Repeating entries due in the next `days` days.
+    func upcoming(days: Int = 7) -> [Recurring] {
+        let limit = Calendar.current.date(byAdding: .day, value: days, to: Date()) ?? Date()
+        return data.recurring.filter { $0.nextDate <= limit }.sorted { $0.nextDate < $1.nextDate }
     }
 
     var totalBudget: Int { data.categories.filter { !$0.isIncome }.reduce(0) { $0 + $1.budget } }

@@ -5,8 +5,32 @@ import UniformTypeIdentifiers
 
 // MARK: - App
 
+extension Notification.Name { static let souQuickAction = Notification.Name("souQuickAction") }
+
+enum QuickAction { static var pending: String? }
+
+/// Home Screen quick actions (long-press the app icon): "Add expense" / "Add income".
+final class SouAppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, configurationForConnecting session: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        if let item = options.shortcutItem { QuickAction.pending = item.type }
+        let config = UISceneConfiguration(name: nil, sessionRole: session.role)
+        config.delegateClass = SouSceneDelegate.self
+        return config
+    }
+}
+
+final class SouSceneDelegate: NSObject, UIWindowSceneDelegate {
+    func windowScene(_ windowScene: UIWindowScene, performActionFor shortcutItem: UIApplicationShortcutItem,
+                     completionHandler: @escaping (Bool) -> Void) {
+        NotificationCenter.default.post(name: .souQuickAction, object: shortcutItem.type)
+        completionHandler(true)
+    }
+}
+
 @main
 struct SouApp: App {
+    @UIApplicationDelegateAdaptor(SouAppDelegate.self) private var appDelegate
     @StateObject private var ledger = Ledger()
     @Environment(\.scenePhase) private var phase
     @State private var locked = false
@@ -21,7 +45,19 @@ struct SouApp: App {
                 }
             }
             .environmentObject(ledger)
-            .onOpenURL { url in ledger.prepareImport(url: url) }
+            .onOpenURL { url in
+                if url.scheme == "sou" {
+                    // sou://add  ·  sou://add?type=income  (for Back Tap, Shortcuts, Siri)
+                    let income = url.query?.contains("income") ?? false
+                    ledger.tab = 0
+                    ledger.quickAdd = income
+                } else {
+                    ledger.prepareImport(url: url)
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .souQuickAction)) { n in
+                handleQuickAction(n.object as? String)
+            }
             .sheet(item: $ledger.pendingImport) { plan in
                 ImportPreview(plan: plan).environmentObject(ledger)
             }
@@ -33,6 +69,8 @@ struct SouApp: App {
             .onAppear {
                 if !didStart {
                     didStart = true
+                    handleQuickAction(QuickAction.pending)
+                    QuickAction.pending = nil
                     if ledger.data.settings.lock { locked = true; unlock() }
                 }
             }
@@ -44,6 +82,12 @@ struct SouApp: App {
                 }
             }
         }
+    }
+
+    private func handleQuickAction(_ type: String?) {
+        guard let type = type else { return }
+        ledger.tab = 0
+        ledger.quickAdd = type.hasSuffix("income")
     }
 
     private func unlock() {
@@ -71,12 +115,13 @@ struct LockView: View {
 }
 
 struct MainTabs: View {
+    @EnvironmentObject var ledger: Ledger
     var body: some View {
-        TabView {
-            HomeView().tabItem { Label("Home", systemImage: "house.fill") }
-            StatsView().tabItem { Label("Insights", systemImage: "chart.bar.fill") }
-            BudgetsView().tabItem { Label("Budgets", systemImage: "target") }
-            SettingsView().tabItem { Label("Settings", systemImage: "gearshape.fill") }
+        TabView(selection: $ledger.tab) {
+            HomeView().tabItem { Label("Home", systemImage: "house.fill") }.tag(0)
+            StatsView().tabItem { Label("Insights", systemImage: "chart.bar.fill") }.tag(1)
+            BudgetsView().tabItem { Label("Budgets", systemImage: "target") }.tag(2)
+            SettingsView().tabItem { Label("Settings", systemImage: "gearshape.fill") }.tag(3)
         }
     }
 }
@@ -174,6 +219,7 @@ struct TxnRow: View {
                     Text("·")
                     Text(showDate ? t.date.formatted(.dateTime.day().month(.abbreviated).year(.twoDigits)) : t.date.formatted(date: .omitted, time: .shortened))
                     if refund { Text("· refund").foregroundColor(incomeColor) }
+                    if t.isExcluded { Text("· not counted").foregroundColor(.orange) }
                     if t.recurringID != nil { Image(systemName: "repeat") }
                 }
                 .font(.caption).foregroundColor(.secondary).lineLimit(1)
@@ -183,6 +229,8 @@ struct TxnRow: View {
                 .font(.body.weight(.semibold))
                 .monospacedDigit()
                 .foregroundColor(t.isIncome ? incomeColor : .primary)
+                .strikethrough(t.isExcluded, color: .secondary)
+                .opacity(t.isExcluded ? 0.6 : 1)
         }
     }
 }
@@ -194,6 +242,9 @@ struct EntrySheet: View {
     @Environment(\.dismiss) private var dismiss
     let existing: Txn?
     var defaultDate: Date? = nil
+    var startIncome = false
+    @State private var excluded = false
+    @State private var categoryTouched = false
 
     enum Mode: String, CaseIterable { case expense = "Expense", income = "Income", refund = "Refund" }
     @State private var mode: Mode = .expense
@@ -262,6 +313,7 @@ struct EntrySheet: View {
                         ForEach(ledger.categories(income: incomeCats)) { c in
                             Button {
                                 categoryID = c.id
+                                categoryTouched = true
                                 haptic()
                             } label: {
                                 VStack(spacing: 2) {
@@ -287,6 +339,9 @@ struct EntrySheet: View {
                 TextField("Name (e.g. Tim Hortons, Rent, Salary)", text: $note)
                     .focused($noteFocused)
                     .submitLabel(.done)
+                    .onChange(of: noteFocused) { focused in
+                        if !focused { autoCategory() }
+                    }
                     .padding(10)
                     .background(RoundedRectangle(cornerRadius: 10).fill(Color(uiColor: .secondarySystemFill)))
                 if noteFocused {
@@ -321,6 +376,13 @@ struct EntrySheet: View {
                         Button("Today") { date = Date() }.font(.caption.weight(.semibold))
                     }
                 }
+
+                Toggle(isOn: $excluded) {
+                    Label("Don't count in totals", systemImage: "eye.slash")
+                        .foregroundColor(.secondary)
+                }
+                .font(.subheadline)
+                .tint(.orange)
 
                 if existing == nil {
                     HStack {
@@ -398,11 +460,13 @@ struct EntrySheet: View {
         if let e = existing {
             mode = !e.isIncome ? .expense : (ledger.isRefund(e) ? .refund : .income)
             categoryID = e.categoryID
+            excluded = e.isExcluded
             note = e.note
             date = e.date
             let v = Double(e.cents) / 100
             expr = e.cents % 100 == 0 ? String(Int(v)) : String(format: "%.2f", v)
         } else {
+            if startIncome { mode = .income }
             pickDefaultCategory()
             if let d = defaultDate, !Calendar.current.isDateInToday(d) {
                 // Adding from a past/future day in Day view: keep that day, with the current time.
@@ -411,6 +475,17 @@ struct EntrySheet: View {
                 date = cal.date(bySettingHour: t.hour ?? 12, minute: t.minute ?? 0, second: 0, of: d) ?? d
             }
         }
+    }
+
+    /// A name you've used before brings back its category (like Copilot's rules), unless you picked one yourself.
+    private func autoCategory() {
+        guard existing == nil, !categoryTouched else { return }
+        let n = note.trimmingCharacters(in: .whitespaces).lowercased()
+        guard !n.isEmpty,
+              let past = ledger.data.txns.filter({ $0.note.trimmingCharacters(in: .whitespaces).lowercased() == n })
+                .max(by: { $0.date < $1.date }) else { return }
+        mode = !past.isIncome ? .expense : (ledger.isRefund(past) ? .refund : .income)
+        categoryID = past.categoryID
     }
 
     private func applySuggestion(_ t: Txn) {
@@ -422,6 +497,7 @@ struct EntrySheet: View {
             let v = Double(t.cents) / 100
             expr = t.cents % 100 == 0 ? String(Int(v)) : String(format: "%.2f", v)
         }
+        categoryTouched = true
         noteFocused = false
         haptic()
     }
@@ -447,13 +523,16 @@ struct EntrySheet: View {
             e.categoryID = categoryID
             e.note = trimmed
             e.date = date
+            e.excluded = excluded ? true : nil
             ledger.upsert(e)
         } else if repeatFreq != .none {
             // The first occurrence is added now (or on its date); the next ones appear automatically.
             ledger.addRecurring(Recurring(cents: cents, isIncome: isIncome, categoryID: categoryID, note: trimmed,
                                           frequency: repeatFreq, nextDate: date))
         } else {
-            ledger.upsert(Txn(cents: cents, isIncome: isIncome, categoryID: categoryID, note: trimmed, date: date))
+            var t = Txn(cents: cents, isIncome: isIncome, categoryID: categoryID, note: trimmed, date: date)
+            t.excluded = excluded ? true : nil
+            ledger.upsert(t)
         }
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         dismiss()
@@ -551,6 +630,9 @@ struct StatsView: View {
                                 HStack {
                                     Text("\(item.cat.emoji) \(item.cat.name)")
                                     Spacer()
+                                    if let d = vsAverage(item.cat, item.cents) {
+                                        Text(d.text).font(.caption2.weight(.semibold)).foregroundColor(d.up ? expenseColor : incomeColor)
+                                    }
                                     Text(pct(item.cents, of: tot.expense)).foregroundColor(.secondary).font(.caption)
                                     Text(ledger.money(item.cents)).monospacedDigit().frame(minWidth: 80, alignment: .trailing)
                                 }
@@ -602,6 +684,18 @@ struct StatsView: View {
             }
             .navigationTitle("Insights")
         }
+    }
+
+    /// Change vs the average of the previous 3 months (only shown when the gap is meaningful).
+    private func vsAverage(_ cat: Category, _ cents: Int) -> (text: String, up: Bool)? {
+        let prev = (1...3).map { i -> Int in
+            ledger.spentByCategory(ledger.txns(inMonth: addMonths(month, -i)).filter { $0.categoryID == cat.id }).first?.1 ?? 0
+        }
+        let avg = Double(prev.reduce(0, +)) / 3
+        guard avg >= 500 else { return nil }
+        let change = (Double(cents) - avg) / avg * 100
+        guard abs(change) >= 15 else { return nil }
+        return (String(format: "%@%.0f%% vs avg", change > 0 ? "▲" : "▼", abs(change)), change > 0)
     }
 
     struct NameSum { let name: String; let count: Int; let cents: Int }
@@ -752,6 +846,7 @@ struct CategoryEditor: View {
     @Environment(\.dismiss) private var dismiss
     @State var category: Category
     @State private var budgetText = ""
+    @State private var mergeTarget: Category?
 
     var body: some View {
         NavigationStack {
@@ -764,6 +859,19 @@ struct CategoryEditor: View {
                         .onChange(of: category.emoji) { v in
                             if v.count > 1, let last = v.last { category.emoji = String(last) }
                         }
+                }
+                if ledger.category(category.id) != nil {
+                    Section {
+                        Menu {
+                            ForEach(ledger.categories(income: category.isIncome).filter { $0.id != category.id }) { c in
+                                Button("\(c.emoji) \(c.name)") { mergeTarget = c }
+                            }
+                        } label: {
+                            Label("Merge into another category…", systemImage: "arrow.triangle.merge")
+                        }
+                    } footer: {
+                        Text("Moves all of this category's entries into the one you pick, then removes this one. Handy after an import (e.g. Transport → Car).")
+                    }
                 }
                 if !category.isIncome {
                     Section {
@@ -789,6 +897,15 @@ struct CategoryEditor: View {
                         dismiss()
                     }
                     .disabled(category.name.trimmingCharacters(in: .whitespaces).isEmpty)
+                }
+            }
+            .confirmationDialog("Move every “\(category.name)” entry into “\(mergeTarget?.name ?? "")” and remove “\(category.name)”?",
+                                isPresented: Binding(get: { mergeTarget != nil }, set: { if !$0 { mergeTarget = nil } }),
+                                titleVisibility: .visible) {
+                Button("Merge") {
+                    if let t = mergeTarget { ledger.merge(category, into: t) }
+                    mergeTarget = nil
+                    dismiss()
                 }
             }
             .onAppear {
