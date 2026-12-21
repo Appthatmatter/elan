@@ -154,23 +154,28 @@ struct DayHeader: View {
 struct TxnRow: View {
     @EnvironmentObject var ledger: Ledger
     let t: Txn
+    var showDate = false
     var body: some View {
         let cat = ledger.category(t.categoryID)
+        let refund = ledger.isRefund(t)
         HStack(spacing: 12) {
             Text(cat?.emoji ?? "💸")
                 .font(.title3)
                 .frame(width: 40, height: 40)
                 .background(Circle().fill(Color(uiColor: .secondarySystemFill)))
             VStack(alignment: .leading, spacing: 2) {
-                Text(cat?.name ?? "Uncategorized").font(.body.weight(.medium))
-                if !t.note.isEmpty {
-                    Text(t.note).font(.caption).foregroundColor(.secondary).lineLimit(1)
+                Text(t.note.isEmpty ? (cat?.name ?? "Uncategorized") : t.note)
+                    .font(.body.weight(.medium)).lineLimit(1)
+                HStack(spacing: 4) {
+                    Text(cat?.name ?? "")
+                    Text("·")
+                    Text(showDate ? t.date.formatted(.dateTime.day().month(.abbreviated).year(.twoDigits)) : t.date.formatted(date: .omitted, time: .shortened))
+                    if refund { Text("· refund").foregroundColor(incomeColor) }
+                    if t.recurringID != nil { Image(systemName: "repeat") }
                 }
+                .font(.caption).foregroundColor(.secondary).lineLimit(1)
             }
-            Spacer()
-            if t.recurringID != nil {
-                Image(systemName: "repeat").font(.caption).foregroundColor(.secondary)
-            }
+            Spacer(minLength: 6)
             Text(ledger.money(t.cents, signed: true, isIncome: t.isIncome))
                 .font(.body.weight(.semibold))
                 .monospacedDigit()
@@ -187,7 +192,11 @@ struct EntrySheet: View {
     let existing: Txn?
     var defaultDate: Date? = nil
 
-    @State private var isIncome = false
+    enum Mode: String, CaseIterable { case expense = "Expense", income = "Income", refund = "Refund" }
+    @State private var mode: Mode = .expense
+    private var isIncome: Bool { mode != .expense }
+    /// Which categories to show: refunds go back into expense categories.
+    private var incomeCats: Bool { mode == .income }
     @State private var expr = ""
     @State private var categoryID = ""
     @State private var note = ""
@@ -199,12 +208,13 @@ struct EntrySheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 10) {
-                Picker("", selection: $isIncome) {
-                    Text("Expense").tag(false)
-                    Text("Income").tag(true)
+                Picker("", selection: $mode) {
+                    ForEach(Mode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                .onChange(of: isIncome) { _ in pickDefaultCategory() }
+                .onChange(of: mode) { _ in
+                    if ledger.category(categoryID)?.isIncome != incomeCats { pickDefaultCategory() }
+                }
 
                 VStack(spacing: 0) {
                     Text(amountDisplay)
@@ -220,7 +230,7 @@ struct EntrySheet: View {
                 .frame(maxWidth: .infinity)
 
                 if existing == nil && expr.isEmpty {
-                    let quick = ledger.frequent(income: isIncome)
+                    let quick = mode == .refund ? [] : ledger.frequent(income: isIncome)
                     if !quick.isEmpty {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 6) {
@@ -246,7 +256,7 @@ struct EntrySheet: View {
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        ForEach(ledger.categories(income: isIncome)) { c in
+                        ForEach(ledger.categories(income: incomeCats)) { c in
                             Button {
                                 categoryID = c.id
                                 haptic()
@@ -271,14 +281,42 @@ struct EntrySheet: View {
                     .padding(.horizontal, 2)
                 }
 
+                TextField("Name (e.g. Tim Hortons, Rent, Salary)", text: $note)
+                    .focused($noteFocused)
+                    .submitLabel(.done)
+                    .padding(10)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(Color(uiColor: .secondarySystemFill)))
+                if noteFocused {
+                    let sugg = ledger.nameSuggestions(note)
+                    if !sugg.isEmpty {
+                        VStack(spacing: 0) {
+                            ForEach(sugg) { t in
+                                Button { applySuggestion(t) } label: {
+                                    HStack {
+                                        Text(ledger.category(t.categoryID)?.emoji ?? "")
+                                        Text(t.note).lineLimit(1)
+                                        Spacer()
+                                        Text(ledger.category(t.categoryID)?.name ?? "").font(.caption).foregroundColor(.secondary)
+                                        Text(ledger.money(t.cents)).font(.caption).monospacedDigit().foregroundColor(.secondary)
+                                    }
+                                    .padding(.vertical, 8).padding(.horizontal, 10)
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                Divider()
+                            }
+                        }
+                        .background(RoundedRectangle(cornerRadius: 10).fill(Color(uiColor: .tertiarySystemFill)))
+                    }
+                }
                 HStack {
-                    TextField("Note (optional)", text: $note)
-                        .focused($noteFocused)
-                        .submitLabel(.done)
-                        .padding(10)
-                        .background(RoundedRectangle(cornerRadius: 10).fill(Color(uiColor: .secondarySystemFill)))
+                    Image(systemName: "calendar").foregroundColor(.secondary)
                     DatePicker("", selection: $date, displayedComponents: [.date, .hourAndMinute])
                         .labelsHidden()
+                    Spacer()
+                    if !Calendar.current.isDateInToday(date) {
+                        Button("Today") { date = Date() }.font(.caption.weight(.semibold))
+                    }
                 }
 
                 if existing == nil {
@@ -351,7 +389,7 @@ struct EntrySheet: View {
         guard !loaded else { return }
         loaded = true
         if let e = existing {
-            isIncome = e.isIncome
+            mode = !e.isIncome ? .expense : (ledger.isRefund(e) ? .refund : .income)
             categoryID = e.categoryID
             note = e.note
             date = e.date
@@ -368,10 +406,23 @@ struct EntrySheet: View {
         }
     }
 
+    private func applySuggestion(_ t: Txn) {
+        let refund = ledger.isRefund(t)
+        mode = !t.isIncome ? .expense : (refund ? .refund : .income)
+        categoryID = t.categoryID
+        note = t.note
+        if expr.isEmpty {
+            let v = Double(t.cents) / 100
+            expr = t.cents % 100 == 0 ? String(Int(v)) : String(format: "%.2f", v)
+        }
+        noteFocused = false
+        haptic()
+    }
+
     private func pickDefaultCategory() {
-        if let e = existing, e.isIncome == isIncome { categoryID = e.categoryID; return }
-        let key = isIncome ? "lastIncomeCat" : "lastExpenseCat"
-        let cats = ledger.categories(income: isIncome)
+        if let e = existing, ledger.category(e.categoryID)?.isIncome == incomeCats { categoryID = e.categoryID; return }
+        let key = incomeCats ? "lastIncomeCat" : "lastExpenseCat"
+        let cats = ledger.categories(income: incomeCats)
         if let last = UserDefaults.standard.string(forKey: key), cats.contains(where: { $0.id == last }) {
             categoryID = last
         } else {
@@ -381,7 +432,7 @@ struct EntrySheet: View {
 
     private func save() {
         guard cents > 0, !categoryID.isEmpty else { return }
-        UserDefaults.standard.set(categoryID, forKey: isIncome ? "lastIncomeCat" : "lastExpenseCat")
+        UserDefaults.standard.set(categoryID, forKey: incomeCats ? "lastIncomeCat" : "lastExpenseCat")
         let trimmed = note.trimmingCharacters(in: .whitespaces)
         if var e = existing {
             e.cents = cents
@@ -487,11 +538,31 @@ struct StatsView: View {
                         .frame(height: CGFloat(min(byCat.count, 8)) * 36 + 10)
 
                         ForEach(byCat) { item in
+                            NavigationLink {
+                                CategoryDetail(category: item.cat, month: month)
+                            } label: {
+                                HStack {
+                                    Text("\(item.cat.emoji) \(item.cat.name)")
+                                    Spacer()
+                                    Text(pct(item.cents, of: tot.expense)).foregroundColor(.secondary).font(.caption)
+                                    Text(ledger.money(item.cents)).monospacedDigit().frame(minWidth: 80, alignment: .trailing)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                let names = topNames(list)
+                if !names.isEmpty {
+                    Section("Where you spend most (by name)") {
+                        ForEach(names, id: \.name) { n in
                             HStack {
-                                Text("\(item.cat.emoji) \(item.cat.name)")
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(n.name).lineLimit(1)
+                                    Text("\(n.count)×").font(.caption).foregroundColor(.secondary)
+                                }
                                 Spacer()
-                                Text(pct(item.cents, of: tot.expense)).foregroundColor(.secondary).font(.caption)
-                                Text(ledger.money(item.cents)).monospacedDigit().frame(minWidth: 80, alignment: .trailing)
+                                Text(ledger.money(n.cents)).monospacedDigit()
                             }
                         }
                     }
@@ -524,6 +595,21 @@ struct StatsView: View {
             }
             .navigationTitle("Insights")
         }
+    }
+
+    struct NameSum { let name: String; let count: Int; let cents: Int }
+
+    /// Groups this month's expenses by name, merging small variations ("Tims - Iram" → "Tims").
+    private func topNames(_ list: [Txn]) -> [NameSum] {
+        var sums: [String: (String, Int, Int)] = [:]
+        for t in list where !t.isIncome {
+            let base = t.note.components(separatedBy: " - ").first?.trimmingCharacters(in: .whitespaces) ?? ""
+            guard !base.isEmpty else { continue }
+            let k = base.lowercased()
+            let cur = sums[k] ?? (base, 0, 0)
+            sums[k] = (cur.0, cur.1 + 1, cur.2 + t.cents)
+        }
+        return sums.values.map { NameSum(name: $0.0, count: $0.1, cents: $0.2) }.sorted { $0.cents > $1.cents }.prefix(8).map { $0 }
     }
 
     private var history: [MonthPoint] {
@@ -571,11 +657,12 @@ struct BudgetsView: View {
     @EnvironmentObject var ledger: Ledger
     @State private var editing: Category?
     @State private var newIsIncome: Bool?
+    @State private var cleanupMessage: String?
 
     var body: some View {
         NavigationStack {
             let list = ledger.txns(inMonth: Date())
-            let spent = Dictionary(grouping: list.filter { !$0.isIncome }, by: { $0.categoryID }).mapValues { $0.reduce(0) { $0 + $1.cents } }
+            let spent = Dictionary(uniqueKeysWithValues: ledger.spentByCategory(list).map { ($0.0.id, $0.1) })
             List {
                 Section {
                     Text("Tap a category to set a monthly budget, rename it or change its emoji. Your total budget powers the “left this month” bar and the safe-to-spend-per-day figure on Home.")
@@ -599,6 +686,19 @@ struct BudgetsView: View {
                 }
             }
             .navigationTitle("Budgets")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        Button {
+                            let n = ledger.removeUnusedCategories()
+                            cleanupMessage = n == 0 ? "Every category is in use." : "Removed \(n) unused categories."
+                        } label: { Label("Remove unused categories", systemImage: "trash.slash") }
+                    } label: { Image(systemName: "ellipsis.circle") }
+                }
+            }
+            .alert(cleanupMessage ?? "", isPresented: Binding(get: { cleanupMessage != nil }, set: { if !$0 { cleanupMessage = nil } })) {
+                Button("OK") { cleanupMessage = nil }
+            }
             .sheet(item: $editing) { c in CategoryEditor(category: c) }
             .sheet(isPresented: Binding(get: { newIsIncome != nil }, set: { if !$0 { newIsIncome = nil } })) {
                 CategoryEditor(category: Category(name: "", emoji: newIsIncome == true ? "💰" : "🏷️", isIncome: newIsIncome ?? false))
@@ -711,6 +811,7 @@ struct SettingsView: View {
     @State private var exportFile: ExportFile?
     @State private var message: String?
     @State private var confirmErase = false
+    @State private var confirmReplace = false
 
     private func importCSV(from url: URL) {
         let scoped = url.startAccessingSecurityScopedResource()
@@ -767,7 +868,8 @@ struct SettingsView: View {
                     Button {
                         if let u = ledger.exportCSV() { exportFile = ExportFile(url: u) }
                     } label: { Label("Export CSV", systemImage: "square.and.arrow.up") }
-                    Button { FilePicker.shared.pick { url in importCSV(from: url) } } label: { Label("Import CSV", systemImage: "square.and.arrow.down") }
+                    Button { FilePicker.shared.pick { url in importCSV(from: url) } } label: { Label("Import CSV (add to my entries)", systemImage: "square.and.arrow.down") }
+                    Button { confirmReplace = true } label: { Label("Replace everything with a CSV…", systemImage: "arrow.triangle.2.circlepath") }
                     Button { importClipboard() } label: { Label("Paste CSV from clipboard", systemImage: "doc.on.clipboard") }
                 } header: {
                     Text("Backup & CSV")
@@ -787,6 +889,20 @@ struct SettingsView: View {
                 Button("OK") { message = nil }
             } message: {
                 Text(message ?? "")
+            }
+            .confirmationDialog("Delete all current entries and categories, then load the CSV? Use this to redo an import cleanly (e.g. your Fin export).",
+                                isPresented: $confirmReplace, titleVisibility: .visible) {
+                Button("Choose CSV and replace", role: .destructive) {
+                    FilePicker.shared.pick { url in
+                        let scoped = url.startAccessingSecurityScopedResource()
+                        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+                        guard let raw = try? Data(contentsOf: url) else { message = "Couldn't read that file."; return }
+                        let text = (String(data: raw, encoding: .utf8) ?? String(data: raw, encoding: .isoLatin1) ?? "")
+                            .replacingOccurrences(of: "\u{FEFF}", with: "")
+                        let (added, _) = ledger.replaceAll(withCSV: text)
+                        message = ledger.importSummary(added: added, name: url.lastPathComponent)
+                    }
+                }
             }
             .confirmationDialog("Erase every entry, category and repeating entry? This can't be undone. Export a CSV first if unsure.",
                                 isPresented: $confirmErase, titleVisibility: .visible) {

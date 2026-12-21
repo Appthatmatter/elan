@@ -1,4 +1,5 @@
 import SwiftUI
+import Charts
 
 // MARK: - Periods
 
@@ -673,6 +674,62 @@ struct ReminderRow: View {
         Toggle("Daily reminder to log spending", isOn: on)
         if ledger.data.settings.reminderHour != nil {
             DatePicker("Time", selection: time, displayedComponents: .hourAndMinute)
+        }
+    }
+}
+
+// MARK: - Category detail (from Insights)
+
+struct CategoryDetail: View {
+    @EnvironmentObject var ledger: Ledger
+    @Environment(\.dismiss) private var dismiss
+    let category: Category
+    let month: Date
+    @State private var editing: Txn?
+
+    struct Point: Identifiable { let id = UUID(); let label: String; let amount: Double }
+
+    var body: some View {
+        let items = ledger.txns(inMonth: month).filter { $0.categoryID == category.id }
+        let net = ledger.spentByCategory(items).first?.1 ?? 0
+        List {
+            Section {
+                HStack {
+                    Text("\(monthTitle(month)) total")
+                    Spacer()
+                    Text(ledger.money(net)).font(.headline).monospacedDigit()
+                }
+                if category.budget > 0 {
+                    ProgressView(value: min(Double(net) / Double(category.budget), 1))
+                        .tint(net > category.budget ? expenseColor : incomeColor)
+                    Text("Budget \(ledger.money(category.budget))").font(.caption).foregroundColor(.secondary)
+                }
+                Chart(trend) { p in
+                    BarMark(x: .value("Month", p.label), y: .value("Amount", p.amount))
+                        .foregroundStyle(Color.accentColor.gradient)
+                        .cornerRadius(4)
+                }
+                .frame(height: 140)
+            }
+            Section("\(items.count) entries") {
+                ForEach(items) { t in
+                    TxnRow(t: t, showDate: true)
+                        .contentShape(Rectangle())
+                        .onTapGesture { editing = t }
+                }
+            }
+        }
+        .navigationTitle("\(category.emoji) \(category.name)")
+        .sheet(item: $editing) { t in EntrySheet(existing: t) }
+    }
+
+    private var trend: [Point] {
+        let f = DateFormatter()
+        f.dateFormat = "MMM"
+        return stride(from: 5, through: 0, by: -1).map { i in
+            let m = addMonths(month, -i)
+            let v = ledger.spentByCategory(ledger.txns(inMonth: m).filter { $0.categoryID == category.id }).first?.1 ?? 0
+            return Point(label: f.string(from: m), amount: Double(v) / 100)
         }
     }
 }

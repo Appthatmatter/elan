@@ -268,35 +268,87 @@ final class Ledger: ObservableObject {
         return data.txns.filter { $0.date >= start && $0.date < end }.sorted { $0.date > $1.date }
     }
 
+    /// Money back in an expense category (a refund / return) — lowers spending instead of counting as income.
+    func isRefund(_ t: Txn) -> Bool {
+        t.isIncome && !(category(t.categoryID)?.isIncome ?? true)
+    }
+
     func totals(_ list: [Txn]) -> (income: Int, expense: Int) {
+        let expenseCats = Set(data.categories.filter { !$0.isIncome }.map { $0.id })
         var inc = 0, exp = 0
-        for t in list { if t.isIncome { inc += t.cents } else { exp += t.cents } }
+        for t in list {
+            if !t.isIncome { exp += t.cents }
+            else if expenseCats.contains(t.categoryID) { exp -= t.cents }
+            else { inc += t.cents }
+        }
         return (inc, exp)
     }
 
+    /// Net spending per expense category (refunds subtracted).
     func spentByCategory(_ list: [Txn]) -> [(Category, Int)] {
         var sums: [String: Int] = [:]
-        for t in list where !t.isIncome { sums[t.categoryID, default: 0] += t.cents }
-        return sums.compactMap { k, v in category(k).map { ($0, v) } }.sorted { $0.1 > $1.1 }
+        for t in list {
+            guard let c = category(t.categoryID), !c.isIncome else { continue }
+            sums[c.id, default: 0] += t.isIncome ? -t.cents : t.cents
+        }
+        return sums.filter { $0.value != 0 }.compactMap { k, v in category(k).map { ($0, v) } }.sorted { $0.1 > $1.1 }
+    }
+
+    /// Past names matching what's typed — tap one to fill name, category and type.
+    func nameSuggestions(_ q: String, limit: Int = 4) -> [Txn] {
+        let query = q.trimmingCharacters(in: .whitespaces).lowercased()
+        guard !query.isEmpty else { return [] }
+        var seen = Set<String>()
+        var out: [Txn] = []
+        for t in data.txns.sorted(by: { $0.date > $1.date }) {
+            let n = t.note.trimmingCharacters(in: .whitespaces)
+            let key = n.lowercased()
+            guard !n.isEmpty, key != query, key.contains(query), !seen.contains(key) else { continue }
+            seen.insert(key)
+            out.append(t)
+            if out.count >= limit { break }
+        }
+        return out.sorted { a, b in
+            a.note.lowercased().hasPrefix(query) && !b.note.lowercased().hasPrefix(query)
+        }
+    }
+
+    /// Removes categories with no entries, no repeating entries and no budget (keeps one of each type).
+    @discardableResult
+    func removeUnusedCategories() -> Int {
+        let used = Set(data.txns.map { $0.categoryID } + data.recurring.map { $0.categoryID })
+        var removed = 0
+        for income in [false, true] {
+            let cats = data.categories.filter { $0.isIncome == income }
+            let unused = cats.filter { !used.contains($0.id) && $0.budget == 0 }
+            let keepOne = unused.count == cats.count
+            for c in unused.dropFirst(keepOne ? 1 : 0) {
+                data.categories.removeAll { $0.id == c.id }
+                removed += 1
+            }
+        }
+        save()
+        return removed
     }
 
     var totalBudget: Int { data.categories.filter { !$0.isIncome }.reduce(0) { $0 + $1.budget } }
 
     // MARK: CSV
 
-    static let csvHeader = "Date,Type,Category,Amount,Note"
+    static let csvHeader = "Date,Name,Category,Amount,Currency"
 
     func exportCSV() -> URL? {
-        let f = DateFormatter()
-        f.dateFormat = "yyyy-MM-dd"
-        f.locale = Locale(identifier: "en_US_POSIX")
+        let iso = ISO8601DateFormatter()
+        iso.formatOptions = [.withInternetDateTime]
+        let day = DateFormatter()
+        day.dateFormat = "yyyy-MM-dd"
         var lines = [Ledger.csvHeader]
-        for t in data.txns.sorted(by: { $0.date < $1.date }) {
+        for t in data.txns.sorted(by: { $0.date > $1.date }) {
             let cat = category(t.categoryID)?.name ?? ""
-            let amount = String(format: "%.2f", Double(t.cents) / 100)
-            lines.append([f.string(from: t.date), t.isIncome ? "Income" : "Expense", cat, amount, t.note].map(Ledger.csvField).joined(separator: ","))
+            let amount = String(format: "%.2f", Double(t.isIncome ? t.cents : -t.cents) / 100)
+            lines.append([iso.string(from: t.date), t.note, cat, amount, data.settings.currency].map(Ledger.csvField).joined(separator: ","))
         }
-        let out = FileManager.default.temporaryDirectory.appendingPathComponent("Sou-export-\(f.string(from: Date())).csv")
+        let out = FileManager.default.temporaryDirectory.appendingPathComponent("Sou export \(day.string(from: Date())).csv")
         do {
             try lines.joined(separator: "\n").write(to: out, atomically: true, encoding: .utf8)
             return out
@@ -353,6 +405,15 @@ final class Ledger: ObservableObject {
         }
         // Counts, not a set: two identical coffees on the same day are both kept,
         // while re-importing the same file adds nothing twice.
+        // Category type from the file: mostly negative amounts = expense category, mostly positive = income category.
+        var catSign: [String: Int] = [:]
+        if let ci = cIdx {
+            for line in body {
+                let f = Ledger.splitCSV(line, sep: sep)
+                guard ci < f.count, aIdx < f.count, let v = Ledger.parseAmount(f[aIdx]) else { continue }
+                catSign[f[ci].trimmingCharacters(in: .whitespaces).lowercased(), default: 0] += v < 0 ? 1 : (v > 0 ? -1 : 0)
+            }
+        }
         var existing: [String: Int] = [:]
         let cal = Calendar.current
         func dayKey(_ d: Date) -> String {
@@ -378,8 +439,9 @@ final class Ledger: ObservableObject {
             }
             let cents = Int((abs(value) * 100).rounded())
             let catName = (cIdx.flatMap { $0 < f.count ? f[$0] : nil } ?? "").trimmingCharacters(in: .whitespaces)
-            let note = nIdx.flatMap { $0 < f.count ? f[$0] : nil } ?? ""
-            let catID = findOrCreateCategory(catName.isEmpty ? (isIncome ? "Other income" : "Other") : catName, income: isIncome)
+            let note = (nIdx.flatMap { $0 < f.count ? f[$0] : nil } ?? "").trimmingCharacters(in: .whitespaces)
+            let catIsIncome = anyNegative ? (catSign[catName.lowercased()].map { $0 < 0 } ?? isIncome) : isIncome
+            let catID = findOrCreateCategory(catName.isEmpty ? (isIncome ? "Other income" : "Other") : catName, income: catIsIncome)
             let key = "\(dayKey(date))|\(cents)|\(isIncome)|\(note)"
             if let n = existing[key], n > 0 {
                 existing[key] = n - 1
@@ -413,10 +475,38 @@ final class Ledger: ObservableObject {
     var lastImportBadRowsCount = 0
 
     private func findOrCreateCategory(_ name: String, income: Bool) -> String {
-        if let c = data.categories.first(where: { $0.isIncome == income && $0.name.lowercased() == name.lowercased() }) { return c.id }
-        let c = Category(name: name, emoji: income ? "💰" : "🏷️", isIncome: income)
+        let n = name.trimmingCharacters(in: .whitespaces)
+        // Same name, preferably same type; otherwise the same-named category of the other type (refunds etc.).
+        if let c = data.categories.first(where: { $0.isIncome == income && $0.name.lowercased() == n.lowercased() }) { return c.id }
+        if let c = data.categories.first(where: { $0.name.lowercased() == n.lowercased() }) { return c.id }
+        let c = Category(name: n, emoji: Ledger.emoji(for: n, income: income), isIncome: income)
         data.categories.append(c)
         return c.id
+    }
+
+    nonisolated static func emoji(for name: String, income: Bool) -> String {
+        let n = name.lowercased()
+        let map: [(String, String)] = [
+            ("food", "🍔"), ("drink", "🍔"), ("restaurant", "🍽️"), ("dining", "🍽️"), ("coffee", "☕"),
+            ("grocer", "🛒"), ("travel", "🚌"), ("transport", "🚕"), ("transit", "🚇"), ("car", "🚗"), ("gas", "⛽"),
+            ("fuel", "⛽"), ("rent", "🏠"), ("home", "🏠"), ("utilit", "💡"), ("phone", "📱"), ("internet", "🌐"),
+            ("shop", "🛍️"), ("cloth", "👕"), ("book", "📚"), ("educ", "🎓"), ("school", "🎓"), ("health", "💊"),
+            ("medic", "💊"), ("gift", "🎁"), ("sent", "💸"), ("transfer", "💸"), ("tax", "🧾"), ("refund", "🧾"),
+            ("salary", "💼"), ("wage", "💼"), ("pay", "💼"), ("invest", "📈"), ("bonus", "🎉"), ("entertain", "🎬"),
+            ("movie", "🎬"), ("subscri", "🔁"), ("insur", "🛡️"), ("pet", "🐾"), ("sport", "🏋️"), ("fitness", "🏋️"),
+        ]
+        for (k, e) in map where n.contains(k) { return e }
+        return income ? "💰" : "🏷️"
+    }
+
+    /// Wipes entries, categories and repeating entries, imports the CSV, then drops unused default categories.
+    func replaceAll(withCSV text: String) -> (Int, Int) {
+        let keep = data.settings
+        data = SouData()
+        data.settings = keep
+        let r = importCSV(text)
+        removeUnusedCategories()
+        return r
     }
 
     nonisolated static func parseAmount(_ s: String) -> Double? {
@@ -431,7 +521,13 @@ final class Ledger: ObservableObject {
                 t = t.replacingOccurrences(of: ",", with: "")
             }
         } else if t.contains(",") {
-            t = t.replacingOccurrences(of: ",", with: ".")
+            // "1,300" / "11,200" = thousands; "12,50" = decimal comma.
+            let parts = t.split(separator: ",", omittingEmptySubsequences: false)
+            if parts.count > 1 && parts.dropFirst().allSatisfy({ $0.count == 3 }) && !(parts.first ?? "").isEmpty {
+                t = t.replacingOccurrences(of: ",", with: "")
+            } else {
+                t = t.replacingOccurrences(of: ",", with: ".")
+            }
         }
         guard let v = Double(t) else { return nil }
         if v == 0 { negative = false }
@@ -439,6 +535,12 @@ final class Ledger: ObservableObject {
     }
 
     nonisolated static func parseDate(_ s: String) -> Date? {
+        let raw = s.trimmingCharacters(in: .whitespaces)
+        let iso = ISO8601DateFormatter()
+        iso.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let d = iso.date(from: raw) { return d }
+        iso.formatOptions = [.withInternetDateTime]
+        if let d = iso.date(from: raw) { return d }
         let formats = ["yyyy-MM-dd", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd'T'HH:mm:ss.SSSZ", "yyyy-MM-dd'T'HH:mm:ss",
                        "dd/MM/yyyy HH:mm", "MM/dd/yyyy HH:mm", "MM/dd/yyyy h:mm a", "MMM d, yyyy h:mm a", "d MMM yyyy HH:mm", "dd-MM-yyyy", "MM-dd-yyyy", "yyyy-MM-dd'T'HH:mm:ssZ", "yyyy/MM/dd", "MM/dd/yyyy", "dd/MM/yyyy",
                        "M/d/yyyy", "d/M/yyyy", "dd.MM.yyyy", "MMM d, yyyy", "d MMM yyyy"]
