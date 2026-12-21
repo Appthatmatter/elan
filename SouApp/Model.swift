@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import UserNotifications
 
 // MARK: - Data
 
@@ -23,14 +24,17 @@ struct Txn: Codable, Identifiable, Hashable {
 }
 
 enum Frequency: String, Codable, CaseIterable, Identifiable {
-    case none = "Never", weekly = "Every week", biweekly = "Every 2 weeks", monthly = "Every month", yearly = "Every year"
+    case none = "Never", daily = "Every day", weekly = "Every week", biweekly = "Every 2 weeks", monthly = "Every month",
+         quarterly = "Every 3 months", yearly = "Every year"
     var id: String { rawValue }
 
     func next(after d: Date) -> Date {
         let cal = Calendar.current
         switch self {
         case .none: return d
+        case .daily: return cal.date(byAdding: .day, value: 1, to: d) ?? d
         case .weekly: return cal.date(byAdding: .day, value: 7, to: d) ?? d
+        case .quarterly: return cal.date(byAdding: .month, value: 3, to: d) ?? d
         case .biweekly: return cal.date(byAdding: .day, value: 14, to: d) ?? d
         case .monthly: return cal.date(byAdding: .month, value: 1, to: d) ?? d
         case .yearly: return cal.date(byAdding: .year, value: 1, to: d) ?? d
@@ -46,11 +50,16 @@ struct Recurring: Codable, Identifiable, Hashable {
     var note: String
     var frequency: Frequency
     var nextDate: Date
+    /// Optional last date (inclusive).
+    var endDate: Date? = nil
 }
 
 struct SouSettings: Codable, Equatable {
     var currency: String = "CAD"
     var lock: Bool = false
+    /// Daily "log your spending" reminder; nil = off. Optional so older saved files still load.
+    var reminderHour: Int? = nil
+    var reminderMinute: Int? = nil
 }
 
 struct SouData: Codable {
@@ -87,6 +96,8 @@ final class Ledger: ObservableObject {
     @Published var data = SouData()
     /// Result of an "Open in Sou" import, shown as an alert.
     @Published var notice: String?
+    /// Last deleted entry, for the Undo toast.
+    @Published var lastDeleted: Txn?
 
     func importFile(_ url: URL) {
         let scoped = url.startAccessingSecurityScopedResource()
@@ -97,7 +108,7 @@ final class Ledger: ObservableObject {
         let (added, skipped) = importCSV(text)
         notice = added == 0 && skipped == 0
             ? "No rows found. The file needs a header row with at least Date and Amount columns."
-            : "Imported \(added) entries" + (skipped > 0 ? ", skipped \(skipped) (duplicates or unreadable rows)." : ".")
+            : importSummary(added: added, name: url.lastPathComponent)
     }
     private let url: URL
     private let queue = DispatchQueue(label: "sou.save", qos: .utility)
@@ -151,6 +162,7 @@ final class Ledger: ObservableObject {
 
     func delete(_ t: Txn) {
         data.txns.removeAll { $0.id == t.id }
+        lastDeleted = t
         save()
     }
 
@@ -175,6 +187,12 @@ final class Ledger: ObservableObject {
         save()
     }
 
+    func upsertRecurring(_ r: Recurring) {
+        if let i = data.recurring.firstIndex(where: { $0.id == r.id }) { data.recurring[i] = r } else { data.recurring.append(r) }
+        applyRecurring()
+        save()
+    }
+
     func deleteRecurring(_ r: Recurring) {
         data.recurring.removeAll { $0.id == r.id }
         save()
@@ -188,6 +206,8 @@ final class Ledger: ObservableObject {
             var guardCount = 0
             while data.recurring[i].nextDate <= now && guardCount < 400 {
                 let r = data.recurring[i]
+                if let end = r.endDate, r.nextDate > Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: end)) ?? end { break }
+                if r.frequency == .none { break }
                 data.txns.append(Txn(cents: r.cents, isIncome: r.isIncome, categoryID: r.categoryID, note: r.note,
                                      date: r.nextDate, recurringID: r.id))
                 data.recurring[i].nextDate = r.frequency.next(after: r.nextDate)
@@ -196,6 +216,44 @@ final class Ledger: ObservableObject {
             }
         }
         if changed { save() }
+    }
+
+    // MARK: Reminder
+
+    func scheduleReminder() {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: ["sou-daily"])
+        guard let h = data.settings.reminderHour else { return }
+        let m = data.settings.reminderMinute ?? 0
+        center.requestAuthorization(options: [.alert, .sound, .badge]) { ok, _ in
+            guard ok else { return }
+            let content = UNMutableNotificationContent()
+            content.title = "Log today's spending"
+            content.body = "10 seconds now saves a messy month later. Tap to add."
+            content.sound = .default
+            var dc = DateComponents()
+            dc.hour = h
+            dc.minute = m
+            let req = UNNotificationRequest(identifier: "sou-daily", content: content,
+                                            trigger: UNCalendarNotificationTrigger(dateMatching: dc, repeats: true))
+            center.add(req)
+        }
+    }
+
+    // MARK: Ranges
+
+    func txns(from start: Date, to end: Date) -> [Txn] {
+        data.txns.filter { $0.date >= start && $0.date < end }.sorted { $0.date > $1.date }
+    }
+
+    /// Most frequent (category, amount, note) combos — one-tap quick fills when adding.
+    func frequent(income: Bool, limit: Int = 6) -> [Txn] {
+        var counts: [String: (Int, Txn)] = [:]
+        for t in data.txns.suffix(400) where t.isIncome == income {
+            let k = "\(t.categoryID)|\(t.cents)|\(t.note)"
+            counts[k] = ((counts[k]?.0 ?? 0) + 1, t)
+        }
+        return counts.values.filter { $0.0 >= 2 }.sorted { $0.0 > $1.0 }.prefix(limit).map { $0.1 }
     }
 
     // MARK: Months
@@ -293,12 +351,26 @@ final class Ledger: ObservableObject {
             let f = Ledger.splitCSV(line, sep: sep)
             return aIdx < f.count && (Ledger.parseAmount(f[aIdx]) ?? 0) < 0
         }
-        var existing = Set(data.txns.map { "\(Int($0.date.timeIntervalSince1970 / 86_400))|\($0.cents)|\($0.isIncome)|\($0.note)" })
+        // Counts, not a set: two identical coffees on the same day are both kept,
+        // while re-importing the same file adds nothing twice.
+        var existing: [String: Int] = [:]
+        let cal = Calendar.current
+        func dayKey(_ d: Date) -> String {
+            let c = cal.dateComponents([.year, .month, .day], from: d)
+            return "\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)"
+        }
+        for t in data.txns { existing["\(dayKey(t.date))|\(t.cents)|\(t.isIncome)|\(t.note)", default: 0] += 1 }
         var added = 0, skipped = 0
+        lastImportDuplicates = 0
+        lastImportBadRows = []
         for line in body {
             let f = Ledger.splitCSV(line, sep: sep)
             guard dIdx < f.count, aIdx < f.count, let date = Ledger.parseDate(f[dIdx]),
-                  let value = Ledger.parseAmount(f[aIdx]) else { skipped += 1; continue }
+                  let value = Ledger.parseAmount(f[aIdx]) else {
+                skipped += 1
+                if lastImportBadRows.count < 2 { lastImportBadRows.append(String(line.prefix(80))) }
+                continue
+            }
             var isIncome = anyNegative ? value > 0 : false
             if let ti = tIdx, ti < f.count {
                 let t = f[ti].lowercased()
@@ -308,15 +380,37 @@ final class Ledger: ObservableObject {
             let catName = (cIdx.flatMap { $0 < f.count ? f[$0] : nil } ?? "").trimmingCharacters(in: .whitespaces)
             let note = nIdx.flatMap { $0 < f.count ? f[$0] : nil } ?? ""
             let catID = findOrCreateCategory(catName.isEmpty ? (isIncome ? "Other income" : "Other") : catName, income: isIncome)
-            let key = "\(Int(date.timeIntervalSince1970 / 86_400))|\(cents)|\(isIncome)|\(note)"
-            if existing.contains(key) { skipped += 1; continue }
-            existing.insert(key)
+            let key = "\(dayKey(date))|\(cents)|\(isIncome)|\(note)"
+            if let n = existing[key], n > 0 {
+                existing[key] = n - 1
+                skipped += 1
+                lastImportDuplicates += 1
+                continue
+            }
             data.txns.append(Txn(cents: cents, isIncome: isIncome, categoryID: catID, note: note, date: date))
             added += 1
         }
+        lastImportBadRowsCount = skipped - lastImportDuplicates
         save()
         return (added, skipped)
     }
+
+    var lastImportDuplicates = 0
+    var lastImportBadRows: [String] = []
+
+    /// Human summary of the last import.
+    func importSummary(added: Int, name: String) -> String {
+        var msg = "Imported \(added) entries from \(name)."
+        if lastImportDuplicates > 0 { msg += "\n\(lastImportDuplicates) were already in Sou, so they were skipped." }
+        let bad = max(0, lastImportBadRowsCount)
+        if bad > 0 {
+            msg += "\n\(bad) rows had no readable date or amount"
+            if let ex = lastImportBadRows.first { msg += ", e.g.:\n“\(ex)”" }
+        }
+        return msg
+    }
+
+    var lastImportBadRowsCount = 0
 
     private func findOrCreateCategory(_ name: String, income: Bool) -> String {
         if let c = data.categories.first(where: { $0.isIncome == income && $0.name.lowercased() == name.lowercased() }) { return c.id }
@@ -345,13 +439,19 @@ final class Ledger: ObservableObject {
     }
 
     nonisolated static func parseDate(_ s: String) -> Date? {
-        let formats = ["yyyy-MM-dd", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd'T'HH:mm:ssZ", "yyyy/MM/dd", "MM/dd/yyyy", "dd/MM/yyyy",
+        let formats = ["yyyy-MM-dd", "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd HH:mm", "yyyy-MM-dd'T'HH:mm:ss.SSSZ", "yyyy-MM-dd'T'HH:mm:ss",
+                       "dd/MM/yyyy HH:mm", "MM/dd/yyyy HH:mm", "MM/dd/yyyy h:mm a", "MMM d, yyyy h:mm a", "d MMM yyyy HH:mm", "dd-MM-yyyy", "MM-dd-yyyy", "yyyy-MM-dd'T'HH:mm:ssZ", "yyyy/MM/dd", "MM/dd/yyyy", "dd/MM/yyyy",
                        "M/d/yyyy", "d/M/yyyy", "dd.MM.yyyy", "MMM d, yyyy", "d MMM yyyy"]
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         for fmt in formats {
             f.dateFormat = fmt
             if let d = f.date(from: s.trimmingCharacters(in: .whitespaces)) { return d }
+        }
+        let t = s.trimmingCharacters(in: .whitespaces)
+        if t.count > 10 {
+            f.dateFormat = "yyyy-MM-dd"
+            if let d = f.date(from: String(t.prefix(10))) { return d }
         }
         return nil
     }

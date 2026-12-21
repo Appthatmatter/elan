@@ -35,6 +35,8 @@ enum ApkgImporter {
     static func parseAny(data: Data, fileName: String) throws -> Result {
         let isZip = data.count > 4 && data[data.startIndex] == 0x50 && data[data.startIndex + 1] == 0x4B
         if isZip { return try parse(data: data, fileName: fileName) }
+        // A binary file that isn't a zip must never be read as text (that produced garbage cards).
+        if data.prefix(4096).contains(0) { throw ImportError.notZip }
         return try parseText(data: data, fileName: fileName)
     }
 
@@ -95,31 +97,37 @@ enum ApkgImporter {
 
     static func parse(data: Data, fileName: String) throws -> Result {
         let entries = try ZipReader.entries(of: data)
-        let names = Set(entries.keys)
-        let dbName: String
-        var compressed = false
-        if names.contains("collection.anki21b") {
-            // New-format package (Anki 2.1.50+): zstd-compressed collection. The legacy file is only a stub.
-            dbName = "collection.anki21b"
-            compressed = true
-        } else if names.contains("collection.anki21") {
-            dbName = "collection.anki21"
-        } else if names.contains("collection.anki2") {
-            dbName = "collection.anki2"
-        } else {
-            throw ImportError.noCollection
+        var report: [String] = []
+        // Newest format first; fall back to the older copies if one gives nothing.
+        for dbName in ["collection.anki21b", "collection.anki21", "collection.anki2"] {
+            guard let entry = entries[dbName] else { continue }
+            do {
+                var dbData = try ZipReader.extract(entry, from: data)
+                if dbName.hasSuffix("b") { dbData = try zstdDecompress(dbData) }
+                guard dbData.count > 100, dbData.prefix(15) == Data("SQLite format 3".utf8) else {
+                    report.append("\(dbName): not SQLite (\(dbData.count) B)")
+                    continue
+                }
+                // Anki saves collections in WAL mode; a lone WAL file can't be opened read-only on iOS
+                // and every query silently returns nothing. Switch the header back to a normal journal.
+                dbData[dbData.startIndex + 18] = 1
+                dbData[dbData.startIndex + 19] = 1
+                let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("import-\(UUID().uuidString).sqlite")
+                try dbData.write(to: tmp)
+                defer { try? FileManager.default.removeItem(at: tmp) }
+                let result = try readCollection(at: tmp.path, fileName: fileName)
+                let isStub = result.cards.count <= 2 && result.cards.contains {
+                    $0.front.localizedCaseInsensitiveContains("update") && $0.front.localizedCaseInsensitiveContains("anki")
+                }
+                if !result.cards.isEmpty && !isStub { return result }
+                report.append("\(dbName): \(result.cards.count) cards\(isStub ? " (placeholder)" : "")")
+            } catch {
+                report.append("\(dbName): \(error.localizedDescription)")
+            }
         }
-        guard let entry = entries[dbName] else { throw ImportError.noCollection }
-        var dbData = try ZipReader.extract(entry, from: data)
-        if compressed { dbData = try zstdDecompress(dbData) }
-
-        let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("import-\(UUID().uuidString).sqlite")
-        try dbData.write(to: tmp)
-        defer { try? FileManager.default.removeItem(at: tmp) }
-
-        let result = try readCollection(at: tmp.path, fileName: fileName)
-        if result.cards.isEmpty { throw ImportError.empty }
-        return result
+        if report.isEmpty { throw ImportError.noCollection }
+        throw ImportError.database(L("aucune carte lisible. Détails : ", "no readable cards. Details: ")
+            + report.joined(separator: " · ") + " · files: " + entries.keys.sorted().prefix(6).joined(separator: ", "))
     }
 
     /// zstd → raw bytes, via the bundled facebook/zstd decoder (Sources/Zstd).
@@ -138,7 +146,7 @@ enum ApkgImporter {
 
     private static func readCollection(at path: String, fileName: String) throws -> Result {
         var db: OpaquePointer?
-        guard sqlite3_open_v2(path, &db, SQLITE_OPEN_READONLY, nil) == SQLITE_OK, let handle = db else {
+        guard sqlite3_open_v2(path, &db, SQLITE_OPEN_READWRITE, nil) == SQLITE_OK, let handle = db else {
             throw ImportError.database("open")
         }
         defer { sqlite3_close(handle) }
@@ -180,6 +188,11 @@ enum ApkgImporter {
             return id
         }
 
+        var stmtCheck: OpaquePointer?
+        if sqlite3_prepare_v2(handle, "SELECT count(*) FROM notes", -1, &stmtCheck, nil) != SQLITE_OK {
+            throw ImportError.database(String(cString: sqlite3_errmsg(handle)))
+        }
+        sqlite3_finalize(stmtCheck)
         for row in queryRows(handle, "SELECT id, flds FROM notes ORDER BY id") {
             guard let nid = Int64(row[0]) else { continue }
             let fields = row[1].components(separatedBy: "\u{1f}")

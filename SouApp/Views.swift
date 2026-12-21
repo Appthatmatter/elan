@@ -116,100 +116,6 @@ func haptic(_ style: UIImpactFeedbackGenerator.FeedbackStyle = .light) {
     UIImpactFeedbackGenerator(style: style).impactOccurred()
 }
 
-// MARK: - Home
-
-struct HomeView: View {
-    @EnvironmentObject var ledger: Ledger
-    @State private var month = Ledger.monthStart(Date())
-    @State private var adding = false
-    @State private var editing: Txn?
-    @State private var search = ""
-
-    var body: some View {
-        NavigationStack {
-            ZStack(alignment: .bottomTrailing) {
-                List {
-                    if search.isEmpty {
-                        Section {
-                            MonthSwitcher(month: $month)
-                            SummaryCard(month: month)
-                        }
-                    }
-                    ForEach(groups) { g in
-                        Section {
-                            ForEach(g.items) { t in
-                                TxnRow(t: t)
-                                    .contentShape(Rectangle())
-                                    .onTapGesture { editing = t }
-                                    .swipeActions {
-                                        Button(role: .destructive) { ledger.delete(t) } label: { Label("Delete", systemImage: "trash") }
-                                    }
-                                    .contextMenu {
-                                        Button { duplicate(t) } label: { Label("Add again today", systemImage: "plus.square.on.square") }
-                                        Button(role: .destructive) { ledger.delete(t) } label: { Label("Delete", systemImage: "trash") }
-                                    }
-                            }
-                        } header: {
-                            DayHeader(day: g.day, items: g.items)
-                        }
-                    }
-                    if groups.isEmpty {
-                        Text(search.isEmpty ? "Nothing here yet. Tap + to add your first expense or income." : "No results.")
-                            .foregroundColor(.secondary)
-                            .frame(maxWidth: .infinity, alignment: .center)
-                            .padding(.vertical, 30)
-                            .listRowBackground(Color.clear)
-                    }
-                    Color.clear.frame(height: 70).listRowBackground(Color.clear)
-                }
-                .searchable(text: $search, prompt: "Search notes, categories, amounts")
-
-                Button {
-                    haptic(.medium)
-                    adding = true
-                } label: {
-                    Image(systemName: "plus")
-                        .font(.title.weight(.semibold))
-                        .foregroundColor(.white)
-                        .frame(width: 64, height: 64)
-                        .background(Circle().fill(Color.accentColor))
-                        .shadow(color: .black.opacity(0.25), radius: 8, y: 4)
-                }
-                .padding(22)
-            }
-            .navigationTitle("Sou")
-            .sheet(isPresented: $adding) { EntrySheet(existing: nil) }
-            .sheet(item: $editing) { t in EntrySheet(existing: t) }
-        }
-    }
-
-    private var filtered: [Txn] {
-        if search.isEmpty { return ledger.txns(inMonth: month) }
-        let q = search.lowercased()
-        return ledger.data.txns.filter { t in
-            t.note.lowercased().contains(q)
-                || (ledger.category(t.categoryID)?.name.lowercased().contains(q) ?? false)
-                || String(format: "%.2f", Double(t.cents) / 100).contains(q)
-        }
-        .sorted { $0.date > $1.date }
-    }
-
-    private var groups: [DayGroup] {
-        Dictionary(grouping: filtered) { Calendar.current.startOfDay(for: $0.date) }
-            .map { DayGroup(day: $0.key, items: $0.value.sorted { $0.date > $1.date }) }
-            .sorted { $0.day > $1.day }
-    }
-
-    private func duplicate(_ t: Txn) {
-        var c = t
-        c.id = UUID().uuidString
-        c.date = Date()
-        c.recurringID = nil
-        ledger.upsert(c)
-        haptic()
-    }
-}
-
 struct DayGroup: Identifiable {
     let day: Date
     let items: [Txn]
@@ -273,73 +179,13 @@ struct TxnRow: View {
     }
 }
 
-struct SummaryCard: View {
-    @EnvironmentObject var ledger: Ledger
-    let month: Date
-
-    var body: some View {
-        let list = ledger.txns(inMonth: month)
-        let tot = ledger.totals(list)
-        let budget = ledger.totalBudget
-        VStack(alignment: .leading, spacing: 14) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Balance this month").font(.caption).foregroundColor(.secondary)
-                Text(ledger.money(tot.income - tot.expense))
-                    .font(.system(size: 34, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundColor(tot.income - tot.expense >= 0 ? incomeColor : expenseColor)
-            }
-            HStack {
-                stat("Income", ledger.money(tot.income), incomeColor, "arrow.down.circle.fill")
-                Spacer()
-                stat("Spent", ledger.money(tot.expense), expenseColor, "arrow.up.circle.fill")
-            }
-            if budget > 0 {
-                let frac = min(Double(tot.expense) / Double(budget), 1)
-                VStack(alignment: .leading, spacing: 6) {
-                    ProgressView(value: frac)
-                        .tint(frac >= 1 ? expenseColor : (frac > 0.8 ? .orange : incomeColor))
-                    HStack {
-                        Text("\(ledger.money(max(budget - tot.expense, 0))) left of \(ledger.money(budget))")
-                        Spacer()
-                        if let safe = safePerDay(budget: budget, spent: tot.expense) {
-                            Text("≈ \(ledger.money(safe))/day")
-                        }
-                    }
-                    .font(.caption).foregroundColor(.secondary)
-                }
-            }
-        }
-        .padding(.vertical, 6)
-    }
-
-    private func stat(_ title: String, _ value: String, _ color: Color, _ icon: String) -> some View {
-        HStack(spacing: 6) {
-            Image(systemName: icon).foregroundColor(color)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(title).font(.caption).foregroundColor(.secondary)
-                Text(value).font(.subheadline.weight(.semibold)).monospacedDigit()
-            }
-        }
-    }
-
-    /// Safe-to-spend per day for the rest of the current month.
-    private func safePerDay(budget: Int, spent: Int) -> Int? {
-        let cal = Calendar.current
-        guard cal.isDate(month, equalTo: Date(), toGranularity: .month),
-              let range = cal.range(of: .day, in: .month, for: Date()) else { return nil }
-        let daysLeft = range.count - cal.component(.day, from: Date()) + 1
-        guard daysLeft > 0, budget > spent else { return nil }
-        return (budget - spent) / daysLeft
-    }
-}
-
 // MARK: - Entry (add / edit)
 
 struct EntrySheet: View {
     @EnvironmentObject var ledger: Ledger
     @Environment(\.dismiss) private var dismiss
     let existing: Txn?
+    var defaultDate: Date? = nil
 
     @State private var isIncome = false
     @State private var expr = ""
@@ -372,6 +218,31 @@ struct EntrySheet: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
+
+                if existing == nil && expr.isEmpty {
+                    let quick = ledger.frequent(income: isIncome)
+                    if !quick.isEmpty {
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 6) {
+                                ForEach(quick) { q in
+                                    Button {
+                                        categoryID = q.categoryID
+                                        note = q.note
+                                        let v = Double(q.cents) / 100
+                                        expr = q.cents % 100 == 0 ? String(Int(v)) : String(format: "%.2f", v)
+                                        haptic()
+                                    } label: {
+                                        Text("\(ledger.category(q.categoryID)?.emoji ?? "") \(q.note.isEmpty ? "" : q.note + " · ")\(ledger.money(q.cents))")
+                                            .font(.caption.weight(.medium))
+                                            .padding(.horizontal, 10).padding(.vertical, 6)
+                                            .background(Capsule().fill(Color.accentColor.opacity(0.15)))
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
+                        }
+                    }
+                }
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -406,7 +277,7 @@ struct EntrySheet: View {
                         .submitLabel(.done)
                         .padding(10)
                         .background(RoundedRectangle(cornerRadius: 10).fill(Color(uiColor: .secondarySystemFill)))
-                    DatePicker("", selection: $date, displayedComponents: .date)
+                    DatePicker("", selection: $date, displayedComponents: [.date, .hourAndMinute])
                         .labelsHidden()
                 }
 
@@ -488,6 +359,12 @@ struct EntrySheet: View {
             expr = e.cents % 100 == 0 ? String(Int(v)) : String(format: "%.2f", v)
         } else {
             pickDefaultCategory()
+            if let d = defaultDate, !Calendar.current.isDateInToday(d) {
+                // Adding from a past/future day in Day view: keep that day, with the current time.
+                let cal = Calendar.current
+                let t = cal.dateComponents([.hour, .minute], from: Date())
+                date = cal.date(bySettingHour: t.hour ?? 12, minute: t.minute ?? 0, second: 0, of: d) ?? d
+            }
         }
     }
 
@@ -854,7 +731,7 @@ struct SettingsView: View {
         let (added, skipped) = ledger.importCSV(text.replacingOccurrences(of: "\u{FEFF}", with: ""))
         message = added == 0 && skipped == 0
             ? "No rows found in \(name). The file needs a header row with at least Date and Amount columns."
-            : "Imported \(added) entries from \(name)" + (skipped > 0 ? ", skipped \(skipped) (duplicates or unreadable rows)." : ".")
+            : ledger.importSummary(added: added, name: name)
     }
 
     private let currencies = ["CAD", "USD", "EUR", "GBP", "INR", "AUD", "NZD", "CHF", "JPY", "CNY", "PKR", "BDT", "NGN", "PHP", "MXN", "BRL", "AED", "SAR", "ZAR", "SGD", "HKD", "KRW", "TRY", "SEK", "NOK", "DKK", "PLN"]
@@ -872,30 +749,18 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    if ledger.data.recurring.isEmpty {
-                        Text("None yet. When adding an entry, set “Repeat” for rent, salary, subscriptions…")
-                            .font(.footnote).foregroundColor(.secondary)
-                    }
-                    ForEach(ledger.data.recurring) { r in
+                    NavigationLink {
+                        RecurringView()
+                    } label: {
                         HStack {
-                            Text(ledger.category(r.categoryID)?.emoji ?? "🔁")
-                            VStack(alignment: .leading) {
-                                Text(r.note.isEmpty ? (ledger.category(r.categoryID)?.name ?? "") : r.note)
-                                Text("\(r.frequency.rawValue) · next \(r.nextDate.formatted(date: .abbreviated, time: .omitted))")
-                                    .font(.caption).foregroundColor(.secondary)
-                            }
+                            Label("Recurring entries", systemImage: "repeat")
                             Spacer()
-                            Text(ledger.money(r.cents, signed: true, isIncome: r.isIncome)).monospacedDigit()
+                            Text("\(ledger.data.recurring.count)").foregroundColor(.secondary)
                         }
                     }
-                    .onDelete { idx in
-                        let items = idx.map { ledger.data.recurring[$0] }
-                        items.forEach { ledger.deleteRecurring($0) }
-                    }
+                    ReminderRow()
                 } header: {
-                    Text("Repeating entries")
-                } footer: {
-                    Text("Swipe left to stop one. Entries already added stay.")
+                    Text("Automation")
                 }
 
                 Section {
