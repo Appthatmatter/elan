@@ -41,7 +41,10 @@ jobs:
             SYMROOT="$PWD/build" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build | tee build-sou.log | grep -E "error:|BUILD" || true
-          test -d build/Release-iphoneos/Sou.app || { echo "::error::Sou build failed"; grep -n "error:" build-sou.log | head -40; exit 1; }
+          if [ ! -f build/Release-iphoneos/Sou.app/Sou ]; then
+            grep -E "error:" build-sou.log | sort -u | head -30 | while IFS= read -r l; do echo "::error::$l"; done
+            exit 1
+          fi
           rm -rf SouPayload && mkdir -p SouPayload/Payload && cp -R build/Release-iphoneos/Sou.app SouPayload/Payload/
           (cd SouPayload && zip -qry ../Sou.ipa Payload)
           ls -lh Sou.ipa
