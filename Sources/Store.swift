@@ -103,7 +103,7 @@ final class Store: ObservableObject {
         try? payload.write(to: importedURL, options: .atomic)
     }
 
-    /// Adds decks parsed from an .apkg file. Returns the number of cards added.
+    /// Adds decks parsed from an .apkg file (with Anki progress if kept). Returns the number of cards added.
     func addImported(_ result: ApkgImporter.Result) -> Int {
         var known = Set(cardsByID.keys)
         let fresh = result.cards.filter { known.insert($0.id).inserted }
@@ -111,42 +111,72 @@ final class Store: ObservableObject {
         let freshDecks = result.decks.filter { usedDecks.contains($0.id) && !imported.decks.contains($0) }
         imported.decks += freshDecks
         imported.cards += fresh
+        for c in fresh {
+            if let st = result.states[c.id], data.states[c.id] == nil { data.states[c.id] = st }
+        }
         saveImported()
         rebuildContent()
+        save()
         return fresh.count
     }
 
-    /// Imports an Anki deck (.apkg) or a text export (.txt / .csv / .tsv) — from Settings or "Open in Élan".
-    func importFile(url: URL) {
-        let scoped = url.startAccessingSecurityScopedResource()
-        let raw = try? Data(contentsOf: url)
-        if scoped { url.stopAccessingSecurityScopedResource() }
-        guard let fileData = raw, !fileData.isEmpty else {
-            importMessage = L("Impossible d'ouvrir ce fichier.", "Could not open this file.")
+    @Published var importProgress: String? = nil
+    private var importQueue: [(name: String, data: Data)] = []
+    private var importLines: [String] = []
+
+    /// Imports one or many files (.apkg, .colpkg, .txt, .csv), one after another, then shows one summary.
+    func importFiles(_ urls: [URL]) {
+        for url in urls {
+            let scoped = url.startAccessingSecurityScopedResource()
+            let raw = try? Data(contentsOf: url)
+            if scoped { url.stopAccessingSecurityScopedResource() }
+            if let d = raw, !d.isEmpty {
+                importQueue.append((url.lastPathComponent, d))
+            } else {
+                importLines.append("❌ \(url.lastPathComponent): " + L("impossible d'ouvrir ce fichier", "could not open this file"))
+            }
+        }
+        if !importBusy { processImportQueue(total: importQueue.count) }
+    }
+
+    func importFile(url: URL) { importFiles([url]) }
+
+    private func processImportQueue(total: Int) {
+        guard !importQueue.isEmpty else {
+            importBusy = false
+            importProgress = nil
+            if !importLines.isEmpty {
+                importMessage = importLines.joined(separator: "\n")
+                importLines.removeAll()
+            }
+            refreshReminders()
             return
         }
-        let name = url.lastPathComponent
         importBusy = true
+        let item = importQueue.removeFirst()
+        let index = total - importQueue.count
+        importProgress = total > 1 ? "\(index)/\(total) · \(item.name)" : item.name
+        let keep = data.settings.importKeepsProgress
         Task {
             let outcome: Swift.Result<ApkgImporter.Result, Error> = await Task.detached(priority: .userInitiated) {
                 do {
-                    return .success(try ApkgImporter.parseAny(data: fileData, fileName: name))
+                    return .success(try ApkgImporter.parseAny(data: item.data, fileName: item.name, keepProgress: keep))
                 } catch {
                     return .failure(error)
                 }
             }.value
-            importBusy = false
             switch outcome {
             case .success(let parsed):
                 let n = addImported(parsed)
-                importMessage = n > 0
-                    ? L("✅ \(n) cartes importées depuis « \(name) ». Elles apparaissent sur l'écran d'accueil.",
-                        "✅ \(n) cards imported from \"\(name)\". They're on the home screen.")
-                    : L("Ces cartes sont déjà dans Élan.", "These cards are already in Élan.")
-                refreshReminders()
+                let reviewed = parsed.states.values.filter { $0.phase != .new }.count
+                var line = n > 0 ? "✅ \(item.name): \(n) " + L("cartes", "cards") : "ℹ️ \(item.name): " + L("déjà dans Élan", "already in Élan")
+                if n > 0 && reviewed > 0 { line += L(" (\(reviewed) avec ta progression Anki)", " (\(reviewed) with your Anki progress)") }
+                if parsed.mediaCount > 0 { line += L(", \(parsed.mediaCount) médias", ", \(parsed.mediaCount) media files") }
+                importLines.append(line)
             case .failure(let error):
-                importMessage = error.localizedDescription
+                importLines.append("❌ \(item.name): \(error.localizedDescription)")
             }
+            processImportQueue(total: total)
         }
     }
 

@@ -155,9 +155,9 @@ struct DeckListSection: View {
                 Divider()
             }
             Button {
-                FilePicker.shared.pick { url in store.importFile(url: url) }
+                FilePicker.shared.pickMany { urls in store.importFiles(urls) }
             } label: {
-                Label(L("Importer un paquet Anki (.apkg, .txt, .csv)", "Import an Anki deck (.apkg, .txt, .csv)"),
+                Label(L("Importer des paquets Anki (un ou plusieurs)", "Import Anki decks (one or several)"),
                       systemImage: "tray.and.arrow.down.fill")
                     .font(.subheadline.weight(.semibold))
                     .frame(maxWidth: .infinity)
@@ -169,7 +169,7 @@ struct DeckListSection: View {
             if store.importBusy {
                 HStack(spacing: 8) {
                     ProgressView()
-                    Text(L("Import en cours…", "Importing…")).font(.caption)
+                    Text(L("Import en cours… ", "Importing… ") + (store.importProgress ?? "")).font(.caption).lineLimit(1)
                 }
                 .padding(.top, 6)
             }

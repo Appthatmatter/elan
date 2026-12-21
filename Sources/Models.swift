@@ -27,6 +27,10 @@ struct Card: Codable, Identifiable, Hashable {
     let image: String
     let hint: String
     let speakFront: Bool
+    /// Imported Anki media (files in Documents/media).
+    var frontAudio: [String]? = nil
+    var backAudio: [String]? = nil
+    var frontImage: String? = nil
 
     var isRecognition: Bool { kind == "rec" }
     var isReverse: Bool { kind == "rev" }
@@ -34,8 +38,12 @@ struct Card: Codable, Identifiable, Hashable {
     var isLesson: Bool { kind == "lesson" }
 
     func with(front f: String, back b: String) -> Card {
-        Card(id: id, note: note, deck: deck, kind: kind, emoji: emoji, front: f, back: b, exFR: exFR, exEN: exEN,
-             notes: notes, gender: gender, image: image, hint: hint, speakFront: speakFront)
+        var c = Card(id: id, note: note, deck: deck, kind: kind, emoji: emoji, front: f, back: b, exFR: exFR, exEN: exEN,
+                     notes: notes, gender: gender, image: image, hint: hint, speakFront: speakFront)
+        c.frontAudio = frontAudio
+        c.backAudio = backAudio
+        c.frontImage = frontImage
+        return c
     }
 
     /// The French text of this card (what the voice should read).
@@ -169,6 +177,8 @@ struct Settings: Codable, Equatable {
     var learnAheadMinutes: Double = 20
     var newIgnoresReviewLimit: Bool = false
     var burySiblings: Bool = true
+    /// Keep intervals/due dates from Anki when importing a deck.
+    var importKeepsProgress: Bool = true
 }
 
 /// Everything we persist to disk, in one JSON file.
@@ -223,6 +233,7 @@ extension Settings {
         learnAheadMinutes = (try? c.decodeIfPresent(Double.self, forKey: .learnAheadMinutes)) ?? d.learnAheadMinutes
         newIgnoresReviewLimit = (try? c.decodeIfPresent(Bool.self, forKey: .newIgnoresReviewLimit)) ?? d.newIgnoresReviewLimit
         burySiblings = (try? c.decodeIfPresent(Bool.self, forKey: .burySiblings)) ?? d.burySiblings
+        importKeepsProgress = (try? c.decodeIfPresent(Bool.self, forKey: .importKeepsProgress)) ?? d.importKeepsProgress
         if learningSteps.isEmpty { learningSteps = d.learningSteps }
         if layoutVersion < 2 {
             // v1.1: Anki-style 4 answer buttons with times become the default.

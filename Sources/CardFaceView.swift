@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 import UIKit
 
 /// Draws one card. `revealed` shows the answer side under the question.
@@ -76,10 +77,15 @@ struct CardFaceView: View {
             }
         default:
             VStack(spacing: 10) {
+                if let img = card.frontImage, DiagramImage.load(img) != nil {
+                    DiagramImage(name: img).frame(maxHeight: 220).onTapGesture { zoomImage = img }
+                }
                 rich(card.front)
                     .font(.system(size: card.front.count > 60 ? 24 : 32, weight: .bold))
                     .multilineTextAlignment(.center)
-                if card.speakFront {
+                if let clips = card.frontAudio, !clips.isEmpty {
+                    AudioButton(files: clips)
+                } else if card.speakFront {
                     SpeakButton(text: card.front)
                 }
             }
@@ -129,6 +135,9 @@ struct CardFaceView: View {
                     .foregroundColor(Theme.blue)
                     .multilineTextAlignment(.center)
                 GenderBadge(gender: card.gender)
+                if let clips = card.backAudio, !clips.isEmpty {
+                    AudioButton(files: clips)
+                }
                 if !card.image.isEmpty {
                     DiagramImage(name: card.image)
                         .onTapGesture { zoomImage = card.image }
@@ -249,6 +258,7 @@ struct DiagramImage: View {
         if let url = Bundle.main.url(forResource: base, withExtension: ext.isEmpty ? "png" : ext) {
             return UIImage(contentsOfFile: url.path)
         }
+        if MediaStore.exists(name) { return UIImage(contentsOfFile: MediaStore.url(name).path) }
         return UIImage(named: name)
     }
 }
@@ -275,5 +285,54 @@ struct DiagramZoomView: View {
                 }
             }
         }
+    }
+}
+
+/// Plays the deck's own recordings (imported Anki audio), one after another.
+final class ClipPlayer: NSObject, AVAudioPlayerDelegate {
+    static let shared = ClipPlayer()
+    private var player: AVAudioPlayer?
+    private var queue: [URL] = []
+
+    func play(_ files: [String]) {
+        Speaker.shared.stop()
+        queue = files.map { MediaStore.url($0) }.filter { FileManager.default.fileExists(atPath: $0.path) }
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        try? AVAudioSession.sharedInstance().setActive(true)
+        next()
+    }
+
+    func stop() {
+        queue.removeAll()
+        player?.stop()
+        player = nil
+    }
+
+    private func next() {
+        guard !queue.isEmpty else {
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            return
+        }
+        let url = queue.removeFirst()
+        player = try? AVAudioPlayer(contentsOf: url)
+        player?.delegate = self
+        if player?.play() != true { next() }
+    }
+
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) { next() }
+}
+
+struct AudioButton: View {
+    let files: [String]
+    var body: some View {
+        Button { ClipPlayer.shared.play(files) } label: {
+            Image(systemName: "speaker.wave.2.fill")
+                .font(.title2)
+                .padding(14)
+                .background(Circle().fill(Theme.blue.opacity(0.15)))
+        }
+        .buttonStyle(.plain)
+        .foregroundColor(Theme.blue)
+        .accessibilityLabel("Play audio")
     }
 }

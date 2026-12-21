@@ -295,17 +295,18 @@ struct SettingsView: View {
     private var importSection: some View {
         Section {
             Button {
-                FilePicker.shared.pick { url in store.importFile(url: url) }
+                FilePicker.shared.pickMany { urls in store.importFiles(urls) }
             } label: {
-                Label(L("Importer un paquet Anki (.apkg, .txt, .csv)", "Import an Anki deck (.apkg, .txt, .csv)"), systemImage: "tray.and.arrow.down.fill")
+                Label(L("Importer des paquets Anki (un ou plusieurs)", "Import Anki decks (one or several)"), systemImage: "tray.and.arrow.down.fill")
             }
             .disabled(store.importBusy)
             if store.importBusy {
                 HStack(spacing: 10) {
                     ProgressView()
-                    Text(L("Import en cours…", "Importing…"))
+                    Text(L("Import en cours… ", "Importing… ") + (store.importProgress ?? "")).lineLimit(1)
                 }
             }
+            Toggle(L("Garder ma progression Anki", "Keep my Anki progress"), isOn: bind(\.importKeepsProgress))
             ForEach(store.imported.decks) { d in
                 HStack {
                     Text("📥 \(d.name)")
@@ -323,8 +324,8 @@ struct SettingsView: View {
         } header: {
             Text(L("Paquets Anki", "Anki decks"))
         } footer: {
-            Text(L("Les cartes importées s'ajoutent à tes révisions quotidiennes (même algorithme). Glisse un paquet vers la gauche pour le supprimer.",
-                   "Imported cards join your daily reviews (same algorithm). Swipe a deck left to delete it."))
+            Text(L("Choisis plusieurs fichiers d'un coup dans le sélecteur (« Sélectionner »), ou partage-les depuis Fichiers vers Élan. Les cartes suivent les modèles Anki du paquet (recto/verso, inversées, textes à trous), avec l'audio et les images. Avec « Garder ma progression », les cartes déjà révisées dans Anki gardent leurs échéances. Glisse un paquet vers la gauche pour le supprimer.",
+                   "Pick several files at once in the picker (\"Select\"), or share them from Files to Élan. Cards follow the deck's Anki templates (front/back, reversed, cloze) with audio and images. With \"Keep my Anki progress\", cards you already reviewed in Anki keep their due dates. Swipe a deck left to delete it."))
         }
     }
 

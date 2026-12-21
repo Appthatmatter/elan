@@ -86,7 +86,7 @@ struct StudyView: View {
             EditCardSheet(card: c).environmentObject(store)
         }
         .onAppear(perform: start)
-        .onDisappear { Speaker.shared.stop() }
+        .onDisappear { Speaker.shared.stop(); ClipPlayer.shared.stop() }
     }
 
     // MARK: Session
@@ -148,12 +148,19 @@ struct StudyView: View {
         guard !revealed else { return }
         Haptics.soft()
         withAnimation(.easeOut(duration: 0.18)) { revealed = true }
-        if let c = currentCard, store.settings.autoSpeak, !c.isRecognition {
+        if let c = currentCard, let clips = c.backAudio, !clips.isEmpty {
+            ClipPlayer.shared.play(clips)
+        } else if let c = currentCard, store.settings.autoSpeak, !c.isRecognition {
             Speaker.shared.speak(c.frenchText, language: store.settings.voiceLanguage, rate: store.settings.speechRate)
         }
     }
 
     private func autoSpeakQuestion() {
+        ClipPlayer.shared.stop()
+        if let c = currentCard, let clips = c.frontAudio, !clips.isEmpty {
+            ClipPlayer.shared.play(clips)   // Anki plays a card's audio automatically
+            return
+        }
         guard store.settings.autoSpeak, let c = currentCard, c.isRecognition, c.speakFront else { return }
         Speaker.shared.speak(c.front, language: store.settings.voiceLanguage, rate: store.settings.speechRate)
     }

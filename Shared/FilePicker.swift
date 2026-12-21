@@ -8,14 +8,23 @@ import UniformTypeIdentifiers
 /// if needed), so no security-scoped access or extra entitlements are required.
 final class FilePicker: NSObject, UIDocumentPickerDelegate {
     static let shared = FilePicker()
-    private var completion: ((URL) -> Void)?
+    private var completion: (([URL]) -> Void)?
 
     func pick(_ types: [UTType] = [.item], completion: @escaping (URL) -> Void) {
+        present(types, multiple: false) { urls in if let u = urls.first { completion(u) } }
+    }
+
+    /// Several files at once (tap "Select" in the picker, or long-press files).
+    func pickMany(_ types: [UTType] = [.item], completion: @escaping ([URL]) -> Void) {
+        present(types, multiple: true, completion: completion)
+    }
+
+    private func present(_ types: [UTType], multiple: Bool, completion: @escaping ([URL]) -> Void) {
         guard let top = FilePicker.topController() else { return }
         self.completion = completion
         let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: true)
         picker.delegate = self
-        picker.allowsMultipleSelection = false
+        picker.allowsMultipleSelection = multiple
         picker.shouldShowFileExtensions = true
         top.present(picker, animated: true)
     }
@@ -31,9 +40,9 @@ final class FilePicker: NSObject, UIDocumentPickerDelegate {
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
         let done = completion
         completion = nil
-        guard let url = urls.first else { return }
+        guard !urls.isEmpty else { return }
         // Wait until the picker has fully gone, so the result alert can appear.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { done?(url) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { done?(urls) }
     }
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {

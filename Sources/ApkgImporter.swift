@@ -8,6 +8,9 @@ enum ApkgImporter {
     struct Result {
         var decks: [Deck]
         var cards: [Card]
+        var states: [String: CardState] = [:]
+        var mediaNames = Set<String>()
+        var mediaCount = 0
     }
 
     enum ImportError: LocalizedError {
@@ -32,9 +35,9 @@ enum ApkgImporter {
     // MARK: Entry point
 
     /// Any supported file: .apkg / .colpkg (zip) or a plain-text export (.txt, .tsv, .csv).
-    static func parseAny(data: Data, fileName: String) throws -> Result {
+    static func parseAny(data: Data, fileName: String, keepProgress: Bool = true) throws -> Result {
         let isZip = data.count > 4 && data[data.startIndex] == 0x50 && data[data.startIndex + 1] == 0x4B
-        if isZip { return try parse(data: data, fileName: fileName) }
+        if isZip { return try parse(data: data, fileName: fileName, keepProgress: keepProgress) }
         // A binary file that isn't a zip must never be read as text (that produced garbage cards).
         if data.prefix(4096).contains(0) { throw ImportError.notZip }
         return try parseText(data: data, fileName: fileName)
@@ -95,8 +98,9 @@ enum ApkgImporter {
         return out
     }
 
-    static func parse(data: Data, fileName: String) throws -> Result {
+    static func parse(data: Data, fileName: String, keepProgress: Bool = true) throws -> Result {
         let entries = try ZipReader.entries(of: data)
+        let newFormat = entries["collection.anki21b"] != nil
         var report: [String] = []
         // Newest format first; fall back to the older copies if one gives nothing.
         for dbName in ["collection.anki21b", "collection.anki21", "collection.anki2"] {
@@ -108,18 +112,21 @@ enum ApkgImporter {
                     report.append("\(dbName): not SQLite (\(dbData.count) B)")
                     continue
                 }
-                // Anki saves collections in WAL mode; a lone WAL file can't be opened read-only on iOS
-                // and every query silently returns nothing. Switch the header back to a normal journal.
+                // Anki saves new-format collections in WAL mode; iOS can't read a lone WAL file, and every query
+                // silently returns nothing ("No cards found"). Switch the header back to a normal journal.
                 dbData[dbData.startIndex + 18] = 1
                 dbData[dbData.startIndex + 19] = 1
                 let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("import-\(UUID().uuidString).sqlite")
                 try dbData.write(to: tmp)
                 defer { try? FileManager.default.removeItem(at: tmp) }
-                let result = try readCollection(at: tmp.path, fileName: fileName)
+                var result = try readCollection(at: tmp.path, fileName: fileName, keepProgress: keepProgress)
                 let isStub = result.cards.count <= 2 && result.cards.contains {
                     $0.front.localizedCaseInsensitiveContains("update") && $0.front.localizedCaseInsensitiveContains("anki")
                 }
-                if !result.cards.isEmpty && !isStub { return result }
+                if !result.cards.isEmpty && !isStub {
+                    result.mediaCount = extractMedia(entries: entries, data: data, zstd: newFormat, used: result.mediaNames)
+                    return result
+                }
                 report.append("\(dbName): \(result.cards.count) cards\(isStub ? " (placeholder)" : "")")
             } catch {
                 report.append("\(dbName): \(error.localizedDescription)")
@@ -142,14 +149,105 @@ enum ApkgImporter {
         return Data(bytes: p, count: size)
     }
 
-    // MARK: SQLite
+    // MARK: Media
 
-    private static func readCollection(at path: String, fileName: String) throws -> Result {
+    /// Copies the package's audio/images that the cards use into Documents/media.
+    private static func extractMedia(entries: [String: ZipReader.Entry], data: Data, zstd: Bool, used: Set<String>) -> Int {
+        guard !used.isEmpty, let mapEntry = entries["media"], var raw = try? ZipReader.extract(mapEntry, from: data) else { return 0 }
+        if zstd, let d = try? zstdDecompress(raw) { raw = d }
+        var map: [String: String] = [:]   // zip entry name -> real file name
+        if let json = try? JSONSerialization.jsonObject(with: raw) as? [String: String] {
+            map = json
+        } else {
+            // New format: protobuf MediaEntries { repeated MediaEntry entries = 1 } ; name = 1, legacy_zip_filename = 255
+            for (i, entry) in Proto.messages(raw, field: 1).enumerated() {
+                let f = Proto.parse(entry)
+                guard let name = f.strings[1] else { continue }
+                let zipName = f.varints[255].map { String($0) } ?? String(i)
+                map[zipName] = name
+            }
+        }
+        var count = 0
+        for (zipName, fileName) in map where used.contains(fileName) {
+            guard let e = entries[zipName], var bytes = try? ZipReader.extract(e, from: data) else { continue }
+            if zstd, let d = try? zstdDecompress(bytes) { bytes = d }
+            let safe = (fileName as NSString).lastPathComponent
+            if (try? bytes.write(to: MediaStore.url(safe), options: .atomic)) != nil { count += 1 }
+        }
+        return count
+    }
+
+    // MARK: Note types (Anki templates)
+
+    struct NoteType {
+        var name = ""
+        var isCloze = false
+        var fields: [String] = []
+        /// ord → (front template, back template, template name)
+        var templates: [Int: (q: String, a: String, name: String)] = [:]
+    }
+
+    private static func readNoteTypes(_ db: OpaquePointer) -> [Int64: NoteType] {
+        var types: [Int64: NoteType] = [:]
+        // Legacy collections: col.models JSON.
+        if let json = queryStrings(db, "SELECT models FROM col").first,
+           let obj = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any], !obj.isEmpty {
+            for (k, v) in obj {
+                guard let id = Int64(k), let m = v as? [String: Any] else { continue }
+                var nt = NoteType()
+                nt.name = m["name"] as? String ?? ""
+                nt.isCloze = (m["type"] as? Int ?? 0) == 1
+                let flds = (m["flds"] as? [[String: Any]] ?? []).sorted { ($0["ord"] as? Int ?? 0) < ($1["ord"] as? Int ?? 0) }
+                nt.fields = flds.map { $0["name"] as? String ?? "" }
+                for t in m["tmpls"] as? [[String: Any]] ?? [] {
+                    let ord = t["ord"] as? Int ?? 0
+                    nt.templates[ord] = (t["qfmt"] as? String ?? "", t["afmt"] as? String ?? "", t["name"] as? String ?? "")
+                }
+                types[id] = nt
+            }
+            if !types.isEmpty { return types }
+        }
+        // New collections: notetypes / fields / templates tables (configs are protobuf).
+        for row in queryRowsData(db, "SELECT id, name, config FROM notetypes") {
+            guard let id = Int64(row.text[0]) else { continue }
+            var nt = NoteType()
+            nt.name = row.text[1]
+            nt.isCloze = (Proto.parse(row.blob[2]).varints[1] ?? 0) == 1
+            types[id] = nt
+        }
+        var fieldRows: [Int64: [(Int, String)]] = [:]
+        for row in queryRows(db, "SELECT ntid, ord, name FROM fields") {
+            if let id = Int64(row[0]), let ord = Int(row[1]) { fieldRows[id, default: []].append((ord, row[2])) }
+        }
+        for (id, list) in fieldRows { types[id, default: NoteType()].fields = list.sorted { $0.0 < $1.0 }.map { $0.1 } }
+        for row in queryRowsData(db, "SELECT ntid, ord, name, config FROM templates") {
+            guard let id = Int64(row.text[0]), let ord = Int(row.text[1]) else { continue }
+            let cfg = Proto.parse(row.blob[3])
+            types[id, default: NoteType()].templates[ord] = (cfg.strings[1] ?? "", cfg.strings[2] ?? "", row.text[2])
+        }
+        return types
+    }
+
+    // MARK: Collection → cards
+
+    private static func readCollection(at path: String, fileName: String, keepProgress: Bool) throws -> Result {
         var db: OpaquePointer?
         guard sqlite3_open_v2(path, &db, SQLITE_OPEN_READWRITE, nil) == SQLITE_OK, let handle = db else {
             throw ImportError.database("open")
         }
         defer { sqlite3_close(handle) }
+        // Anki's tables use a custom "unicase" collation; without it, iOS can't read the templates/fields tables
+        // of new-format decks ("no such collation sequence"). Provide a case-insensitive one.
+        sqlite3_create_collation_v2(handle, "unicase", SQLITE_UTF8, nil, { _, n1, p1, n2, p2 in
+            let a = String(decoding: UnsafeRawBufferPointer(start: p1, count: Int(n1)), as: UTF8.self).lowercased()
+            let b = String(decoding: UnsafeRawBufferPointer(start: p2, count: Int(n2)), as: UTF8.self).lowercased()
+            return a < b ? -1 : (a > b ? 1 : 0)
+        }, nil)
+        var check: OpaquePointer?
+        if sqlite3_prepare_v2(handle, "SELECT count(*) FROM notes", -1, &check, nil) != SQLITE_OK {
+            throw ImportError.database(String(cString: sqlite3_errmsg(handle)))
+        }
+        sqlite3_finalize(check)
 
         // Deck names (legacy JSON in col.decks, or the newer "decks" table).
         var deckNames: [Int64: String] = [:]
@@ -164,11 +262,14 @@ enum ApkgImporter {
                 if let id = Int64(row[0]) { deckNames[id] = row[1].replacingOccurrences(of: "\u{1f}", with: "::") }
             }
         }
+        let crt = Int64(queryStrings(handle, "SELECT crt FROM col").first ?? "") ?? 0
+        let types = readNoteTypes(handle)
 
-        // First deck of each note.
-        var noteDeck: [Int64: Int64] = [:]
-        for row in queryRows(handle, "SELECT nid, did FROM cards ORDER BY ord") {
-            if let nid = Int64(row[0]), let did = Int64(row[1]), noteDeck[nid] == nil { noteDeck[nid] = did }
+        struct Note { let mid: Int64; let fields: [String]; let tags: String }
+        var notes: [Int64: Note] = [:]
+        for row in queryRows(handle, "SELECT id, mid, flds, tags FROM notes") {
+            guard let id = Int64(row[0]), let mid = Int64(row[1]) else { continue }
+            notes[id] = Note(mid: mid, fields: row[2].components(separatedBy: "\u{1f}"), tags: row[3].trimmingCharacters(in: .whitespaces))
         }
 
         let stem = (fileName as NSString).deletingPathExtension
@@ -176,6 +277,9 @@ enum ApkgImporter {
         var deckIDs: [Int64: String] = [:]
         var decks: [Deck] = []
         var cards: [Card] = []
+        var states: [String: CardState] = [:]
+        var media = Set<String>()
+        let now = Date()
 
         func deckID(for did: Int64) -> String {
             if let d = deckIDs[did] { return d }
@@ -188,31 +292,203 @@ enum ApkgImporter {
             return id
         }
 
-        var stmtCheck: OpaquePointer?
-        if sqlite3_prepare_v2(handle, "SELECT count(*) FROM notes", -1, &stmtCheck, nil) != SQLITE_OK {
-            throw ImportError.database(String(cString: sqlite3_errmsg(handle)))
-        }
-        sqlite3_finalize(stmtCheck)
-        for row in queryRows(handle, "SELECT id, flds FROM notes ORDER BY id") {
-            guard let nid = Int64(row[0]) else { continue }
-            let fields = row[1].components(separatedBy: "\u{1f}")
-            let deck = deckID(for: noteDeck[nid] ?? 0)
-            let first = fields.first ?? ""
-            if first.range(of: "\\{\\{c\\d+::", options: .regularExpression) != nil {
-                cards += clozeCards(nid: nid, text: first, extra: fields.dropFirst().map(clean), deck: deck)
-            } else {
-                let front = clean(first)
-                let back = fields.count > 1 ? clean(fields[1]) : ""
-                guard !front.isEmpty else { continue }
-                let extra = fields.dropFirst(2).map(clean).filter { !$0.isEmpty }.prefix(4)
-                cards.append(Card(id: "imp-\(nid)", note: "imp-\(nid)", deck: deck, kind: "rec", emoji: "",
-                                  front: front, back: back.isEmpty ? "—" : back, exFR: "", exEN: "",
-                                  notes: Array(extra), gender: "", image: "", hint: "", speakFront: looksFrench(front)))
+        // One Élan card per Anki card (each template / cloze number), in Anki's order.
+        let rows = queryRows(handle, "SELECT id, nid, did, odid, ord, type, queue, due, ivl, factor, reps, lapses, data FROM cards ORDER BY nid, ord")
+        for row in rows {
+            guard let cid = Int64(row[0]), let nid = Int64(row[1]), let note = notes[nid] else { continue }
+            let did = Int64(row[3]).flatMap { $0 != 0 ? $0 : nil } ?? Int64(row[2]) ?? 0
+            let ord = Int(row[4]) ?? 0
+            let deckName = deckNames[did] ?? stem
+            guard let face = renderCard(note.fields, type: types[note.mid], ord: ord, tags: note.tags, deck: deckName) else { continue }
+            let deck = deckID(for: did)
+            let id = "imp-c\(cid)"
+            var card = Card(id: id, note: "imp-\(nid)", deck: deck, kind: "rec", emoji: "",
+                            front: face.front, back: face.back, exFR: "", exEN: "", notes: face.extra,
+                            gender: "", image: face.backImage ?? "", hint: "", speakFront: face.frontAudio.isEmpty && looksFrench(face.front))
+            card.frontAudio = face.frontAudio.isEmpty ? nil : face.frontAudio
+            card.backAudio = face.backAudio.isEmpty ? nil : face.backAudio
+            card.frontImage = face.frontImage
+            media.formUnion(face.frontAudio + face.backAudio)
+            if let i = face.frontImage { media.insert(i) }
+            if let i = face.backImage { media.insert(i) }
+            cards.append(card)
+            if keepProgress, let st = ankiState(type: Int(row[5]) ?? 0, queue: Int(row[6]) ?? 0, due: Int64(row[7]) ?? 0,
+                                                ivl: Int(row[8]) ?? 0, factor: Int(row[9]) ?? 2500, reps: Int(row[10]) ?? 0,
+                                                lapses: Int(row[11]) ?? 0, data: row[12], crt: crt, now: now) {
+                states[id] = st
             }
-            if cards.count >= 30_000 { break }
+            if cards.count >= 100_000 { break }
         }
-        return Result(decks: decks.filter { d in cards.contains { $0.deck == d.id } }, cards: cards)
+        var r = Result(decks: decks.filter { d in cards.contains { $0.deck == d.id } }, cards: cards)
+        r.states = states
+        r.mediaNames = media
+        return r
     }
+
+    /// Anki's card state → Élan's (FSRS memory from Anki if present, otherwise estimated from the interval).
+    static func ankiState(type: Int, queue: Int, due: Int64, ivl: Int, factor: Int, reps: Int, lapses: Int,
+                          data: String, crt: Int64, now: Date) -> CardState? {
+        var s = CardState()
+        s.suspended = queue == -1
+        var memS: Double? = nil, memD: Double? = nil
+        if let obj = try? JSONSerialization.jsonObject(with: Data(data.utf8)) as? [String: Any] {
+            memS = (obj["s"] as? NSNumber)?.doubleValue
+            memD = (obj["d"] as? NSNumber)?.doubleValue
+        }
+        let defaultD = min(max(10 - (Double(factor) / 1000 - 1.3) * 4, 1), 10)
+        func dayDate(_ n: Int64) -> Date { Date(timeIntervalSince1970: TimeInterval(crt + n * 86_400)) }
+        switch type {
+        case 2:
+            s.phase = .review
+            s.due = dayDate(due)
+            s.stability = memS ?? max(Double(ivl), 0.5)
+            s.difficulty = memD ?? defaultD
+            s.lastReview = Calendar.current.date(byAdding: .day, value: -max(ivl, 1), to: s.due)
+        case 1, 3:
+            s.phase = type == 1 ? .learning : .relearning
+            s.step = 0
+            s.due = now
+            s.stability = memS ?? (type == 3 ? max(Double(ivl) * 0.5, 0.5) : 0.5)
+            s.difficulty = memD ?? defaultD
+            s.lastReview = now.addingTimeInterval(-3600)
+        default:
+            if !s.suspended { return nil }
+        }
+        s.reps = reps
+        s.lapses = lapses
+        return s
+    }
+
+    // MARK: Template rendering (Anki's {{Field}} syntax)
+
+    struct Face {
+        var front: String
+        var back: String
+        var extra: [String] = []
+        var frontAudio: [String] = []
+        var backAudio: [String] = []
+        var frontImage: String? = nil
+        var backImage: String? = nil
+    }
+
+    static func renderCard(_ values: [String], type: NoteType?, ord: Int, tags: String, deck: String) -> Face? {
+        guard let nt = type, let tmpl = nt.isCloze ? nt.templates[0] ?? nt.templates.values.first : nt.templates[ord],
+              !nt.fields.isEmpty else {
+            // No template info: first field = front, second = back (Basic).
+            guard ord == 0, let f = values.first else { return nil }
+            let front = clean(f)
+            guard !front.isEmpty else { return nil }
+            let back = values.count > 1 ? values[1] : ""
+            var face = Face(front: front, back: clean(back).isEmpty ? "—" : clean(back))
+            face.extra = Array(values.dropFirst(2).map(clean).filter { !$0.isEmpty }.prefix(4))
+            face.frontAudio = sounds(f); face.backAudio = sounds(back)
+            face.frontImage = images(f).first; face.backImage = images(back).first
+            return face
+        }
+        var fields: [String: String] = [:]
+        for (i, name) in nt.fields.enumerated() { fields[name] = i < values.count ? values[i] : "" }
+        fields["Tags"] = tags
+        fields["Deck"] = deck.replacingOccurrences(of: "\u{1f}", with: "::")
+        fields["Subdeck"] = deck.components(separatedBy: "::").last ?? deck
+        fields["Type"] = nt.name
+        fields["Card"] = tmpl.name
+        let cloze = nt.isCloze ? ord + 1 : nil
+        let qHTML = render(tmpl.q, fields, cloze: cloze, answer: false)
+        let aHTML = render(tmpl.a.replacingOccurrences(of: "{{FrontSide}}", with: ""), fields, cloze: cloze, answer: true)
+        let front = clean(qHTML)
+        // Anki doesn't make a card whose front is empty (and a cloze card whose number isn't in the text).
+        guard !front.isEmpty || !images(qHTML).isEmpty || !sounds(qHTML).isEmpty else { return nil }
+        let back = clean(aHTML)
+        var face = Face(front: front.isEmpty ? "🔊" : front, back: back.isEmpty ? "—" : back)
+        face.frontAudio = sounds(qHTML)
+        face.backAudio = sounds(aHTML)
+        face.frontImage = images(qHTML).first
+        face.backImage = images(aHTML).first
+        return face
+    }
+
+    /// Renders an Anki template: {{Field}}, {{filter:Field}}, {{#Field}}…{{/Field}}, {{^Field}}…{{/Field}}, {{cloze:Text}}.
+    static func render(_ fmt: String, _ fields: [String: String], cloze: Int?, answer: Bool) -> String {
+        var out = fmt
+        // Conditionals (repeat to resolve nesting).
+        let cond = try? NSRegularExpression(pattern: "\\{\\{([#^])\\s*([^}]+?)\\s*\\}\\}(.*?)\\{\\{/\\s*\\2\\s*\\}\\}",
+                                            options: [.dotMatchesLineSeparators])
+        for _ in 0..<8 {
+            guard let re = cond else { break }
+            let ns = out as NSString
+            guard let m = re.firstMatch(in: out, range: NSRange(location: 0, length: ns.length)) else { break }
+            let kind = ns.substring(with: m.range(at: 1))
+            let name = ns.substring(with: m.range(at: 2))
+            let inner = ns.substring(with: m.range(at: 3))
+            // Anki: a field is "empty" if it holds only whitespace/HTML; a [sound:] tag counts as content.
+            let value = (fields[name] ?? "").replacingOccurrences(of: "<[^>]+>|&nbsp;", with: "", options: .regularExpression)
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let keep = kind == "#" ? !value.isEmpty : value.isEmpty
+            out = ns.replacingCharacters(in: m.range, with: keep ? inner : "")
+        }
+        // Field tags.
+        guard let tagRe = try? NSRegularExpression(pattern: "\\{\\{([^#^/{}][^{}]*)\\}\\}") else { return out }
+        let ns = out as NSString
+        var result = ""
+        var last = 0
+        for m in tagRe.matches(in: out, range: NSRange(location: 0, length: ns.length)) {
+            result += ns.substring(with: NSRange(location: last, length: m.range.location - last))
+            let spec = ns.substring(with: m.range(at: 1)).trimmingCharacters(in: .whitespaces)
+            var parts = spec.components(separatedBy: ":")
+            let name = (parts.popLast() ?? "").trimmingCharacters(in: .whitespaces)
+            let filters = parts.map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
+            var value = fields[name] ?? ""
+            if filters.contains(where: { $0 == "type" || $0.hasPrefix("tts") }) {
+                value = ""
+            } else if filters.contains("cloze") {
+                value = renderCloze(value, n: cloze ?? 1, answer: answer)
+            } else if filters.contains(where: { ["furigana", "kanji", "kana"].contains($0) }) {
+                value = value.replacingOccurrences(of: "\\[[^\\]]*\\]", with: "", options: .regularExpression)
+            }
+            result += value
+            last = m.range.location + m.range.length
+        }
+        result += ns.substring(from: last)
+        return result
+    }
+
+    static func renderCloze(_ text: String, n: Int, answer: Bool) -> String {
+        guard let re = try? NSRegularExpression(pattern: "\\{\\{c(\\d+)::(.*?)(?:::(.*?))?\\}\\}",
+                                                options: [.dotMatchesLineSeparators]) else { return text }
+        let ns = text as NSString
+        var out = ""
+        var last = 0
+        for m in re.matches(in: text, range: NSRange(location: 0, length: ns.length)) {
+            out += ns.substring(with: NSRange(location: last, length: m.range.location - last))
+            let num = Int(ns.substring(with: m.range(at: 1))) ?? 0
+            let ans = ns.substring(with: m.range(at: 2))
+            let hint = m.range(at: 3).location != NSNotFound ? ns.substring(with: m.range(at: 3)) : ""
+            if num == n {
+                out += answer ? "<b>\(ans)</b>" : (hint.isEmpty ? "[…]" : "[\(hint)]")
+            } else {
+                out += ans
+            }
+            last = m.range.location + m.range.length
+        }
+        out += ns.substring(from: last)
+        return out
+    }
+
+    static func sounds(_ html: String) -> [String] {
+        matches(html, "\\[sound:([^\\]]+)\\]")
+    }
+
+    static func images(_ html: String) -> [String] {
+        matches(html, "<img[^>]*?src\\s*=\\s*[\"']?([^\"' >]+)").map { $0.removingPercentEncoding ?? $0 }
+    }
+
+    private static func matches(_ s: String, _ pattern: String) -> [String] {
+        guard let re = try? NSRegularExpression(pattern: pattern, options: [.caseInsensitive]) else { return [] }
+        let ns = s as NSString
+        return re.matches(in: s, range: NSRange(location: 0, length: ns.length)).map { ns.substring(with: $0.range(at: 1)) }
+    }
+
+    // MARK: SQLite helpers
 
     private static func queryRows(_ db: OpaquePointer, _ sql: String) -> [[String]] {
         var stmt: OpaquePointer?
@@ -230,45 +506,32 @@ enum ApkgImporter {
         return out
     }
 
-    private static func queryStrings(_ db: OpaquePointer, _ sql: String) -> [String] {
-        queryRows(db, sql).compactMap { $0.first }
-    }
+    private struct DataRow { var text: [String]; var blob: [Data] }
 
-    // MARK: Cloze
-
-    private static func clozeCards(nid: Int64, text: String, extra: [String], deck: String) -> [Card] {
-        let pattern = "\\{\\{c(\\d+)::(.*?)(?:::(.*?))?\\}\\}"
-        guard let re = try? NSRegularExpression(pattern: pattern, options: [.dotMatchesLineSeparators]) else { return [] }
-        let ns = text as NSString
-        let matches = re.matches(in: text, range: NSRange(location: 0, length: ns.length))
-        let numbers = Array(Set(matches.compactMap { Int(ns.substring(with: $0.range(at: 1))) })).sorted()
-        var out: [Card] = []
-        for n in numbers {
-            var front = "", back = "", last = 0
-            for m in matches {
-                front += ns.substring(with: NSRange(location: last, length: m.range.location - last))
-                back += ns.substring(with: NSRange(location: last, length: m.range.location - last))
-                let num = Int(ns.substring(with: m.range(at: 1))) ?? 0
-                let answer = ns.substring(with: m.range(at: 2))
-                let hint = m.range(at: 3).location != NSNotFound ? ns.substring(with: m.range(at: 3)) : ""
-                if num == n {
-                    front += hint.isEmpty ? "[…]" : "[\(hint)]"
-                    back += "**\(answer)**"
+    private static func queryRowsData(_ db: OpaquePointer, _ sql: String) -> [DataRow] {
+        var stmt: OpaquePointer?
+        guard sqlite3_prepare_v2(db, sql, -1, &stmt, nil) == SQLITE_OK, let s = stmt else { return [] }
+        defer { sqlite3_finalize(s) }
+        var out: [DataRow] = []
+        let n = sqlite3_column_count(s)
+        while sqlite3_step(s) == SQLITE_ROW {
+            var row = DataRow(text: [], blob: [])
+            for i in 0..<n {
+                if sqlite3_column_type(s, i) == SQLITE_BLOB, let p = sqlite3_column_blob(s, i) {
+                    row.blob.append(Data(bytes: p, count: Int(sqlite3_column_bytes(s, i))))
+                    row.text.append("")
                 } else {
-                    front += answer
-                    back += answer
+                    row.blob.append(Data())
+                    row.text.append(sqlite3_column_text(s, i).map { String(cString: $0) } ?? "")
                 }
-                last = m.range.location + m.range.length
             }
-            front += ns.substring(from: last)
-            back += ns.substring(from: last)
-            let f = clean(front), b = clean(back)
-            guard !f.isEmpty else { continue }
-            out.append(Card(id: "imp-\(nid)-c\(n)", note: "imp-\(nid)-c\(n)", deck: deck, kind: "rec", emoji: "",
-                            front: f, back: b, exFR: "", exEN: "", notes: extra.filter { !$0.isEmpty },
-                            gender: "", image: "", hint: "", speakFront: false))
+            out.append(row)
         }
         return out
+    }
+
+    private static func queryStrings(_ db: OpaquePointer, _ sql: String) -> [String] {
+        queryRows(db, sql).compactMap { $0.first }
     }
 
     // MARK: Text cleanup
@@ -389,4 +652,75 @@ extension String {
         for b in utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
         return Int64(bitPattern: h)
     }
+}
+
+/// Minimal protobuf reader (enough for Anki's notetype/template configs and media list).
+enum Proto {
+    struct Fields {
+        var strings: [Int: String] = [:]
+        var varints: [Int: UInt64] = [:]
+    }
+
+    private static func varint(_ d: [UInt8], _ i: inout Int) -> UInt64? {
+        var result: UInt64 = 0
+        var shift: UInt64 = 0
+        while i < d.count {
+            let b = d[i]; i += 1
+            result |= UInt64(b & 0x7F) << shift
+            if b & 0x80 == 0 { return result }
+            shift += 7
+            if shift > 63 { return nil }
+        }
+        return nil
+    }
+
+    /// Walks a message; calls back with (field, wireType, payload for length-delimited, varint value).
+    private static func walk(_ data: Data, _ visit: (Int, Int, ArraySlice<UInt8>, UInt64) -> Void) {
+        let d = [UInt8](data)
+        var i = 0
+        while i < d.count {
+            guard let key = varint(d, &i) else { return }
+            let field = Int(key >> 3), wire = Int(key & 7)
+            switch wire {
+            case 0:
+                guard let v = varint(d, &i) else { return }
+                visit(field, 0, [], v)
+            case 1: i += 8
+            case 5: i += 4
+            case 2:
+                guard let len = varint(d, &i), i + Int(len) <= d.count else { return }
+                visit(field, 2, d[i..<(i + Int(len))], 0)
+                i += Int(len)
+            default: return
+            }
+        }
+    }
+
+    static func parse(_ data: Data) -> Fields {
+        var f = Fields()
+        walk(data) { field, wire, payload, v in
+            if wire == 0 { f.varints[field] = v }
+            if wire == 2, f.strings[field] == nil { f.strings[field] = String(decoding: payload, as: UTF8.self) }
+        }
+        return f
+    }
+
+    static func messages(_ data: Data, field: Int) -> [Data] {
+        var out: [Data] = []
+        walk(data) { f, wire, payload, _ in if f == field && wire == 2 { out.append(Data(payload)) } }
+        return out
+    }
+}
+
+/// Audio and images from imported Anki decks live in Documents/media.
+enum MediaStore {
+    static var dir: URL {
+        let d = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("media", isDirectory: true)
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        return d
+    }
+
+    static func url(_ name: String) -> URL { dir.appendingPathComponent(name) }
+
+    static func exists(_ name: String) -> Bool { FileManager.default.fileExists(atPath: url(name).path) }
 }
