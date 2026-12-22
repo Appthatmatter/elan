@@ -295,7 +295,7 @@ struct FixView: View {
                         Label(v ? "Fixed" : "Not yet", systemImage: v ? "checkmark.circle.fill" : "xmark.circle.fill").font(.headline).foregroundStyle(v ? Theme.green : Theme.red)
                         Text(marked(m.fixed, m.corrected, Theme.green)).french(20).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
                         Text(m.why)
-                        Text(Content.name(m.skill)).font(.callout).foregroundStyle(.secondary)
+                        Text(Library.name(m.skill)).font(.callout).foregroundStyle(.secondary)
                         HStack {
                             if !v { Button("Mine is right too") { verdict = true } }
                             AskClaude(about: "« \(m.sentence) » → « \(m.fixed) ». Reason given: \(m.why)")
@@ -369,7 +369,7 @@ struct MistakesView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(marked(m.sentence, m.original, Theme.red)).french(17)
                             Text(marked(m.fixed, m.corrected, Theme.green)).french(17)
-                            Text("\(Content.name(m.skill)) · \(m.why)").font(.callout).foregroundStyle(.secondary)
+                            Text("\(Library.name(m.skill)) · \(m.why)").font(.callout).foregroundStyle(.secondary)
                         }
                         Spacer()
                         Button { coach.discard(m) } label: { Image(systemName: "trash") }.buttonStyle(.borderless).help("Delete this correction")

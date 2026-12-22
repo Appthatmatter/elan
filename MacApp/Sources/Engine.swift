@@ -203,7 +203,7 @@ enum Engine {
         var perSkill: [String: Int] = [:]
         return saved.mistakes.filter { $0.status == .active && $0.due <= now }
             .sorted {
-                let a = Content.skillByID[$0.skill]?.weight ?? 2, b = Content.skillByID[$1.skill]?.weight ?? 2
+                let a = Library.skillByID[$0.skill]?.weight ?? 2, b = Library.skillByID[$1.skill]?.weight ?? 2
                 if a != b { return a > b }
                 return $0.due != $1.due ? $0.due < $1.due : $0.id < $1.id
             }
@@ -278,7 +278,7 @@ enum Engine {
             let m = min(max(4, dueNow.count * 2 / 3), max(5, total / 6))
             let names = Dictionary(grouping: dueNow, by: \.skill).sorted { $0.value.count != $1.value.count ? $0.value.count > $1.value.count : $0.key < $1.key }
             blocks.append(Block(kind: .fix, minutes: m, title: "Fix your own mistakes",
-                                reason: "\(dueNow.count) due, mostly \(Content.name(names[0].key).lowercased())."))
+                                reason: "\(dueNow.count) due, mostly \(Library.name(names[0].key).lowercased())."))
             left -= m
         }
 

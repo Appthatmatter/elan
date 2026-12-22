@@ -148,8 +148,8 @@ struct Claude {
 // MARK: - What we ask
 
 enum Prompts {
-    static let skillList = Content.skills.map { "\($0.id) = \($0.en)" }.joined(separator: "; ")
-        + "; " + Content.extraSkills.sorted { $0.key < $1.key }.map { "\($0.key) = \($0.value)" }.joined(separator: "; ")
+    static let skillList = Library.skills.map { "\($0.id) = \($0.en)" }.joined(separator: "; ")
+        + "; " + Library.extraSkills.sorted { $0.key < $1.key }.map { "\($0.key) = \($0.value)" }.joined(separator: "; ")
 
     static let examiner = """
     You are a strict, experienced examiner and teacher for TEF Canada and TCF Canada. You correct an English-speaking adult who aims for NCLC/CLB 7 in Canada.
@@ -196,7 +196,7 @@ enum Prompts {
     }
 
     static var correctionSchema: String {
-        let ids = (Content.skills.map(\.id) + Content.extraSkills.keys.sorted()).map { "\"\($0)\"" }.joined(separator: ",")
+        let ids = (Library.skills.map(\.id) + Library.extraSkills.keys.sorted()).map { "\"\($0)\"" }.joined(separator: ",")
         let s = "{\"type\":\"string\"}"
         return """
         {"type":"object","additionalProperties":false,"required":["corrected","mistakes","usedWell","strengths","topFixes","upgrades","nclcLow","nclcHigh","verdict"],"properties":{"corrected":\(s),"mistakes":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["sentence","fixed","original","corrected","why","skill","severity"],"properties":{"sentence":\(s),"fixed":\(s),"original":\(s),"corrected":\(s),"why":\(s),"skill":{"type":"string","enum":[\(ids)]},"severity":{"type":"integer"}}}},"usedWell":{"type":"array","items":{"type":"string","enum":[\(ids)]}},"strengths":{"type":"array","items":\(s)},"topFixes":{"type":"array","items":\(s)},"upgrades":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["yours","better","why"],"properties":{"yours":\(s),"better":\(s),"why":\(s)}}},"nclcLow":{"type":"integer"},"nclcHigh":{"type":"integer"},"verdict":\(s)}}

@@ -26,7 +26,7 @@ struct Item: Codable, Identifiable, Hashable {
 struct DeckSentence: Codable, Identifiable, Hashable { let id, fr, en: String }
 struct DeckFile: Codable { let sentences: [DeckSentence]; let words: [DeckSentence] }
 
-enum Content {
+enum Library {
     static let skills: [Skill] = load("skills") ?? []
     static let deck: DeckFile = load("deck") ?? DeckFile(sentences: [], words: [])
     static let skillByID = Dictionary(uniqueKeysWithValues: skills.map { ($0.id, $0) })

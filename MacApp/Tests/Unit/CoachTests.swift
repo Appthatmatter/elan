@@ -6,13 +6,13 @@ final class CoachTests: XCTestCase {
     let t0 = Date(timeIntervalSince1970: 1_798_800_000) // January 2027, around noon in Toronto
     func at(_ days: Double) -> Date { t0.addingTimeInterval(days * Engine.day) }
 
-    // MARK: Content
+    // MARK: Library
 
     func testContentIsBundledAndSound() {
-        XCTAssertEqual(Content.skills.count, 36)
-        XCTAssertGreaterThan(Content.deck.sentences.count, 1000)
-        XCTAssertGreaterThan(Content.deck.words.count, 800)
-        for s in Content.skills {
+        XCTAssertEqual(Library.skills.count, 36)
+        XCTAssertGreaterThan(Library.deck.sentences.count, 1000)
+        XCTAssertGreaterThan(Library.deck.words.count, 800)
+        for s in Library.skills {
             XCTAssertGreaterThanOrEqual(s.items.count, 7, s.id)
             XCTAssertEqual(Engine.placementItems(s).count, 2, s.id)
             for i in s.items {
@@ -56,9 +56,9 @@ final class CoachTests: XCTestCase {
 
     func testYourOwnMistakesComeFirst() {
         var saved = Saved()
-        for k in Content.skills { var s = SkillState(); s.p = 0.6; s.last = at(-2); saved.skills[k.id] = s }
+        for k in Library.skills { var s = SkillState(); s.p = 0.6; s.last = at(-2); saved.skills[k.id] = s }
         for _ in 0..<3 { saved.skills["negation"] = Engine.update(saved.skills["negation"]!, right: false, by: .ownText, now: at(-1)) }
-        XCTAssertEqual(Engine.ranked(saved, Content.skills, now: t0).first?.skill.id, "negation")
+        XCTAssertEqual(Engine.ranked(saved, Library.skills, now: t0).first?.skill.id, "negation")
     }
 
     // MARK: Mistake notebook
@@ -102,22 +102,22 @@ final class CoachTests: XCTestCase {
 
     func testPlans() {
         var s = Saved()
-        XCTAssertEqual(Engine.plan(s, skills: Content.skills, tasks: PracticeData.tasks, now: t0).blocks.map(\.kind), [.placement])
+        XCTAssertEqual(Engine.plan(s, skills: Library.skills, tasks: PracticeData.tasks, now: t0).blocks.map(\.kind), [.placement])
         s.placed = true
         for m in [30, 60, 90, 120] {
             s.prefs.minutes = m
-            let p = Engine.plan(s, skills: Content.skills, tasks: PracticeData.tasks, now: t0)
+            let p = Engine.plan(s, skills: Library.skills, tasks: PracticeData.tasks, now: t0)
             print("PLAN \(m) min ->", p.minutes, p.blocks.map { "\($0.kind.rawValue):\($0.minutes)" }.joined(separator: " "), p.blocks.compactMap(\.taskID))
             XCTAssertTrue(p.blocks.contains { $0.kind == .drill })
             XCTAssertTrue(p.blocks.contains { [.write, .speak].contains($0.kind) } || m == 30)
             XCTAssertLessThanOrEqual(p.minutes, m + 25)
         }
         s.prefs.exam = "TCF Canada"
-        XCTAssertTrue(Engine.plan(s, skills: Content.skills, tasks: PracticeData.tasks, now: t0).blocks.compactMap(\.taskID).allSatisfy { $0.hasPrefix("tcf") })
+        XCTAssertTrue(Engine.plan(s, skills: Library.skills, tasks: PracticeData.tasks, now: t0).blocks.compactMap(\.taskID).allSatisfy { $0.hasPrefix("tcf") })
     }
 
     func testDrillsMixSkillsWithoutRepeats() {
-        let k = Array(Content.skills.prefix(3))
+        let k = Array(Library.skills.prefix(3))
         let d = Engine.drill(Saved(), skills: k, count: 13, now: t0)
         XCTAssertEqual(d.count, 13)
         XCTAssertEqual(Set(d.map { $0.1.id }).count, 13)
@@ -129,11 +129,11 @@ final class CoachTests: XCTestCase {
         func run(targeted: Bool, seed: UInt64) -> (all: Double, weak: Double) {
             var g = Seeded(seed), saved = Saved()
             var truth: [String: Double] = [:]
-            for k in Content.skills { truth[k.id] = Double.random(in: 0.1...0.9, using: &g) }
+            for k in Library.skills { truth[k.id] = Double.random(in: 0.1...0.9, using: &g) }
             let weak = truth.filter { $0.value < 0.35 }.map(\.key).sorted()
             for d in 0..<100 {
                 let now = at(Double(d))
-                let picked = targeted ? Engine.ranked(saved, Content.skills, now: now).prefix(3).map { $0.skill } : Array(Content.skills.shuffled(using: &g).prefix(3))
+                let picked = targeted ? Engine.ranked(saved, Library.skills, now: now).prefix(3).map { $0.skill } : Array(Library.skills.shuffled(using: &g).prefix(3))
                 for (s, i) in Engine.drill(saved, skills: picked, count: 13, now: now) {
                     let e = Engine.evidence(for: i.kind), p = truth[s.id]!
                     let ok = Double.random(in: 0...1, using: &g) < p * (1 - e.slip) + (1 - p) * e.guess
@@ -143,7 +143,7 @@ final class CoachTests: XCTestCase {
                 }
                 for k in truth.keys { truth[k]! *= 0.997 }
             }
-            let w = Dictionary(uniqueKeysWithValues: Content.skills.map { ($0.id, Double($0.weight)) })
+            let w = Dictionary(uniqueKeysWithValues: Library.skills.map { ($0.id, Double($0.weight)) })
             let total = w.values.reduce(0, +)
             return (truth.map { $0.value * w[$0.key]! }.reduce(0, +) / total, weak.map { truth[$0]! }.reduce(0, +) / Double(max(1, weak.count)))
         }
@@ -245,7 +245,7 @@ final class CoachTests: XCTestCase {
     }
 
     func testReadsElanBackup() throws {
-        let w = Content.deck.words
+        let w = Library.deck.words
         let raw = "{\"states\":{\"\(w[0].id)\":{\"phase\":\"review\",\"lapses\":4,\"reps\":9,\"stability\":1.2,\"due\":700000000},\"\(w[1].id)\":{\"lapses\":0,\"reps\":9,\"stability\":60}},\"log\":[]}"
         XCTAssertEqual(Coach.weakWords(in: Data(raw.utf8)).map(\.id), [w[0].id])
         XCTAssertTrue(Coach.weakWords(in: Data("nope".utf8)).isEmpty)

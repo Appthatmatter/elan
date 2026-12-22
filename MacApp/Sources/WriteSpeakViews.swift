@@ -232,7 +232,7 @@ struct FeedbackView: View {
                         Text(marked(m.sentence, m.original, Theme.red)).french(18).fixedSize(horizontal: false, vertical: true)
                         Text(marked(m.fixed, m.corrected, Theme.green)).french(18).fixedSize(horizontal: false, vertical: true)
                         HStack {
-                            Text("\(Content.name(m.skill)): \(m.why)").foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                            Text("\(Library.name(m.skill)): \(m.why)").foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                             Spacer()
                             AskClaude(about: "« \(m.sentence) » → « \(m.fixed) ». Reason given: \(m.why)")
                         }

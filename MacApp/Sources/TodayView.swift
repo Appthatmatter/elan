@@ -52,7 +52,7 @@ struct TodayView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(b.title).font(.headline).strikethrough(b.done, color: .secondary)
                             Text(b.reason).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                            if !b.skills.isEmpty { Text(b.skills.map(Content.name).joined(separator: "  ·  ")).font(.callout) }
+                            if !b.skills.isEmpty { Text(b.skills.map(Library.name).joined(separator: "  ·  ")).font(.callout) }
                         }
                         Spacer()
                         Text("\(b.minutes) min").monospacedDigit().foregroundStyle(.secondary)
@@ -174,7 +174,7 @@ struct SessionView: View {
         switch b.kind {
         case .placement: PlacementView(done: done)
         case .fix: FixView(done: done)
-        case .drill: DrillView(skills: b.skills.compactMap { Content.skillByID[$0] }, count: max(8, b.minutes), done: done)
+        case .drill: DrillView(skills: b.skills.compactMap { Library.skillByID[$0] }, count: max(8, b.minutes), done: done)
         case .listen: InputView(module: .listen, done: done)
         case .read: InputView(module: .read, done: done)
         case .write, .speak:

@@ -202,7 +202,7 @@ struct DictationView: View {
         }
         .timed()
         .onAppear {
-            if round.isEmpty { round = Array(Content.deck.sentences.filter { $0.fr.count < 75 }.shuffled().prefix(6)); if let f = round.first { play(f, 1) } }
+            if round.isEmpty { round = Array(Library.deck.sentences.filter { $0.fr.count < 75 }.shuffled().prefix(6)); if let f = round.first { play(f, 1) } }
             focused = true
         }
         .onDisappear { Speaker.shared.stop() }

@@ -13,7 +13,7 @@ final class Coach: ObservableObject {
 
     let folder: URL
     let tasks = PracticeData.tasks
-    let skills = Content.skills
+    let skills = Library.skills
     var clock: () -> Date = Date.init
     private var saveJob: Task<Void, Never>?
     private var readOnly = false
@@ -134,9 +134,9 @@ final class Coach: ObservableObject {
     func mastery(_ id: String) -> Double { Engine.mastery(saved.skills[id] ?? SkillState(), now: now) }
 
     func record(_ skill: String, item: Item?, right: Bool, by e: Engine.Evidence, testing: Bool = false) {
-        guard Content.skillByID[skill] != nil else { return }
+        guard Library.skillByID[skill] != nil else { return }
         saved.skills[skill] = Engine.update(saved.skills[skill] ?? SkillState(), right: right, by: e, now: now, testing: testing)
-        if let item, Content.itemByID[item.id] != nil {
+        if let item, Library.itemByID[item.id] != nil {
             saved.items[item.id] = ItemState(last: now, right: right, times: (saved.items[item.id]?.times ?? 0) + 1)
         }
     }
@@ -280,7 +280,7 @@ final class Coach: ObservableObject {
 
     static func weakWords(in raw: Data) -> [DeckSentence] {
         guard let b = try? JSONDecoder().decode(PhoneBackup.self, from: raw) else { return [] }
-        let score: [(DeckSentence, Double)] = Content.deck.words.compactMap { w in
+        let score: [(DeckSentence, Double)] = Library.deck.words.compactMap { w in
             guard let s = b.states[w.id], (s.reps ?? 0) > 1, !(s.suspended ?? false) else { return nil }
             let v = Double(s.lapses ?? 0) * 2 + max(0, 3 - (s.stability ?? 0)) * 0.5
             return v >= 2 ? (w, v) : nil
@@ -304,7 +304,7 @@ enum Demo {
         s.placed = true
         s.placementDate = now.addingTimeInterval(-6 * Engine.day)
         s.prefs.examDate = now.addingTimeInterval(102 * Engine.day)
-        for (i, k) in Content.skills.enumerated() {
+        for (i, k) in Library.skills.enumerated() {
             var st = SkillState()
             st.p = [0.25, 0.7, 0.5, 0.85, 0.4, 0.6][i % 6]; st.seen = 4; st.right = 3; st.last = now.addingTimeInterval(-Double(i % 5 + 1) * Engine.day); st.strength = 8
             if i % 6 == 0 { st.textErrors = [now.addingTimeInterval(-Engine.day), now.addingTimeInterval(-2 * Engine.day)] }
