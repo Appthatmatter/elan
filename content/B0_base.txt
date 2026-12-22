@@ -1,0 +1,147 @@
+@deck B0 🪜 Base · A1-A2
+@type grammar
+# '!' = rule card · '>' = EN → FR card · the rest = fill in the blank. Taught strictly in this order.
+# ---------- 1 ----------
+!🪜 | Base 1/12 · être, avoir, aller, faire | **être** + adjective: je suis fatigué · **avoir** + noun: j'ai faim | J'**ai** froid et je **suis** fatigué. | I'm cold and I'm tired. | **être**: je suis · tu es · il/elle/on est · nous sommes · vous êtes · ils/elles sont // **avoir**: j'ai · tu as · il/elle/on a · nous avons · vous avez · ils/elles ont // **aller**: je vais · tu vas · il/elle/on va · nous allons · vous allez · ils/elles vont // **faire**: je fais · tu fais · il/elle/on fait · nous faisons · vous faites · ils/elles font // 🧠 In English you ARE cold, hungry, afraid. In French you HAVE cold, hunger, fear: avoir froid, chaud, faim, soif, peur, sommeil, raison, tort.
+✏️ | Nous ___ fatigués ce soir. (être / avoir) | **sommes** | Nous **sommes** fatigués ce soir. | We're tired tonight. | fatigué is an adjective → être.
+✏️ | J'___ très faim. (être / avoir) | **ai** | J'**ai** très faim. | I'm very hungry. | faim is a noun (hunger) → avoir.
+✏️ | Mes parents ___ en Inde. (être) | **sont** | Mes parents **sont** en Inde. | My parents are in India. | Place → être. ils/elles → sont.
+>🗣️ | My daughter is afraid. | Ma fille **a peur**. | | | peur is a noun (fear) → avoir peur.
+✏️ | Vous ___ raison. (être / avoir) | **avez** | Vous **avez** raison. | You're right. | avoir raison = to be right · avoir tort = to be wrong.
+✏️ | Je ___ au travail en autobus. (aller) | **vais** | Je **vais** au travail en autobus. | I go to work by bus. | je vais, tu vas, il va.
+✏️ | Les voisins ___ au chalet le samedi. (aller) | **vont** | Les voisins **vont** au chalet le samedi. | The neighbours go to the cottage on Saturdays. | ⚠️ aller: ils **vont** · avoir: ils **ont** · être: ils **sont** · faire: ils **font**.
+✏️ | Vous ___ quoi ce soir ? (faire) | **faites** | Vous **faites** quoi ce soir ? | What are you doing tonight? | ⚠️ vous faites (never « faisez »).
+>🗣️ | We're doing the shopping. (nous) | Nous **faisons** les courses. | | | 🍁 In Québec, for groceries: nous faisons **l'épicerie**.
+>🗣️ | I'm thirsty, but I'm happy. | J'**ai** soif, mais je **suis** content(e). | | | soif = noun → avoir · content = adjective → être.
+# ---------- 2 ----------
+!🪜 | Base 2/12 · The present tense | Drop the ending, then add: **-er** → e, es, e, ons, ez, ent · **-ir** → is, is, it, issons, issez, issent · **-re** → s, s, –, ons, ez, ent | Je **parle**, je **finis**, j'**attends**. | I speak, I finish, I wait. | **pouvoir**: je peux · il peut · nous pouvons · ils peuvent // **vouloir**: je veux · il veut · nous voulons · ils veulent // **devoir**: je dois · il doit · nous devons · ils doivent // **savoir**: je sais · il sait · nous savons · ils savent // **connaître**: je connais · il connaît · nous connaissons · ils connaissent // **prendre**: je prends · il prend · nous prenons · ils prennent // **venir**: je viens · il vient · nous venons · ils viennent // **partir**: je pars · il part · nous partons · ils partent // **dire**: je dis · il dit · nous disons · vous **dites** · ils disent // **voir**: je vois · il voit · nous voyons · ils voient // **mettre**: je mets · il met · nous mettons · ils mettent // 🧠 With all these verbs, je and tu sound the same. Don't memorise this table: the next cards do the work.
+✏️ | Elle ___ dans un café. (travailler) | **travaille** | Elle **travaille** dans un café. | She works in a café. | -er verb: il/elle → -e.
+✏️ | Nous ___ à dix-sept heures. (finir) | **finissons** | Nous **finissons** à dix-sept heures. | We finish at five. | Regular -ir verbs add **-iss-** in the plural.
+✏️ | J'___ une réponse. (attendre) | **attends** | J'**attends** une réponse. | I'm waiting for an answer. | ⚠️ attendre quelque chose: no « pour » after attendre.
+>🗣️ | They want a coffee. (ils) | Ils **veulent** un café. | | | vouloir: je veux, ils veulent.
+>🗣️ | You can park here. (vous) | Vous **pouvez** stationner ici. | | | pouvoir: je peux, vous pouvez. France: se garer.
+✏️ | Mes cousins ___ demain, mais ils ___ repartir dimanche. (venir, devoir) | **viennent**, **doivent** | Mes cousins **viennent** demain, mais ils **doivent** repartir dimanche. | My cousins are coming tomorrow, but they have to leave again on Sunday. | venir → ils viennent · devoir → ils doivent.
+✏️ | Elles ___ le pont et elles ___ le fleuve. (prendre, voir) | **prennent**, **voient** | Elles **prennent** le pont et elles **voient** le fleuve. | They take the bridge and see the river. | prendre → nous prenons, but ils pre**nn**ent.
+✏️ | Il ___ la vérité, mais il ne ___ rien. (savoir, dire) | **sait**, **dit** | Il **sait** la vérité, mais il ne **dit** rien. | He knows the truth, but he says nothing. | ⚠️ dire: vous **dites** (like vous êtes, vous faites).
+>🗣️ | We know this neighbourhood. (nous) | Nous **connaissons** ce quartier. | | | A place → connaître (more in Base 9).
+✏️ | Je ___ mon manteau et je ___ . (mettre, partir) | **mets**, **pars** | Je **mets** mon manteau et je **pars**. | I put on my coat and I leave. | je → -s when the verb isn't -er (or -x: je peux, je veux).
+# ---------- 3 ----------
+!🪜 | Base 3/12 · le or la, un or une, mon or ma | Every noun is **masculine** (le, un, mon) or **feminine** (la, une, ma). Plural for both: **les, des, mes** | **Mon** frère a **une** voiture et **des** vélos. | My brother has a car and some bikes. | **the** = le / la / l' / les · **a, some** = un / une / des // **my** = mon, ma, mes · **your** = ton, ta, tes · **his or her** = son, sa, ses // **our** = notre, nos · **your** (vous) = votre, vos · **their** = leur, leurs // ⚠️ Before a vowel sound, ma, ta, sa become **mon, ton, son**, even for a feminine noun: mon amie, ton école, son adresse. // 🧠 The word follows the THING, not the owner: Paul et **sa** sœur. Learn each noun with its un or une.
+✏️ | C'est ___ bonne nouvelle ! (un / une) | **une** | C'est **une** bonne nouvelle ! | That's good news! | nouvelle is feminine. A piece of news = **une** nouvelle.
+✏️ | ___ clé est sur la table. (le / la) | **La** | **La** clé est sur la table. | The key is on the table. | la clé (feminine), even without a final -e.
+✏️ | Il y a ___ œufs dans le frigo. (un / des) | **des** | Il y a **des** œufs dans le frigo. | There are eggs in the fridge. | ⚠️ English can drop "some". French can't: **des** œufs.
+✏️ | Quelle est ___ adresse ? (ta / ton) | **ton** | Quelle est **ton** adresse ? | What's your address? | adresse is feminine, but it starts with a vowel → ton.
+>🗣️ | Paul is calling his sister. | Paul appelle **sa** sœur. | | | sœur is feminine → sa, even though Paul is a man.
+✏️ | ___ école est en face du parc. (ma / mon) | **Mon** | **Mon** école est en face du parc. | My school is across from the park. | école is feminine, but it starts with a vowel → mon.
+>🗣️ | Our neighbours have a dog. | **Nos** voisins ont **un** chien. | | | notre + singular · nos + plural.
+✏️ | Ils vendent ___ maison. (leur / leurs) | **leur** | Ils vendent **leur** maison. | They're selling their house. | One house → leur, no -s, even with several owners.
+>🗣️ | I'm looking for my keys. | Je cherche **mes** clés. | | | ⚠️ chercher = to look FOR: no « pour ».
+>🗣️ | Her husband and her friend (a woman) are here. | **Son** mari et **son** amie sont ici. | | | mari is masculine → son · amie starts with a vowel → son.
+# ---------- 4 ----------
+!🪜 | Base 4/12 · au, aux, du, des, l', d', qu' | à + le = **au** · à + les = **aux** · de + le = **du** · de + les = **des** | Je vais **au** parc avec le chien **du** voisin. | I'm going to the park with the neighbour's dog. | **à la, à l', de la, de l'** never change. // Before a vowel or a silent h, the small word loses its last letter: **l'**hôtel, **d'**eau, **j'**aime, **n'**est, **qu'**il. // 🧠 It works for le, la, je, me, te, se, ne, de, que. Also si + il → **s'il** (but si elle).
+✏️ | Je vais ___ gym après le travail. (à + le) | **au** | Je vais **au** gym après le travail. | I go to the gym after work. | à + le = au, always.
+✏️ | Le facteur parle ___ locataires. (à + les) | **aux** | Le facteur parle **aux** locataires. | The mail carrier is talking to the tenants. | à + les = aux. ⚠️ parler **à** quelqu'un.
+✏️ | Il rentre ___ bureau vers six heures. (de + le) | **du** | Il rentre **du** bureau vers six heures. | He gets home from the office around six. | de + le = du.
+✏️ | C'est la salle ___ professeurs. (de + les) | **des** | C'est la salle **des** professeurs. | It's the teachers' room. | de + les = des. Here, des means "of the".
+✏️ | ___ hôpital est tout près. (le / la / l') | **L'** | **L'**hôpital est tout près. | The hospital is very close. | Silent h → same rule as a vowel.
+>🗣️ | I'd like a glass of water, please. (Je voudrais…) | Je voudrais un verre **d'**eau, s'il vous plaît. | | | de + eau → d'eau. After a quantity: de or d', never « de l' ».
+✏️ | Je pense ___ elle est malade. (que / qu') | **qu'** | Je pense **qu'**elle est malade. | I think she's sick. | ⚠️ English can drop "that". French keeps **que**.
+>🗣️ | We're going to the airport. (nous) | Nous allons **à l'**aéroport. | | | Before a vowel: à l', not au.
+✏️ | On passe d'abord ___ pharmacie, puis ___ marché. (à + la, à + le) | **à la**, **au** | On passe d'abord **à la** pharmacie, puis **au** marché. | First we stop at the pharmacy, then at the market. | à + la doesn't change.
+>🗣️ | He's playing with the neighbour's son. | Il joue avec le fils **du** voisin. | | | No « 's » in French: the son **of the** neighbour → le fils **du** voisin.
+# ---------- 5 ----------
+!🪜 | Base 5/12 · Adjectives; bon or bien; très or trop | The adjective copies its noun: feminine **+ e**, plural **+ s** | un petit café, une petit**e** table, des petit**es** tables | a small coffee, a small table, small tables | **bon / mauvais** describe a noun: un **bon** café, une **mauvaise** note. // **bien / mal** describe a verb: elle chante **bien**, je dors **mal**. // **très** = very · **trop** = too, more than you want. // ⚠️ Already ends in -e: no change (un sac rouge, une robe rouge). Special: beau → belle, nouveau → nouvelle, vieux → vieille, blanc → blanche.
+✏️ | Ma valise est ___ . (lourd) | **lourde** | Ma valise est **lourde**. | My suitcase is heavy. | valise is feminine → + e. Now you hear the d.
+✏️ | Les rues sont ___ ce matin. (glissant) | **glissantes** | Les rues sont **glissantes** ce matin. | The streets are slippery this morning. | rues = feminine plural → + es.
+✏️ | Cette soupe est vraiment ___ ! (bon / bien) | **bonne** | Cette soupe est vraiment **bonne** ! | This soup is really good! | It describes the soup (a noun) → bon, feminine bonne.
+✏️ | Elle conduit ___ . (bon / bien) | **bien** | Elle conduit **bien**. | She drives well. | It describes the verb → bien. It never changes.
+>🗣️ | It's a bad idea. | C'est une **mauvaise** idée. | | | idée is feminine → mauvaise. It goes before the noun, like bon.
+✏️ | J'entends ___ : il y a du bruit. (mauvais / mal) | **mal** | J'entends **mal** : il y a du bruit. | I can't hear well: it's noisy. | It describes the verb → mal.
+✏️ | Huit cents dollars pour ce manteau ? C'est ___ cher pour moi ! (très / trop) | **trop** | Huit cents dollars pour ce manteau ? C'est **trop** cher pour moi ! | Eight hundred dollars for this coat? That's too expensive for me! | trop = it's a problem. très = just a lot.
+>🗣️ | My tea is very hot. | Mon thé est **très** chaud. | | | ⚠️ A thing: être chaud. A person who feels hot: **avoir** chaud.
+>🗣️ | These apartments are small but clean. | Ces appartements sont **petits**, mais **propres**. | | | Masculine plural → + s on both adjectives.
+>🗣️ | He speaks French well. | Il parle **bien** français. | | | ⚠️ bien goes right after the verb, not at the end like "well".
+# ---------- 6 ----------
+!🪜 | Base 6/12 · Saying no and asking questions | Put **ne … pas** around the verb: je **ne** sais **pas** (**n'** before a vowel) | Je **ne** travaille **pas** le lundi. | I don't work on Mondays. | Three ways to ask: 1) your voice: **Tu viens ?** · 2) est-ce que: **Est-ce que tu viens ?** · 3) inversion, formal: **Viens-tu ?** // With a question word: Tu habites **où** ? · **Où** est-ce que tu habites ? · **Où** habites-tu ? // Inside a sentence, normal order and no est-ce que: Je ne sais pas **où tu habites**. Yes or no → **si**. What → **ce que**. // After pas: un, une, du, de la, des → **de**.
+✏️ | Je ___ mange ___ de viande. (negative) | **ne**, **pas** | Je **ne** mange **pas** de viande. | I don't eat meat. | ne before the verb, pas after it. In speech you often hear only pas; always write both.
+>🗣️ | She isn't home today. | Elle **n'**est **pas** à la maison aujourd'hui. | | | ne + est → n'est.
+✏️ | Nous n'avons pas ___ voiture. (une / de) | **de** | Nous n'avons pas **de** voiture. | We don't have a car. | After pas: un, une, des → de. ⚠️ Except with être: ce n'est pas **une** voiture.
+✏️ | Vous parlez anglais. → question with « est-ce que » | **Est-ce que** vous parlez anglais ? | **Est-ce que** vous parlez anglais ? | Do you speak English? | Add est-ce que in front. Nothing else moves.
+✏️ | Vous avez une pièce d'identité. → formal question (inversion) | **Avez-vous** une pièce d'identité ? | **Avez-vous** une pièce d'identité ? | Do you have any ID? | Verb first, then a hyphen, then the subject.
+✏️ | ___ est-ce que le cours commence ? (when) | **Quand** | **Quand** est-ce que le cours commence ? | When does the class start? | Question word + est-ce que + normal order.
+>🗣️ | Why are you laughing? (tu, est-ce que) | **Pourquoi est-ce que** tu ris ? | | | Also right: Pourquoi tu ris ? (spoken) · Pourquoi ris-tu ? (formal).
+✏️ | Je ne sais pas où ___ . (il travaille / travaille-t-il) | **il travaille** | Je ne sais pas où **il travaille**. | I don't know where he works. | Inside a sentence → subject first, then verb.
+>🗣️ | I don't know if the bank is open. | Je ne sais pas **si** la banque est ouverte. | | | A yes-or-no question inside a sentence → si.
+✏️ | Dis-moi ___ tu veux pour ton anniversaire. (qu'est-ce que / ce que) | **ce que** | Dis-moi **ce que** tu veux pour ton anniversaire. | Tell me what you want for your birthday. | qu'est-ce que in a real question → ce que inside a sentence.
+# ---------- 7 ----------
+!🪜 | Base 7/12 · Which form of the verb? | Look at the word BEFORE it: a **subject** → conjugate · **avoir or être** → participle · another **verb** or a **preposition** → infinitive | Je **mange**. J'ai **mangé**. Je veux **manger**. | I eat. I ate. I want to eat. | Prepositions: à, de, pour, sans, avant de. // 🧠 manger, mangé, mangez sound the same. To choose, swap in **vendre**, where you hear the difference: j'ai **vendu** → j'ai mang**é** · je veux **vendre** → je veux mang**er**. // Here you only need -er participles (-é). The others come in Base 11.
+✏️ | Vous ___ trop vite pour moi. (parlez / parler / parlé) | **parlez** | Vous **parlez** trop vite pour moi. | You speak too fast for me. | After a subject → conjugate. vous → -ez.
+✏️ | J'ai ___ mon sac au bureau. (oublie / oublier / oublié) | **oublié** | J'ai **oublié** mon sac au bureau. | I forgot my bag at the office. | After ai (avoir) → participle, -é.
+✏️ | Tu peux ___ la fenêtre ? (fermes / fermer / fermé) | **fermer** | Tu peux **fermer** la fenêtre ? | Can you close the window? | After another verb (peux) → infinitive, -er.
+✏️ | Il est ___ chez lui à cause de la neige. (reste / rester / resté) | **resté** | Il est **resté** chez lui à cause de la neige. | He stayed home because of the snow. | After est (être) → participle, -é.
+✏️ | Elle sort du magasin sans ___ . (paie / payer / payé) | **payer** | Elle sort du magasin sans **payer**. | She leaves the store without paying. | After a preposition (sans) → infinitive.
+✏️ | Ils ___ un logement près du métro. (cherchent / chercher / cherché) | **cherchent** | Ils **cherchent** un logement près du métro. | They're looking for a place near the metro. | After a subject → conjugate. ils → -ent (silent).
+✏️ | On a ___ toute la soirée. (danse / danser / dansé) | **dansé** | On a **dansé** toute la soirée. | We danced all evening. | After a (avoir) → participle. Test: on a vend**u** ✓.
+>🗣️ | I want to sleep. | Je veux **dormir**. | | | Second verb → infinitive. The "to" is already inside dormir.
+>🗣️ | I'm calling to book a table. | J'appelle **pour réserver** une table. | | | "to" meaning "in order to" → **pour** + infinitive.
+>🗣️ | We listened to the radio. (nous, écouter) | Nous **avons écouté** la radio. | | | avons + participle. ⚠️ écouter = to listen TO: no « à ».
+# ---------- 8 ----------
+!🪜 | Base 8/12 · Verb + infinitive: nothing, de or à? | **Nothing**: vouloir, pouvoir, devoir, savoir, aimer, aller · **de**: essayer, oublier, finir, décider, arrêter · **à**: commencer, apprendre, continuer, réussir, aider | J'aime **lire**. J'essaie **de** lire. J'apprends **à** lire. | I like reading. I'm trying to read. I'm learning to read. | Three small words also take the infinitive: **avant de** partir (before leaving) · **pour** partir (in order to leave) · **sans** partir (without leaving). // 🧠 English uses "-ing" here. French uses the infinitive. // Learn the little word WITH the verb: say « essayer de », « apprendre à ».
+✏️ | J'essaie ___ comprendre. (– / de / à) | **de** | J'essaie **de** comprendre. | I'm trying to understand. | essayer **de** + infinitive.
+✏️ | Elle apprend ___ conduire. (– / de / à) | **à** | Elle apprend **à** conduire. | She's learning to drive. | apprendre **à** + infinitive.
+✏️ | Nous devons ___ payer le loyer. (– / de / à) | **–** (nothing) | Nous **devons payer** le loyer. | We have to pay the rent. | devoir, pouvoir, vouloir, savoir → the infinitive comes directly.
+✏️ | Tu oublies toujours ___ éteindre la lumière. (– / de / à) | **d'** | Tu oublies toujours **d'**éteindre la lumière. | You always forget to turn off the light. | oublier **de** → d' before a vowel.
+✏️ | Il commence ___ neiger. (– / de / à) | **à** | Il commence **à** neiger. | It's starting to snow. | commencer **à** + infinitive.
+✏️ | J'aime ___ cuisiner le dimanche. (– / de / à) | **–** (nothing) | J'**aime cuisiner** le dimanche. | I like cooking on Sundays. | aimer, adorer, préférer, détester → nothing.
+✏️ | Je prends un café ___ travailler. (before) | **avant de** | Je prends un café **avant de** travailler. | I have a coffee before working. | avant **de** + infinitive.
+>🗣️ | She leaves without saying goodbye. | Elle part **sans dire** au revoir. | | | "without -ing" → sans + infinitive.
+>🗣️ | I'm saving money to buy a car. | J'économise **pour acheter** une voiture. | | | Goal → pour + infinitive.
+>🗣️ | They decide to stay. (ils) | Ils décident **de rester**. | | | décider **de** + infinitive.
+# ---------- 9 ----------
+!🪜 | Base 9/12 · savoir or connaître? savoir or pouvoir? | **savoir** = know a fact, or know how to · **connaître** = know a person, a place or a thing | Je **connais** Marie, mais je ne **sais** pas où elle habite. | I know Marie, but I don't know where she lives. | After **savoir**: que, où, si, quand… or an infinitive. After **connaître**: always a noun. // "Can" has two verbs: **savoir** + infinitive = you learned how (je sais nager) · **pouvoir** + infinitive = it's possible or allowed now (je peux nager ici). // 🧠 Next word is a person or a place? → connaître.
+✏️ | Tu ___ un bon dentiste ? (savoir / connaître) | **connais** | Tu **connais** un bon dentiste ? | Do you know a good dentist? | A person → connaître.
+✏️ | Je ___ que c'est difficile. (savoir / connaître) | **sais** | Je **sais** que c'est difficile. | I know it's hard. | Before que → savoir.
+✏️ | Vous ___ Vancouver ? (savoir / connaître) | **connaissez** | Vous **connaissez** Vancouver ? | Do you know Vancouver? | A place → connaître.
+✏️ | Elle ___ où est la gare. (savoir / connaître) | **sait** | Elle **sait** où est la gare. | She knows where the station is. | Before où, quand, comment, pourquoi → savoir.
+✏️ | Mon fils a cinq ans et il ___ déjà lire. (savoir / pouvoir) | **sait** | Mon fils a cinq ans et il **sait** déjà lire. | My son is five and he can already read. | A skill he learned → savoir.
+✏️ | La cuisine est fermée : on ne ___ pas manger maintenant. (savoir / pouvoir) | **peut** | La cuisine est fermée : on ne **peut** pas manger maintenant. | The kitchen is closed: we can't eat now. | Not possible right now → pouvoir.
+>🗣️ | I don't know this word. | Je ne **connais** pas ce mot. | | | Followed by a noun (ce mot) → connaître.
+>🗣️ | Can you swim? (tu: did you learn how?) | Tu **sais** nager ? | | | Also right: Est-ce que tu sais nager ? · Sais-tu nager ?
+>🗣️ | I can't come tonight, I'm working. | Je ne **peux** pas venir ce soir, je travaille. | | | It isn't possible → pouvoir.
+>🗣️ | They know my boss well. (ils) | Ils **connaissent** bien mon patron. | | | A person → connaître. bien right after the verb.
+# ---------- 10 ----------
+!🪜 | Base 10/12 · Reflexive verbs (se lever, se coucher…) | The small pronoun changes with the subject: je **me** · tu **te** · il/elle/on **se** · nous **nous** · vous **vous** · ils/elles **se** | Je **me** lève à sept heures. | I get up at seven. | Before a vowel: **m', t', s'** → je m'habille, il s'appelle. // Negative: ne goes before the pronoun, pas after the verb: je **ne** me lève **pas**. // Infinitive: the pronoun still follows the subject: **je** vais **me** coucher. // ⚠️ Without se, you do it to something else: je lave la voiture (I wash the car) · je **me** lave (I wash).
+✏️ | Je ___ réveille avant le réveil. (se réveiller) | **me** | Je **me** réveille avant le réveil. | I wake up before the alarm clock. | je → me.
+✏️ | Nous ___ couchons tard le vendredi. (se coucher) | **nous** | Nous **nous** couchons tard le vendredi. | We go to bed late on Fridays. | nous nous: the first is the subject, the second is the pronoun.
+✏️ | Ma collègue ___ appelle Nadia. (s'appeler) | **s'** | Ma collègue **s'**appelle Nadia. | My colleague's name is Nadia. | se → s' before a vowel.
+✏️ | Tu ___ souvent au bord du lac ? (se promener) | **te promènes** | Tu **te promènes** souvent au bord du lac ? | Do you often go for a walk by the lake? | tu → te. Accent: je me prom**è**ne, but nous nous promenons.
+✏️ | Les enfants ___ les dents. (se brosser) | **se brossent** | Les enfants **se brossent** les dents. | The children are brushing their teeth. | ⚠️ **les** dents, not « leurs dents »: se already says whose.
+✏️ | On ___ devant le cinéma à huit heures. (se retrouver) | **se retrouve** | On **se retrouve** devant le cinéma à huit heures. | We're meeting in front of the cinema at eight. | on → se, with the il/elle form.
+✏️ | Après le dîner, je vais ___ . (se reposer) | **me reposer** | Après le dîner, je vais **me reposer**. | After dinner, I'm going to rest. | Infinitive, but the pronoun still matches je → me.
+>🗣️ | He shaves every morning. | Il **se rase** tous les matins. | | | il → se.
+>🗣️ | I don't feel well. | Je **ne me sens pas** bien. | | | se sentir = to feel. Order: ne + me + verb + pas.
+>🗣️ | You always worry too much. (vous, s'inquiéter) | Vous **vous inquiétez** toujours trop. | | | vous vous: subject, then pronoun.
+# ---------- 11 ----------
+!🪜 | Base 11/12 · Past participles | Regular: **-er → -é** (parlé) · **-ir → -i** (fini) · **-re → -u** (vendu) | J'ai **parlé**, j'ai **fini**, j'ai **vendu**. | I spoke, I finished, I sold. | The 20 irregular ones you need most: // **ends in -u**: avoir → eu · voir → vu · lire → lu · boire → bu · savoir → su · pouvoir → pu · vouloir → voulu · devoir → dû · recevoir → reçu · connaître → connu · venir → venu // **ends in -is or -it**: prendre → pris · mettre → mis · dire → dit · écrire → écrit · faire → fait // **others**: être → été · ouvrir → ouvert · naître → né · mourir → mort // 🧠 Families work the same way: apprendre → appris, comprendre → compris, devenir → devenu.
+✏️ | J'ai ___ un gâteau et j'ai ___ une carte. (acheter, choisir) | **acheté**, **choisi** | J'ai **acheté** un gâteau et j'ai **choisi** une carte. | I bought a cake and chose a card. | Regular: -er → -é · -ir → -i.
+>🗣️ | I waited for an hour. | J'ai **attendu** une heure. | | | Regular -re: attendre → attendu. No « pour ».
+✏️ | Elle a ___ malade et elle a ___ de la fièvre. (être, avoir) | **été**, **eu** | Elle a **été** malade et elle a **eu** de la fièvre. | She was sick and had a fever. | être → été · avoir → eu (say « u »).
+✏️ | J'ai ___ la vaisselle, puis j'ai ___ une douche. (faire, prendre) | **fait**, **pris** | J'ai **fait** la vaisselle, puis j'ai **pris** une douche. | I did the dishes, then I took a shower. | faire → fait · prendre → pris.
+✏️ | Il a ___ oui et il a ___ son nom sur la liste. (dire, écrire) | **dit**, **écrit** | Il a **dit** oui et il a **écrit** son nom sur la liste. | He said yes and wrote his name on the list. | Both end in -it.
+>🗣️ | We saw the film and we read the book. (nous) | Nous avons **vu** le film et nous avons **lu** le livre. | | | voir → vu · lire → lu.
+✏️ | J'ai ___ mes bottes et j'ai ___ la porte. (mettre, ouvrir) | **mis**, **ouvert** | J'ai **mis** mes bottes et j'ai **ouvert** la porte. | I put on my boots and opened the door. | mettre → mis · ouvrir → ouvert.
+✏️ | Il n'a pas ___ répondre et il n'a pas ___ finir le test. (savoir, pouvoir) | **su**, **pu** | Il n'a pas **su** répondre et il n'a pas **pu** finir le test. | He didn't know how to answer and he couldn't finish the test. | savoir → su · pouvoir → pu.
+✏️ | Nous avons ___ sortir, mais nous avons ___ travailler. (vouloir, devoir) | **voulu**, **dû** | Nous avons **voulu** sortir, mais nous avons **dû** travailler. | We wanted to go out, but we had to work. | vouloir → voulu · devoir → dû (with a hat, to tell it from « du »).
+>🗣️ | I drank my coffee and I received your message. (ton) | J'ai **bu** mon café et j'ai **reçu** ton message. | | | boire → bu · recevoir → reçu.
+# ---------- 12 ----------
+!🪜 | Base 12/12 · Passé composé | Most verbs: **avoir** + participle. About 15 verbs of coming, going and changing, and ALL reflexive verbs: **être** + participle | J'**ai** mangé, puis je **suis** sorti. | I ate, then I went out. | **être**: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rentrer, retourner, rester, tomber, devenir, naître, mourir. // **Agreement**: with être, the participle follows the subject: elle est parti**e**, ils sont parti**s**. With avoir, it doesn't: elle a mangé. // **Small words go before the participle**: je n'ai **pas** dormi · j'ai **bien** dormi · il a **déjà** mangé. // **After doing something**: après **avoir** mangé · après **être** sorti(e). Same choice, avoir or être.
+✏️ | Les invités ___ arrivés en retard. (avoir / être) | **sont** | Les invités **sont** arrivés en retard. | The guests arrived late. | arriver → être. Plural subject → arrivé**s**.
+✏️ | Nous ___ connu ce restaurant par des amis. (avoir / être) | **avons** | Nous **avons connu** ce restaurant par des amis. | We found out about this restaurant through friends. | connaître → avoir, like most verbs. Participle: connu.
+✏️ | Ma tante est ___ hier soir. (venir) | **venue** | Ma tante est **venue** hier soir. | My aunt came last night. | venir → venu. With être, feminine subject → + e.
+✏️ | Ma grand-mère est ___ en 1940 et elle est ___ en 2015. (naître, mourir) | **née**, **morte** | Ma grand-mère est **née** en 1940 et elle est **morte** en 2015. | My grandmother was born in 1940 and died in 2015. | naître → né · mourir → mort. Both take être → + e here.
+✏️ | Elle s'___ endormie devant la télé. (avoir / être) | **est** | Elle s'**est** endormie devant la télé. | She fell asleep in front of the TV. | Reflexive verb (s'endormir) → always être.
+>🗣️ | I didn't sleep last night. | Je **n'ai pas dormi** la nuit dernière. | | | ne + ai + pas + participle: pas goes BEFORE the participle.
+✏️ | On a mangé chez Karim. → add « bien » | On a **bien** mangé chez Karim. | On a **bien** mangé chez Karim. | We ate well at Karim's. | bien, mal, déjà, souvent, toujours, trop → before the participle.
+>🗣️ | He has already left. | Il **est déjà parti**. | | | partir → être · déjà before the participle.
+✏️ | Après ___ fini le ménage, je sors. (avoir / être) | **avoir** | Après **avoir** fini le ménage, je sors. | After finishing the housework, I go out. | finir takes avoir → après avoir fini.
+>🗣️ | After getting home, she called her mother. (rentrer) | Après **être rentrée**, elle a appelé sa mère. | | | rentrer takes être → après être rentré**e** (she).

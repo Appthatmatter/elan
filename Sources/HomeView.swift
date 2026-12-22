@@ -120,6 +120,9 @@ struct DeckListSection: View {
 
     var body: some View {
         let counts = deckCounts()
+        let shown = store.decks.filter { store.isDeckEnabled($0.id) }
+        let titles = stepTitles(shown)
+        let current = store.currentStep
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Text(L("Paquets", "Decks")).font(.title3.weight(.bold))
@@ -132,15 +135,26 @@ struct DeckListSection: View {
                 .font(.caption2.weight(.semibold))
             }
             .padding(.bottom, 8)
-            ForEach(store.decks.filter { store.isDeckEnabled($0.id) }) { deck in
+            ForEach(shown) { deck in
                 let c = counts[deck.id] ?? (0, 0, 0)
+                if let title = titles[deck.id] {
+                    HStack(spacing: 6) {
+                        Text(title)
+                        if deck.step == current { Text(L("← tu es ici", "← you are here")) }
+                        Spacer(minLength: 0)
+                    }
+                    .font(.caption.weight(.bold))
+                    .foregroundColor(deck.step == current ? Theme.blue : .secondary)
+                    .padding(.top, 14)
+                    .padding(.bottom, 2)
+                }
                 Button {
                     Haptics.tap()
                     store.studyRequest = Store.StudyRequest(limit: nil, extraNew: 0, deck: deck.id)
                 } label: {
                     HStack(spacing: 10) {
                         Text(deck.emoji).font(.title3)
-                        Text(deck.name.replacingOccurrences(of: "Vocabulaire · ", with: ""))
+                        Text(number(deck) + deck.name.replacingOccurrences(of: "Vocabulaire · ", with: ""))
                             .font(.subheadline)
                             .foregroundColor(.primary)
                             .lineLimit(2)
@@ -177,6 +191,24 @@ struct DeckListSection: View {
             }
         }
         .cardBackground()
+    }
+
+    /// "29 · " in front of the built-in sections, so a section can be found by its number.
+    private func number(_ deck: Deck) -> String {
+        guard deck.step != nil, deck.id != Store.guideDeck, deck.id != Store.reverseDeck, Int(deck.id) != nil else { return "" }
+        return deck.id + " · "
+    }
+
+    /// Title above the first deck of each step of the staircase.
+    private func stepTitles(_ shown: [Deck]) -> [String: String] {
+        var out: [String: String] = [:]
+        var last: Int? = nil
+        for d in shown {
+            guard let s = d.step, s > 0, s < store.steps.count else { continue }
+            if s != last { out[d.id] = L("Étape \(s) · \(store.steps[s].fr)", "Step \(s) · \(store.steps[s].en)") }
+            last = s
+        }
+        return out
     }
 
     /// Counts per deck from today's queue (new / learning / due).

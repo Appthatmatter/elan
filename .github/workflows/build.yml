@@ -74,7 +74,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Élan 2.0 (build ${{ github.run_number }})
+          name: Élan 2.1 (build ${{ github.run_number }})
           body: |
             Download **Elan.ipa** below and open it with AltStore (Share → AltStore, or My Apps → +).
             Installing a newer build over the old one normally keeps your progress (export a backup in Réglages first, to be safe).

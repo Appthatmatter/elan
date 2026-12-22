@@ -307,7 +307,7 @@ enum ApkgImporter {
             let id = "imp-c\(cid)"
             var card = Card(id: id, note: "imp-\(nid)", deck: deck, kind: "rec", emoji: "",
                             front: face.front, back: face.back, exFR: face.exFR, exEN: face.exEN, notes: face.extra,
-                            gender: "", image: face.backImage ?? "", hint: "", speakFront: ord == 0 && face.frontAudio.isEmpty && looksFrench(face.front))
+                            gender: "", image: face.backImage ?? "", hint: "", speakFront: face.frontAudio.isEmpty && (face.speaks || (ord == 0 && looksFrench(face.front))))
             card.frontAudio = face.frontAudio.isEmpty ? nil : face.frontAudio
             card.backAudio = face.backAudio.isEmpty ? nil : face.backAudio
             card.frontImage = face.frontImage
@@ -376,6 +376,8 @@ enum ApkgImporter {
         var backImage: String? = nil
         var exFR = ""
         var exEN = ""
+        /// The deck asks for a French voice on the question side ({{tts fr_CA:Field}}).
+        var speaks = false
     }
 
     /// Fields shown in Élan's own places instead of the answer text: examples in the example box,
@@ -431,6 +433,7 @@ enum ApkgImporter {
         face.exFR = exLines.first ?? ""
         face.exEN = exLines.dropFirst().joined(separator: " ")
         face.extra = Array(detailText.prefix(8))
+        face.speaks = render(tmpl.q, fields, cloze: cloze, answer: false, markVoice: true).contains(voiceMark)
         face.frontAudio = sounds(qHTML)
         face.backAudio = sounds(aHTML)
         face.frontImage = images(qHTML).first
@@ -439,7 +442,8 @@ enum ApkgImporter {
     }
 
     /// Renders an Anki template: {{Field}}, {{filter:Field}}, {{#Field}}…{{/Field}}, {{^Field}}…{{/Field}}, {{cloze:Text}}.
-    static func render(_ fmt: String, _ fields: [String: String], cloze: Int?, answer: Bool) -> String {
+    static func render(_ fmt: String, _ fields: [String: String], cloze: Int?, answer: Bool,
+                       markVoice: Bool = false) -> String {
         var out = fmt
         // Conditionals (repeat to resolve nesting).
         let cond = try? NSRegularExpression(pattern: "\\{\\{([#^])\\s*([^}]+?)\\s*\\}\\}(.*?)\\{\\{/\\s*\\2\\s*\\}\\}",
@@ -470,7 +474,8 @@ enum ApkgImporter {
             let filters = parts.map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
             var value = fields[name] ?? ""
             if filters.contains(where: { $0 == "type" || $0.hasPrefix("tts") }) {
-                value = ""
+                let french = filters.contains { $0.hasPrefix("tts fr") }
+                value = markVoice && french && !value.isEmpty ? voiceMark : ""
             } else if filters.contains("cloze") {
                 value = renderCloze(value, n: cloze ?? 1, answer: answer)
             } else if filters.contains(where: { ["furigana", "kanji", "kana"].contains($0) }) {
@@ -482,6 +487,8 @@ enum ApkgImporter {
         result += ns.substring(from: last)
         return result
     }
+
+    private static let voiceMark = "\u{1}voice\u{1}"
 
     static func renderCloze(_ text: String, n: Int, answer: Bool) -> String {
         guard let re = try? NSRegularExpression(pattern: "\\{\\{c(\\d+)::(.*?)(?:::(.*?))?\\}\\}",

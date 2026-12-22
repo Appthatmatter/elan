@@ -164,7 +164,7 @@ struct StudyView: View {
             return
         }
         guard store.settings.autoSpeak, let c = currentCard, c.isRecognition, c.speakFront else { return }
-        Speaker.shared.speak(c.front, language: store.settings.voiceLanguage, rate: store.settings.speechRate)
+        Speaker.shared.speak(c.spokenFront, language: store.settings.voiceLanguage, rate: store.settings.speechRate)
     }
 
     private func rate(_ r: Rating) {

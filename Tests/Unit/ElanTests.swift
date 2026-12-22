@@ -1,3 +1,4 @@
+import AVFoundation
 import XCTest
 @testable import Elan
 
@@ -63,20 +64,129 @@ final class ElanTests: XCTestCase {
         XCTAssertEqual(store.nextCard(deck: nil, reviewsSinceNew: 0, now: day(0)), q.new.first)
     }
 
-    func testReverseCardsAppearOnceLearned() {
+    /// Everything right the first time: new cards must come in exactly the planned order, one section after the other.
+    func testStaircaseOrder() {
         let store = Store(directory: folder())
-        XCTAssertTrue(store.settings.reverseEnabled)
-        var rng = SeededRNG(state: 1)
-        var firstReverse: Int?
-        for d in 0..<12 {
-            store.simulateSession(at: day(d), success: 0.95, rng: &rng)
-            for (id, s) in store.data.states where s.reps > 0 {
-                guard let c = store.cardsByID[id], c.isReverse else { continue }
-                if firstReverse == nil { firstReverse = d }
+        let home = Dictionary(store.cards.filter { !$0.isReverse }.map { ($0.note, $0.deck) }, uniquingKeysWith: { a, _ in a })
+        var seen: [String] = []
+        var dayOf: [String: Int] = [:]
+        for d in 0..<205 {
+            var now = day(d)
+            var sinceNew = 0
+            for _ in 0..<3000 {
+                guard let id = store.nextCard(deck: nil, reviewsSinceNew: sinceNew, now: now) else {
+                    guard let due = store.nextLearningDue(deck: nil, now: now), due.timeIntervalSince(now) < 1800 else { break }
+                    now = due
+                    continue
+                }
+                if store.kind(of: id) == .new { seen.append(id); dayOf[id] = d; sinceNew = 0 } else { sinceNew += 1 }
+                if store.cardsByID[id]!.isLesson { store.completeLesson(id, now: now) } else { _ = store.answer(id, rating: .good, seconds: 5, now: now) }
+                now = now.addingTimeInterval(5)
             }
         }
-        XCTAssertNotNil(firstReverse)
-        XCTAssertGreaterThan(firstReverse ?? 0, 0)
+        var blocks: [String] = []
+        for id in seen {
+            let c = store.cardsByID[id]!
+            let s = (home[c.note] ?? "?") + (c.isReverse ? "r" : "")
+            if blocks.last != s { blocks.append(s) }
+        }
+        print("YEAR staircase \(blocks.joined(separator: " "))")
+        XCTAssertEqual(blocks.prefix(38).map { $0 }, ["00", "B0", "29", "30", "35", "03", "04", "36", "25", "22", "22r", "05", "05r",
+                                                     "06", "06r", "31", "31r", "28", "01", "02", "07", "07r", "34", "27", "34r",
+                                                     "37", "33", "37r", "10", "10r", "11", "11r", "12", "12r", "13", "17", "17r", "13r"])
+        XCTAssertEqual(Set(blocks).count, blocks.count, "a section was interrupted")
+        XCTAssertEqual(seen.count, store.cards.count)
+        for id in seen {
+            let c = store.cardsByID[id]!
+            guard c.isReverse, let f = store.cards.first(where: { $0.note == c.note && !$0.isReverse }) else { continue }
+            XCTAssertGreaterThanOrEqual(dayOf[id]! - dayOf[f.id]!, 2)
+        }
+    }
+
+    /// With mistakes, missed days and a fast pace: one section at a time, always.
+    func testStaircaseInRealLife() {
+        for (pace, success) in [(15, 0.85), (35, 0.9)] {
+            let store = Store(directory: folder())
+            store.updateSettings { $0.newPerDay = pace }
+            let home = Dictionary(store.cards.filter { !$0.isReverse }.map { ($0.note, $0.deck) }, uniquingKeysWith: { a, _ in a })
+            var rng = SeededRNG(state: 11)
+            for d in 0..<150 where Double.random(in: 0..<1, using: &rng) > 0.1 {
+                store.simulateSession(at: day(d), success: success, rng: &rng)
+            }
+            var seen = Set<String>(), blocks: [String] = []
+            for e in store.data.log where seen.insert(e.cardID).inserted {
+                let c = store.cardsByID[e.cardID]!
+                let s = home[c.note]! + (c.isReverse ? "r" : "")
+                if blocks.last != s { blocks.append(s) }
+            }
+            print("YEAR \(pace) a day: \(seen.count) cards, \(blocks.count) blocks, \(blocks.count - Set(blocks).count) interrupted")
+            XCTAssertLessThanOrEqual(blocks.count - Set(blocks).count, 2)
+            XCTAssertGreaterThan(seen.count, 1200)
+        }
+    }
+
+    /// Progress made with the old mixed order is kept, and the Base still comes first.
+    func testOldProgressKeepsItsPlace() {
+        let store = Store(directory: folder())
+        let old = store.cards.filter { $0.kind == "rec" }.enumerated().filter { $0.offset % 9 == 0 }.map { $0.element }
+        for c in old {
+            _ = store.answer(c.id, rating: .good, seconds: 4, now: day(0))
+            _ = store.answer(c.id, rating: .good, seconds: 4, now: day(0).addingTimeInterval(700))
+        }
+        for c in store.cards where c.deck == "00" { store.completeLesson(c.id, now: day(0)) }
+        store.updateSettings { $0.maxReviewsPerDay = 9999 }
+        let q = store.currentQueue(now: day(1))
+        XCTAssertEqual(q.new.count, 15)
+        XCTAssertTrue(q.new.allSatisfy { store.cardsByID[$0]?.deck == "B0" })
+        XCTAssertEqual(store.data.states.count, old.count)
+        XCTAssertEqual(store.currentStep, 1)
+    }
+
+    // MARK: Audio
+
+    /// Every card of the two listening sections is read aloud on the question side, in clean French.
+    func testListeningSectionsHaveAudio() throws {
+        let store = Store(directory: folder())
+        for deck in ["27", "37"] {
+            let list = store.cards.filter { $0.deck == deck && !$0.isLesson }
+            XCTAssertGreaterThan(list.count, 20)
+            for c in list {
+                XCTAssertTrue(c.speakFront, c.front)
+                let said = Speaker.clean(c.spokenFront)
+                XCTAssertFalse(said.isEmpty, c.front)
+                XCTAssertNil(said.range(of: "[=_*\\[\\]()]|spoken|after|the ", options: .regularExpression), said)
+            }
+        }
+        // The same cards read from the .apkg file.
+        let r = try ApkgImporter.parseAny(data: fixture("ElanCLB7"), fileName: "x.apkg")
+        for name in ["27 ", "37 "] {
+            let ids = Set(r.decks.filter { $0.name.contains("· " + name) }.map { $0.id })
+            let list = r.cards.filter { ids.contains($0.deck) && !$0.front.hasPrefix("📘") && r.guids[$0.id]?.ord == 0 }
+            XCTAssertGreaterThan(list.count, 20)
+            XCTAssertTrue(list.allSatisfy { $0.speakFront }, name)
+        }
+        XCTAssertEqual(Speaker.clean("Je n'en veux plus. / J'en veux plus."), "Je n'en veux plus. J'en veux plusse.")
+    }
+
+    /// The voice really produces sound for those sentences.
+    func testVoiceProducesSound() {
+        let voice = Speaker.bestVoice(for: "fr-CA")
+        print("POOL voice \(voice?.identifier ?? "none")")
+        for text in ["C'est pas grave.", "le livre, les livres"] {
+            let synth = AVSpeechSynthesizer()
+            let u = AVSpeechUtterance(string: text)
+            u.voice = voice
+            var frames = 0
+            let done = expectation(description: text)
+            done.assertForOverFulfill = false
+            synth.write(u) { buffer in
+                guard let b = buffer as? AVAudioPCMBuffer else { return }
+                if b.frameLength == 0 { done.fulfill() } else { frames += Int(b.frameLength) }
+            }
+            wait(for: [done], timeout: 40)
+            print("POOL sound \(frames) samples for \(text)")
+            XCTAssertGreaterThan(frames, 5000)
+        }
     }
 
     func testBacklogPausesNewCards() {

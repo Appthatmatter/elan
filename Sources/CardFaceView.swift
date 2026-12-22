@@ -86,7 +86,7 @@ struct CardFaceView: View {
                 if let clips = card.frontAudio, !clips.isEmpty {
                     AudioButton(files: clips)
                 } else if card.speakFront {
-                    SpeakButton(text: card.front)
+                    SpeakButton(text: card.spokenFront)
                 }
             }
         }

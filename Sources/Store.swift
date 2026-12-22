@@ -33,6 +33,11 @@ final class Store: ObservableObject {
     private let importedURL: URL
     private var bundleDecks: [Deck] = []
     private var bundleCards: [Card] = []
+    private var bundleOrder: [String] = []
+    /// Built-in card → step of the staircase (an EN → FR card belongs to its section's step).
+    private var stepOf: [String: Int] = [:]
+    private var sectionOf: [String: String] = [:]
+    private(set) var steps: [StepName] = []
     @Published private(set) var imported = ImportedContent()
     @Published var importBusy = false
     @Published var importMessage: String? = nil
@@ -80,6 +85,8 @@ final class Store: ObservableObject {
             let content = try JSONDecoder().decode(ContentFile.self, from: raw)
             bundleDecks = content.decks
             bundleCards = content.cards
+            bundleOrder = content.order ?? content.cards.map { $0.id }
+            steps = content.steps ?? []
             rebuildContent()
         } catch {
             loadError = "Impossible de lire les cartes : \(error.localizedDescription)"
@@ -537,36 +544,48 @@ final class Store: ObservableObject {
 
     func deck(_ id: String) -> Deck? { decks.first { $0.id == id } }
 
-    /// Decks that matter most for the exam are finished first (in case the exam comes before the last card).
-    static let priorityDecks: Set<String> = ["01", "02", "03", "04", "05", "06", "07", "22", "25", "26", "28", "29", "30",
-                                             "31", "33", "35", "36", "37"]
     static let guideDeck = "00"
+    static let reverseDeck = "99"
+    /// EN → FR cards normally wait at least this many days after their FR → EN card.
+    static let reverseDelayDays = 2
 
-    /// Order of new cards: the guide first, your own cards next, then every deck progressing side by side so that
-    /// small and large decks finish together. EN → FR cards follow right behind their FR → EN card.
+    /// The staircase: the guide, your own cards, then the built-in cards exactly in the order written by
+    /// tools/build_cards.py (one section after the other), then other imported decks one by one.
+    /// Only reviews mix sections.
     private func rebuildNewOrder() {
-        let deckOrder = Dictionary(decks.map { ($0.id, $0.order) }, uniquingKeysWith: { first, _ in first })
-        var rank: [String: Double] = [:]
-        for (deckID, list) in cardsByDeck where deckID != "99" {
-            for (i, c) in list.enumerated() {
-                let part = (Double(i) + 0.5) / Double(max(list.count, 1))
-                switch deckID {
-                case Store.guideDeck: rank[c.id] = -2 + part
-                case "mine": rank[c.id] = -1 + part * 0.5
-                default: rank[c.id] = part * (Store.priorityDecks.contains(deckID) ? 0.7 : 1)
-                }
+        let place = Dictionary(bundleOrder.enumerated().map { ($0.element, $0.offset) }, uniquingKeysWith: { a, _ in a })
+        let deckOrder = Dictionary(decks.map { ($0.id, $0.order) }, uniquingKeysWith: { a, _ in a })
+        let stepOfDeck = Dictionary(bundleDecks.map { ($0.id, $0.step ?? 0) }, uniquingKeysWith: { a, _ in a })
+        var key: [String: (Int, Int, Int)] = [:]
+        stepOf = [:]
+        sectionOf = [:]
+        for (i, c) in cards.enumerated() {
+            if c.deck == "mine" {
+                key[c.id] = (1, 0, i)
+            } else if let p = place[c.id] {
+                key[c.id] = (c.deck == Store.guideDeck ? 0 : 2, 0, p)
+                let home = c.isReverse ? recByNote[c.note].flatMap { cardsByID[$0]?.deck } ?? c.deck : c.deck
+                stepOf[c.id] = stepOfDeck[home] ?? 0
+                sectionOf[c.id] = home + (c.isReverse ? "r" : "")
+            } else {
+                key[c.id] = (3, deckOrder[c.deck] ?? 999, i)
             }
         }
-        for c in cardsByDeck["99"] ?? [] {
-            let base = recByNote[c.note].flatMap { rank[$0] } ?? 1
-            rank[c.id] = base + 0.0001
-        }
-        newOrder = cards.sorted { a, b in
-            let ra = rank[a.id] ?? 2, rb = rank[b.id] ?? 2
-            if ra != rb { return ra < rb }
-            return (deckOrder[a.deck] ?? 999, a.id) < (deckOrder[b.deck] ?? 999, b.id)
-        }
+        newOrder = cards.sorted { (key[$0.id] ?? (9, 0, 0)) < (key[$1.id] ?? (9, 0, 0)) }
         newByDeck = Dictionary(grouping: newOrder, by: { $0.deck })
+    }
+
+    func step(of id: String) -> Int? { stepOf[id] }
+
+    /// The step the next unseen card belongs to (nil when everything has been seen).
+    var currentStep: Int? {
+        let seen = Set(data.lessonsSeen)
+        for c in newOrder {
+            guard let s = stepOf[c.id], isDeckEnabled(c.deck) else { continue }
+            if c.isLesson ? seen.contains(c.id) : (state(c.id).phase != .new || state(c.id).suspended) { continue }
+            return s
+        }
+        return nil
     }
 
     /// Everything a queue needs to know about "now", computed once and shared by all decks.
@@ -583,6 +602,8 @@ final class Store: ObservableObject {
         let touched: Set<String>
         let reviewRoom: Int
         let newLeft: Int
+        /// Cards first seen after this day are still fresh: their EN → FR side comes last in its section.
+        let reverseCutoff: String
     }
 
     private func moment(_ now: Date) -> Moment {
@@ -601,7 +622,8 @@ final class Store: ObservableObject {
                       key: key, states: states, enabled: Set(decks.map { $0.id }.filter { isDeckEnabled($0) }),
                       seenLessons: Set(data.lessonsSeen), touched: touched,
                       reviewRoom: max(0, data.settings.maxReviewsPerDay - day.reviewCards),
-                      newLeft: max(0, data.settings.newPerDay + day.extraNew - day.newCards))
+                      newLeft: max(0, data.settings.newPerDay + day.extraNew - day.newCards),
+                      reverseCutoff: Store.dayKey(Calendar.current.date(byAdding: .day, value: -Store.reverseDelayDays, to: now) ?? now))
     }
 
     // MARK: Queue (Anki v3 rules)
@@ -623,7 +645,7 @@ final class Store: ObservableObject {
     func currentQueue(now: Date = Date(), deck: String? = nil) -> Queue {
         let m = moment(now)
         if let d = deck { return queue(m, cards: cardsByDeck[d] ?? [], newCards: newByDeck[d] ?? []) }
-        return queue(m, cards: cards, newCards: newOrder)
+        return queue(m, cards: cards, newCards: newOrder, strict: true)
     }
 
     /// Today's queue of every active deck (one pass over the cards, for the deck list).
@@ -634,7 +656,8 @@ final class Store: ObservableObject {
         return out
     }
 
-    private func queue(_ m: Moment, cards pool: [Card], newCards: [Card]) -> Queue {
+    /// `strict`: a section is finished before the next one starts (off when you study a single deck).
+    private func queue(_ m: Moment, cards pool: [Card], newCards: [Card], strict: Bool = false) -> Queue {
         var q = Queue()
         var reviews: [(id: String, day: Int, mix: UInt64)] = []
         var learning: [(String, Date)] = []
@@ -666,27 +689,66 @@ final class Store: ObservableObject {
             newRoom = overdue > Store.backlogLimit ? 0 : min(newRoom, max(0, m.reviewRoom - q.reviews.count))
         }
         var usedNotes = m.touched
+        // EN → FR cards kept for the end of their section: the other side was already seen today, or is still fresh.
+        var seenToday: [String] = []
+        var fresh: [String] = []
+        /// Part of this section can't be shown yet (its FR → EN card isn't learned): the next section waits.
+        var hold = false
+        var section: String? = nil
+        /// Finishes a section with the cards kept aside. False when some didn't fit in today's new cards.
+        func finishSection() -> Bool {
+            let waiting = seenToday + fresh
+            seenToday = []
+            fresh = []
+            let fits = Array(waiting.prefix(max(0, newRoom)))
+            q.new += fits
+            newRoom -= fits.count
+            return fits.count == waiting.count
+        }
         for c in newCards {
+            let here = sectionOf[c.id]
+            if here != section {
+                let complete = finishSection()
+                if strict && (hold || !complete) { return q }
+                hold = false
+                section = here
+            }
             // The guide is free: it never uses up the daily new cards.
             let free = c.isLesson && c.deck == Store.guideDeck
             if newRoom <= 0 && !free {
                 if c.deck == Store.guideDeck { continue }
-                break
+                return q
             }
             guard m.enabled.contains(c.deck) else { continue }
             if c.isLesson {
                 if m.seenLessons.contains(c.id) { continue }
             } else {
                 if let s = m.states[c.id], s.phase != .new || s.suspended || s.buriedOn == m.key { continue }
-                if usedNotes.contains(c.note) { continue }
-                // A note's later cards (EN → FR, reversed Anki cards) wait until its first card is learned:
-                // you produce a word only after you can recognise it.
-                if let first = firstOfNote[c.note], first != c.id, m.states[first]?.phase != .review { continue }
+                if c.deck == Store.reverseDeck, let first = firstOfNote[c.note], first != c.id, let f = cardsByID[first] {
+                    // You produce a word only after you can recognise it, and not on the same day.
+                    let s = m.states[first] ?? CardState()
+                    guard m.enabled.contains(f.deck), !s.suspended, s.buriedOn != m.key else { continue }
+                    switch s.phase {
+                    case .new: hold = true; continue
+                    case .learning, .relearning: if s.due < m.end { hold = true }; continue
+                    case .review: break
+                    }
+                    if let day = s.introducedOn {
+                        if day >= m.key { hold = true; continue }
+                        if day > m.reverseCutoff { fresh.append(c.id); continue }
+                    }
+                    if usedNotes.contains(c.note) { seenToday.append(c.id); continue }
+                } else {
+                    if usedNotes.contains(c.note) { continue }
+                    // A note's later cards (reversed Anki cards) wait until its first card is learned.
+                    if let first = firstOfNote[c.note], first != c.id, m.states[first]?.phase != .review { continue }
+                }
                 usedNotes.insert(c.note)
             }
             q.new.append(c.id)
             if !free { newRoom -= 1 }
         }
+        _ = finishSection()
         return q
     }
 

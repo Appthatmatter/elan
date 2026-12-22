@@ -8,6 +8,8 @@ struct Deck: Codable, Identifiable, Hashable {
     let name: String
     let order: Int
     let kind: String?
+    /// Which step of the staircase the deck belongs to (built-in decks only).
+    var step: Int? = nil
 }
 
 struct Card: Codable, Identifiable, Hashable {
@@ -31,6 +33,11 @@ struct Card: Codable, Identifiable, Hashable {
     var frontAudio: [String]? = nil
     var backAudio: [String]? = nil
     var frontImage: String? = nil
+    /// What the voice reads instead of the front, when the front isn't clean French.
+    var say: String? = nil
+
+    /// French read aloud on the question side.
+    var spokenFront: String { say ?? front }
 
     var isRecognition: Bool { kind == "rec" }
     var isReverse: Bool { kind == "rev" }
@@ -43,6 +50,7 @@ struct Card: Codable, Identifiable, Hashable {
         c.frontAudio = frontAudio
         c.backAudio = backAudio
         c.frontImage = frontImage
+        c.say = f == front ? say : nil
         return c
     }
 
@@ -50,7 +58,7 @@ struct Card: Codable, Identifiable, Hashable {
     var frenchText: String {
         switch kind {
         case "prod": return back
-        default: return front
+        default: return spokenFront
         }
     }
 }
@@ -59,6 +67,14 @@ struct ContentFile: Codable {
     let version: Int
     let decks: [Deck]
     let cards: [Card]
+    /// Every card id in the order new cards are introduced (written by tools/build_cards.py).
+    var order: [String]? = nil
+    var steps: [StepName]? = nil
+}
+
+struct StepName: Codable, Hashable {
+    let fr: String
+    let en: String
 }
 
 // MARK: - Learning state

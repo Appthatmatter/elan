@@ -85,7 +85,7 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         let patterns = [
             "\\((m\\.|f\\.|m\\./f\\.)\\)",   // (m.) (f.)
             "\\(faux ami\\)",
-            "\\((the|spoken|writing|written|formal|informal|Québec|Quebec|France|fam\\.|oral|écrit)[^)]*\\)",
+            "\\((the|spoken|writing|written|formal|informal|Québec|Quebec|France|fam\\.|oral|écrit|after)[^)]*\\)",
             "\\((e|le|ne|euse|trice|s)\\)",   // (e) endings
             "\\[[^\\]]*\\]",                  // [past regret] etc.
             "_{2,}",                          // blanks
@@ -96,6 +96,9 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         }
         t = t.replacingOccurrences(of: "\\bqqn\\b", with: "quelqu'un", options: .regularExpression)
         t = t.replacingOccurrences(of: "\\bqqch\\b", with: "quelque chose", options: .regularExpression)
+        // "J'en veux plus" (more) has a final s that "je n'en veux plus" (no more) doesn't: the voice can't guess it.
+        t = t.replacingOccurrences(of: "(?i)\\bj['’]en veux plus\\b", with: "J'en veux plusse", options: .regularExpression)
+        t = t.replacingOccurrences(of: "([.!?]) / ", with: "$1 ", options: .regularExpression)
         t = t.replacingOccurrences(of: " / ", with: ", ")
         t = t.replacingOccurrences(of: "→", with: ", ")
         t = t.replacingOccurrences(of: "·", with: ", ")
