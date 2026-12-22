@@ -10,7 +10,11 @@ permissions:
 
 jobs:
   mac:
-    runs-on: macos-15-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, macos-14]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +39,7 @@ jobs:
       - name: Test
         run: |
           defaults write -g AppleInterfaceStyle -string "${{ vars.LOOK || 'Light' }}" || true
-          xcodebuild test -project Elan.xcodeproj -scheme CoachTest -configuration Release -destination "platform=macOS,arch=x86_64" -resultBundlePath out.xcresult \
+          xcodebuild test -project Elan.xcodeproj -scheme CoachTest -configuration Release -destination "platform=macOS,arch=$(uname -m)" -resultBundlePath out.xcresult \
             ENABLE_TESTABILITY=YES SWIFT_ACTIVE_COMPILATION_CONDITIONS=TESTING ONLY_ACTIVE_ARCH=YES > test.log 2>&1 || true
           grep -E "error:|Test Case .*(passed|failed)|SIM |PLAN |ABILITY |TEST (SUCCEEDED|FAILED)|Executed" test.log | sort -u > report/summary.txt || true
           tail -60 test.log > report/tail.txt
@@ -46,7 +50,7 @@ jobs:
         run: |
           mkdir -p pub && cp -R report/. pub/ 2>/dev/null || true
           for f in pub/shots/*.png; do [ -f "$f" ] && sips -Z 1300 "$f" >/dev/null || true; done
-          cd pub && git init -q && git checkout -q -b mac-report && git add -A
+          cd pub && git init -q && git checkout -q -b mac-report-${{ matrix.os }} && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "report for ${GITHUB_SHA}" --allow-empty
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" mac-report
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" mac-report-${{ matrix.os }}
       - run: grep -q "TEST SUCCEEDED" test.log
