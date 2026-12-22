@@ -19,10 +19,15 @@ final class FilePicker: NSObject, UIDocumentPickerDelegate {
         present(types, multiple: true, completion: completion)
     }
 
-    private func present(_ types: [UTType], multiple: Bool, completion: @escaping ([URL]) -> Void) {
+    /// A folder (e.g. in iCloud Drive) the app may keep writing to.
+    func pickFolder(completion: @escaping (URL) -> Void) {
+        present([.folder], multiple: false, asCopy: false) { urls in if let u = urls.first { completion(u) } }
+    }
+
+    private func present(_ types: [UTType], multiple: Bool, asCopy: Bool = true, completion: @escaping ([URL]) -> Void) {
         guard let top = FilePicker.topController() else { return }
         self.completion = completion
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: true)
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: types, asCopy: asCopy)
         picker.delegate = self
         picker.allowsMultipleSelection = multiple
         picker.shouldShowFileExtensions = true

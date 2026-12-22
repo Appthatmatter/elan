@@ -115,7 +115,7 @@ struct CardDetailView: View {
                     Text(L("Statut : \(statusText(s))", "Status: \(statusText(s))")).font(.subheadline)
                     if s.phase == .review {
                         Text(L("Prochaine révision : \(s.due.formatted(date: .abbreviated, time: .omitted))", "Next review: \(s.due.formatted(date: .abbreviated, time: .omitted))")).font(.subheadline)
-                        Text("Stabilité : \(String(format: "%.1f", s.stability)) j · Difficulté : \(String(format: "%.1f", s.difficulty))/10")
+                        Text(L("Stabilité : ", "Stability: ") + String(format: "%.1f", s.stability) + L(" j · Difficulté : ", " d · Difficulty: ") + String(format: "%.1f", s.difficulty) + "/10")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }

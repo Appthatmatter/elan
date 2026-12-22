@@ -29,7 +29,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 @main
 struct ElanApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    @StateObject private var store = Store()
+    @StateObject private var store = ElanApp.makeStore()
+
+    private static func makeStore() -> Store {
+        #if TESTING
+        if ProcessInfo.processInfo.arguments.contains("-demo") { return Store.demo() }
+        #endif
+        return Store()
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -67,6 +74,7 @@ struct RootView: View {
                 .environmentObject(store)
         }
         .onOpenURL { url in
+            guard store.settings.onboarded else { return }
             store.importFile(url: url)
         }
         .alert(store.importMessage ?? "", isPresented: Binding(get: { store.importMessage != nil },
@@ -83,6 +91,7 @@ struct RootView: View {
             case .background:
                 lastBackground = Date()
                 store.refreshReminders()
+                store.flush()
             case .active:
                 autoStartIfNeeded()
                 store.refreshReminders()
@@ -125,7 +134,7 @@ struct RootView: View {
         }
         lastBackground = nil          // only the first .active after a real background counts
         didLaunchAutoStart = true
-        guard longBreak, store.settings.onboarded, store.settings.autoStart, store.studyRequest == nil,
+        guard longBreak, !store.suppressAutoStart, !store.importBusy, store.importMessage == nil, store.settings.onboarded, store.settings.autoStart, store.studyRequest == nil,
               store.currentQueue().total > 0 else { return }
         store.studyRequest = Store.StudyRequest()
     }

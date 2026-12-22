@@ -95,6 +95,8 @@ final class Transcriber: ObservableObject {
     @Published var text: String = ""
     @Published var working = false
     @Published var error: String? = nil
+    /// false = Apple's servers did it (limited to about a minute of speech).
+    @Published var onDevice = true
     private var task: SFSpeechRecognitionTask?
 
     func transcribe(url: URL, locale: String) {
@@ -106,13 +108,18 @@ final class Transcriber: ObservableObject {
                     self.error = L("Autorise la reconnaissance vocale dans Réglages iPhone › Élan.", "Allow speech recognition in iPhone Settings › Élan.")
                     return
                 }
-                guard let rec = SFSpeechRecognizer(locale: Locale(identifier: locale)) ?? SFSpeechRecognizer(locale: Locale(identifier: "fr-FR")),
-                      rec.isAvailable else {
+                // Prefer a French recogniser that works on the phone itself: private, offline, and no 1-minute limit.
+                let all = [locale, "fr-CA", "fr-FR"].compactMap { SFSpeechRecognizer(locale: Locale(identifier: $0)) }
+                    .filter { $0.isAvailable }
+                guard let rec = all.first(where: { $0.supportsOnDeviceRecognition }) ?? all.first else {
                     self.error = L("Reconnaissance vocale indisponible pour le moment.", "Speech recognition isn't available right now.")
                     return
                 }
                 let req = SFSpeechURLRecognitionRequest(url: url)
                 req.shouldReportPartialResults = false
+                req.requiresOnDeviceRecognition = rec.supportsOnDeviceRecognition
+                req.addsPunctuation = true
+                self.onDevice = rec.supportsOnDeviceRecognition
                 self.working = true
                 self.task = rec.recognitionTask(with: req) { result, err in
                     DispatchQueue.main.async {
@@ -175,6 +182,14 @@ struct ComprehensionView: View {
     @State private var picked: [Int: Int] = [:]
     @State private var plays = 0
     @State private var showText = false
+    /// The answers are shown in a new order each time.
+    @State private var order: [[Int]]
+    @AppStorage("examOnePlay") private var onePlay = true
+
+    init(item: CompItem) {
+        self.item = item
+        _order = State(initialValue: item.questions.map { Array($0.options.indices).shuffled() })
+    }
 
     private var done: Bool { picked.count == item.questions.count }
     private var score: Int { item.questions.indices.filter { picked[$0] == item.questions[$0].answer }.count }
@@ -199,10 +214,14 @@ struct ComprehensionView: View {
                                 .padding(.vertical, 14)
                         }
                         .buttonStyle(.borderedProminent)
-                        Text(L("Écoutes : \(plays) · À l'examen, tu n'entends le document qu'une seule fois.",
-                               "Plays: \(plays) · In the exam you hear it only once."))
-                            .font(.caption)
-                            .foregroundColor(plays > 1 ? Theme.amber : .secondary)
+                        .disabled(onePlay && plays >= 1 && !done)
+                        Toggle(L("Mode examen : une seule écoute", "Exam mode: one play only"), isOn: $onePlay)
+                            .font(.subheadline)
+                        if Speaker.hasOnlyBasicVoice(for: store.settings.voiceLanguage) {
+                            Text(L("💡 Voix de base installée. Une voix « Améliorée » gratuite est bien plus naturelle : Réglages › Voix française t'explique comment.",
+                                   "💡 Only the basic voice is installed. A free \"Enhanced\" voice sounds far more natural: see Settings › French voice."))
+                                .font(.caption).foregroundColor(.secondary)
+                        }
                         if done {
                             Button(showText ? L("Masquer la transcription", "Hide transcript") : L("Voir la transcription", "Show transcript")) {
                                 showText.toggle()
@@ -218,12 +237,14 @@ struct ComprehensionView: View {
                         .cardBackground()
                 }
                 ForEach(Array(item.questions.enumerated()), id: \.offset) { qi, q in
-                    QuestionBlock(question: q, picked: picked[qi]) { choice in
+                    QuestionBlock(question: q, order: order[qi], picked: picked[qi]) { choice in
                         if picked[qi] == nil {
                             picked[qi] = choice
                             if choice == q.answer { Haptics.success() } else { Haptics.soft() }
                             if picked.count == item.questions.count {
                                 UserDefaults.standard.set(score, forKey: "comp-\(item.id)")
+                                store.logPractice(item.kind == .listen ? .listen : .read, id: item.id,
+                                                  score: score, total: item.questions.count)
                             }
                         }
                     }
@@ -235,6 +256,7 @@ struct ComprehensionView: View {
                         .frame(maxWidth: .infinity)
                     Button(L("Recommencer", "Try again")) {
                         picked = [:]
+                        order = item.questions.map { Array($0.options.indices).shuffled() }
                         plays = 0
                         showText = false
                     }
@@ -246,19 +268,22 @@ struct ComprehensionView: View {
         }
         .navigationTitle(item.title)
         .navigationBarTitleDisplayMode(.inline)
+        .keepAwake()
         .onDisappear { Speaker.shared.stop() }
     }
 }
 
 struct QuestionBlock: View {
     let question: CompQuestion
+    let order: [Int]
     let picked: Int?
     let choose: (Int) -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(question.prompt).font(.headline)
-            ForEach(Array(question.options.enumerated()), id: \.offset) { i, opt in
+            ForEach(order, id: \.self) { i in
+                let opt = question.options[i]
                 Button {
                     choose(i)
                 } label: {

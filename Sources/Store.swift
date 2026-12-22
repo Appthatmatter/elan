@@ -1,5 +1,7 @@
+import CryptoKit
 import Foundation
 import SwiftUI
+import UIKit
 
 extension Notification.Name {
     static let elanOpenStudy = Notification.Name("elanOpenStudy")
@@ -16,9 +18,16 @@ final class Store: ObservableObject {
     @Published var studyRequest: StudyRequest? = nil
 
     private(set) var cardsByID: [String: Card] = [:]
-    private var orderIndex: [String: Int] = [:]
     private var recByNote: [String: String] = [:]
     private var firstOfNote: [String: String] = [:]
+    private var revOfNote: [String: String] = [:]
+    private var cardsByDeck: [String: [Card]] = [:]
+    /// Every card in the order new cards are introduced (see rebuildNewOrder), whole and per deck.
+    private var newOrder: [Card] = []
+    private var newByDeck: [String: [Card]] = [:]
+    /// The progress file exists but can't be read right now: never overwrite it.
+    private var saveBlocked = false
+    private var saveScheduled = false
     private var undoStack: [UndoInfo] = []
     private let fileURL: URL
     private let importedURL: URL
@@ -43,10 +52,12 @@ final class Store: ObservableObject {
         let dayKey: String
         let oldDay: DayStat
         let logCount: Int
+        /// Set when the step to undo is a mini-lesson ("Got it"), not an answer.
+        var lessonID: String? = nil
     }
 
-    init() {
-        let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+    init(directory: URL? = nil) {
+        let docs = directory ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         fileURL = docs.appendingPathComponent("elan-progress.json")
         importedURL = docs.appendingPathComponent("elan-imported-decks.json")
         loadContent()
@@ -54,6 +65,7 @@ final class Store: ObservableObject {
         loadProgress()
         Store.dayStartHour = data.settings.dayStartHour
         rebuildContent()
+        mergeImportedCopyOfOwnDeck()
     }
 
     // MARK: Loading & saving
@@ -90,16 +102,31 @@ final class Store: ObservableObject {
         cardsByID = map
         recByNote = rec
         var first: [String: String] = [:]
-        for c in cards where !c.isLesson && first[c.note] == nil { first[c.note] = c.id }
+        var rev: [String: String] = [:]
+        for c in cards where !c.isLesson {
+            if first[c.note] == nil { first[c.note] = c.id }
+            if c.isReverse { rev[c.note] = c.id }
+        }
         firstOfNote = first
+        revOfNote = rev
+        cardsByDeck = Dictionary(grouping: cards, by: { $0.deck })
         rebuildNewOrder()
     }
 
     private func loadImported() {
-        guard let raw = try? Data(contentsOf: importedURL),
-              let content = try? JSONDecoder().decode(ImportedContent.self, from: raw) else { return }
+        guard let raw = try? Data(contentsOf: importedURL) else { return }
+        guard let content = try? JSONDecoder().decode(ImportedContent.self, from: raw) else {
+            keepUnreadableCopy(of: importedURL)
+            return
+        }
         imported = content
         rebuildContent()
+    }
+
+    /// Never silently lose anything: an unreadable file is copied aside before it can be overwritten.
+    private func keepUnreadableCopy(of url: URL) {
+        let name = url.deletingPathExtension().lastPathComponent + "-unreadable-\(Int(Date().timeIntervalSince1970)).json"
+        try? FileManager.default.copyItem(at: url, to: url.deletingLastPathComponent().appendingPathComponent(name))
     }
 
     private func saveImported() {
@@ -107,10 +134,17 @@ final class Store: ObservableObject {
         try? payload.write(to: importedURL, options: .atomic)
     }
 
-    /// Adds decks parsed from an .apkg file (with Anki progress if kept). Returns the number of cards added.
-    func addImported(_ result: ApkgImporter.Result) -> Int {
+    /// Adds decks parsed from an .apkg file (with Anki progress if kept).
+    /// Cards of Élan's own deck are recognised and matched to the built-in ones instead of being added twice.
+    @discardableResult
+    func addImported(_ result: ApkgImporter.Result) -> (added: Int, own: Int) {
+        let own = ownCards(in: result)
+        for (importedID, builtInID) in own {
+            if let st = result.states[importedID] { adopt(st, for: builtInID) }
+        }
+        if !own.isEmpty { enableBuiltInDecks() }
         var known = Set(cardsByID.keys)
-        let fresh = result.cards.filter { known.insert($0.id).inserted }
+        let fresh = result.cards.filter { own[$0.id] == nil && known.insert($0.id).inserted }
         let usedDecks = Set(fresh.map { $0.deck })
         let freshDecks = result.decks.filter { usedDecks.contains($0.id) && !imported.decks.contains($0) }
         imported.decks += freshDecks
@@ -121,15 +155,119 @@ final class Store: ObservableObject {
         saveImported()
         rebuildContent()
         save()
-        return fresh.count
+        return (fresh.count, own.count)
+    }
+
+    // MARK: Élan's own deck (built in, and also available as "Elan CLB 7.apkg")
+
+    static let ownDeckPrefix = "Élan CLB 7"
+
+    /// Same identifier as tools/build_apkg.py: first 10 hex digits of the SHA-1 of the card id.
+    nonisolated static func guid(for cardID: String) -> String {
+        let hex = Insecure.SHA1.hash(data: Data(cardID.utf8)).map { String(format: "%02x", $0) }.joined()
+        return String(hex.prefix(10))
+    }
+
+    /// imported card id → built-in card id, for notes that come from Élan's own deck.
+    private func ownCards(in result: ApkgImporter.Result) -> [String: String] {
+        guard !result.guids.isEmpty else { return [:] }
+        var byGuid: [String: Card] = [:]
+        for c in bundleCards where !c.isReverse { byGuid[Store.guid(for: c.id)] = c }
+        var out: [String: String] = [:]
+        for (id, g) in result.guids {
+            guard let base = byGuid[g.guid] else { continue }
+            if g.ord == 0 { out[id] = base.id } else if let r = revOfNote[base.note] { out[id] = r }
+        }
+        return out
+    }
+
+    /// Gives a built-in card the progress made on its imported twin (the more advanced of the two wins).
+    private func adopt(_ st: CardState, for id: String) {
+        guard let card = cardsByID[id] else { return }
+        if card.isLesson {
+            if st.phase != .new && !data.lessonsSeen.contains(id) { data.lessonsSeen.append(id) }
+            return
+        }
+        if let cur = data.states[id] {
+            let better = st.reps != cur.reps ? st.reps > cur.reps
+                                             : (st.lastReview ?? .distantPast) > (cur.lastReview ?? .distantPast)
+            guard better else { return }
+        }
+        data.states[id] = st
+    }
+
+    /// If the whole built-in deck was switched off (because a copy was imported), switch it back on.
+    private func enableBuiltInDecks() {
+        let ids = Set(bundleDecks.map { $0.id }.filter { $0 != "99" })
+        if ids.isSubset(of: Set(data.settings.disabledDecks)) {
+            data.settings.disabledDecks.removeAll { ids.contains($0) || $0 == "99" }
+        }
+        data.settings.reverseEnabled = true
+    }
+
+    /// Text used to recognise the same card in both copies (bold marks, emoji and spacing don't matter).
+    private static func matchKey(_ s: String) -> String {
+        s.replacingOccurrences(of: "**", with: "").replacingOccurrences(of: "📘", with: "")
+            .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+            .trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    }
+
+    /// Earlier versions imported "Elan CLB 7.apkg" as a second copy of the built-in deck. Merge it: one copy,
+    /// all progress kept, and future app updates can improve the cards without touching what was learned.
+    private func mergeImportedCopyOfOwnDeck() {
+        let deckIDs = Set(imported.decks.filter { $0.name.hasPrefix(Store.ownDeckPrefix) }.map { $0.id })
+        guard !deckIDs.isEmpty, !saveBlocked, !bundleCards.isEmpty else { return }
+        let dir = fileURL.deletingLastPathComponent()
+        if let safety = encodedBackup() {
+            try? safety.write(to: dir.appendingPathComponent("elan-before-merge.json"), options: .atomic)
+        }
+        var byFront: [String: Card] = [:]
+        for c in bundleCards where !c.isReverse { byFront[Store.matchKey(c.front)] = c }
+        let copies = imported.cards.filter { deckIDs.contains($0.deck) }
+        var map: [String: String] = [:]
+        var noteMap: [String: String] = [:]
+        for c in copies {
+            if let b = byFront[Store.matchKey(c.front)] { map[c.id] = b.id; noteMap[c.note] = b.note }
+        }
+        for c in copies where map[c.id] == nil {
+            if let n = noteMap[c.note], let r = revOfNote[n] { map[c.id] = r }
+        }
+        var moved = 0
+        for (old, new) in map {
+            if let st = data.states[old] {
+                if st.reps > 0 { moved += 1 }
+                adopt(st, for: new)
+                data.states.removeValue(forKey: old)
+            }
+            if let o = data.overrides.removeValue(forKey: old), data.overrides[new] == nil { data.overrides[new] = o }
+        }
+        data.log = data.log.map { e in
+            map[e.cardID].map { ReviewEntry(cardID: $0, date: e.date, rating: e.rating, phase: e.phase, seconds: e.seconds) } ?? e
+        }
+        // Anything that couldn't be matched but was already studied stays where it is.
+        let keep = Set(copies.filter { map[$0.id] == nil && (data.states[$0.id]?.reps ?? 0) > 0 }.map { $0.id })
+        imported.cards.removeAll { deckIDs.contains($0.deck) && !keep.contains($0.id) }
+        let used = Set(imported.cards.map { $0.deck })
+        imported.decks.removeAll { deckIDs.contains($0.id) && !used.contains($0.id) }
+        enableBuiltInDecks()
+        saveImported()
+        rebuildContent()
+        save()
+        importMessage = L("Tu avais deux copies du paquet Élan. Je les ai réunies en une seule : \(moved) cartes déjà étudiées ont gardé leur progression.",
+                          "You had two copies of the Élan deck. They are now one: \(moved) cards you had already studied kept their progress.")
     }
 
     @Published var importProgress: String? = nil
     private var importQueue: [(name: String, data: Data)] = []
     private var importLines: [String] = []
 
+    /// True once a file was opened in Élan: don't cover the import result with an automatic study session.
+    private(set) var suppressAutoStart = false
+
     /// Imports one or many files (.apkg, .colpkg, .txt, .csv), one after another, then shows one summary.
     func importFiles(_ urls: [URL]) {
+        suppressAutoStart = true
+        studyRequest = nil
         for url in urls {
             let scoped = url.startAccessingSecurityScopedResource()
             let raw = try? Data(contentsOf: url)
@@ -150,8 +288,13 @@ final class Store: ObservableObject {
             importBusy = false
             importProgress = nil
             if !importLines.isEmpty {
-                importMessage = importLines.joined(separator: "\n")
+                let text = importLines.joined(separator: "\n")
                 importLines.removeAll()
+                // Leave time for a closing study screen, otherwise iOS drops the alert.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
+                    self?.importMessage = text
+                    self?.suppressAutoStart = false
+                }
             }
             refreshReminders()
             return
@@ -171,11 +314,15 @@ final class Store: ObservableObject {
             }.value
             switch outcome {
             case .success(let parsed):
-                let n = addImported(parsed)
+                let (n, own) = addImported(parsed)
                 let reviewed = parsed.states.values.filter { $0.phase != .new }.count
                 var line = n > 0 ? "✅ \(item.name): \(n) " + L("cartes", "cards") : "ℹ️ \(item.name): " + L("déjà dans Élan", "already in Élan")
                 if n > 0 && reviewed > 0 { line += L(" (\(reviewed) avec ta progression Anki)", " (\(reviewed) with your Anki progress)") }
-                if parsed.mediaCount > 0 { line += L(", \(parsed.mediaCount) médias", ", \(parsed.mediaCount) media files") }
+                if own > 0 && n == 0 {
+                    line = "✅ \(item.name): " + L("ce paquet est déjà intégré à Élan (\(own) cartes). Rien n'est en double, il est activé.",
+                                                   "this deck is already built into Élan (\(own) cards). Nothing is doubled, and it's turned on.")
+                }
+                if parsed.mediaCount > 0 && n > 0 { line += L(", \(parsed.mediaCount) médias", ", \(parsed.mediaCount) media files") }
                 importLines.append(line)
             case .failure(let error):
                 importLines.append("❌ \(item.name): \(error.localizedDescription)")
@@ -205,27 +352,84 @@ final class Store: ObservableObject {
     }
 
     private func loadProgress() {
-        guard let raw = try? Data(contentsOf: fileURL) else { return }
-        let dec = JSONDecoder()
-        dec.dateDecodingStrategy = .secondsSince1970
-        do {
-            data = try dec.decode(SavedData.self, from: raw)
-        } catch {
-            // Never silently lose progress: keep a copy of the unreadable file next to it.
-            let backup = fileURL.deletingLastPathComponent()
-                .appendingPathComponent("elan-progress-unreadable-\(Int(Date().timeIntervalSince1970)).json")
-            try? FileManager.default.copyItem(at: fileURL, to: backup)
+        let fm = FileManager.default
+        guard fm.fileExists(atPath: fileURL.path) else {
+            restoreNewestBackup()
+            return
+        }
+        guard let raw = try? Data(contentsOf: fileURL) else {
+            // Present but locked (iPhone not unlocked since restart): show it, and don't overwrite it.
+            saveBlocked = true
+            loadError = L("Ta progression est là mais illisible pour l'instant. Déverrouille ton iPhone, ferme Élan et rouvre-le.",
+                          "Your progress is there but can't be read right now. Unlock your iPhone, close Élan and open it again.")
+            return
+        }
+        if let saved = Store.decodeProgress(raw) {
+            data = saved
+        } else {
+            keepUnreadableCopy(of: fileURL)
+            restoreNewestBackup()
         }
     }
 
-    func encodedProgress() -> Data? {
-        let enc = JSONEncoder()
-        enc.dateEncodingStrategy = .secondsSince1970
-        return try? enc.encode(data)
+    nonisolated static func decodeProgress(_ raw: Data) -> SavedData? {
+        let dec = JSONDecoder()
+        dec.dateDecodingStrategy = .secondsSince1970
+        return try? dec.decode(SavedData.self, from: raw)
     }
 
+    /// Falls back to the most recent automatic backup that can be read.
+    private func restoreNewestBackup() {
+        let dir = fileURL.deletingLastPathComponent().appendingPathComponent("Backups", isDirectory: true)
+        let files = ((try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? [])
+            .filter { $0.hasPrefix("elan-progress-") }.sorted().reversed()
+        for name in files {
+            guard let raw = try? Data(contentsOf: dir.appendingPathComponent(name)), let saved = Store.decodeProgress(raw) else { continue }
+            data = saved
+            importMessage = L("Le fichier de progression était abîmé. J'ai repris la sauvegarde automatique du \(name.dropFirst(14).prefix(10)).",
+                              "Your progress file was damaged, so I restored the automatic backup from \(name.dropFirst(14).prefix(10)).")
+            return
+        }
+    }
+
+    /// Progress + imported decks + your own cards, in one file (recorded audio and images are not included).
+    func encodedBackup() -> Data? { Store.encode(data, imported) }
+
+    nonisolated static func encode(_ data: SavedData, _ imported: ImportedContent) -> Data? {
+        let enc = JSONEncoder()
+        enc.dateEncodingStrategy = .secondsSince1970
+        return try? enc.encode(FullBackup(data: data, imported: imported))
+    }
+
+    /// Saves shortly after a change; several quick changes make one write.
     func save() {
+        guard !saveBlocked, !saveScheduled else { return }
+        saveScheduled = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
+            guard let self = self, self.saveScheduled else { return }
+            self.write()
+        }
+    }
+
+    /// Writes everything right now (called when the app leaves the screen).
+    func flush() {
+        guard !saveBlocked else { return }
+        let app = UIApplication.shared
+        var task = UIBackgroundTaskIdentifier.invalid
+        task = app.beginBackgroundTask { app.endBackgroundTask(task) }
+        write()
         let snapshot = data
+        let extra = imported
+        saveQueue.async {
+            if BackupFolder.isDue, let payload = Store.encode(snapshot, extra) { BackupFolder.write(payload) }
+            DispatchQueue.main.async { app.endBackgroundTask(task) }
+        }
+    }
+
+    private func write() {
+        saveScheduled = false
+        let snapshot = data
+        let extra = imported
         let url = fileURL
         let key = todayKey
         saveQueue.async {
@@ -233,17 +437,20 @@ final class Store: ObservableObject {
             enc.dateEncodingStrategy = .secondsSince1970
             guard let payload = try? enc.encode(snapshot) else { return }
             try? payload.write(to: url, options: .atomic)
-            Store.dailyBackup(payload, key: key, next: url)
+            Store.dailyBackup(snapshot, extra, key: key, next: url)
         }
     }
 
-    /// One automatic copy per day in Documents/Backups (last 14 kept), so a year of progress can't vanish.
-    nonisolated static func dailyBackup(_ payload: Data, key: String, next url: URL) {
+    /// For tests: waits until pending writes are on disk.
+    func waitForSaves() { write(); saveQueue.sync {} }
+
+    /// One automatic copy per day in Documents/Backups (last 14 kept).
+    nonisolated static func dailyBackup(_ data: SavedData, _ imported: ImportedContent, key: String, next url: URL) {
         let fm = FileManager.default
         let dir = url.deletingLastPathComponent().appendingPathComponent("Backups", isDirectory: true)
-        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
         let file = dir.appendingPathComponent("elan-progress-\(key).json")
-        guard !fm.fileExists(atPath: file.path) else { return }
+        guard !fm.fileExists(atPath: file.path), !data.states.isEmpty, let payload = encode(data, imported) else { return }
+        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
         try? payload.write(to: file, options: .atomic)
         let all = ((try? fm.contentsOfDirectory(atPath: dir.path)) ?? []).filter { $0.hasPrefix("elan-progress-") }.sorted()
         for old in all.dropLast(14) { try? fm.removeItem(at: dir.appendingPathComponent(old)) }
@@ -253,15 +460,19 @@ final class Store: ObservableObject {
     func importProgress(from raw: Data) -> Bool {
         guard let top = (try? JSONSerialization.jsonObject(with: raw)) as? [String: Any],
               top["states"] is [String: Any], top["settings"] is [String: Any] else { return false }
-        let dec = JSONDecoder()
-        dec.dateDecodingStrategy = .secondsSince1970
-        guard var saved = try? dec.decode(SavedData.self, from: raw) else { return false }
+        guard var saved = Store.decodeProgress(raw) else { return false }
         saved.settings.desiredRetention = min(max(saved.settings.desiredRetention, 0.70), 0.97)
         saved.settings.maxIntervalDays = max(saved.settings.maxIntervalDays, 1)
         data = saved
+        if let extra = (try? JSONDecoder().decode(BackupExtras.self, from: raw))?.imported {
+            imported = extra
+            saveImported()
+        }
         undoStack.removeAll()
+        saveBlocked = false
         Store.dayStartHour = data.settings.dayStartHour
-        rebuildNewOrder()
+        rebuildContent()
+        mergeImportedCopyOfOwnDeck()
         save()
         return true
     }
@@ -326,31 +537,71 @@ final class Store: ObservableObject {
 
     func deck(_ id: String) -> Deck? { decks.first { $0.id == id } }
 
-    /// New cards are mixed across decks (1st card of each deck, then the 2nd of each…) for variety.
+    /// Decks that matter most for the exam are finished first (in case the exam comes before the last card).
+    static let priorityDecks: Set<String> = ["01", "02", "03", "04", "05", "06", "07", "22", "25", "26", "28", "29", "30",
+                                             "31", "33", "35", "36", "37"]
+    static let guideDeck = "00"
+
+    /// Order of new cards: the guide first, your own cards next, then every deck progressing side by side so that
+    /// small and large decks finish together. EN → FR cards follow right behind their FR → EN card.
     private func rebuildNewOrder() {
-        var perDeckIndex: [String: Int] = [:]
-        var keyed: [(String, Int, Int)] = []
         let deckOrder = Dictionary(decks.map { ($0.id, $0.order) }, uniquingKeysWith: { first, _ in first })
-        for c in cards {
-            let i = perDeckIndex[c.deck, default: 0]
-            perDeckIndex[c.deck] = i + 1
-            keyed.append((c.id, i, deckOrder[c.deck] ?? 999))
+        var rank: [String: Double] = [:]
+        for (deckID, list) in cardsByDeck where deckID != "99" {
+            for (i, c) in list.enumerated() {
+                let part = (Double(i) + 0.5) / Double(max(list.count, 1))
+                switch deckID {
+                case Store.guideDeck: rank[c.id] = -2 + part
+                case "mine": rank[c.id] = -1 + part * 0.5
+                default: rank[c.id] = part * (Store.priorityDecks.contains(deckID) ? 0.7 : 1)
+                }
+            }
         }
-        keyed.sort { a, b in a.1 != b.1 ? a.1 < b.1 : a.2 < b.2 }
-        var idx: [String: Int] = [:]
-        for (n, k) in keyed.enumerated() { idx[k.0] = n }
-        orderIndex = idx
+        for c in cardsByDeck["99"] ?? [] {
+            let base = recByNote[c.note].flatMap { rank[$0] } ?? 1
+            rank[c.id] = base + 0.0001
+        }
+        newOrder = cards.sorted { a, b in
+            let ra = rank[a.id] ?? 2, rb = rank[b.id] ?? 2
+            if ra != rb { return ra < rb }
+            return (deckOrder[a.deck] ?? 999, a.id) < (deckOrder[b.deck] ?? 999, b.id)
+        }
+        newByDeck = Dictionary(grouping: newOrder, by: { $0.deck })
     }
 
-    /// Notes with a card answered today: their other cards wait until tomorrow (Anki "bury siblings").
-    private func notesTouchedToday(now: Date) -> Set<String> {
-        guard data.settings.burySiblings else { return [] }
-        var set = Set<String>()
+    /// Everything a queue needs to know about "now", computed once and shared by all decks.
+    private struct Moment {
+        let now: Date
+        let start: Date
+        let end: Date
+        let ahead: Date
+        let key: String
+        let states: [String: CardState]
+        let enabled: Set<String>
+        let seenLessons: Set<String>
+        /// Notes with a card answered today: their other cards wait until tomorrow (Anki "bury siblings").
+        let touched: Set<String>
+        let reviewRoom: Int
+        let newLeft: Int
+    }
+
+    private func moment(_ now: Date) -> Moment {
+        let states = data.states
+        let end = Store.endOfStudyDay(now)
+        let start = scheduler.dayStart(now)
         let key = Store.dayKey(now)
-        for (id, s) in data.states {
-            if let last = s.lastReview, Store.dayKey(last) == key, let c = cardsByID[id] { set.insert(c.note) }
+        var touched = Set<String>()
+        if data.settings.burySiblings {
+            for (id, s) in states {
+                if let last = s.lastReview, last >= start, last < end, let c = cardsByID[id] { touched.insert(c.note) }
+            }
         }
-        return set
+        let day = data.days[key] ?? DayStat()
+        return Moment(now: now, start: start, end: end, ahead: now.addingTimeInterval(data.settings.learnAheadMinutes * 60),
+                      key: key, states: states, enabled: Set(decks.map { $0.id }.filter { isDeckEnabled($0) }),
+                      seenLessons: Set(data.lessonsSeen), touched: touched,
+                      reviewRoom: max(0, data.settings.maxReviewsPerDay - day.reviewCards),
+                      newLeft: max(0, data.settings.newPerDay + day.extraNew - day.newCards))
     }
 
     // MARK: Queue (Anki v3 rules)
@@ -366,69 +617,84 @@ final class Store: ObservableObject {
         var total: Int { learnCount + reviews.count + new.count }
     }
 
+    /// New cards pause while more than this many reviews are overdue from previous days.
+    static let backlogLimit = 100
+
     func currentQueue(now: Date = Date(), deck: String? = nil) -> Queue {
+        let m = moment(now)
+        if let d = deck { return queue(m, cards: cardsByDeck[d] ?? [], newCards: newByDeck[d] ?? []) }
+        return queue(m, cards: cards, newCards: newOrder)
+    }
+
+    /// Today's queue of every active deck (one pass over the cards, for the deck list).
+    func queuesByDeck(now: Date = Date()) -> [String: Queue] {
+        let m = moment(now)
+        var out: [String: Queue] = [:]
+        for d in m.enabled { out[d] = queue(m, cards: cardsByDeck[d] ?? [], newCards: newByDeck[d] ?? []) }
+        return out
+    }
+
+    private func queue(_ m: Moment, cards pool: [Card], newCards: [Card]) -> Queue {
         var q = Queue()
-        let end = Store.endOfStudyDay(now)
-        let key = Store.dayKey(now)
-        let touched = notesTouchedToday(now: now)
-        let ahead = now.addingTimeInterval(data.settings.learnAheadMinutes * 60)
-        var reviews: [(String, Date)] = []
+        var reviews: [(id: String, day: Int, mix: UInt64)] = []
         var learning: [(String, Date)] = []
-        for c in cards {
-            guard isDeckEnabled(c.deck), !c.isLesson, deck == nil || c.deck == deck else { continue }
-            let s = state(c.id)
-            if s.suspended || s.buriedOn == key { continue }
-            switch s.phase {
-            case .learning, .relearning:
-                if s.due < end { learning.append((c.id, s.due)) }
-            case .review:
-                guard s.due < end else { continue }
-                let answeredToday = s.lastReview.map { Store.dayKey($0) == key } ?? false
-                if !answeredToday && touched.contains(c.note) { continue }
-                reviews.append((c.id, s.due))
-            case .new:
-                break
+        var overdue = 0
+        for c in pool {
+            guard let s = m.states[c.id], s.phase != .new, !s.suspended, s.due < m.end, s.buriedOn != m.key,
+                  !c.isLesson, m.enabled.contains(c.deck) else { continue }
+            if s.phase == .review {
+                let answeredToday = s.lastReview.map { $0 >= m.start && $0 < m.end } ?? false
+                if !answeredToday && m.touched.contains(c.note) { continue }
+                let day = Int((s.due.timeIntervalSince(m.start) / 86_400).rounded(.down))
+                if day < 0 { overdue += 1 }
+                reviews.append((c.id, day, Store.mix(c.id)))
+            } else {
+                learning.append((c.id, s.due))
             }
         }
         learning.sort { $0.1 < $1.1 }
         q.learning = learning.map { $0.0 }
         q.learningDue = learning.map { $0.1 }
-        q.learnCount = learning.filter { $0.1 <= ahead }.count
-
-        let day = data.days[key] ?? DayStat()
-        let reviewRoom = max(0, data.settings.maxReviewsPerDay - day.reviewCards)
+        q.learnCount = learning.filter { $0.1 <= m.ahead }.count
         // Most overdue first, then a stable shuffle so the order isn't always the same.
-        q.reviews = Array(reviews.sorted { a, b in
-            let da = Store.dayKey(a.1), db = Store.dayKey(b.1)
-            return da != db ? da < db : a.0.hashValueStable < b.0.hashValueStable
-        }.prefix(reviewRoom)).map { $0.0 }
+        reviews.sort { $0.day != $1.day ? $0.day < $1.day : $0.mix < $1.mix }
+        q.reviews = reviews.prefix(m.reviewRoom).map { $0.id }
 
-        var newRoom = max(0, data.settings.newPerDay + day.extraNew - day.newCards)
+        var newRoom = m.newLeft
         if !data.settings.newIgnoresReviewLimit {
-            // Anki v3 default: the review limit also caps new cards, so a backlog pauses new ones.
-            newRoom = min(newRoom, max(0, reviewRoom - q.reviews.count))
+            // Anki v3: the review limit also caps new cards. Plus: a real backlog pauses new cards completely.
+            newRoom = overdue > Store.backlogLimit ? 0 : min(newRoom, max(0, m.reviewRoom - q.reviews.count))
         }
-        if newRoom > 0 {
-            var picked: [String] = []
-            var usedNotes = touched
-            let candidates = cards
-                .filter { isDeckEnabled($0.deck) && (deck == nil || $0.deck == deck) && state($0.id).phase == .new
-                    && !state($0.id).suspended && state($0.id).buriedOn != key && !($0.isLesson && isLessonSeen($0.id)) }
-                .sorted { (orderIndex[$0.id] ?? 0) < (orderIndex[$1.id] ?? 0) }
-            for c in candidates {
-                if picked.count >= newRoom { break }
-                if !c.isLesson {
-                    if usedNotes.contains(c.note) { continue }
-                    // A note's later cards (EN → FR, reversed Anki cards) wait until its first card is learned:
-                    // you produce a word only after you can recognise it.
-                    if let first = firstOfNote[c.note], first != c.id, state(first).phase != .review { continue }
-                    usedNotes.insert(c.note)
-                }
-                picked.append(c.id)
+        var usedNotes = m.touched
+        for c in newCards {
+            // The guide is free: it never uses up the daily new cards.
+            let free = c.isLesson && c.deck == Store.guideDeck
+            if newRoom <= 0 && !free {
+                if c.deck == Store.guideDeck { continue }
+                break
             }
-            q.new = picked
+            guard m.enabled.contains(c.deck) else { continue }
+            if c.isLesson {
+                if m.seenLessons.contains(c.id) { continue }
+            } else {
+                if let s = m.states[c.id], s.phase != .new || s.suspended || s.buriedOn == m.key { continue }
+                if usedNotes.contains(c.note) { continue }
+                // A note's later cards (EN → FR, reversed Anki cards) wait until its first card is learned:
+                // you produce a word only after you can recognise it.
+                if let first = firstOfNote[c.note], first != c.id, m.states[first]?.phase != .review { continue }
+                usedNotes.insert(c.note)
+            }
+            q.new.append(c.id)
+            if !free { newRoom -= 1 }
         }
         return q
+    }
+
+    /// Small stable hash for a shuffled but repeatable order.
+    nonisolated static func mix(_ s: String) -> UInt64 {
+        var h: UInt64 = 1469598103934665603
+        for b in s.utf8 { h = (h ^ UInt64(b)) &* 1099511628211 }
+        return h
     }
 
     enum Kind { case new, learning, review }
@@ -494,13 +760,14 @@ final class Store: ObservableObject {
         return next
     }
 
-    /// "Got it" on a lesson: counts as one new card, like any other.
-    func completeLesson(_ id: String) {
-        undoStack.removeAll()
-        var day = today
-        day.newCards += 1
+    /// "Got it" on a lesson: counts as one new card, like any other (the guide's lessons are free).
+    func completeLesson(_ id: String, now: Date = Date()) {
+        let key = Store.dayKey(now)
+        var day = data.days[key] ?? DayStat()
+        undoStack.append(UndoInfo(cardID: id, oldState: nil, dayKey: key, oldDay: day, logCount: data.log.count, lessonID: id))
+        if cardsByID[id]?.deck != Store.guideDeck { day.newCards += 1 }
         day.reviews += 1
-        data.days[todayKey] = day
+        data.days[key] = day
         if !data.lessonsSeen.contains(id) { data.lessonsSeen.append(id) }
         save()
     }
@@ -512,6 +779,12 @@ final class Store: ObservableObject {
     /// Reverts the last answer (repeatable). Returns the card id so the session shows it again.
     func undo() -> String? {
         guard let u = undoStack.popLast() else { return nil }
+        if let lesson = u.lessonID {
+            data.lessonsSeen.removeAll { $0 == lesson }
+            data.days[u.dayKey] = u.oldDay
+            save()
+            return lesson
+        }
         if let s = u.oldState { data.states[u.cardID] = s } else { data.states.removeValue(forKey: u.cardID) }
         data.days[u.dayKey] = u.oldDay
         if data.log.count > u.logCount { data.log.removeLast(data.log.count - u.logCount) }
@@ -610,8 +883,9 @@ final class Store: ObservableObject {
         for c in cards where isDeckEnabled(c.deck) {
             let s = state(c.id)
             guard s.phase == .review, !s.suspended else { continue }
-            if s.due <= todayEnd { out[0] += 1; continue }
-            let d = Int(ceil(s.due.timeIntervalSince(todayEnd) / 86_400))
+            // Cards are due at the START of a study day, so "due exactly at todayEnd" means tomorrow.
+            if s.due < todayEnd { out[0] += 1; continue }
+            let d = Int((s.due.timeIntervalSince(todayEnd) / 86_400).rounded(.down)) + 1
             if d >= 0 && d < days { out[d] += 1 }
         }
         return out
@@ -624,7 +898,7 @@ final class Store: ObservableObject {
         f.dateFormat = "d MMM"
         for i in stride(from: days - 1, through: 0, by: -1) {
             let date = Calendar.current.date(byAdding: .day, value: -i, to: Date()) ?? Date()
-            out.append((f.string(from: date.addingTimeInterval(-4 * 3600)), data.days[Store.dayKey(date)]?.reviews ?? 0))
+            out.append((f.string(from: date.addingTimeInterval(-Double(Store.dayStartHour) * 3600)), data.days[Store.dayKey(date)]?.reviews ?? 0))
         }
         return out
     }
@@ -652,13 +926,82 @@ final class Store: ObservableObject {
     /// Reschedules local reminders and sets the red badge on the app icon.
     func refreshReminders() {
         let q = currentQueue()
-        var f = forecast(days: 7)
+        var f = forecast(days: 14)
         f[0] = q.total
         for i in 1..<f.count { f[i] += data.settings.newPerDay }
         Reminders.reschedule(settings: data.settings, dueByDay: f, studiedToday: studiedToday, streak: streak)
         Reminders.setBadge(data.settings.remindersOn ? q.total : 0)
     }
 
-    /// Estimated minutes for the current queue (≈ 8 s per card).
-    func estimatedMinutes(_ count: Int) -> Int { max(1, Int((Double(count) * 8 / 60).rounded(.up))) }
+    /// Estimated minutes for a queue, from your own speed over the last two weeks (8 s per answer until known).
+    func estimatedMinutes(_ q: Queue) -> Int {
+        var secs = 0.0, n = 0
+        for i in 0..<14 {
+            let d = Calendar.current.date(byAdding: .day, value: -i, to: Date()) ?? Date()
+            if let s = data.days[Store.dayKey(d)] { secs += s.seconds; n += s.reviews }
+        }
+        let per = n >= 50 ? min(max(secs / Double(n), 3), 30) : 8
+        // A new card is answered about 2.5 times on its first day.
+        let answers = Double(q.reviews.count) * 1.1 + Double(q.learnCount) * 1.5 + Double(q.new.count) * 2.5
+        return max(1, Int((answers * per / 60).rounded(.up)))
+    }
+
+    // MARK: Pace until the exam
+
+    struct Pace {
+        let daysLeft: Int
+        let unseen: Int
+        /// New cards a day needed to see everything and still keep the last two weeks for reviews only.
+        let needed: Int
+        var finalStretch: Bool { daysLeft <= 14 }
+    }
+
+    var pace: Pace? {
+        guard let days = daysUntilExam, days >= 0 else { return nil }
+        let seen = Set(data.lessonsSeen)
+        let unseen = cards.filter { c in
+            guard isDeckEnabled(c.deck) else { return false }
+            if c.isLesson { return !seen.contains(c.id) && c.deck != Store.guideDeck }
+            let s = state(c.id)
+            return s.phase == .new && !s.suspended
+        }.count
+        let useful = max(1, days - 14)
+        return Pace(daysLeft: days, unseen: unseen, needed: Int((Double(unseen) / Double(useful)).rounded(.up)))
+    }
+
+    // MARK: Practice (exam tab)
+
+    enum Skill: String, CaseIterable { case listen, read, speak, write }
+
+    @discardableResult
+    func logPractice(_ skill: Skill, id: String, score: Int? = nil, total: Int? = nil, words: Int? = nil,
+                     text: String? = nil, prompt: String? = nil) -> String {
+        let entry = PracticeEntry(date: Date(), skill: skill.rawValue, taskID: id, score: score, total: total,
+                                  words: words, text: text, prompt: prompt)
+        data.practice.append(entry)
+        if data.practice.count > 3000 { data.practice.removeFirst(data.practice.count - 3000) }
+        save()
+        return entry.id
+    }
+
+    /// Adds the transcript of a spoken answer to its history entry.
+    func attachTranscript(_ text: String, words: Int, to id: String?) {
+        guard let id = id, let i = data.practice.firstIndex(where: { $0.id == id }) else { return }
+        data.practice[i].text = text
+        data.practice[i].words = words
+        save()
+    }
+
+    func deletePractice(_ entry: PracticeEntry) {
+        data.practice.removeAll { $0.id == entry.id }
+        save()
+    }
+
+    /// Exercises done since Monday.
+    func practiceThisWeek(_ skill: Skill, now: Date = Date()) -> Int {
+        var cal = Calendar(identifier: .iso8601)
+        cal.timeZone = .current
+        let start = cal.dateInterval(of: .weekOfYear, for: now)?.start ?? now
+        return data.practice.filter { $0.skill == skill.rawValue && $0.date >= start }.count
+    }
 }

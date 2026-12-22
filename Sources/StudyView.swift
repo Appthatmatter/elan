@@ -140,6 +140,8 @@ struct StudyView: View {
         store.completeLesson(id)
         Haptics.tap()
         answered += 1
+        correct += 1
+        history.append((id, true, .new))
         advance()
     }
 
@@ -245,6 +247,11 @@ struct StudyView: View {
                             Speaker.shared.speak(c.frenchText, language: store.settings.voiceLanguage,
                                                  rate: store.settings.speechRate)
                         } label: { Label(L("Écouter le français", "Listen to the French"), systemImage: "speaker.wave.2") }
+                        Button { store.updateSettings { $0.autoSpeak.toggle() } } label: {
+                            store.settings.autoSpeak
+                                ? Label(L("Couper la voix automatique", "Turn auto-play off"), systemImage: "speaker.slash")
+                                : Label(L("Activer la voix automatique", "Turn auto-play on"), systemImage: "speaker.wave.2.circle")
+                        }
                         Button { editing = c } label: { Label(L("Modifier la carte", "Edit card"), systemImage: "pencil") }
                         Button {
                             store.bury(c.id)
@@ -493,6 +500,7 @@ struct WaitView: View {
             }
             .padding()
         }
+        .keepAwake()
     }
 }
 

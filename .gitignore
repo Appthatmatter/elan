@@ -4,3 +4,4 @@ Payload/
 *.ipa
 build.log
 .DS_Store
+Tests/Fixtures/ElanCLB7.apkg

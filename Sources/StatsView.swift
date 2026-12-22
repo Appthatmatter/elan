@@ -35,15 +35,12 @@ struct StatsView: View {
     @ViewBuilder
     private var examCard: some View {
         if let d = store.daysUntilExam, d >= 0 {
-            let enabled = store.cards.filter { store.isDeckEnabled($0.deck) && !$0.isLesson }
-            let total = enabled.count
-            let learned = enabled.filter { store.state($0.id).phase != .new }.count
-            let left = max(0, total - learned)
-            let perDay = d > 0 ? Int((Double(left) / Double(d)).rounded(.up)) : left
+            let left = store.pace?.unseen ?? 0
+            let perDay = store.pace?.needed ?? 0
             VStack(alignment: .leading, spacing: 6) {
                 Text(L("🎯 \(store.settings.examType.shortName) dans \(d) jour\(d > 1 ? "s" : "")", "🎯 \(store.settings.examType.shortName) in \(d) day\(d > 1 ? "s" : "")"))
                     .font(.headline)
-                Text(L("Il reste \(left) cartes jamais vues dans tes paquets actifs. Pour toutes les voir avant l'examen : ~\(perDay) nouvelles par jour (actuellement \(store.settings.newPerDay)).", "\(left) cards in your active decks are still unseen. To see them all before the exam: ~\(perDay) new per day (currently \(store.settings.newPerDay))."))
+                Text(L("Il reste \(left) cartes jamais vues dans tes paquets actifs. Pour toutes les voir et garder les 2 dernières semaines pour réviser : \(perDay) nouvelles par jour (actuellement \(store.settings.newPerDay)).", "\(left) cards in your active decks are still unseen. To see them all and keep the last 2 weeks for reviews: \(perDay) new per day (currently \(store.settings.newPerDay))."))
                     .font(.subheadline)
                     .foregroundColor(.secondary)
             }
@@ -53,7 +50,7 @@ struct StatsView: View {
 
     private var forecastCard: some View {
         let f = store.forecast(days: 7)
-        let labels = [L("Auj.", "Today"), L("Dem.", "Tmrw"), "J+2", "J+3", "J+4", "J+5", "J+6"]
+        let labels = [L("Auj.", "Today"), L("Dem.", "Tmrw"), L("J+2", "+2 d"), L("J+3", "+3 d"), L("J+4", "+4 d"), L("J+5", "+5 d"), L("J+6", "+6 d")]
         let points: [ChartPoint] = f.enumerated().map { ChartPoint(label: labels[$0.offset], value: $0.element) }
         return VStack(alignment: .leading, spacing: 8) {
             Text(L("Révisions prévues (7 jours)", "Upcoming reviews (7 days)")).font(.headline)

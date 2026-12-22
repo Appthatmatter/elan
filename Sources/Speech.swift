@@ -7,6 +7,7 @@ import Foundation
 final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     static let shared = Speaker()
     private let synth = AVSpeechSynthesizer()
+    private var pending = 0
 
     override init() {
         super.init()
@@ -23,18 +24,35 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         }
         try? session.setActive(true, options: [])
         if synth.isSpeaking { synth.stopSpeaking(at: .immediate) }
-        let u = AVSpeechUtterance(string: text)
-        u.voice = Speaker.bestVoice(for: language)
-        u.rate = Float(rate)
-        u.preUtteranceDelay = 0.05
-        synth.speak(u)
+        let voice = Speaker.bestVoice(for: language)
+        let turns = Speaker.turns(in: text)
+        pending = turns.count
+        for (i, turn) in turns.enumerated() {
+            let u = AVSpeechUtterance(string: turn)
+            u.voice = voice
+            u.rate = Float(rate)
+            u.preUtteranceDelay = i == 0 ? 0.05 : 0.25
+            // Dialogues: two clearly different speakers instead of one voice talking to itself.
+            if turns.count > 1 { u.pitchMultiplier = i % 2 == 0 ? 1.15 : 0.8 }
+            synth.speak(u)
+        }
+    }
+
+    /// "— Tu viens ? — Oui !" → two turns. Any other text stays in one piece.
+    static func turns(in text: String) -> [String] {
+        guard text.hasPrefix("—") else { return [text] }
+        let parts = text.components(separatedBy: "—").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        return parts.count > 1 ? parts : [text]
     }
 
     func stop() {
         if synth.isSpeaking { synth.stopSpeaking(at: .immediate) }
     }
 
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) { release() }
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        pending = max(0, pending - 1)
+        if pending == 0 { release() }
+    }
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) { release() }
 
     /// Gives the audio back to your music/podcast once the voice is done.
@@ -45,12 +63,20 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     }
 
     static func bestVoice(for language: String) -> AVSpeechSynthesisVoice? {
-        let candidates = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == language }
+        // Skip the robotic "Eloquence" voices (Eddy, Flo, Reed…), which iOS lists with the same quality as the normal one.
+        let candidates = AVSpeechSynthesisVoice.speechVoices().filter {
+            $0.language == language && !$0.identifier.lowercased().contains("eloquence")
+        }
         if let best = candidates.max(by: { $0.quality.rawValue < $1.quality.rawValue }) {
             return best
         }
         if let v = AVSpeechSynthesisVoice(language: language) { return v }
         return AVSpeechSynthesisVoice(language: "fr-FR")
+    }
+
+    /// True when only the basic, robotic-sounding voice is installed (a free download fixes it).
+    static func hasOnlyBasicVoice(for language: String) -> Bool {
+        (bestVoice(for: language)?.quality ?? .default) == .default
     }
 
     /// Removes formatting and learner annotations so the voice reads natural French.
@@ -59,6 +85,7 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         let patterns = [
             "\\((m\\.|f\\.|m\\./f\\.)\\)",   // (m.) (f.)
             "\\(faux ami\\)",
+            "\\((spoken|written|formal|informal|Québec|Quebec|France|fam\\.|oral|écrit)[^)]*\\)",
             "\\((e|le|ne|euse|trice|s)\\)",   // (e) endings
             "\\[[^\\]]*\\]",                  // [past regret] etc.
             "_{2,}",                          // blanks

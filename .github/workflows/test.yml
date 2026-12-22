@@ -1,0 +1,45 @@
+name: Test in the iPhone simulator
+
+on:
+  push:
+    branches: [main, test]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen || true
+      - run: |
+          python3 tools/build_cards.py
+          python3 tools/build_apkg.py Tests/Fixtures/ElanCLB7.apkg
+          xcodegen generate
+      - name: Test
+        run: |
+          set -o pipefail
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone 16 \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+          echo "device $DEV"
+          xcodebuild test -project Elan.xcodeproj -scheme ElanTest -configuration Release \
+            -destination "id=$DEV" -resultBundlePath out.xcresult \
+            ENABLE_TESTABILITY=YES SWIFT_ACTIVE_COMPILATION_CONDITIONS=TESTING CODE_SIGNING_ALLOWED=NO \
+            > test.log 2>&1 || true
+          mkdir -p report
+          grep -E "error:|Test Case .*(passed|failed)|YEAR |POOL |TEST (SUCCEEDED|FAILED)|Executed" test.log | sort -u > report/summary.txt || true
+          tail -60 test.log > report/tail.txt
+          xcrun xcresulttool export attachments --path out.xcresult --output-path report/shots || true
+          cat report/summary.txt
+      - name: Publish the report on the "test-report" branch
+        if: always()
+        run: |
+          mkdir -p pub && cp -R report/. pub/ 2>/dev/null || true
+          for f in pub/shots/*.png; do [ -f "$f" ] && sips -Z 1100 "$f" >/dev/null || true; done
+          cd pub && git init -q && git checkout -q -b test-report
+          git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "report for ${GITHUB_SHA}" --allow-empty
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" test-report
+      - name: Result
+        run: grep -q "TEST SUCCEEDED" test.log

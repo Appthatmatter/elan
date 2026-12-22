@@ -157,7 +157,7 @@ struct Settings: Codable, Equatable {
     var autoSpeak: Bool = true
     var voiceLanguage: String = "fr-CA"
     var speechRate: Double = 0.45
-    var reverseEnabled: Bool = false
+    var reverseEnabled: Bool = true
     var disabledDecks: [String] = []
     var autoStart: Bool = true
     var remindersOn: Bool = true
@@ -169,7 +169,7 @@ struct Settings: Codable, Equatable {
     var showIntervals: Bool = true
     var shakeToUndo: Bool = true
     var expandDetails: Bool = false
-    var layoutVersion: Int = 2
+    var layoutVersion: Int = 3
     /// Anki deck options (one preset for all decks).
     var learningSteps: [Double] = [1, 10]      // minutes
     var relearningSteps: [Double] = [10]       // minutes
@@ -179,6 +179,8 @@ struct Settings: Codable, Equatable {
     var burySiblings: Bool = true
     /// Keep intervals/due dates from Anki when importing a deck.
     var importKeepsProgress: Bool = true
+    /// Weekly nudge to renew the app in AltStore (free Apple IDs: 7 days).
+    var renewReminder: Bool = true
 }
 
 /// Everything we persist to disk, in one JSON file.
@@ -190,7 +192,36 @@ struct SavedData: Codable {
     var practiceDrafts: [String: String] = [:]
     var lessonsSeen: [String] = []
     var overrides: [String: CardOverride] = [:]
+    var practice: [PracticeEntry] = []
 }
+
+/// One finished exercise in the exam tab.
+struct PracticeEntry: Codable, Identifiable, Equatable {
+    var id = UUID().uuidString
+    var date: Date
+    var skill: String
+    var taskID: String
+    var score: Int? = nil
+    var total: Int? = nil
+    var words: Int? = nil
+    /// Written answers (and transcripts) are kept so you can compare months later.
+    var text: String? = nil
+    var prompt: String? = nil
+}
+
+/// Backup file = the progress JSON plus imported decks and your own cards under "imported".
+struct FullBackup: Encodable {
+    let data: SavedData
+    let imported: ImportedContent
+    private enum Keys: String, CodingKey { case imported }
+    func encode(to encoder: Encoder) throws {
+        try data.encode(to: encoder)
+        var c = encoder.container(keyedBy: Keys.self)
+        try c.encode(imported, forKey: .imported)
+    }
+}
+
+struct BackupExtras: Decodable { let imported: ImportedContent? }
 
 /// Decks imported from Anki (.apkg), saved next to the progress file.
 struct ImportedContent: Codable {
@@ -234,12 +265,17 @@ extension Settings {
         newIgnoresReviewLimit = (try? c.decodeIfPresent(Bool.self, forKey: .newIgnoresReviewLimit)) ?? d.newIgnoresReviewLimit
         burySiblings = (try? c.decodeIfPresent(Bool.self, forKey: .burySiblings)) ?? d.burySiblings
         importKeepsProgress = (try? c.decodeIfPresent(Bool.self, forKey: .importKeepsProgress)) ?? d.importKeepsProgress
+        renewReminder = (try? c.decodeIfPresent(Bool.self, forKey: .renewReminder)) ?? d.renewReminder
         if learningSteps.isEmpty { learningSteps = d.learningSteps }
         if layoutVersion < 2 {
             // v1.1: Anki-style 4 answer buttons with times become the default.
             fourButtons = true
             showIntervals = true
-            layoutVersion = 2
+        }
+        if layoutVersion < 3 {
+            // EN → FR cards were off by default, so they never appeared: speaking and writing need them.
+            reverseEnabled = true
+            layoutVersion = 3
         }
     }
 }
@@ -272,5 +308,6 @@ extension SavedData {
         practiceDrafts = try c.decodeIfPresent([String: String].self, forKey: .practiceDrafts) ?? [:]
         lessonsSeen = (try? c.decodeIfPresent([String].self, forKey: .lessonsSeen)) ?? []
         overrides = (try? c.decodeIfPresent([String: CardOverride].self, forKey: .overrides)) ?? [:]
+        practice = (try? c.decodeIfPresent([PracticeEntry].self, forKey: .practice)) ?? []
     }
 }

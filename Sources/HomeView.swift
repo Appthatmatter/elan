@@ -13,6 +13,7 @@ struct HomeView: View {
                 VStack(spacing: 16) {
                     header
                     todayCard(q, today: today)
+                    HomeTipCard()
                     DeckListSection(queue: q)
                 }
                 .padding()
@@ -59,7 +60,7 @@ struct HomeView: View {
                 } label: {
                     VStack(spacing: 2) {
                         Text(L("Étudier", "Study now")).font(.title2.weight(.bold))
-                        Text(L("~\(store.estimatedMinutes(q.total)) min", "~\(store.estimatedMinutes(q.total)) min")).font(.subheadline).opacity(0.85)
+                        Text(L("~\(store.estimatedMinutes(q)) min", "~\(store.estimatedMinutes(q)) min")).font(.subheadline).opacity(0.85)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
@@ -179,13 +180,8 @@ struct DeckListSection: View {
 
     /// Counts per deck from today's queue (new / learning / due).
     private func deckCounts() -> [String: (Int, Int, Int)] {
-        var out: [String: (Int, Int, Int)] = [:]
         // Each deck shows what a deck-only session would contain.
-        for deck in store.decks where store.isDeckEnabled(deck.id) {
-            let q = store.currentQueue(deck: deck.id)
-            out[deck.id] = (q.new.count, q.learnCount, q.reviews.count)
-        }
-        return out
+        store.queuesByDeck().mapValues { ($0.new.count, $0.learnCount, $0.reviews.count) }
     }
 }
 

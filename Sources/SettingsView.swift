@@ -11,6 +11,7 @@ struct SettingsView: View {
     enum ImportMode { case backup, apkg }
     @State private var confirmReset = false
     @State private var message: String? = nil
+    @State private var folderSet = BackupFolder.isSet
     @AppStorage(UILang.key) private var uiEnglish = false
 
     private func bind<T>(_ kp: WritableKeyPath<Settings, T>) -> Binding<T> {
@@ -180,8 +181,8 @@ struct SettingsView: View {
         } header: {
             Text(L("Options du paquet (comme Anki)", "Deck options (like Anki)"))
         } footer: {
-            Text(L("Mêmes réglages par défaut qu'Anki : étapes 1m 10m, réapprentissage 10m, nouveau jour à 4 h. Si tu as trop de révisions en retard, les nouvelles cartes se mettent en pause toutes seules jusqu'à ce que tu rattrapes (sauf si tu actives l'option ci-dessus). Une sauvegarde automatique est faite chaque jour (14 jours gardés).",
-                   "Same defaults as Anki: steps 1m 10m, relearning 10m, new day at 4 a.m. If reviews pile up, new cards pause on their own until you catch up (unless you turn on the option above). An automatic backup is made every day (last 14 kept)."))
+            Text(L("Mêmes réglages par défaut qu'Anki : étapes 1m 10m, réapprentissage 10m, nouveau jour à 4 h. Au-delà de 100 révisions en retard, les nouvelles cartes se mettent en pause jusqu'à ce que tu rattrapes (sauf si tu actives l'option ci-dessus).",
+                   "Same defaults as Anki: steps 1m 10m, relearning 10m, new day at 4 a.m. With more than 100 overdue reviews, new cards pause until you catch up (unless you turn on the option above)."))
         }
     }
 
@@ -215,6 +216,7 @@ struct SettingsView: View {
             if store.settings.remindersOn {
                 DatePicker(L("Heure", "Time"), selection: reminderTime, displayedComponents: .hourAndMinute)
                 Toggle(L("Rappel du soir si pas encore révisé", "Evening reminder if not studied yet"), isOn: bind(\.eveningNudge))
+                Toggle(L("Rappel pour renouveler l'app (AltStore)", "Reminder to renew the app (AltStore)"), isOn: bind(\.renewReminder))
             }
         } header: {
             Text(L("Rappels", "Reminders"))
@@ -237,6 +239,31 @@ struct SettingsView: View {
 
     private var backupSection: some View {
         Section {
+            if folderSet {
+                VStack(alignment: .leading, spacing: 2) {
+                    Label(L("Sauvegarde automatique activée", "Automatic backup is on"), systemImage: "checkmark.icloud.fill")
+                        .foregroundColor(BackupFolder.failed ? Theme.amber : Theme.green)
+                    Text(BackupFolder.failed ? L("La dernière copie a échoué : choisis de nouveau le dossier.", "The last copy failed: pick the folder again.")
+                         : (BackupFolder.lastBackup.map { L("Dernière copie : ", "Last copy: ") + $0.formatted(date: .abbreviated, time: .shortened) }
+                            ?? L("Première copie en quittant l'app.", "First copy when you leave the app.")))
+                        .font(.caption).foregroundColor(.secondary)
+                }
+                Button(L("Arrêter la sauvegarde automatique", "Turn off automatic backup")) { BackupFolder.forget(); folderSet = false }
+            }
+            Button {
+                FilePicker.shared.pickFolder { url in
+                    guard BackupFolder.remember(url), let payload = store.encodedBackup(), BackupFolder.write(payload) else {
+                        message = L("Impossible d'écrire dans ce dossier. Essaie un dossier d'iCloud Drive.", "Couldn't write to that folder. Try one in iCloud Drive.")
+                        folderSet = BackupFolder.isSet
+                        return
+                    }
+                    folderSet = true
+                    message = L("Sauvegarde automatique activée ✅", "Automatic backup is on ✅")
+                }
+            } label: {
+                Label(folderSet ? L("Changer de dossier", "Change folder") : L("Sauvegarde automatique dans iCloud Drive…", "Automatic backup to iCloud Drive…"),
+                      systemImage: "folder.badge.gearshape")
+            }
             Button {
                 exportBackup()
             } label: {
@@ -255,7 +282,8 @@ struct SettingsView: View {
         } header: {
             Text(L("Sauvegarde", "Backup"))
         } footer: {
-            Text(L("Ta progression est enregistrée sur ton iPhone. Exporte-la de temps en temps (Fichiers, iCloud Drive…) : si l'app est supprimée par erreur, tu pourras tout récupérer.", "Your progress is saved on your iPhone. Export it now and then (Files, iCloud Drive…): if the app gets deleted by mistake, you can restore everything."))
+            Text(L("Supprimer l'app efface tout ce qu'elle contient. Choisis un dossier une seule fois et Élan y garde une copie à jour : progression, cartes à toi et paquets importés (sauf audio et images). Pour récupérer : « Importer une sauvegarde » › Elan-backup.json.",
+                   "Deleting the app erases everything in it. Pick a folder once and Élan keeps an up-to-date copy there: progress, your own cards and imported decks (not audio or images). To recover: \"Import a backup\" › Elan-backup.json."))
         }
     }
 
@@ -279,7 +307,7 @@ struct SettingsView: View {
     }
 
     private func exportBackup() {
-        guard let payload = store.encodedProgress() else { return }
+        guard let payload = store.encodedBackup() else { return }
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd"
         let url = FileManager.default.temporaryDirectory
@@ -384,8 +412,8 @@ struct DeckToggleView: View {
                     }
                 }
             } footer: {
-                Text(L("Si tu as importé « Élan CLB 7.apkg », désactive le paquet intégré : c'est le même contenu, sinon tu verrais chaque carte deux fois.",
-                       "If you imported \"Elan CLB 7.apkg\", turn off the built-in deck: it's the same content, otherwise you'd see every card twice."))
+                Text(L("Le fichier « Elan CLB 7.apkg » est ce même paquet : l'importer ne crée pas de doublons.",
+                       "The \"Elan CLB 7.apkg\" file is this same deck: importing it doesn't create duplicates."))
             }
             ForEach(store.decks.filter { $0.id != "99" }) { deck in
                 Toggle(isOn: Binding(

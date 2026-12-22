@@ -11,6 +11,8 @@ enum ApkgImporter {
         var states: [String: CardState] = [:]
         var mediaNames = Set<String>()
         var mediaCount = 0
+        /// card id → note guid and card number, to recognise Élan's own deck.
+        var guids: [String: (guid: String, ord: Int)] = [:]
     }
 
     enum ImportError: LocalizedError {
@@ -265,11 +267,11 @@ enum ApkgImporter {
         let crt = Int64(queryStrings(handle, "SELECT crt FROM col").first ?? "") ?? 0
         let types = readNoteTypes(handle)
 
-        struct Note { let mid: Int64; let fields: [String]; let tags: String }
+        struct Note { let mid: Int64; let fields: [String]; let tags: String; let guid: String }
         var notes: [Int64: Note] = [:]
-        for row in queryRows(handle, "SELECT id, mid, flds, tags FROM notes") {
+        for row in queryRows(handle, "SELECT id, mid, flds, tags, guid FROM notes") {
             guard let id = Int64(row[0]), let mid = Int64(row[1]) else { continue }
-            notes[id] = Note(mid: mid, fields: row[2].components(separatedBy: "\u{1f}"), tags: row[3].trimmingCharacters(in: .whitespaces))
+            notes[id] = Note(mid: mid, fields: row[2].components(separatedBy: "\u{1f}"), tags: row[3].trimmingCharacters(in: .whitespaces), guid: row[4])
         }
 
         let stem = (fileName as NSString).deletingPathExtension
@@ -279,6 +281,7 @@ enum ApkgImporter {
         var cards: [Card] = []
         var states: [String: CardState] = [:]
         var media = Set<String>()
+        var guids: [String: (guid: String, ord: Int)] = [:]
         let now = Date()
 
         func deckID(for did: Int64) -> String {
@@ -312,6 +315,7 @@ enum ApkgImporter {
             if let i = face.frontImage { media.insert(i) }
             if let i = face.backImage { media.insert(i) }
             cards.append(card)
+            guids[id] = (note.guid, ord)
             if keepProgress, let st = ankiState(type: Int(row[5]) ?? 0, queue: Int(row[6]) ?? 0, due: Int64(row[7]) ?? 0,
                                                 ivl: Int(row[8]) ?? 0, factor: Int(row[9]) ?? 2500, reps: Int(row[10]) ?? 0,
                                                 lapses: Int(row[11]) ?? 0, data: row[12], crt: crt, now: now) {
@@ -319,9 +323,10 @@ enum ApkgImporter {
             }
             if cards.count >= 100_000 { break }
         }
-        var r = Result(decks: decks.filter { d in cards.contains { $0.deck == d.id } }, cards: cards)
+        var r = Result(decks: decks, cards: cards)
         r.states = states
         r.mediaNames = media
+        r.guids = guids
         return r
     }
 

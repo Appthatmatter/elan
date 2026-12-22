@@ -15,21 +15,29 @@ struct PracticeView: View {
         NavigationView {
             List {
                 Section {
-                    Text(L("Entraîne-toi comme le jour J : vrai chronomètre, sujet au hasard, enregistrement de ta voix et compteur de mots.", "Practise like exam day: real timer, random topic, voice recording and word counter."))
-                        .font(.subheadline)
-                        .foregroundColor(.secondary)
+                    WeekCard()
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+                Section(L("⚡️ 3 minutes d'écoute", "⚡️ 3 minutes of listening")) {
+                    NavigationLink { ListeningQuizView() } label: {
+                        drillRow("👂", L("Écoute éclair", "Quick listening"), L("10 phrases, une seule écoute, trouve le sens", "10 sentences, one play each, pick the meaning"))
+                    }
+                    NavigationLink { DictationView() } label: {
+                        drillRow("✏️", L("Dictée", "Dictation"), L("5 phrases à écrire : tu vois chaque mot manqué", "5 sentences to type: see every word you missed"))
+                    }
                 }
                 Section {
                     NCLCTargetCard(exam: store.settings.examType)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 }
-                Section(L("🎧 Compréhension de l'oral", "🎧 Listening")) {
+                Section(L("🎧 Documents d'examen · Écoute", "🎧 Exam-style documents · Listening")) {
                     ForEach(ComprehensionData.listening) { item in
                         NavigationLink { ComprehensionView(item: item) } label: { CompRow(item: item) }
                     }
                 }
-                Section(L("📖 Compréhension de l'écrit", "📖 Reading")) {
+                Section(L("📖 Documents d'examen · Lecture", "📖 Exam-style documents · Reading")) {
                     ForEach(ComprehensionData.reading) { item in
                         NavigationLink { ComprehensionView(item: item) } label: { CompRow(item: item) }
                     }
@@ -48,8 +56,24 @@ struct PracticeView: View {
                 }
             }
             .navigationTitle(L("Examen", "Exam"))
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    NavigationLink { PracticeHistoryView() } label: { Image(systemName: "clock.arrow.circlepath") }
+                        .accessibilityLabel(L("Mes productions", "My answers"))
+                }
+            }
         }
         .navigationViewStyle(.stack)
+    }
+
+    private func drillRow(_ emoji: String, _ title: String, _ sub: String) -> some View {
+        HStack(spacing: 12) {
+            Text(emoji).font(.title2)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline)
+                Text(sub).font(.caption).foregroundColor(.secondary)
+            }
+        }
     }
 }
 
@@ -105,6 +129,7 @@ struct OralTaskView: View {
     @StateObject private var transcriber = Transcriber()
     @EnvironmentObject var store: Store
     @State private var spokenSeconds = 0
+    @State private var loggedID: String? = nil
     @State private var promptIndex = 0
     @State private var phase: TimerPhase = .idle
     @State private var remaining = 0
@@ -161,6 +186,11 @@ struct OralTaskView: View {
             }
         }
         .onReceive(ticker) { _ in tick() }
+        .keepAwake()
+        .onChange(of: transcriber.text) { t in
+            guard !t.isEmpty else { return }
+            store.attachTranscript(t, words: TextAnalysis(t).words, to: loggedID)
+        }
         .onDisappear {
             recorder.stopRecording()
             recorder.stopPlaying()
@@ -255,6 +285,10 @@ struct OralTaskView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                 AnalysisCard(analysis: TextAnalysis(transcriber.text), title: L("Analyse de ta réponse orale", "Check of your spoken answer"),
                              minutes: spokenSeconds > 0 ? Double(spokenSeconds) / 60 : nil)
+                Text(transcriber.onDevice ? L("Transcrit sur ton iPhone.", "Transcribed on your iPhone.")
+                                          : L("Transcrit par les serveurs d'Apple (environ 1 minute maximum) : la suite peut manquer.",
+                                              "Transcribed by Apple's servers (about 1 minute at most): the rest may be missing."))
+                    .font(.caption).foregroundColor(.secondary)
                 Text(L("Repère : un débit naturel tourne autour de 100–150 mots/min. Copie la transcription dans Claude pour une correction détaillée.",
                        "Benchmark: natural speech is around 100–150 words/min. Paste the transcript into Claude for a detailed correction."))
                     .font(.caption).foregroundColor(.secondary)
@@ -305,7 +339,11 @@ struct OralTaskView: View {
     }
 
     private func finish() {
-        if phase == .talk { spokenSeconds = task.talkSeconds - remaining }
+        if phase == .talk {
+            spokenSeconds = task.talkSeconds - remaining
+            // Counts as a real exercise from 30 seconds of speech.
+            if spokenSeconds >= 30 { loggedID = store.logPractice(.speak, id: task.id, prompt: task.prompts[promptIndex]) }
+        }
         phase = .done
         recorder.stopRecording()
         Haptics.success()
@@ -324,7 +362,9 @@ struct OralTaskView: View {
 // MARK: - Writing
 
 struct WritingTaskView: View {
+    @EnvironmentObject var store: Store
     let task: PracticeTask
+    @State private var savedNote = false
     @AppStorage private var text: String
     @State private var promptIndex = 0
     @State private var running = false
@@ -399,9 +439,29 @@ struct WritingTaskView: View {
                     .background(Theme.card)
                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
 
+                if task.maxWords > 0 && wordCount > 0 && (wordCount < task.minWords || wordCount > task.maxWords) {
+                    Text(L("⚠️ TCF : reste entre \(task.minWords) et \(task.maxWords) mots. Hors de ces limites, ta copie peut être notée « A1 non atteint ».",
+                           "⚠️ TCF: stay between \(task.minWords) and \(task.maxWords) words. Outside these limits your paper may be graded « A1 non atteint » (below A1)."))
+                        .font(.footnote.weight(.semibold)).foregroundColor(Theme.amber)
+                }
                 if wordCount >= 20 {
                     AnalysisCard(analysis: TextAnalysis(text))
                 }
+
+                Button {
+                    store.logPractice(.write, id: task.id, words: wordCount, text: text, prompt: task.prompts[promptIndex])
+                    savedNote = true
+                    running = false
+                    Haptics.success()
+                } label: {
+                    Label(savedNote ? L("Enregistré dans Mes productions ✓", "Saved in My answers ✓") : L("J'ai fini : enregistrer", "I'm done: save it"),
+                          systemImage: "checkmark.circle.fill")
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(wordCount < 20 || savedNote)
+                .onChange(of: text) { _ in savedNote = false }
 
                 HStack {
                     Button {
