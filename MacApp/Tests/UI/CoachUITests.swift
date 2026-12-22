@@ -14,7 +14,9 @@ final class CoachUITests: XCTestCase {
         app = XCUIApplication()
         app.launchEnvironment["ELAN_DIR"] = dir.path
         // The stand-in for Claude is compiled into the test build of the app.
-        app.launchArguments = (demo ? ["-demo"] : []) + (claude ? ["-fakeclaude"] : []) + ["-ApplePersistenceIgnoreState", "YES"]
+        if demo { app.launchEnvironment["ELAN_DEMO"] = "1" }
+        if claude { app.launchEnvironment["ELAN_FAKE"] = "1" }
+        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES"]
         app.launch()
         app.activate()
     }

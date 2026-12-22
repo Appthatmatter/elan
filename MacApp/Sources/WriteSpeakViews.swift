@@ -98,7 +98,7 @@ struct WriteView: View {
                 if seconds > limit { Text("Time's up. In the exam you'd stop here: send what you have.").foregroundStyle(Theme.red) }
                 if let error { Problem(error) }
                 if busy { Waiting(text: "Claude is correcting your text. This can take a minute.") }
-                else if let w = work { CorrectLater(work: w); Button("Continue without a correction", action: done) }
+                else if let w = work { CorrectLater(work: w); Button("Continue", action: done) }
                 else {
                     HStack {
                         BigButton("Correct my text", key: nil, action: send).disabled(words < 20).accessibilityIdentifier("send")
@@ -343,7 +343,7 @@ struct SpeakView: View {
             }
             if waiting { HStack { ProgressView().controlSize(.small); Text("…").foregroundStyle(.secondary) } }
             if busy { Waiting(text: "Claude is correcting what you said. This can take a minute.") }
-            else if let w = work { CorrectLater(work: w); Button("Continue without a correction", action: done) }
+            else if let w = work { CorrectLater(work: w); Button("Continue", action: done) }
             else {
                 HStack(spacing: 14) {
                     Button(action: toggle) {

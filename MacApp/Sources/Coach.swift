@@ -19,8 +19,8 @@ final class Coach: ObservableObject {
     private var readOnly = false
 
     init(folder: URL? = nil) {
-        let env = ProcessInfo.processInfo.environment["ELAN_DIR"]
-        let base = folder ?? env.map { URL(fileURLWithPath: $0, isDirectory: true) }
+        let env = ProcessInfo.processInfo.environment
+        let base = folder ?? env["ELAN_DIR"].map { URL(fileURLWithPath: $0, isDirectory: true) }
             ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("ElanCoach", isDirectory: true)
         self.folder = base
         try? FileManager.default.createDirectory(at: base.appendingPathComponent("Backups"), withIntermediateDirectories: true)
@@ -29,8 +29,8 @@ final class Coach: ObservableObject {
         problem = note
         readOnly = locked
         #if DEBUG || TESTING
-        if ProcessInfo.processInfo.arguments.contains("-demo") { saved = Demo.data(Date()) }
-        if ProcessInfo.processInfo.arguments.contains("-fakeclaude") { saved.prefs.claudePath = Demo.fakeClaude(in: base) }
+        if env["ELAN_DEMO"] != nil { saved = Demo.data(Date()) }
+        if env["ELAN_FAKE"] != nil { saved.prefs.claudePath = Demo.fakeClaude(in: base) }
         #endif
         refreshPlan()
         loadElanBackup()

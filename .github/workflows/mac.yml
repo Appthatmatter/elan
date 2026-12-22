@@ -36,6 +36,17 @@ jobs:
             lipo -info "dmg/Elan Coach.app/Contents/MacOS/ElanCoach" | tee -a report/build.txt
             hdiutil create -volname "Elan Coach" -srcfolder dmg -ov -format UDZO report/ElanCoach.dmg
           fi
+      - name: Launch it directly (with demo data)
+        run: |
+          xcodebuild -project Elan.xcodeproj -target ElanCoach -configuration Release -sdk macosx SYMROOT="$PWD/smoke" ONLY_ACTIVE_ARCH=YES \
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS=TESTING build > /dev/null 2>&1 || true
+          mkdir -p /tmp/demo report
+          (ELAN_DIR=/tmp/demo ELAN_DEMO=1 ELAN_FAKE=1 smoke/Release/ElanCoach.app/Contents/MacOS/ElanCoach > report/smoke.txt 2>&1; echo "exit $?" >> report/smoke.txt) &
+          sleep 12; pgrep -l ElanCoach >> report/smoke.txt || echo "NOT RUNNING" >> report/smoke.txt
+          screencapture -x report/smoke.png || true
+          pkill ElanCoach || true; sleep 2
+          cp ~/Library/Logs/DiagnosticReports/ElanCoach* report/ 2>/dev/null || true
+          head -c 1500 report/smoke.txt
       - name: Test
         run: |
           defaults write -g AppleInterfaceStyle -string "${{ vars.LOOK || 'Light' }}" || true
@@ -43,6 +54,7 @@ jobs:
             ENABLE_TESTABILITY=YES SWIFT_ACTIVE_COMPILATION_CONDITIONS=TESTING ONLY_ACTIVE_ARCH=YES > test.log 2>&1 || true
           grep -E "error:|Test Case .*(passed|failed)|SIM |PLAN |ABILITY |TEST (SUCCEEDED|FAILED)|Executed" test.log | sort -u > report/summary.txt || true
           tail -60 test.log > report/tail.txt
+          cp ~/Library/Logs/DiagnosticReports/ElanCoach* report/ 2>/dev/null || true
           xcrun xcresulttool export attachments --path out.xcresult --output-path report/shots || true
           cat report/summary.txt
       - name: Publish the report
