@@ -909,9 +909,10 @@ final class Store: ObservableObject {
 
     func deckProgress(_ deckID: String) -> (learned: Int, total: Int) {
         var learned = 0, total = 0
-        for c in cards where c.deck == deckID && !c.isLesson {
+        let seen = Set(data.lessonsSeen)
+        for c in cardsByDeck[deckID] ?? [] {
             total += 1
-            if state(c.id).phase != .new { learned += 1 }
+            if c.isLesson ? seen.contains(c.id) : state(c.id).phase != .new { learned += 1 }
         }
         return (learned, total)
     }

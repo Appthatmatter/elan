@@ -296,7 +296,7 @@ enum ApkgImporter {
         }
 
         // One Élan card per Anki card (each template / cloze number), in Anki's order.
-        let rows = queryRows(handle, "SELECT id, nid, did, odid, ord, type, queue, due, ivl, factor, reps, lapses, data FROM cards ORDER BY nid, ord")
+        let rows = queryRows(handle, "SELECT id, nid, did, odid, ord, type, queue, due, ivl, factor, reps, lapses, data FROM cards ORDER BY CASE WHEN type = 0 THEN due ELSE 0 END, nid, ord")
         for row in rows {
             guard let cid = Int64(row[0]), let nid = Int64(row[1]), let note = notes[nid] else { continue }
             let did = Int64(row[3]).flatMap { $0 != 0 ? $0 : nil } ?? Int64(row[2]) ?? 0

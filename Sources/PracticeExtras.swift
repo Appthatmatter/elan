@@ -207,7 +207,7 @@ struct ComprehensionView: View {
                             plays += 1
                             Speaker.shared.speak(item.text, language: store.settings.voiceLanguage, rate: store.settings.speechRate)
                         } label: {
-                            Label(plays == 0 ? L("▶︎ Écouter le document", "▶︎ Play the recording") : L("↻ Réécouter", "↻ Play again"),
+                            Label(plays == 0 ? L("Écouter le document", "Play the recording") : L("Réécouter", "Play again"),
                                   systemImage: "speaker.wave.3.fill")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)

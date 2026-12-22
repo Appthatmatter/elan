@@ -33,6 +33,9 @@ final class ElanUITests: XCTestCase {
             good.tap()
         }
         shot("04-after-12")
+        // Undo brings the previous card back.
+        app.buttons["Undo"].tap()
+        shot("04b-undo")
     }
 
     func testTabs() {
@@ -78,5 +81,9 @@ final class ElanUITests: XCTestCase {
         for _ in 0..<10 where !write.isHittable { app.swipeUp() }
         write.tap()
         shot("15-writing")
+        app.navigationBars.buttons.firstMatch.tap()
+        let talk = app.staticTexts["Tâche 3 · Expression d'un point de vue"].firstMatch
+        for _ in 0..<10 where !talk.isHittable { app.swipeDown() }
+        if talk.isHittable { talk.tap(); shot("16-speaking") }
     }
 }

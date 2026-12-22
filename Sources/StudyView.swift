@@ -228,6 +228,7 @@ struct StudyView: View {
                 Button(action: close) {
                     Image(systemName: "xmark").font(.title3.weight(.semibold))
                 }
+                .accessibilityLabel(L("Fermer", "Close"))
                 Spacer()
                 // Anki's three numbers: new + learning + review (the current card's type is underlined).
                 HStack(spacing: 10) {
@@ -241,6 +242,7 @@ struct StudyView: View {
                     Image(systemName: "arrow.uturn.backward").font(.title3)
                 }
                 .disabled(!store.canUndo)
+                .accessibilityLabel(L("Annuler", "Undo"))
                 Menu {
                     if let c = currentCard, !finished {
                         Button {

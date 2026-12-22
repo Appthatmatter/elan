@@ -17,7 +17,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install XcodeGen
-        run: brew install xcodegen || true
+        run: |
+          curl -sL -o /tmp/xg.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip && unzip -q /tmp/xg.zip -d /tmp/xg && echo "/tmp/xg/xcodegen/bin" >> "$GITHUB_PATH"
 
       - name: Rebuild cards.json from content/*.txt
         run: python3 tools/build_cards.py

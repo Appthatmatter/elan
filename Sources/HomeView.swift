@@ -140,10 +140,11 @@ struct DeckListSection: View {
                 } label: {
                     HStack(spacing: 10) {
                         Text(deck.emoji).font(.title3)
-                        Text(deck.name)
+                        Text(deck.name.replacingOccurrences(of: "Vocabulaire · ", with: ""))
                             .font(.subheadline)
                             .foregroundColor(.primary)
-                            .lineLimit(1)
+                            .lineLimit(2)
+                            .multilineTextAlignment(.leading)
                         Spacer(minLength: 6)
                         CountText(n: c.0, color: Theme.blue)
                         CountText(n: c.1, color: Theme.red)

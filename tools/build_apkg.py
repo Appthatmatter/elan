@@ -98,12 +98,16 @@ db.execute("INSERT INTO col VALUES (1,?,?,?,11,0,0,0,?,?,?,?,?)",
 
 rev_of = {c["note"]: c for c in data["cards"] if c["kind"] == "rev"}
 images, n = set(), 0
-nid = 1700000000000
+used_ids = set()
 for c in data["cards"]:
     if c["deck"] not in did_for or c["kind"] == "rev":
         continue
     n += 1
-    nid += 1
+    # Ids come from the card itself, not from its position: a later version of the deck keeps the same ids,
+    # so re-importing it can never attach progress to the wrong card.
+    nid = 1600000000000 + int(hashlib.sha1(c["id"].encode()).hexdigest()[:9], 16)
+    assert nid not in used_ids, "id collision"
+    used_ids.add(nid)
     ex = ""
     if c["exFR"]:
         ex = md(c["exFR"]) + (f"<br><i>{md(c['exEN'])}</i>" if c["exEN"] else "")

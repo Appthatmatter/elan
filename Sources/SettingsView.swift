@@ -124,7 +124,7 @@ struct SettingsView: View {
         } header: {
             Text(L("Étude", "Study"))
         } footer: {
-            Text(L("Élan utilise FSRS-5, l'algorithme de répétition espacée le plus précis, que Anki propose aussi. Avec un examen proche, un intervalle maximum de 3 mois garde tout frais pour le jour J.", "Élan uses FSRS-5, the most accurate spaced-repetition algorithm, also offered by Anki. With an exam coming up, a 3-month maximum interval keeps everything fresh for exam day."))
+            Text(L("Élan calcule les intervalles avec FSRS, la méthode qu'Anki propose aussi. Avec un examen proche, un intervalle maximum de 3 mois te fait revoir chaque carte avant le jour J.", "Élan sets intervals with FSRS, the method Anki also offers. With an exam coming up, a 3-month maximum interval makes sure you see every card again before the day."))
         }
     }
 
@@ -300,7 +300,7 @@ struct SettingsView: View {
                 Spacer()
                 Text("\(store.cards.count)").foregroundColor(.secondary)
             }
-            Text(L("Application libre et open source (licence MIT). Aucune publicité, aucun compte, aucune donnée envoyée.", "Free, open-source app (MIT licence). No ads, no account, no data sent anywhere."))
+            Text(L("Application libre et open source (licence MIT). Aucune publicité, aucun compte. Tout reste sur ton iPhone, sauf la transcription de l'oral si ton iPhone ne sait pas la faire lui-même (serveurs d'Apple).", "Free, open-source app (MIT licence). No ads, no account. Everything stays on your iPhone, except speech transcription when your iPhone can't do it itself (Apple's servers)."))
                 .font(.footnote)
                 .foregroundColor(.secondary)
         }

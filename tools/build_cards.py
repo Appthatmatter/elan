@@ -119,6 +119,9 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.txt"))):
         image = imgs[0] if imgs else ""
         note_id = cid(code, key)
         is_french_front = typ in ("vocab", "phrase") or code == "27" or "(faux ami)" in fr
+        # Numbers written in words are ear training: let the voice say them.
+        if code == "33" and re.match(r"(soixante|quatre-vingt|mille|deux mille|dans quinze|un millier)", key):
+            is_french_front = True
         if low_start(fr):
             is_french_front = False
         if typ == "production":
