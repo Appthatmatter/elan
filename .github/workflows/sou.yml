@@ -21,6 +21,7 @@ jobs:
           - {os: macos-15-intel, look: light}
           - {os: macos-15-intel, look: dark}
           - {os: macos-15, look: light}
+          - {os: macos-26, look: light}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -32,7 +33,7 @@ jobs:
       - name: Test
         run: |
           set -o pipefail
-          DEV=$(xcrun simctl list devices available | grep -E "iPhone 16 \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone 1[67] \(" | head -1 | grep -oE "[0-9A-F-]{36}")
           echo "device $DEV"
           xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b; xcrun simctl ui $DEV appearance ${{ matrix.look }}
           xcodebuild test -project Elan.xcodeproj -scheme SouTest -configuration Release \
