@@ -1,0 +1,60 @@
+    t =    11.82s Checking existence of `Window (First Match)`
+    t =    11.86s Checking existence of `Window (First Match)`
+    t =    11.88s Find the Window (First Match)
+    t =    12.15s Added attachment named '09-writing-list'
+    t =    12.15s Click "task-tef-eb" Button
+    t =    12.15s     Wait for io.github.elanfr.ElanCoach to idle
+    t =    12.15s     Find the "task-tef-eb" Button
+    t =    12.29s     Check for interrupting elements affecting "task-tef-eb" Button
+    t =    12.35s     Synthesize event
+    t =    12.75s     Wait for io.github.elanfr.ElanCoach to idle
+    t =    13.02s Waiting 10.0s for "editor" TextView to exist
+    t =    14.03s     Checking `Expect predicate `existsNoRetry == 1` for object "editor" TextView`
+    t =    14.03s         Checking existence of `"editor" TextView`
+    t =    14.16s Click "editor" TextView
+    t =    14.16s     Wait for io.github.elanfr.ElanCoach to idle
+    t =    14.17s     Find the "editor" TextView
+    t =    14.25s     Check for interrupting elements affecting "editor" TextView
+    t =    14.31s     Synthesize event
+    t =    15.55s     Wait for io.github.elanfr.ElanCoach to idle
+    t =    15.59s Type 'Je pense que les r...' into "editor" TextView
+    t =    15.59s     Wait for io.github.elanfr.ElanCoach to idle
+    t =    15.60s     Find the "editor" TextView
+    t =    15.81s     Check for interrupting elements affecting "editor" TextView
+    t =    16.02s     Synthesize event
+    t =    44.10s     Wait for io.github.elanfr.ElanCoach to idle
+    t =    44.71s Checking existence of `Window (First Match)`
+    t =    44.72s Checking existence of `Window (First Match)`
+    t =    44.74s Find the Window (First Match)
+    t =    44.79s Added attachment named '10-writing'
+    t =    44.79s Click "send" Button
+    t =    44.79s     Wait for io.github.elanfr.ElanCoach to idle
+    t =    44.80s     Find the "send" Button
+    t =    44.90s     Check for interrupting elements affecting "send" Button
+    t =    44.92s     Synthesize event
+    t =    45.28s     Wait for io.github.elanfr.ElanCoach to idle
+    t =    45.36s Waiting 30.0s for "Your correction" StaticText to exist
+    t =    46.36s     Checking `Expect predicate `existsNoRetry == 1` for object "Your correction" StaticText`
+    t =    46.36s         Checking existence of `"Your correction" StaticText`
+    t =    47.10s Checking existence of `Window (First Match)`
+    t =    47.10s Checking existence of `Window (First Match)`
+    t =    47.11s Find the Window (First Match)
+    t =    47.14s Added attachment named '11-correction'
+    t =    47.14s Tear Down
+Test Case '-[ElanCoachUITests.CoachUITests testWritingIsCorrected]' passed (47.482 seconds).
+Test Suite 'CoachUITests' passed at 2026-12-22 12:26:10.539.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 194.295 (194.316) seconds
+Test Suite 'ElanCoachUITests.xctest' passed at 2026-12-22 12:26:10.540.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 194.295 (194.318) seconds
+Test Suite 'All tests' passed at 2026-12-22 12:26:10.540.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 194.295 (194.319) seconds
+2026-12-22 12:26:10.978 xcodebuild[7898:25728] [MT] IDETestOperationsObserverDebug: 204.051 elapsed -- Testing started completed.
+2026-12-22 12:26:10.978 xcodebuild[7898:25728] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-22 12:26:10.978 xcodebuild[7898:25728] [MT] IDETestOperationsObserverDebug: 204.051 sec, +204.051 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/elan/elan/out.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

@@ -1,0 +1,239 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "6C9263E3-AD47-484A-82D6-83FB589FDEC1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "08-lesson-or-drill_0_6B7C7910-E41B-4B45-AE3D-14B8D6178977.png",
+        "timestamp" : 1797942191.749
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "8341269F-D45A-4E35-905B-FE9981F74A1F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "07-fix-answer_0_B58588BC-514B-4364-93A6-5F44394A8E07.png",
+        "timestamp" : 1797942187.298
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "94A74938-6A56-4B99-A952-ECBD35F35503.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "06-fix_0_E092FC5F-0716-4B23-8045-6FAC467033BE.png",
+        "timestamp" : 1797942185.551
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "47641016-FC40-4E3C-B044-4F95F2AE7A42.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "05-today_0_79DA0B84-65ED-445B-A7E4-CDF75C75BA17.png",
+        "timestamp" : 1797942184.173
+      }
+    ],
+    "testIdentifier" : "CoachUITests/testDailySession()",
+    "testIdentifierURL" : "test://com.apple.xcode/Elan/ElanCoachUITests/CoachUITests/testDailySession"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "2C0C02C9-A8B7-48F2-A411-E2093D9014C8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "27-dictation_0_C3240C08-C004-4452-90CF-7D1DB6D3B26F.png",
+        "timestamp" : 1797942224.449
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "040C3A6D-13E3-471A-980D-8AEE3A1768B4.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "26-document_0_B7A442D6-C1FD-4220-A27E-3B0FE817794B.png",
+        "timestamp" : 1797942221.215
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "354C9390-26BB-4FBC-B16D-71F20516B27F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "25-settings_0_6D7AB63D-019F-489E-8BDD-CAD9963CF7B7.png",
+        "timestamp" : 1797942217.161
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "C33CCDB1-4022-42BC-8421-DEFA8287A208.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "24-progress_0_7697E391-7096-4240-B96E-C7952DDDF051.png",
+        "timestamp" : 1797942213.823
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "A4E8CB87-A6B8-46E5-B28B-5EC192D0A12A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "23-mistakes_0_49CC1EAD-B8DF-484F-8CCF-AD1D55312FB3.png",
+        "timestamp" : 1797942210.873
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "1C622401-0323-41BF-8AD4-CDDA0C063C01.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "22-drill_0_44D6D690-6E79-4B06-BE03-701364A57D66.png",
+        "timestamp" : 1797942208.21
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "B540E236-A3F1-40BE-AF7B-1DD927F663FA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "21-read_0_1C2B816E-485D-47B7-939D-7BE2A7E5B546.png",
+        "timestamp" : 1797942205.094
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "E7516753-6ADF-4EC8-A716-1CC3C4ECB814.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "20-listen_0_14C7ABCC-E483-45DB-B21A-E4937741C531.png",
+        "timestamp" : 1797942202.223
+      }
+    ],
+    "testIdentifier" : "CoachUITests/testEveryPage()",
+    "testIdentifierURL" : "test://com.apple.xcode/Elan/ElanCoachUITests/CoachUITests/testEveryPage"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "86D4DFE9-3247-4C03-8969-5FE547962EB0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "04-first-lesson_0_7C6B104F-ED03-4DDB-8B61-502BF671AE26.png",
+        "timestamp" : 1797942291.131
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "56815401-C7C7-4A7D-B65B-B32249B427F8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "03-placement-listening_0_A9968854-894E-488D-9D9C-9104C538116A.png",
+        "timestamp" : 1797942269.506
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "5E80911C-5393-4E36-869F-2DD9FEAD8A48.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02-placement-question_0_A5993BB2-EB0E-4BC7-A614-D4556830A934.png",
+        "timestamp" : 1797942231.079
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "F31046CF-0688-4471-9F43-72323B26E48E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-first-launch_0_0E28E508-4FA7-4FE7-98FE-E1CA143EB6B9.png",
+        "timestamp" : 1797942229.423
+      }
+    ],
+    "testIdentifier" : "CoachUITests/testPlacementFromStartToPlan()",
+    "testIdentifierURL" : "test://com.apple.xcode/Elan/ElanCoachUITests/CoachUITests/testPlacementFromStartToPlan"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "8668AE61-70BB-4C5E-9F00-981BBEA5884E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "14-speaking-correction_0_F35F6880-21B2-490D-9BE4-9912D9F913FF.png",
+        "timestamp" : 1797942322.55
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "17787D6F-901D-402B-952F-C7074EC4C960.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "13-conversation_0_3D45E96C-CDE7-45DB-B078-D51DFD3343EE.png",
+        "timestamp" : 1797942318.975
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "2F343571-3DCA-4B02-8CD0-37D202CB4F26.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "12b-conversation_0_88555E72-D14B-45F7-BA54-795C04BB042F.png",
+        "timestamp" : 1797942304.452
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "CC8DF02E-E562-4A67-A0F7-82DC08EF8E05.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "12-speaking-intro_0_6A88DA8B-6EDA-4AD5-AD6C-0B5E6A8F0F58.png",
+        "timestamp" : 1797942300.631
+      }
+    ],
+    "testIdentifier" : "CoachUITests/testSpeakingByTyping()",
+    "testIdentifierURL" : "test://com.apple.xcode/Elan/ElanCoachUITests/CoachUITests/testSpeakingByTyping"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "944B73C8-37A8-46D0-8F62-FA5ADC78F917.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "11-correction_0_6DC25578-88AE-4C64-B2DD-8285054676AF.png",
+        "timestamp" : 1797942370.194
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "29F8258D-7B9B-4802-A42D-E71A60FBA497.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "10-writing_0_B1480F0D-5872-4079-BCF1-B990E075BFB6.png",
+        "timestamp" : 1797942367.849
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "4203018E-580F-C1B5-9525-B745CECA79EB",
+        "deviceName" : "My Mac",
+        "exportedFileName" : "B6E93DFD-025A-4E80-9CCD-B12F8E08662F.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "09-writing-list_0_4343A7D8-AFCA-4F04-847E-85B65273C4E6.png",
+        "timestamp" : 1797942335.202
+      }
+    ],
+    "testIdentifier" : "CoachUITests/testWritingIsCorrected()",
+    "testIdentifierURL" : "test://com.apple.xcode/Elan/ElanCoachUITests/CoachUITests/testWritingIsCorrected"
+  }
+]

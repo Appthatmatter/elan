@@ -1,0 +1,35 @@
+	 Executed 16 tests, with 0 failures (0 unexpected) in 1.937 (1.944) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 1.937 (1.945) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 1.937 (1.947) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 194.295 (194.316) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 194.295 (194.318) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 194.295 (194.319) seconds
+    ENABLE_TESTABILITY = YES
+** TEST SUCCEEDED **
+ABILITY all right 10.0, quarter right 3.3000000000000003, B1 only 6.7
+PLAN 120 min -> 116 drill:18 write:33 listen:12 speak:11 read:12 listen:12 drill:18 ["tef-ea", "tef-oa"]
+PLAN 30 min -> 33 write:33 ["tef-ea"]
+PLAN 60 min -> 58 drill:13 write:33 listen:12 ["tef-ea"]
+PLAN 90 min -> 86 drill:18 write:33 listen:12 speak:11 read:12 ["tef-ea", "tef-oa"]
+SIM targeted all 0.680 weak 0.585 | random all 0.648 weak 0.496
+Test Case '-[ElanCoachTests.CoachTests testAbilityEstimate]' passed (0.003 seconds).
+Test Case '-[ElanCoachTests.CoachTests testAMistakeNeedsThreeDifferentDays]' passed (0.002 seconds).
+Test Case '-[ElanCoachTests.CoachTests testChecking]' passed (0.003 seconds).
+Test Case '-[ElanCoachTests.CoachTests testClaudeErrorsAreExplained]' passed (0.369 seconds).
+Test Case '-[ElanCoachTests.CoachTests testContentIsBundledAndSound]' passed (0.099 seconds).
+Test Case '-[ElanCoachTests.CoachTests testCorrectionRoundTrip]' passed (0.343 seconds).
+Test Case '-[ElanCoachTests.CoachTests testDictation]' passed (0.002 seconds).
+Test Case '-[ElanCoachTests.CoachTests testDrillsMixSkillsWithoutRepeats]' passed (0.002 seconds).
+Test Case '-[ElanCoachTests.CoachTests testFeedbackFlowsEverywhere]' passed (0.003 seconds).
+Test Case '-[ElanCoachTests.CoachTests testGeneratedQuestionsMustSurviveABlindCheck]' passed (0.002 seconds).
+Test Case '-[ElanCoachTests.CoachTests testMasteryMovesTheRightWay]' passed (0.002 seconds).
+Test Case '-[ElanCoachTests.CoachTests testPlans]' passed (0.003 seconds).
+Test Case '-[ElanCoachTests.CoachTests testReadsElanBackup]' passed (0.003 seconds).
+Test Case '-[ElanCoachTests.CoachTests testSavingAndDamage]' passed (0.019 seconds).
+Test Case '-[ElanCoachTests.CoachTests testTargetingBeatsRandom]' passed (1.078 seconds).
+Test Case '-[ElanCoachTests.CoachTests testYourOwnMistakesComeFirst]' passed (0.004 seconds).
+Test Case '-[ElanCoachUITests.CoachUITests testDailySession]' passed (15.913 seconds).
+Test Case '-[ElanCoachUITests.CoachUITests testEveryPage]' passed (32.688 seconds).
+Test Case '-[ElanCoachUITests.CoachUITests testPlacementFromStartToPlan]' passed (66.725 seconds).
+Test Case '-[ElanCoachUITests.CoachUITests testSpeakingByTyping]' passed (31.486 seconds).
+Test Case '-[ElanCoachUITests.CoachUITests testWritingIsCorrected]' passed (47.482 seconds).

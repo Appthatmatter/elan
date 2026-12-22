@@ -1,0 +1,3 @@
+dmg/Elan Coach.app: valid on disk
+dmg/Elan Coach.app: satisfies its Designated Requirement
+Architectures in the fat file: dmg/Elan Coach.app/Contents/MacOS/ElanCoach are: x86_64 arm64 
