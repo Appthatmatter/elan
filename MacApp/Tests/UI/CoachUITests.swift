@@ -16,7 +16,8 @@ final class CoachUITests: XCTestCase {
         // The stand-in for Claude is compiled into the test build of the app.
         if demo { app.launchEnvironment["ELAN_DEMO"] = "1" }
         if claude { app.launchEnvironment["ELAN_FAKE"] = "1" }
-        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES"] + (dark ? ["-AppleInterfaceStyle", "Dark"] : [])
+        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES"]
+        if dark { app.launchEnvironment["ELAN_DARK"] = "1" }
         app.launch()
         app.activate()
     }
@@ -102,7 +103,8 @@ final class CoachUITests: XCTestCase {
         shot("12-speaking-intro")
         button("begin-speaking").click()
         sleep(2)
-        button("type-instead").click()
+        shot("12b-conversation")
+        app.descendants(matching: .any)["type-instead"].firstMatch.click()
         let f = app.textFields["typed-answer"].firstMatch
         f.click()
         f.typeText("Bonjour, je vous appelle au sujet de votre annonce. Quels sont les horaires et quel est le prix du cours ?\r")

@@ -30,6 +30,7 @@ final class Coach: ObservableObject {
         readOnly = locked
         #if DEBUG || TESTING
         if env["ELAN_DEMO"] != nil { saved = Demo.data(Date()) }
+        if env["ELAN_DARK"] != nil { DispatchQueue.main.async { NSApp.appearance = NSAppearance(named: .darkAqua) } }
         if env["ELAN_FAKE"] != nil { saved.prefs.claudePath = Demo.fakeClaude(in: base) }
         #endif
         refreshPlan()
@@ -220,9 +221,9 @@ final class Coach: ObservableObject {
                          "volunteering and community life", "technology and privacy", "food and shopping habits", "culture and festivals", "immigration and settling in", "sport and leisure",
                          "personal finance", "winter and the weather", "family life", "small businesses", "travel in Canada", "media and the news", "science for the public", "city planning"]
 
-    func makeDoc(_ m: Module) async throws -> Doc {
+    func makeDoc(_ m: Module, topic: String? = nil) async throws -> Doc {
         let used = saved.docs.count
-        let d = try await claude.document(m, level: levelToMake(m), topic: Self.topics[(used * 7 + (m == .read ? 3 : 0)) % Self.topics.count],
+        let d = try await claude.document(m, level: levelToMake(m), topic: topic ?? Self.topics[(used * 7 + (m == .read ? 3 : 0)) % Self.topics.count],
                                           words: weakWords.shuffled().prefix(6).map(\.fr))
         saved.docs.append(d)
         return d

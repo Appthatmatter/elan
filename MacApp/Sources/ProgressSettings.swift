@@ -1,5 +1,4 @@
 import AVFoundation
-import Charts
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -14,15 +13,22 @@ struct ProgressPage: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Mistakes per 100 words").font(.headline)
                 if texts.count < 2 { Text("Appears after 2 corrected texts. This is the number to bring down.").foregroundStyle(.secondary) } else {
-                    Chart(texts) { w in
-                        LineMark(x: .value("Date", w.date), y: .value("Mistakes", rate(w))).foregroundStyle(by: .value("Skill", w.module.label))
-                        PointMark(x: .value("Date", w.date), y: .value("Mistakes", rate(w))).foregroundStyle(by: .value("Skill", w.module.label))
-                    }.frame(height: 200)
+                    Bars(items: texts.suffix(16).map { w in
+                        Bars.Item(id: w.id, value: rate(w), top: String(format: "%.0f", rate(w)), bottom: w.date.formatted(.dateTime.month(.abbreviated).day()),
+                                  color: w.module == .write ? Theme.blue : Theme.amber)
+                    }, height: 170)
+                    HStack(spacing: 16) {
+                        Label("Writing", systemImage: "square.fill").foregroundStyle(Theme.blue)
+                        Label("Speaking", systemImage: "square.fill").foregroundStyle(Theme.amber)
+                    }.font(.callout)
                 }
             }.panel()
             VStack(alignment: .leading, spacing: 12) {
                 Text("Minutes per day").font(.headline)
-                Chart(days, id: \.day) { d in BarMark(x: .value("Day", d.day, unit: .day), y: .value("Minutes", d.minutes)).foregroundStyle(Theme.blue) }.frame(height: 150)
+                Bars(items: days.map { d in
+                    Bars.Item(id: Engine.dayKey(d.day), value: d.minutes, top: d.minutes >= 1 ? String(format: "%.0f", d.minutes) : "",
+                              bottom: d.day.formatted(.dateTime.day()), color: Theme.blue)
+                }, height: 130)
             }.panel()
             Text("Every point").font(.title3.bold())
             ForEach(coach.skills.sorted { coach.mastery($0.id) < coach.mastery($1.id) }) { MasteryRow(skill: $0) }
@@ -36,6 +42,28 @@ struct ProgressPage: View {
             let d = coach.now.addingTimeInterval(-Double(n) * Engine.day)
             return DayBar(day: d, minutes: (coach.saved.secondsByDay[Engine.dayKey(d)] ?? 0) / 60)
         }
+    }
+}
+
+/// A plain bar chart.
+struct Bars: View {
+    struct Item: Identifiable { let id: String; let value: Double; let top: String; let bottom: String; let color: Color }
+    let items: [Item]
+    let height: CGFloat
+    var body: some View {
+        let most = max(1, items.map(\.value).max() ?? 1)
+        HStack(alignment: .bottom, spacing: 8) {
+            ForEach(items) { i in
+                VStack(spacing: 5) {
+                    Text(i.top).font(.caption).monospacedDigit().foregroundStyle(.secondary)
+                    Rectangle().fill(i.color).frame(height: max(2, height * i.value / most))
+                    Text(i.bottom).font(.caption).monospacedDigit().foregroundStyle(.secondary).lineLimit(1)
+                }
+                .frame(maxWidth: 46)
+                .accessibilityElement(children: .combine)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

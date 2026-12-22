@@ -127,14 +127,18 @@ struct DocListView: View {
                 if making { Waiting(text: "Claude is writing a new document at your level, then checking its own questions…") } else {
                     HStack(spacing: 14) {
                         if let d = coach.nextDoc(module) { BigButton("Next document") { running = d }.accessibilityIdentifier("next-doc") }
-                        Button("New document about…", action: make).disabled(!coach.ready).controlSize(.large)
+                        Menu("New document about…") {
+                            Button("Surprise me") { make(nil) }
+                            Divider()
+                            ForEach(Coach.topics, id: \.self) { t in Button(t.prefix(1).uppercased() + t.dropFirst()) { make(t) } }
+                        }.disabled(!coach.ready).controlSize(.large).fixedSize()
                         if module == .listen { Button("Dictation") { dictation = true }.controlSize(.large).accessibilityIdentifier("dictation") }
                     }
                 }
                 if let error { Problem(error) }
                 VStack(alignment: .leading, spacing: 8) {
                     Text("The real thing, free").font(.headline)
-                    Text("Your Mac's voice is clearer than the exam. Listen to real people every day too.").foregroundStyle(.secondary)
+                    Text(module == .listen ? "Your Mac's voice is clearer than the exam. Listen to real people every day too." : "Read real news too, a few minutes a day.").foregroundStyle(.secondary)
                     Link("RFI: Le français facile (daily news, with text)", destination: URL(string: "https://francaisfacile.rfi.fr")!)
                     Link("TV5MONDE: free TCF practice", destination: URL(string: "https://apprendre.tv5monde.com")!)
                 }.panel()
@@ -154,11 +158,11 @@ struct DocListView: View {
         }
     }
 
-    private func make() {
+    private func make(_ topic: String?) {
         making = true
         error = nil
         Task {
-            do { running = try await coach.makeDoc(module) } catch { self.error = error.localizedDescription }
+            do { running = try await coach.makeDoc(module, topic: topic) } catch { self.error = error.localizedDescription }
             making = false
         }
     }
