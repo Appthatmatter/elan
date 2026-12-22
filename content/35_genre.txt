@@ -1,6 +1,5 @@
 @deck 35 ⚧️ Genre des noms (le ou la ?)
 @type grammar
-!⚧️ | Why gender matters at CLB 7 | Every wrong le/la, un/une or adjective ending is an error the examiner counts in speaking AND writing. A few endings predict gender most of the time; the traps below are the words learners get wrong most. | | | 🧠 Always learn a noun WITH its article: not "situation" but "une situation".
 ✏️ | ___ situation (le / la) | **la** situation (f.) | **La** situation est grave. | The situation is serious. | Nouns ending in -tion / -sion are feminine: la décision, la profession, la télévision.
 ✏️ | ___ société (le / la) | **la** société (f.) | **La** société change vite. | Society is changing fast. | -té → feminine: la santé, la liberté, la qualité. ⚠️ Exceptions: **le** côté, **l'**été (m.), **le** comité.
 ✏️ | ___ voiture (le / la) | **la** voiture (f.) | **La** voiture est neuve. | The car is new. | -ure → feminine: la culture, la nature, la lecture.

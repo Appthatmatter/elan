@@ -2,6 +2,7 @@
 @type grammar
 # emoji | front | back | example FR | example EN | note (// = new line, **x** = bold)
 !📊 | Futur + Conditionnel: the big picture | ONE stem, TWO sets of endings | | | [img:futur_conditionnel.png] // Stem = the infinitive (or an irregular stem). // Futur endings = -ai, -as, -a, -ons, -ez, -ont // Conditionnel endings = -ais, -ais, -ait, -ions, -iez, -aient // 🧠 The futur endings are just **avoir** in the present (j'**ai**, tu **as**, il **a**, nous av**ons**, vous av**ez**, ils **ont**). The conditionnel endings are the **imparfait** endings.
+!🔜 | Futur proche: how do you build it? | aller (présent) + infinitive | Je **vais déposer** ma demande la semaine prochaine. | I'm going to submit my application next week. | Spoken, near or planned. The futur simple is more formal or distant. Both are fine in the oral exam.
 !🔮 | Futur simple: how do you build it? | infinitive + -ai, -as, -a, -ons, -ez, -ont | Je **parlerai** au directeur demain. | I will speak to the director tomorrow. | -re verbs drop the final e: prendre → je **prendr**ai. // 🧠 Endings = present tense of avoir: j'ai, tu as, il a…
 !🌫️ | Conditionnel présent: how do you build it? | the SAME stem as the futur + -ais, -ais, -ait, -ions, -iez, -aient | Je **parlerais** au directeur si je pouvais. | I would speak to the director if I could. | 🧠 Futur stem + imparfait endings. If you know the futur, you already know the conditionnel.
 ⚠️ | je parlerai vs je parlerais: what's the difference? | -rai = futur (I WILL) · -rais = conditionnel (I WOULD) | Demain, je **parlerai** au patron. / À ta place, je lui **parlerais**. | Tomorrow I will talk to the boss. / If I were you, I would talk to him. | ⚠️ They sound almost identical. In writing, examiners check this single letter. Ask yourself: "will" or "would"?
@@ -45,7 +46,6 @@
 🔗 | Futur antérieur: when do you need it? | For an action completed BEFORE another future action | Quand j'**aurai obtenu** mon diplôme, je chercherai un emploi. | When I've obtained my degree, I'll look for a job. | English uses the present perfect (when I have obtained…); French needs the futur antérieur (quand j'aurai obtenu…).
 ⚠️ | Quand / Lorsque / Dès que + future meaning → which tense? | the FUTUR (not the présent like in English) | **Quand** j'**arriverai** au Canada, je t'appellerai. | When I arrive in Canada, I'll call you. | ⚠️ Classic English-speaker mistake: ✗ Quand j'arrive… je t'appellerai.
 ⚡ | dès que | as soon as | **Dès que** je recevrai la réponse, je vous écrirai. | As soon as I receive the answer, I'll write to you. |
-!🔜 | Futur proche: how do you build it? | aller (présent) + infinitive | Je **vais déposer** ma demande la semaine prochaine. | I'm going to submit my application next week. | Spoken, near or planned. The futur simple is more formal or distant. Both are fine in the oral exam.
 ✏️ | Si j'___ (avoir) le temps, je ___ (voyager) davantage. | avais · voyagerais | Si j'**avais** le temps, je **voyagerais** davantage. | If I had time, I'd travel more. | Si + imparfait → conditionnel.
 ✏️ | Si nous ___ (partir) maintenant, nous ___ (arriver) à l'heure. | partons · arriverons | Si nous **partons** maintenant, nous **arriverons** à l'heure. | If we leave now, we'll arrive on time. | Si + présent → futur.
 ✏️ | Si elle ___ (savoir), elle ___ (venir). [past regret] | avait su · serait venue | Si elle **avait su**, elle **serait venue**. | If she had known, she would have come. | venir takes être → agreement: venue.
@@ -56,3 +56,26 @@
 ✏️ | Il ___ (valoir) mieux attendre la réponse. [conditionnel] | vaudrait | Il **vaudrait** mieux attendre la réponse. | It would be better to wait for the answer. |
 ✏️ | Nous ___ (devoir) réduire nos dépenses l'an prochain. [futur] | devrons | Nous **devrons** réduire nos dépenses l'an prochain. | We will have to cut our spending next year. |
 ✏️ | Si j'avais su, je ___ (ne pas venir). | ne serais pas venu(e) | Si j'avais su, je **ne serais pas venu**. | If I had known, I wouldn't have come. | In compound tenses, ne… pas goes around the auxiliary.
+# ---------- Moved here: they need the futur or the conditionnel ----------
+💬 | Reported speech: futur → ? | conditionnel | Elle a dit : « Je viendrai. » → Elle a dit qu'elle **viendrait**. | She said she would come. |
+✏️ | Il a dit : « Je viendrai. » → reported | Il a dit qu'il **viendrait**. | Il a dit qu'il **viendrait**. | He said he would come. | Past: futur → **conditionnel présent**.
+✏️ | Le pont ___ l'an prochain. (construire, passive, future) | sera construit | Le pont **sera construit** l'an prochain. | The bridge will be built next year. | Future passive: sera + participle.
+❌ | "When I arrive, I'll call you" | **Quand j'arriverai**, je t'appellerai. | | | Futur after quand.
+❌ | "If I would have…" | **Si j'avais**… | | | Never conditionnel after si.
+# EN → FR sentences
+>💭 | In my opinion, remote work should be encouraged. | À mon avis, le télétravail devrait être encouragé. | | | 🔑 À mon avis + conditionnel (devrait) + passive (être encouragé).
+>2️⃣ | If I had more time, I would volunteer. | Si j'avais plus de temps, je ferais du bénévolat. | | | 🔑 Si + imparfait → conditionnel.
+>3️⃣ | If I had known, I would have come earlier. | Si j'avais su, je serais venu(e) plus tôt. | | | 🔑 Si + plus-que-parfait → conditionnel passé.
+>⏭️ | When I get my results, I'll apply for permanent residence. | Quand j'aurai mes résultats, je demanderai la résidence permanente. | | | 🔑 quand + FUTUR (not présent).
+>➕ | The government should invest more in public transit. | Le gouvernement devrait investir davantage dans les transports en commun. | | | 🔑 devrait + davantage.
+>🔄 | Instead of complaining, we should look for solutions. | Au lieu de nous plaindre, nous devrions chercher des solutions. | | | 🔑 au lieu de + infinitive.
+>📵 | Children's screen time should be limited. | Il faudrait limiter le temps d'écran des enfants. | | | 🔑 Il faudrait = it would be necessary.
+>🛋️ | I'd rather stay home tonight. | Je préférerais rester à la maison ce soir. | | |
+>👉 | You should compare several offers. | Vous devriez comparer plusieurs offres. | | |
+>⚖️ | It would be better to book in advance. | Il vaudrait mieux réserver à l'avance. | | |
+>😔 | I should have applied earlier. | J'aurais dû postuler plus tôt. | | | 🔑 conditionnel passé of devoir.
+>☂️ | Take an umbrella in case it rains. | Prends un parapluie au cas où il pleuvrait. | | | 🔑 au cas où + conditionnel.
+>⚡ | As soon as I've finished, I'll call you. | Dès que j'aurai fini, je t'appellerai. | | | 🔑 futur antérieur.
+>📲 | I'll keep you posted. | Je vous tiendrai au courant. | | |
+>🗣️ | She said she would come the next day. | Elle a dit qu'elle viendrait le lendemain. | | | 🔑 Reported speech: futur → conditionnel · demain → le lendemain.
+>📰 | According to police, the suspect reportedly fled. | Selon la police, le suspect aurait pris la fuite. | | | 🔑 Journalistic conditionnel = unconfirmed.

@@ -60,7 +60,7 @@ struct CardFaceView: View {
                     .font(.system(.title3, design: .monospaced))
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
-                Text(L("🗣️ Dis-le en français", "🗣️ Say it in French"))
+                Text(L("En français ?", "In French?"))
                     .font(.footnote)
                     .foregroundColor(.secondary)
             }
@@ -70,7 +70,7 @@ struct CardFaceView: View {
                 Text(verbatim: card.front)
                     .font(.title2.weight(.semibold))
                     .multilineTextAlignment(.center)
-                Text(L("🗣️ Dis-le à voix haute en français, puis vérifie", "🗣️ Say it out loud in French, then check"))
+                Text(L("En français ?", "In French?"))
                     .font(.footnote)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)

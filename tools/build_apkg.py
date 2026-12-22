@@ -56,12 +56,15 @@ decks_json = {"1": {"id": 1, "name": "Default", "mod": now, "usn": 0, "lrnToday"
                     "extendNew": 0, "extendRev": 0}}
 did_for = {}
 parent_id = 1700000000100
-decks_json[str(parent_id)] = dict(decks_json["1"], id=parent_id, name=PARENT)
+HOW = ("Study this deck, not the sections inside it: new cards then come in order, one section after the other. "
+       "Say the answer in your head or out loud, then flip. Again = wrong, Good = right. "
+       "Speaking and writing tasks are not in here on purpose: do them in a separate sitting.")
+decks_json[str(parent_id)] = dict(decks_json["1"], id=parent_id, name=PARENT, desc=HOW)
 rank_in_step = {}
 for i, d in enumerate(sorted((d for d in data["decks"] if d["id"] != "99"), key=lambda d: d["order"])):
     did = parent_id + 201 + i
     rank_in_step[d["step"]] = rank_in_step.get(d["step"], 0) + 1
-    label = f"{d['step']}.{rank_in_step[d['step']]:02d} · " + (d["id"] + " " if d["id"] not in ("00", "B0") else "")
+    label = f"{d['step']}.{rank_in_step[d['step']]:02d} · " + (d["id"] + " " if d["id"] != "B0" else "")
     did_for[d["id"]] = did
     decks_json[str(did)] = dict(decks_json["1"], id=did, name=f"{PARENT}::{label}{d['emoji']} {d['name']}")
 
@@ -95,11 +98,11 @@ dconf = {str(CONF): {"id": CONF, "name": "Élan CLB 7", "mod": now, "usn": 0, "m
                "replayq": True, "dyn": False,
                # New cards strictly by number (ascending position), never reshuffled; reviews mix all sections.
                "newGatherPriority": 1, "newSortOrder": 1, "newMix": 0,
-               "new": {"delays": [1, 10], "ints": [1, 4, 0], "initialFactor": 2500, "order": 1, "perDay": 15,
+               "new": {"delays": [1, 10], "ints": [1, 4, 0], "initialFactor": 2500, "order": 1, "perDay": 30,
                        # Off: with it, Anki would skip a card and start the next section to fill the day.
                        "bury": False, "separate": True},
                "lapse": {"delays": [10], "mult": 0, "minInt": 1, "leechFails": 8, "leechAction": 1},
-               "rev": {"perDay": 200, "ease4": 1.3, "fuzz": 0.05, "minSpace": 1, "ivlFct": 1, "maxIvl": 36500,
+               "rev": {"perDay": 300, "ease4": 1.3, "fuzz": 0.05, "minSpace": 1, "ivlFct": 1, "maxIvl": 36500,
                        "bury": True, "hardFactor": 1.2}}}
 
 tmp = tempfile.mkdtemp()

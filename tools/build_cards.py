@@ -17,7 +17,7 @@ DIAG = os.path.join(ROOT, "Resources", "Diagrams")
 
 # The staircase. New cards follow this order exactly, one section at a time, in the app and in the .apkg.
 STEPS = [
-    ("Le guide", "The guide", ["00"]),
+    ("", "", []),   # step 0 was the "how to use" guide; exam tasks and advice live in the Exam tab, not between cards
     ("Base", "Base", ["B0"]),
     ("Écrire juste : homophones, articles, genre, passé", "Spelling, articles, gender, past", ["29", "30", "35", "03"]),
     ("Pronoms, accords, pièges, verbes", "Pronouns, agreement, traps, verbs", ["04", "36", "25", "22"]),
@@ -29,15 +29,19 @@ STEPS = [
 ]
 STEP_OF = {code: i for i, (_, _, codes) in enumerate(STEPS) for code in codes}
 PLACE = {code: i for i, code in enumerate(c for _, _, codes in STEPS for c in codes)}
-# A section's EN -> FR cards come right after its FR -> EN cards, which leaves about 3 to 6 days between the two at
-# 15 new cards a day. A section shorter than this waits for the next one first.
-SHORT = 40
+# A section's EN -> FR cards wait until at least this many new cards separate them from their FR -> EN card:
+# 3 days at 25 new cards a day, 2.5 days at 30. Until then the next section of the same group comes first.
+LAG = 75
+# Listening pairs (le / les, vu / vous): the English side already prints the French sounds, so a reverse card tests nothing.
+NO_REVERSE = {"37"}
 
-# What the voice says when the front of the card isn't clean French.
-SAY = {
-    "on = nous (spoken)": "On va au cinéma ce soir ?",
-    'the missing "ne"': "C'est pas grave.",
-    'the "-tu" question': "Tu viens-tu avec nous ?",
+# Reworded fronts keep the id of the first version, so nobody loses progress: new front -> old front.
+KEEP = {
+    "C'est pas grave. (spoken: which word is missing?)": 'the missing "ne"',
+    "On va au cinéma ce soir ? (spoken: who is « on »?)": "on = nous (spoken)",
+    "Tu viens-tu avec nous ? (spoken, Québec: why « tu » twice?)": 'the "-tu" question',
+    "— Merci ! — Bienvenue ! (spoken, Québec)": "bienvenue (after merci)",
+    "She said she would come the next day.": "She said she would come tomorrow.",
 }
 
 
@@ -101,7 +105,8 @@ def cid(*parts):
 
 
 decks, cards, seen = [], [], {}
-for path in sorted(glob.glob(os.path.join(SRC, "*.txt"))):
+# In learning order, so a word that is in two sections is taught in the one that comes first.
+for path in sorted(glob.glob(os.path.join(SRC, "*.txt")), key=lambda p: PLACE[os.path.basename(p)[:2]]):
     fname = os.path.basename(path)
     code = fname[:2]
     dname, typ = None, None
@@ -132,7 +137,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.txt"))):
         emo, fr, en, exfr, exen, note = parts
         if not fr or not en:
             sys.exit(f"Empty field {fname}:{ln}")
-        key = re.sub(r"\s+", " ", fr.lower())
+        key = re.sub(r"\s+", " ", KEEP.pop(fr, fr).lower())
         if key in seen:
             print(f"  duplicate skipped: {fname}:{ln} '{fr}' (already in {seen[key]})")
             continue
@@ -165,9 +170,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.txt"))):
                       "front": fr, "back": en, "exFR": exfr, "exEN": exen, "notes": notes,
                       "gender": gender(fr) if typ == "vocab" else "", "image": image, "hint": "",
                       "speakFront": bool(is_french_front and not norev)})
-        if fr in SAY:
-            cards[-1].update(say=SAY.pop(fr), speakFront=True)
-        if typ in ("vocab", "phrase") and not norev and "___" not in fr and not image:
+        if typ in ("vocab", "phrase") and code not in NO_REVERSE and " vs " not in fr and not norev and "___" not in fr and not image:
             rev_for_deck.append({"id": cid("rev", key), "note": note_id, "deck": "99", "kind": "rev", "emoji": emo,
                                  "front": fr, "back": en, "exFR": exfr, "exEN": exen, "notes": notes,
                                  "gender": gender(fr) if typ == "vocab" else "", "image": "", "hint": mask(fr),
@@ -175,7 +178,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.txt"))):
     cards.extend(rev_for_deck)
 
 decks.append({"id": "99", "emoji": "🔁", "name": "Inverse · EN → FR (produire)", "order": 99, "step": len(STEPS), "kind": "reverse"})
-assert not SAY, f"unused voice texts: {list(SAY)}"
+assert not KEEP, f"unused id aliases: {list(KEEP)}"
 
 # Order of introduction (card ids), used by the app and by build_apkg.py.
 home = {c["note"]: c["deck"] for c in cards if c["kind"] != "rev"}
@@ -184,16 +187,17 @@ for c in cards:
     (rev if c["kind"] == "rev" else fwd).setdefault(home[c["note"]], []).append(c["id"])
 order = []
 for _, _, codes in STEPS:
-    waiting = []
+    waiting = []   # (section, position of its first FR -> EN card)
     for code in codes:
+        if rev.get(code):
+            waiting.append((code, len(order)))
         order += fwd[code]
-        back, waiting = waiting, []
-        if len(fwd[code]) < SHORT and rev.get(code) and code != codes[-1]:
-            waiting = rev[code]
-        else:
-            order += rev.get(code, [])
-        order += back
-    assert not waiting
+        for item in list(waiting):
+            if len(order) - item[1] >= LAG:
+                order += rev[item[0]]
+                waiting.remove(item)
+    for item in waiting:   # a group is always finished before the next one starts
+        order += rev[item[0]]
 assert len(order) == len(cards) == len(set(order)), "every card must be in the order exactly once"
 
 json.dump({"version": 2, "decks": decks, "cards": cards, "order": order,

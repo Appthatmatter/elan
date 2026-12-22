@@ -41,8 +41,6 @@
 ❌ | "a lot of people" | beaucoup **de** gens | | | ✗ beaucoup des gens. Same: trop de, peu de, assez de.
 ❌ | "more than 50 people" | **plus de** 50 personnes | | | With numbers → plus de / moins de.
 ❌ | "I've lived here for three years" | J'habite ici **depuis** trois ans. (présent) | | | ✗ J'ai habité ici depuis…
-❌ | "When I arrive, I'll call you" | **Quand j'arriverai**, je t'appellerai. | | | Futur after quand.
-❌ | "If I would have…" | **Si j'avais**… | | | Never conditionnel after si.
 ❌ | "I agree" | Je suis **d'accord**. | | | ✗ J'agree / ✗ Je suis agree.
 ❌ | "to realise (become aware)" | **se rendre compte** que… | Je me suis rendu compte de mon erreur. | I realised my mistake. | "réaliser" in this sense is common but criticised: avoid it in exams.
 ❌ | "everyone is…" | Tout le monde **est**… (singular) | | | 🧠 tout le monde = one "world".

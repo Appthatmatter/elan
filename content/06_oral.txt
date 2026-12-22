@@ -1,9 +1,6 @@
 @deck 06 🗣️ Expression orale · TEF & TCF
 @type phrase
 # lines starting with ! = exam strategy cards (no reverse card)
-!🎙️ | TEF Canada Expression orale: the two sections | Section A (5 min): phone call to GET INFORMATION from an ad, using "vous" · Section B (10 min): CONVINCE a friend to do something from an ad, using "tu" | | | 🧠 A = ask ≈ 10 varied questions · B = argue + answer objections. // Have your question openers and persuasion phrases memorised (this deck!).
-!🎙️ | TCF Canada Expression orale: the three tasks | Tâche 1: guided interview, talk about yourself (≈2 min) · Tâche 2: role-play where YOU ask the questions (≈5½ min incl. prep) · Tâche 3: give and defend your opinion on a question (≈4½ min) | | | 🧠 Tâche 2 ≈ TEF Section A (asking questions). Tâche 3 ≈ an oral essay: opinion → 2–3 arguments with examples → conclusion.
-!🧱 | Oral opinion answer: a structure that always works | 1) Rephrase the question · 2) Give your opinion · 3) Argument 1 + example · 4) Argument 2 + example · 5) Concession (certes… mais…) · 6) Conclusion | | | 🧠 Memorise one phrase for each step and recycle it in EVERY answer. Fluency comes from ready-made "chunks".
 # ---------- Opinion ----------
 💭 | À mon avis, … | In my opinion, … | **À mon avis**, le télétravail devrait être encouragé. | In my opinion, remote work should be encouraged. | ⚠️ Never "dans mon avis".
 🧭 | Selon moi / D'après moi, … | In my view, … | **Selon moi**, c'est une excellente idée. | In my view, it's an excellent idea. |

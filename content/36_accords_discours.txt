@@ -1,6 +1,5 @@
 @deck 36 🧩 Angles morts B2 · Accords, passif, discours rapporté
 @type grammar
-!🧩 | Why the blind-spots deck? | These points separate CLB 6 from CLB 7 in writing and speaking: past-participle agreement, the passive, reported speech, c'est / il est, negation and place prepositions. Each card tests ONE thing. | | | 🧠 Say the full sentence out loud before flipping.
 ✏️ | Elle est ___ hier. (partir) | partie | Elle est **partie** hier. | She left yesterday. | With **être**, the participle agrees with the subject (feminine → -e).
 ✏️ | Ils sont ___ à 8 h. (arriver) | arrivés | Ils sont **arrivés** à 8 h. | They arrived at 8. | être → agrees with the subject (plural → -s).
 ✏️ | Elle a ___ une pomme. (manger) | mangé | Elle a **mangé** une pomme. | She ate an apple. | With **avoir**, NO agreement with the subject.
@@ -13,7 +12,6 @@
 ✏️ | Ils se sont ___ au téléphone. (parler) | parlé | Ils se sont **parlé** au téléphone. | They spoke on the phone. | ⚠️ parler à quelqu'un: se = indirect object → no agreement. Same: se téléphoner, se sourire.
 ✏️ | Nous nous sommes ___ à Toronto. (rencontrer) | rencontrés | Nous nous sommes **rencontrés** à Toronto. | We met in Toronto. | rencontrer quelqu'un: se = direct → agreement (-es if both are women).
 ✏️ | La loi ___ en 2020. (voter, passive, past) | a été votée | La loi **a été votée** en 2020. | The law was passed in 2020. | Passive = être (in the needed tense) + participle that agrees with the subject.
-✏️ | Le pont ___ l'an prochain. (construire, passive, future) | sera construit | Le pont **sera construit** l'an prochain. | The bridge will be built next year. | Future passive: sera + participle.
 ✏️ | Le maire inaugure le parc. → passive | Le parc est inauguré par le maire. | Le parc **est inauguré par** le maire. | The park is opened by the mayor. | Object becomes subject; the doer is introduced by **par**.
 ✏️ | « They cancelled the flight. » — the natural French | **On** a annulé le vol. / Le vol **a été annulé**. | **On** a annulé le vol à cause de la neige. | They cancelled the flight because of the snow. | 🧠 French often uses **on** instead of the passive in speech.
 ✏️ | « He got his bike stolen. » | Il **s'est fait voler** son vélo. | Il s'est fait voler son vélo devant l'épicerie. | His bike was stolen in front of the grocery store. | se faire + infinitive = something happens to you (often bad).
@@ -21,7 +19,6 @@
 ✏️ | Il dit : « Je suis fatigué. » → reported | Il dit qu'il **est** fatigué. | Il dit qu'**il est** fatigué. | He says he's tired. | Reporting verb in the PRESENT → tenses don't change.
 ✏️ | Il a dit : « Je suis fatigué. » → reported | Il a dit qu'il **était** fatigué. | Il a dit qu'il **était** fatigué. | He said he was tired. | Reporting verb in the PAST: présent → **imparfait**.
 ✏️ | Elle a dit : « J'ai fini. » → reported | Elle a dit qu'elle **avait fini**. | Elle a dit qu'elle **avait fini**. | She said she had finished. | Past: passé composé → **plus-que-parfait**.
-✏️ | Il a dit : « Je viendrai. » → reported | Il a dit qu'il **viendrait**. | Il a dit qu'il **viendrait**. | He said he would come. | Past: futur → **conditionnel présent**.
 ✏️ | Il a dit : « Je vais partir. » → reported | Il a dit qu'il **allait** partir. | Il a dit qu'il **allait** partir. | He said he was going to leave. | aller (présent) → allait.
 ✏️ | « Est-ce que tu viens ? » → Elle m'a demandé ___ | **si** je venais | Elle m'a demandé **si** je venais. | She asked me if I was coming. | Yes/no question → **si** (never « est-ce que » in reported speech).
 ✏️ | « Qu'est-ce que tu veux ? » → Il m'a demandé ___ | **ce que** je voulais | Il m'a demandé **ce que** je voulais. | He asked me what I wanted. | qu'est-ce que → **ce que**; qu'est-ce qui → **ce qui**.

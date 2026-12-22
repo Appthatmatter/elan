@@ -1,19 +1,19 @@
 @deck 04 🧱 Pronoms, Relatifs & Structures
 @type grammar
 # ---------- Pronoms y / en ----------
+🎯 | le / la / les vs lui / leur | le/la/les = DIRECT object (no à) · lui/leur = INDIRECT (à + person) | J'aide ma sœur → je **l'**aide. / Je parle à ma sœur → je **lui** parle. | I help her. / I talk to her. | ⚠️ Know the verb: aider qqn (direct), téléphoner à qqn (indirect), demander à qqn (indirect).
+📍 | Where does the pronoun go in the passé composé? | BEFORE the auxiliary | Je **l'**ai vu. / Je ne **l'**ai pas vu. | I saw him/it. / I didn't see him/it. |
+📍 | Where does the pronoun go with an infinitive? | BEFORE the infinitive | Je vais **le** faire. / Je veux **lui** parler. | I'm going to do it. / I want to speak to him. | ⚠️ Not before the conjugated verb: ✗ Je le vais faire.
 📍 | the pronoun "y": what does it replace? | à + a THING or an IDEA · or a PLACE | Tu penses à ton examen ? — Oui, j'**y** pense. / Je vais à Montréal. → J'**y** vais. | Are you thinking about your exam? — Yes, I'm thinking about it. / I'm going there. | 🧠 y = "there / to it". ⚠️ For people, use lui / leur (or à lui / à elle).
 🍰 | the pronoun "en": what does it replace? | de + a thing · or a QUANTITY (des, du, un, deux, beaucoup de…) | Tu as des enfants ? — Oui, j'**en** ai deux. | Do you have children? — Yes, I have two (of them). | ⚠️ Keep the number: j'en ai **deux**, j'en ai **beaucoup**. // 🧠 en = "of it / of them / some".
 👤 | répondre à la lettre vs répondre à Marie: which pronouns? | la lettre (thing) → j'**y** réponds · Marie (person) → je **lui** réponds | J'ai reçu son courriel ; je **lui** réponds tout de suite. | I got his email; I'm replying to him right away. | Thing → y. Person → lui / leur.
+💪 | Stressed pronoun after chez / avec / pour: "at their place" (a group of men or mixed) | chez **eux** | Je dîne chez **eux** ce soir. | I'm having dinner at their place tonight. | Full set: moi, toi, lui, elle, nous, vous, eux, elles.
 💭 | penser à + a person → which pronoun? | à + stressed pronoun (à lui, à elle, à eux), NOT lui | Je pense souvent **à elle**. | I often think about her. | Same for: faire attention à, s'intéresser à, s'habituer à.
 !📊 | Order of two object pronouns | me / te / se / nous / vous → le / la / les → lui / leur → y → en | Je **le lui** donne. · Il **y en** a. · Elle **me l'**a dit. | I give it to him. · There are some. · She told me (it). | [img:ordre_pronoms.png] // 🧠 "Il y en a" (there is / are some) is the most common combination in the language.
 🧩 | Je donne le livre à Paul → Je ___ ___ donne. | Je **le lui** donne. | Je **le lui** donne demain. | I'm giving it to him tomorrow. | 🧠 le/la/les come BEFORE lui/leur.
 🧩 | Elle m'a dit ça → Elle ___ ___ a dit. | Elle **me l'**a dit. | Elle **me l'**a dit hier. | She told me (it) yesterday. | 🧠 me/te/nous/vous come BEFORE le/la/les.
 🧩 | Il y a des pommes ? — Oui, il ___ ___ a. | il **y en** a | Oui, il **y en** a trois. | Yes, there are three (of them). | 🧠 y always before en.
 🧩 | Tu envoies les documents à tes parents ? — Oui, je ___ ___ envoie. | je **les leur** envoie | Oui, je **les leur** envoie ce soir. | Yes, I'm sending them to them tonight. | les + leur (never ✗ leur les).
-🎯 | le / la / les vs lui / leur | le/la/les = DIRECT object (no à) · lui/leur = INDIRECT (à + person) | J'aide ma sœur → je **l'**aide. / Je parle à ma sœur → je **lui** parle. | I help her. / I talk to her. | ⚠️ Know the verb: aider qqn (direct), téléphoner à qqn (indirect), demander à qqn (indirect).
-📍 | Where does the pronoun go in the passé composé? | BEFORE the auxiliary | Je **l'**ai vu. / Je ne **l'**ai pas vu. | I saw him/it. / I didn't see him/it. |
-📍 | Where does the pronoun go with an infinitive? | BEFORE the infinitive | Je vais **le** faire. / Je veux **lui** parler. | I'm going to do it. / I want to speak to him. | ⚠️ Not before the conjugated verb: ✗ Je le vais faire.
-💪 | Stressed pronoun after chez / avec / pour: "at their place" (a group of men or mixed) | chez **eux** | Je dîne chez **eux** ce soir. | I'm having dinner at their place tonight. | Full set: moi, toi, lui, elle, nous, vous, eux, elles.
 💬 | How do you put strong emphasis on your own opinion at the start of a sentence? | **Moi**, je pense que… | **Moi**, je trouve que c'est une bonne idée. | Personally, I think it's a good idea. | 🧠 Very natural in oral opinion tasks.
 # ---------- Relatifs ----------
 🔗 | qui vs que | qui = SUBJECT of the relative clause (verb follows) · que = OBJECT (a subject follows) | L'homme **qui** parle… / L'homme **que** je vois… | The man who's speaking… / The man (whom) I see… | 🧠 After "qui" comes a verb. After "que" comes a subject (je, il, Marie…).
@@ -42,7 +42,6 @@
 🔧 | faire + infinitive (the causative) | to have something done | Je **fais réparer** ma voiture. | I'm having my car repaired. |
 🎒 | se faire + infinitive | to get (something done to oneself) | Il **s'est fait voler** son portefeuille. | He got his wallet stolen. | Common in news reports (faits divers).
 💬 | Reported speech: présent → ? | imparfait (when the main verb is in the past) | Il a dit : « Je suis fatigué. » → Il a dit qu'il **était** fatigué. | He said he was tired. |
-💬 | Reported speech: futur → ? | conditionnel | Elle a dit : « Je viendrai. » → Elle a dit qu'elle **viendrait**. | She said she would come. |
 💬 | Reported speech: passé composé → ? | plus-que-parfait | Il a dit : « J'ai fini. » → Il a dit qu'il **avait fini**. | He said he had finished. |
 ❔ | Reported yes/no question: Est-ce que… ? → ? | si | « Est-ce que tu as un permis ? » → Il m'a demandé **si** j'avais un permis. | He asked me if I had a licence. |
 ❔ | Reported question: Qu'est-ce que… ? → ? | ce que | « Qu'est-ce que tu veux ? » → Elle m'a demandé **ce que** je voulais. | She asked me what I wanted. |

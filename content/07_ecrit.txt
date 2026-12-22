@@ -1,8 +1,5 @@
 @deck 07 ✍️ Expression écrite · Lettres, courriels, essais
 @type phrase
-!📝 | TEF Canada Expression écrite: the two sections (60 min) | Section A (25 min): continue a news article ("fait divers"), min. 80 words, several paragraphs · Section B (35 min): letter to a newspaper giving your opinion on a statement, min. 200 words, at least 3 arguments | | | 🧠 A = tell a story (passé composé + imparfait!) · B = argue (connectors + subjonctif + concession).
-!📝 | TCF Canada Expression écrite: the three tasks (60 min) | Tâche 1: message (60–120 words) · Tâche 2: article / blog / account with opinions (120–150 words) · Tâche 3: compare two documents, then give your opinion (120–180 words) | | | ⚠️ Respect the min AND max word counts: going outside them can be penalised heavily.
-!🎯 | What examiners reward at CLB 7 (writing) | Clear paragraphs · task fully completed · varied connectors · varied tenses (incl. conditionnel / subjonctif) · correct agreements · consistent register (tu OR vous) | | | 🧠 Before submitting, check: agreements (-e / -s), accents, tu/vous consistency, every paragraph has a connector.
 # ---------- Formal letter / email ----------
 ✉️ | Madame, Monsieur, | Dear Sir or Madam, (formal greeting, recipient unknown) | | | ⚠️ Comma after it; no "Cher" in a formal letter to an unknown recipient.
 🏛️ | Monsieur le Maire, / Madame la Directrice, | Dear Mayor, / Dear Director, (formal, known title) | | |
@@ -59,7 +56,6 @@
 🏁 | Pour toutes ces raisons, … | For all these reasons, … | **Pour toutes ces raisons**, j'appuie ce projet. | For all these reasons, I support this project. | 🧠 Opening of your conclusion.
 ⚖️ | les avantages l'emportent sur les inconvénients | the advantages outweigh the drawbacks | Tout bien considéré, **les avantages l'emportent sur les inconvénients**. | All things considered, the pros outweigh the cons. | l'emporter sur = to prevail over.
 # ---------- Fait divers (TEF Section A) ----------
-!📰 | Fait divers (TEF Section A): the tense recipe | passé composé for the events · imparfait for the scene · plus-que-parfait for what happened before · conditionnel for unconfirmed info | | | 🧠 Answer the 5 W's: who? where? when? what happened? consequences?
 🌃 | Hier soir, vers 22 h, … | Last night, around 10 p.m., … | **Hier soir, vers 22 h**, un incendie s'est déclaré dans un immeuble. | Last night, around 10 p.m., a fire broke out in a building. | s'est déclaré = broke out (fire, epidemic).
 💥 | L'accident s'est produit… | The accident happened… | **L'accident s'est produit** à l'angle des rues Sainte-Catherine et Peel. | The accident happened at the corner of Sainte-Catherine and Peel. | se produire / avoir lieu = to happen / take place.
 👁️ | Selon des témoins, … | According to witnesses, … | **Selon des témoins**, le conducteur roulait trop vite. | According to witnesses, the driver was going too fast. |
@@ -69,3 +65,22 @@
 😅 | Plus de peur que de mal. | More fear than harm. (No serious damage) | | | Classic journalistic phrase. Perfect last line.
 ⚡ | Tout à coup / Soudain, … | Suddenly, … | **Soudain**, le courant a été coupé. | Suddenly, the power went out. | → always followed by the passé composé.
 ✅ | Finalement, tout est rentré dans l'ordre. | In the end, everything went back to normal. | | |
+# EN → FR sentences
+>🖋️ | I'm writing to you regarding your job offer. | Je vous écris au sujet de votre offre d'emploi. | | |
+>📎 | Please find my CV attached. | Vous trouverez ci-joint mon curriculum vitæ. | | |
+>🙇 | I would be grateful if you would reply quickly. | Je vous serais reconnaissant(e) de bien vouloir me répondre rapidement. | | |
+>🫡 | I remain at your disposal for any further information. | Je reste à votre disposition pour tout renseignement complémentaire. | | |
+>🎀 | Yours sincerely (formal closing) | Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées. | | |
+>📬 | Despite my many follow-ups, I've received no reply. | Malgré mes nombreuses relances, je n'ai reçu aucune réponse. | | | 🔑 ne… aucune.
+>📢 | I wish to express my dissatisfaction. | Je tiens à vous faire part de mon mécontentement. | | |
+>🌃 | Last night, around 10 p.m., a fire broke out in a building. | Hier soir, vers 22 h, un incendie s'est déclaré dans un immeuble. | | | 🔑 Fait divers opener.
+>😮‍💨 | Fortunately, nobody was injured. | Heureusement, personne n'a été blessé. | | | 🔑 personne ne (no pas).
+>👁️ | According to witnesses, the driver was speeding. | Selon des témoins, le conducteur roulait trop vite. | | | 🔑 imparfait = background.
+>📈 | Nowadays, more and more young people work remotely. | De nos jours, de plus en plus de jeunes travaillent à distance. | | |
+>🔥 | This phenomenon sparks a lot of debate. | Ce phénomène suscite de nombreux débats. | | |
+>📣 | Supporters of this measure claim it creates jobs. | Les partisans de cette mesure affirment qu'elle crée des emplois. | | |
+>🗯️ | Its critics, on the other hand, maintain that it costs too much. | Ses détracteurs, en revanche, soutiennent qu'elle coûte trop cher. | | |
+>🤔 | One may wonder whether this solution is really effective. | On peut se demander si cette solution est vraiment efficace. | | |
+>⏰ | It's high time to act. | Il est grand temps d'agir. | | |
+>🏁 | For all these reasons, I support this project. | Pour toutes ces raisons, j'appuie ce projet. | | | 🍁 appuyer = to support (Canada) · soutenir.
+>⚖️ | All things considered, the advantages outweigh the drawbacks. | Tout bien considéré, les avantages l'emportent sur les inconvénients. | | |

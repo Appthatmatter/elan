@@ -1,6 +1,5 @@
 @deck 37 👂 Écoute fine · Sons qui piègent
 @type phrase
-!👂 | Why the listening deck? | In the listening test, one tiny sound decides the answer: le / les, ils ont / ils sont, j'ai fait / je fais. Tap 🔊, listen with your eyes on the SOUND, then flip. | | | 🧠 Replay each card 2–3 times. Your ear learns by contrast.
 👂 | le livre / les livres | **le** [lə] = one · **les** [le] = several | Tu as lu **les** livres ? | Have you read the books? | 🎯 In speech the plural is heard ONLY in the article: livre and livres sound the same.
 👂 | de / des | **de** [də] · **des** [de] | Il mange **des** fruits. | He eats fruit. | Same short « e » vs open « é » contrast as le / les.
 👂 | ils ont / ils sont | **ils ont** [ilzɔ̃] (z sound) = they have · **ils sont** [ilsɔ̃] (s sound) = they are | **Ils ont** froid, mais **ils sont** contents. | They're cold, but they're happy. | 🎯 Classic trap: listen for z (avoir) vs s (être).

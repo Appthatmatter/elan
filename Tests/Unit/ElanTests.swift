@@ -54,13 +54,11 @@ final class ElanTests: XCTestCase {
 
     // MARK: Queue
 
-    func testGuideComesFirstAndIsFree() {
+    func testBaseComesFirst() {
         let store = Store(directory: folder())
         let q = store.currentQueue(now: day(0))
-        let guide = store.cards.filter { $0.deck == "00" }.count
-        XCTAssertGreaterThan(guide, 5)
-        XCTAssertTrue(q.new.prefix(guide).allSatisfy { store.cardsByID[$0]?.deck == "00" })
-        XCTAssertEqual(q.new.count, guide + store.settings.newPerDay)
+        XCTAssertEqual(q.new.count, store.settings.newPerDay)
+        XCTAssertTrue(q.new.allSatisfy { store.cardsByID[$0]?.deck == "B0" })
         XCTAssertEqual(store.nextCard(deck: nil, reviewsSinceNew: 0, now: day(0)), q.new.first)
     }
 
@@ -91,9 +89,7 @@ final class ElanTests: XCTestCase {
             if blocks.last != s { blocks.append(s) }
         }
         print("YEAR staircase \(blocks.joined(separator: " "))")
-        XCTAssertEqual(blocks.prefix(38).map { $0 }, ["00", "B0", "29", "30", "35", "03", "04", "36", "25", "22", "22r", "05", "05r",
-                                                     "06", "06r", "31", "31r", "28", "01", "02", "07", "07r", "34", "27", "34r",
-                                                     "37", "33", "37r", "10", "10r", "11", "11r", "12", "12r", "13", "17", "17r", "13r"])
+        XCTAssertEqual(blocks, ["B0", "29", "30", "35", "03", "04", "36", "25", "22", "22r", "05", "05r", "06", "06r", "31", "28", "31r", "01", "02", "07", "07r", "34", "27", "37", "34r", "33", "10", "11", "10r", "11r", "12", "13", "12r", "13r", "17", "18", "17r", "18r", "08", "09", "08r", "09r", "26", "16", "14", "16r", "14r", "15", "19", "20", "15r", "19r", "20r", "21", "23", "21r", "23r", "32", "24", "32r", "24r"])
         XCTAssertEqual(Set(blocks).count, blocks.count, "a section was interrupted")
         XCTAssertEqual(seen.count, store.cards.count)
         for id in seen {
@@ -133,7 +129,6 @@ final class ElanTests: XCTestCase {
             _ = store.answer(c.id, rating: .good, seconds: 4, now: day(0))
             _ = store.answer(c.id, rating: .good, seconds: 4, now: day(0).addingTimeInterval(700))
         }
-        for c in store.cards where c.deck == "00" { store.completeLesson(c.id, now: day(0)) }
         store.updateSettings { $0.maxReviewsPerDay = 9999 }
         let q = store.currentQueue(now: day(1))
         XCTAssertEqual(q.new.count, 15)

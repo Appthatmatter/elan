@@ -42,3 +42,10 @@
 ✏️ | Il est essentiel que les jeunes ___ (avoir) accès à l'éducation. | aient | Il est essentiel que les jeunes **aient** accès à l'éducation. | It's essential that young people have access to education. |
 ✏️ | Je t'explique pour que tu ___ (comprendre). | comprennes | Je t'explique pour que tu **comprennes**. | I'm explaining so that you understand. |
 ✏️ | Je pense qu'il ___ (avoir) raison. | a | Je pense qu'il **a** raison. | I think he's right. | Affirmative opinion → indicatif.
+# EN → FR sentences
+>🌈 | Although it's difficult, I won't give up. | Bien que ce soit difficile, je n'abandonnerai pas. | | | 🔑 bien que + subjonctif (soit) · futur négatif.
+>⚖️ | It is essential that everyone be able to find housing. | Il est essentiel que tout le monde puisse trouver un logement. | | | 🔑 Il est essentiel que + subjonctif (puisse).
+>🙅 | I don't think this measure is fair. | Je ne pense pas que cette mesure soit juste. | | | 🔑 Negative opinion → subjonctif.
+>🌤️ | I hope you'll come to the party. | J'espère que tu viendras à la fête. | | | 🔑 espérer → INDICATIF (futur).
+>🔄 | I need to renew my work permit before it expires. | Je dois renouveler mon permis de travail avant qu'il expire. | | | 🔑 avant que + subjonctif.
+>🏆 | It's the best decision I've ever made. | C'est la meilleure décision que j'aie jamais prise. | | | 🔑 superlative + subjonctif + agreement (prise).

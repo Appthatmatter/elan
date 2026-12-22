@@ -1,6 +1,5 @@
 @deck 29 ✍️ Orthographe & homophones (écrit)
 @type grammar
-!✍️ | Why homophones matter in the writing test | French has many words that sound the same but are spelled differently (a/à, et/est, ces/ses…). These are the most frequent spelling mistakes, and examiners notice them. | | | 🧠 Each card below gives you a quick substitution test you can do in your head while writing.
 ✏️ | Il ___ trois enfants. (a / à) | **a** | Il **a** trois enfants. | He has three children. | 🧠 Test: replace with "avait". If it works → a (verb avoir).
 ✏️ | Je vais ___ Montréal. (a / à) | **à** | Je vais **à** Montréal. | I'm going to Montreal. | "avait" doesn't fit → à (preposition).
 ✏️ | Mon frère ___ médecin. (et / est) | **est** | Mon frère **est** médecin. | My brother is a doctor. | 🧠 Test: replace with "était". If it works → est (verb être).
@@ -25,4 +24,3 @@
 ✏️ | Il y a ___ problèmes. (peu de / peut de) | **peu de** | Il y a **peu de** problèmes. | There are few problems. | peu = little / few. peut = verb pouvoir (il peut).
 ✏️ | Ils ___ venir demain. (peut / peuvent) | **peuvent** | Ils **peuvent** venir demain. | They can come tomorrow. | ⚠️ Ils/elles → -ent (silent!). Check every plural subject.
 ✏️ | Les enfants ___ (jouer, présent) dehors. | **jouent** | Les enfants **jouent** dehors. | The children are playing outside. | ⚠️ The -ent is silent: easy to forget in writing.
-✏️ | Les lettres que j'ai ___ (écrire). | **écrites** | Les lettres que j'ai **écrites** sont sur la table. | The letters I wrote are on the table. | avoir + direct object BEFORE the verb → agreement (-es).
