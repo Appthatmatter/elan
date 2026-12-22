@@ -35,7 +35,6 @@ targets:
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "Élan enregistre ta voix pendant les exercices d'oral pour que tu puisses te réécouter. L'enregistrement reste sur ton iPhone."
         INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Élan transcrit ton enregistrement pour analyser ta réponse orale. C'est fait sur ton iPhone quand il le permet, sinon par les serveurs d'Apple."
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
-        INFOPLIST_KEY_UIFileSharingEnabled: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ENABLE_PREVIEWS: NO
@@ -67,7 +66,6 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_NSFaceIDUsageDescription: "Sou uses Face ID to keep your finances private."
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.finance
-        INFOPLIST_KEY_UIFileSharingEnabled: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ENABLE_PREVIEWS: NO
