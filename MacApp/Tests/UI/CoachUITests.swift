@@ -10,13 +10,13 @@ final class CoachUITests: XCTestCase {
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
     }
 
-    func launch(demo: Bool, claude: Bool) {
+    func launch(demo: Bool, claude: Bool, dark: Bool = false) {
         app = XCUIApplication()
         app.launchEnvironment["ELAN_DIR"] = dir.path
         // The stand-in for Claude is compiled into the test build of the app.
         if demo { app.launchEnvironment["ELAN_DEMO"] = "1" }
         if claude { app.launchEnvironment["ELAN_FAKE"] = "1" }
-        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES"]
+        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES"] + (dark ? ["-AppleInterfaceStyle", "Dark"] : [])
         app.launch()
         app.activate()
     }
@@ -81,7 +81,7 @@ final class CoachUITests: XCTestCase {
     }
 
     func testWritingIsCorrected() {
-        launch(demo: true, claude: true)
+        launch(demo: true, claude: true, dark: true)
         go("write")
         shot("09-writing-list")
         button("task-tef-eb").click()
@@ -96,7 +96,7 @@ final class CoachUITests: XCTestCase {
     }
 
     func testSpeakingByTyping() {
-        launch(demo: true, claude: true)
+        launch(demo: true, claude: true, dark: true)
         go("speak")
         button("task-tef-oa").click()
         shot("12-speaking-intro")

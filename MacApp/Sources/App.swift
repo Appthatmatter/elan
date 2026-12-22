@@ -56,7 +56,7 @@ enum Page: String, CaseIterable, Identifiable {
 
 struct RootView: View {
     @EnvironmentObject var coach: Coach
-    @State private var page: Page? = .today
+    @State private var page = Page.today
     @State private var session = false
 
     var body: some View {
@@ -65,7 +65,7 @@ struct RootView: View {
                 SessionView { session = false; coach.refreshPlan() }
             } else {
                 NavigationSplitView {
-                    List(selection: $page) {
+                    List {
                         row(.today)
                         Section("Practise") { ForEach([Page.write, .speak, .listen, .read, .drill]) { row($0) } }
                         Section("You") { ForEach([Page.mistakes, .progress, .settings]) { row($0) } }
@@ -83,13 +83,23 @@ struct RootView: View {
     }
 
     private func row(_ p: Page) -> some View {
-        Label(p.label, systemImage: p.icon).tag(p)
-            .badge(p == .mistakes ? Engine.due(coach.saved, now: coach.now, limit: 99).count : 0)
-            .accessibilityIdentifier("nav-\(p.rawValue)")
+        let due = p == .mistakes ? Engine.due(coach.saved, now: coach.now, limit: 99).count : 0
+        return Button { page = p } label: {
+            HStack {
+                Label(p.label, systemImage: p.icon).fontWeight(page == p ? .semibold : .regular)
+                Spacer()
+                if due > 0 { Text("\(due)").font(.callout.weight(.semibold)).monospacedDigit().foregroundStyle(Theme.red) }
+            }
+            .padding(.vertical, 4).padding(.horizontal, 6).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .listRowBackground(RoundedRectangle(cornerRadius: 7).fill(page == p ? Theme.blue.opacity(0.16) : .clear).padding(.horizontal, 8))
+        .accessibilityIdentifier("nav-\(p.rawValue)")
+        .accessibilityAddTraits(page == p ? .isSelected : [])
     }
 
     @ViewBuilder private var detail: some View {
-        switch page ?? .today {
+        switch page {
         case .today: TodayView(start: { session = true }, open: { page = $0 })
         case .write: TaskListView(module: .write)
         case .speak: TaskListView(module: .speak)

@@ -283,7 +283,7 @@ enum Engine {
             let m = min(max(4, dueNow.count * 2 / 3), max(5, total / 6))
             let names = Dictionary(grouping: dueNow, by: \.skill).sorted { $0.value.count != $1.value.count ? $0.value.count > $1.value.count : $0.key < $1.key }
             blocks.append(Block(kind: .fix, minutes: m, title: "Fix your own mistakes",
-                                reason: "\(dueNow.count) due, mostly \(Library.name(names[0].key).lowercased())."))
+                                reason: "\(dueNow.count) due" + (names[0].value.count > 1 ? ", mostly \(Library.name(names[0].key).lowercased())." : ".")))
             left -= m
         }
 
@@ -306,16 +306,18 @@ enum Engine {
 
         func reason(_ m: Module) -> String {
             guard let l = level(m, saved) else { return "Not measured yet." }
-            return l.high < 7 ? "Around NCLC \(l.low)–\(l.high): below your target." : "Around NCLC \(l.low)–\(l.high): keep it warm."
+            let n = l.low == l.high ? "\(l.low)" : "\(l.low)–\(l.high)"
+            return "Around NCLC \(n): " + (l.high < 7 ? "below your target." : "keep it warm.")
         }
         func addInput(_ m: Module) {
             let mins = 12
             blocks.append(Block(kind: m == .listen ? .listen : .read, minutes: mins, title: m == .listen ? "Listen" : "Read", reason: reason(m)))
             left -= mins
         }
-        func addOutput(_ m: Module) {
+        func addOutput(_ m: Module, onlyIfItFits: Bool = false) {
             guard let t = nextTask(m, saved, tasks) else { return }
             let mins = m == .write ? t.suggestedMinutes + 8 : max(10, t.talkSeconds / 60 + 6)
+            if onlyIfItFits, mins > left + 6 { return }
             blocks.append(Block(kind: m == .write ? .write : .speak, minutes: mins, title: (m == .write ? "Write: " : "Speak: ") + t.title,
                                 reason: reason(m), taskID: t.id))
             left -= mins
@@ -326,7 +328,7 @@ enum Engine {
         } else {
             addOutput(outs[0])
             if left >= 8 { addInput(ins[0]) }
-            if left >= 14 { addOutput(outs[1]) }
+            if left >= 8 { addOutput(outs[1], onlyIfItFits: true) }
             if left >= 10 { addInput(ins[1]) }
             // Long day: a second document, then the next weak spots.
             if left >= 20 { addInput(ins[0]) }
