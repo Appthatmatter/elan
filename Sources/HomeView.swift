@@ -64,7 +64,7 @@ struct HomeView: View {
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(Theme.blue)
+                    .background(Theme.blueFill)
                     .foregroundColor(.white)
                     .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }

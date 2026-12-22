@@ -10,11 +10,22 @@ enum UILang {
 func L(_ fr: String, _ en: String) -> String { UILang.english ? en : fr }
 
 enum Theme {
-    static let blue = Color(red: 0.15, green: 0.39, blue: 0.92)
-    static let red = Color(red: 0.78, green: 0.06, blue: 0.18)
-    static let green = Color(red: 0.09, green: 0.55, blue: 0.33)
-    static let amber = Color(red: 0.85, green: 0.52, blue: 0.0)
-    static let purple = Color(red: 0.43, green: 0.24, blue: 0.75)
+    /// Brighter versions in dark mode, so coloured text stays readable on black.
+    static let blue = adaptive((0.15, 0.39, 0.92), dark: (0.42, 0.64, 1.0))
+    static let red = adaptive((0.78, 0.06, 0.18), dark: (1.0, 0.45, 0.47))
+    static let green = adaptive((0.09, 0.55, 0.33), dark: (0.32, 0.80, 0.52))
+    static let amber = adaptive((0.72, 0.42, 0.0), dark: (1.0, 0.70, 0.25))
+    static let purple = adaptive((0.43, 0.24, 0.75), dark: (0.74, 0.60, 1.0))
+    /// Behind white text: the same in both modes.
+    static let blueFill = Color(red: 0.15, green: 0.39, blue: 0.92)
+    static let purpleFill = Color(red: 0.43, green: 0.24, blue: 0.75)
+
+    private static func adaptive(_ l: (CGFloat, CGFloat, CGFloat), dark d: (CGFloat, CGFloat, CGFloat)) -> Color {
+        Color(uiColor: UIColor { t in
+            let c = t.userInterfaceStyle == .dark ? d : l
+            return UIColor(red: c.0, green: c.1, blue: c.2, alpha: 1)
+        })
+    }
     static let card = Color(uiColor: .secondarySystemBackground)
 }
 

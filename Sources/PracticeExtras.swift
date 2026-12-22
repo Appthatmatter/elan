@@ -214,6 +214,7 @@ struct ComprehensionView: View {
                                 .padding(.vertical, 14)
                         }
                         .buttonStyle(.borderedProminent)
+                        .tint(Theme.blueFill)
                         .disabled(onePlay && plays >= 1 && !done)
                         Toggle(L("Mode examen : une seule écoute", "Exam mode: one play only"), isOn: $onePlay)
                             .font(.subheadline)

@@ -212,6 +212,7 @@ struct OralTaskView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
+                    .tint(Theme.blueFill)
                 } else {
                     if phase == .prep {
                         Button {
@@ -460,6 +461,7 @@ struct WritingTaskView: View {
                         .padding(.vertical, 6)
                 }
                 .buttonStyle(.borderedProminent)
+                .tint(Theme.blueFill)
                 .disabled(wordCount < 20 || savedNote)
                 .onChange(of: text) { _ in savedNote = false }
 

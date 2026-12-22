@@ -35,6 +35,8 @@ final class ElanUITests: XCTestCase {
         shot("04-after-12")
         // Undo brings the previous card back.
         app.buttons["Undo"].tap()
+        XCTAssertTrue(app.buttons["Show answer"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Undo"].isEnabled, "several answers can be undone in a row")
         shot("04b-undo")
     }
 

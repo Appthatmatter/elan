@@ -139,6 +139,7 @@ struct ListeningQuizView: View {
                             Text(L("Suivant", "Next")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
                         }
                         .buttonStyle(.borderedProminent)
+                        .tint(Theme.blueFill)
                     }
                 }
             }
@@ -221,6 +222,7 @@ struct DictationView: View {
                             Label(L("Écouter", "Listen"), systemImage: "speaker.wave.2.fill").frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent)
+                        .tint(Theme.blueFill)
                         Button { play(s, slow: true) } label: {
                             Label(L("Lentement", "Slowly"), systemImage: "tortoise.fill").frame(maxWidth: .infinity)
                         }
@@ -248,11 +250,13 @@ struct DictationView: View {
                             Text(L("Suivant", "Next")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
                         }
                         .buttonStyle(.borderedProminent)
+                        .tint(Theme.blueFill)
                     } else {
                         Button { check(s) } label: {
                             Text(L("Vérifier", "Check")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
                         }
                         .buttonStyle(.borderedProminent)
+                        .tint(Theme.blueFill)
                         .disabled(typed.trimmingCharacters(in: .whitespaces).isEmpty)
                     }
                 }
@@ -337,6 +341,7 @@ struct DrillResult: View {
                 Text(L("Encore une série", "Another round")).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
             }
             .buttonStyle(.borderedProminent)
+            .tint(Theme.blueFill)
             Button(L("Terminer", "Done"), action: close).buttonStyle(.bordered)
         }
         .padding(.top, 40)

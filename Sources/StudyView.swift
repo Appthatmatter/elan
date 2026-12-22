@@ -348,7 +348,7 @@ struct StudyView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 18)
-                        .background(Theme.purple)
+                        .background(Theme.purpleFill)
                         .foregroundColor(.white)
                         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
@@ -361,7 +361,7 @@ struct StudyView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 18)
-                        .background(Theme.blue)
+                        .background(Theme.blueFill)
                         .foregroundColor(.white)
                         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
@@ -464,7 +464,7 @@ struct FinishedView: View {
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(Theme.blue)
+                    .background(Theme.blueFill)
                     .foregroundColor(.white)
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
@@ -496,7 +496,7 @@ struct WaitView: View {
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(Theme.blue)
+                    .background(Theme.blueFill)
                     .foregroundColor(.white)
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             }
