@@ -320,7 +320,11 @@ enum Demo {
     }
     /// Answers like Claude Code would, without the internet.
     static func fakeClaude(in dir: URL) -> String {
-        func wrap(_ key: String, _ v: Any) -> Data { (try? JSONSerialization.data(withJSONObject: ["type": "result", "is_error": false, "result": "ok", key: v])) ?? Data() }
+        func wrap(_ key: String, _ v: Any) -> Data {
+            var d: [String: Any] = ["type": "result", "is_error": false, "result": "ok"]
+            d[key] = v
+            return (try? JSONSerialization.data(withJSONObject: d)) ?? Data()
+        }
         let f = (try? JSONSerialization.jsonObject(with: JSONEncoder().encode(sample))) ?? [:]
         try? wrap("structured_output", f).write(to: dir.appendingPathComponent("f.json"))
         try? wrap("result", "Bonjour ! Oui, bien sûr. Le cours a lieu le mardi soir, de dix-huit heures à vingt heures. Qu'est-ce que vous aimeriez savoir ?").write(to: dir.appendingPathComponent("t.json"))

@@ -5,6 +5,10 @@ on:
     branches: [mac]
   workflow_dispatch:
 
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -43,7 +47,6 @@ jobs:
           mkdir -p /tmp/demo report
           (ELAN_DIR=/tmp/demo ELAN_DEMO=1 ELAN_FAKE=1 smoke/Release/ElanCoach.app/Contents/MacOS/ElanCoach > report/smoke.txt 2>&1; echo "exit $?" >> report/smoke.txt) &
           sleep 12; pgrep -l ElanCoach >> report/smoke.txt || echo "NOT RUNNING" >> report/smoke.txt
-          screencapture -x report/smoke.png || true
           pkill ElanCoach || true; sleep 2
           cp ~/Library/Logs/DiagnosticReports/ElanCoach* report/ 2>/dev/null || true
           head -c 1500 report/smoke.txt
