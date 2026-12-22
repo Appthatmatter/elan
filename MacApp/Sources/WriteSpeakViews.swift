@@ -328,7 +328,7 @@ struct SpeakView: View {
                 Text(String(format: "%d:%02d", seconds / 60, seconds % 60)).font(.title3.weight(.semibold)).monospacedDigit().foregroundStyle(seconds > task.talkSeconds ? Theme.green : .primary)
                 Text("of \(task.talkSeconds / 60) min").foregroundStyle(.secondary)
                 Spacer()
-                if task.id == "tef-oa" || task.id == "tcf-o2" { Text("\(questions) questions asked, aim for 10").foregroundStyle(.secondary) }
+                if task.id == "tef-oa" || task.id == "tcf-o2" { Text("\(questions) question\(questions == 1 ? "" : "s") asked, aim for 10").foregroundStyle(.secondary) }
             }
             ForEach(turns) { t in
                 HStack {

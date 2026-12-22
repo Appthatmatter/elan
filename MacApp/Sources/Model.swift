@@ -152,7 +152,7 @@ struct Block: Codable, Identifiable, Equatable {
 
 struct Prefs: Codable, Equatable {
     var exam = "TEF Canada"
-    var examDate: Date? = nil
+    var examDate: Date? = Calendar.current.date(from: DateComponents(year: 2027, month: 4, day: 3))
     var minutes = 60
     var voice = "fr-CA"
     var rate = 0.5

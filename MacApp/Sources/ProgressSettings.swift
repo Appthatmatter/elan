@@ -98,7 +98,7 @@ struct SettingsPage: View {
                 Picker("Accent", selection: pref(\.voice)) { Text("Canada").tag("fr-CA"); Text("France").tag("fr-FR") }
                 HStack { Text("Speed"); Slider(value: pref(\.rate), in: 0.38...0.6); Button("Test") { Speaker.shared.say("Bonjour ! Aujourd'hui, on travaille vos points faibles.", language: coach.saved.prefs.voice, rate: coach.saved.prefs.rate) } }
                 if Speaker.onlyBasicVoice(coach.saved.prefs.voice) {
-                    Text("Only the basic voice is installed. For a natural one, free: System Settings › Accessibility › Spoken Library › System Voice › Manage Voices › French, then download an Enhanced or Premium voice.").font(.callout).foregroundStyle(Theme.amber)
+                    Text("Only the basic voice is installed. For a natural one, free: System Settings › Accessibility › Spoken Content › System Voice › Manage Voices › French, then download an Enhanced or Premium voice.").font(.callout).foregroundStyle(Theme.amber)
                 }
             }
             Section("Élan on your iPhone") {
