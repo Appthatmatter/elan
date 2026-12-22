@@ -1,0 +1,60 @@
+    t =    80.20s Find the Target Application 'io.github.elanfr.Elan'
+    t =    80.83s Added attachment named '12-settings-0'
+    t =    80.84s Swipe up Target Application 'io.github.elanfr.Elan'
+    t =    80.84s     Wait for io.github.elanfr.Elan to idle
+    t =    80.85s     Find the Target Application 'io.github.elanfr.Elan'
+    t =    81.02s     Check for interrupting elements affecting "Élan" Application
+    t =    81.28s     Synthesize event
+    t =    81.74s     Wait for io.github.elanfr.Elan to idle
+    t =    84.04s Find the Target Application 'io.github.elanfr.Elan'
+    t =    84.48s Added attachment named '12-settings-1'
+    t =    84.48s Swipe up Target Application 'io.github.elanfr.Elan'
+    t =    84.48s     Wait for io.github.elanfr.Elan to idle
+    t =    84.49s     Find the Target Application 'io.github.elanfr.Elan'
+    t =    84.60s     Check for interrupting elements affecting "Élan" Application
+    t =    84.76s     Synthesize event
+    t =    85.20s     Wait for io.github.elanfr.Elan to idle
+    t =    86.35s Find the Target Application 'io.github.elanfr.Elan'
+    t =    86.75s Added attachment named '12-settings-2'
+    t =    86.75s Swipe up Target Application 'io.github.elanfr.Elan'
+    t =    86.75s     Wait for io.github.elanfr.Elan to idle
+    t =    86.76s     Find the Target Application 'io.github.elanfr.Elan'
+    t =    86.88s     Check for interrupting elements affecting "Élan" Application
+    t =    87.01s     Synthesize event
+    t =    87.47s     Wait for io.github.elanfr.Elan to idle
+    t =    88.07s Find the Target Application 'io.github.elanfr.Elan'
+    t =    88.63s Added attachment named '12-settings-3'
+    t =    88.64s Swipe up Target Application 'io.github.elanfr.Elan'
+    t =    88.64s     Wait for io.github.elanfr.Elan to idle
+    t =    88.65s     Find the Target Application 'io.github.elanfr.Elan'
+    t =    88.82s     Check for interrupting elements affecting "Élan" Application
+    t =    89.03s     Synthesize event
+    t =    89.56s     Wait for io.github.elanfr.Elan to idle
+    t =    90.21s Find the Target Application 'io.github.elanfr.Elan'
+    t =    90.78s Added attachment named '12-settings-4'
+    t =    90.78s Swipe up Target Application 'io.github.elanfr.Elan'
+    t =    90.79s     Wait for io.github.elanfr.Elan to idle
+    t =    90.79s     Find the Target Application 'io.github.elanfr.Elan'
+    t =    90.99s     Check for interrupting elements affecting "Élan" Application
+    t =    91.18s     Synthesize event
+    t =    91.71s     Wait for io.github.elanfr.Elan to idle
+    t =    92.34s Find the Target Application 'io.github.elanfr.Elan'
+    t =    92.88s Added attachment named '12-settings-5'
+    t =    92.88s Tear Down
+Test Case '-[ElanUITests.ElanUITests testTabs]' passed (97.084 seconds).
+Test Suite 'ElanUITests' passed at 2026-12-22 08:37:37.888.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 353.183 (353.187) seconds
+Test Suite 'ElanUITests.xctest' passed at 2026-12-22 08:37:37.890.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 353.183 (353.191) seconds
+Test Suite 'All tests' passed at 2026-12-22 08:37:37.891.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 353.183 (353.195) seconds
+2026-12-22 08:37:39.858 xcodebuild[6371:23895] [MT] IDETestOperationsObserverDebug: 818.192 elapsed -- Testing started completed.
+2026-12-22 08:37:39.859 xcodebuild[6371:23895] [MT] IDETestOperationsObserverDebug: 0.002 sec, +0.002 sec -- start
+2026-12-22 08:37:39.859 xcodebuild[6371:23895] [MT] IDETestOperationsObserverDebug: 818.192 sec, +818.189 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/elan/elan/out.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

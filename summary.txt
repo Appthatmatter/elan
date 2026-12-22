@@ -1,0 +1,32 @@
+	 Executed 19 tests, with 0 failures (0 unexpected) in 385.325 (385.379) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 385.325 (385.381) seconds
+	 Executed 19 tests, with 0 failures (0 unexpected) in 385.325 (385.385) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 353.183 (353.187) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 353.183 (353.191) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 353.183 (353.195) seconds
+** TEST SUCCEEDED **
+POOL quiz 1298 dictation 1368
+Test Case '-[ElanTests.ElanTests testBacklogPausesNewCards]' passed (7.343 seconds).
+Test Case '-[ElanTests.ElanTests testBackupRoundTrip]' passed (2.142 seconds).
+Test Case '-[ElanTests.ElanTests testButtonsMatchAnki]' passed (0.299 seconds).
+Test Case '-[ElanTests.ElanTests testComprehensionAnswersAreValid]' passed (0.015 seconds).
+Test Case '-[ElanTests.ElanTests testDamagedProgressFileIsRestored]' passed (1.250 seconds).
+Test Case '-[ElanTests.ElanTests testDialogueTurns]' passed (0.015 seconds).
+Test Case '-[ElanTests.ElanTests testDictationMarks]' passed (0.008 seconds).
+Test Case '-[ElanTests.ElanTests testDrillsHaveEnoughGoodSentences]' passed (5.410 seconds).
+Test Case '-[ElanTests.ElanTests testForecastPutsTomorrowsCardsTomorrow]' passed (0.343 seconds).
+Test Case '-[ElanTests.ElanTests testGarbageIsRefused]' passed (0.016 seconds).
+Test Case '-[ElanTests.ElanTests testGuideComesFirstAndIsFree]' passed (0.347 seconds).
+Test Case '-[ElanTests.ElanTests testIntervalsAreOrdered]' passed (3.777 seconds).
+Test Case '-[ElanTests.ElanTests testNewFormatPackage]' passed (0.037 seconds).
+Test Case '-[ElanTests.ElanTests testOldDoubleImportIsMerged]' passed (15.430 seconds).
+Test Case '-[ElanTests.ElanTests testOneYear]' passed (343.301 seconds).
+Test Case '-[ElanTests.ElanTests testOwnDeckIsNotDoubled]' passed (4.040 seconds).
+Test Case '-[ElanTests.ElanTests testReverseCardsAppearOnceLearned]' passed (1.388 seconds).
+Test Case '-[ElanTests.ElanTests testSigningDateIsRead]' passed (0.004 seconds).
+Test Case '-[ElanTests.ElanTests testUndoAnswerAndLesson]' passed (0.158 seconds).
+Test Case '-[ElanUITests.ElanUITests testExamTasks]' passed (86.641 seconds).
+Test Case '-[ElanUITests.ElanUITests testStudyFlow]' passed (169.458 seconds).
+Test Case '-[ElanUITests.ElanUITests testTabs]' passed (97.084 seconds).
+YEAR answers/day median 89 p90 134 max 266 | all cards seen on day 214 | log 28328
+YEAR deck list 7.1 ms | backup 2984 KB in 304 ms
