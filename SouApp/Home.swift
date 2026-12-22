@@ -1,946 +1,510 @@
 import SwiftUI
-import Charts
-
-// MARK: - Periods
 
 enum PeriodKind: String, CaseIterable, Identifiable {
     case day = "Day", week = "Week", month = "Month", year = "Year"
     var id: String { rawValue }
 }
 
-struct PeriodRange {
+struct Period: Equatable {
     let kind: PeriodKind
     let start: Date
     let end: Date
 
-    init(kind: PeriodKind, offset: Int) {
+    init(_ kind: PeriodKind, containing d: Date) {
+        let c = Calendar.current
         self.kind = kind
-        let cal = Calendar.current
-        let now = Date()
-        let s: Date
-        let e: Date
-        switch kind {
-        case .day:
-            s = cal.date(byAdding: .day, value: offset, to: cal.startOfDay(for: now)) ?? now
-            e = cal.date(byAdding: .day, value: 1, to: s) ?? s
-        case .week:
-            let w = cal.dateInterval(of: .weekOfYear, for: now)?.start ?? cal.startOfDay(for: now)
-            s = cal.date(byAdding: .day, value: 7 * offset, to: w) ?? w
-            e = cal.date(byAdding: .day, value: 7, to: s) ?? s
-        case .month:
-            s = cal.date(byAdding: .month, value: offset, to: Ledger.monthStart(now)) ?? now
-            e = cal.date(byAdding: .month, value: 1, to: s) ?? s
-        case .year:
-            let y = cal.dateInterval(of: .year, for: now)?.start ?? now
-            s = cal.date(byAdding: .year, value: offset, to: y) ?? y
-            e = cal.date(byAdding: .year, value: 1, to: s) ?? s
-        }
-        start = s
-        end = e
+        let unit: Calendar.Component = kind == .day ? .day : kind == .week ? .weekOfYear : kind == .month ? .month : .year
+        let i = c.dateInterval(of: unit, for: d) ?? DateInterval(start: d, duration: 86_400)
+        start = i.start; end = i.end
     }
+    func moved(_ n: Int) -> Period {
+        let c = Calendar.current
+        let mid = kind == .day ? c.date(byAdding: .day, value: n, to: start) : kind == .week ? c.date(byAdding: .day, value: 7 * n, to: start)
+            : kind == .month ? c.date(byAdding: .month, value: n, to: start) : c.date(byAdding: .year, value: n, to: start)
+        return Period(kind, containing: (mid ?? start).addingTimeInterval(7200))
+    }
+    var isNow: Bool { start <= Date() && Date() < end }
 
     var title: String {
-        let cal = Calendar.current
-        let f = DateFormatter()
-        let thisYear = cal.isDate(start, equalTo: Date(), toGranularity: .year)
+        let c = Calendar.current, f = DateFormatter(), thisYear = c.isDate(start, equalTo: Date(), toGranularity: .year)
         switch kind {
-        case .day:
-            if cal.isDateInToday(start) { return "Today" }
-            if cal.isDateInYesterday(start) { return "Yesterday" }
-            if cal.isDateInTomorrow(start) { return "Tomorrow" }
-            f.dateFormat = thisYear ? "EEEE d MMMM" : "EEE d MMM yyyy"
-            return f.string(from: start)
+        case .day: return dayTitle(start)
         case .week:
-            f.dateFormat = thisYear ? "d MMM" : "d MMM yy"
-            let last = cal.date(byAdding: .day, value: -1, to: end) ?? end
-            return "\(f.string(from: start)) – \(f.string(from: last))"
-        case .month:
-            return monthTitle(start)
-        case .year:
-            f.dateFormat = "yyyy"
-            return f.string(from: start)
+            if isNow { return "This week" }
+            f.setLocalizedDateFormatFromTemplate(thisYear ? "d MMM" : "d MMM yy")
+            return "\(f.string(from: start)) – \(f.string(from: end.addingTimeInterval(-3600)))"
+        case .month: return monthTitle(start)
+        case .year: f.dateFormat = "yyyy"; return f.string(from: start)
         }
     }
-
     var subtitle: String? {
-        guard kind == .day else { return nil }
-        let cal = Calendar.current
-        if cal.isDateInToday(start) || cal.isDateInYesterday(start) || cal.isDateInTomorrow(start) {
-            let f = DateFormatter()
-            f.dateFormat = "EEEE d MMMM"
-            return f.string(from: start)
+        let f = DateFormatter()
+        switch kind {
+        case .day where Calendar.current.isDateInToday(start) || Calendar.current.isDateInYesterday(start): f.setLocalizedDateFormatFromTemplate("EEEE d MMMM"); return f.string(from: start)
+        case .week where isNow: f.setLocalizedDateFormatFromTemplate("d MMM"); return "\(f.string(from: start)) – \(f.string(from: end.addingTimeInterval(-3600)))"
+        default: return nil
         }
-        return nil
     }
 }
 
-// MARK: - Home
+struct DayGroup: Identifiable { let day: Date; let items: [Txn]; var id: Date { day } }
+
+func byDay(_ list: [Txn]) -> [DayGroup] {
+    var out: [DayGroup] = [], cur: [Txn] = [], day: Date?
+    for t in list {
+        let d = Calendar.current.startOfDay(for: t.date)
+        if d != day { if let day { out.append(DayGroup(day: day, items: cur)) }; cur = []; day = d }
+        cur.append(t)
+    }
+    if let day { out.append(DayGroup(day: day, items: cur)) }
+    return out
+}
 
 struct HomeView: View {
     @EnvironmentObject var ledger: Ledger
-    @AppStorage("homePeriod") private var kindRaw = PeriodKind.day.rawValue
-    @State private var offset = 0
+    @AppStorage("homePeriod2") private var kindRaw = PeriodKind.month.rawValue
+    @State private var anchor = Date()
     @State private var forward = true
-    @State private var adding = false
-    @State private var editing: Txn?
-    @State private var search = ""
+    @State private var sheet: EntryRequest?
+    @State private var show = Show.all
+    @State private var calendar = false
     @State private var selecting = false
     @State private var selected = Set<String>()
-    @State private var confirmBulkDelete = false
-    @State private var addIncome = false
+    @State private var confirmDelete = false
+    @State private var searching = false
 
-    private var kind: PeriodKind { PeriodKind(rawValue: kindRaw) ?? .day }
-    private var range: PeriodRange { PeriodRange(kind: kind, offset: offset) }
+    enum Show { case all, out, `in` }
+    struct EntryRequest: Identifiable { let id = UUID(); var existing: Txn?; var day: Date?; var income = false; var template: Txn? }
+
+    private var kind: PeriodKind { PeriodKind(rawValue: kindRaw) ?? .month }
+    private var period: Period { Period(kind, containing: anchor) }
 
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .bottom) {
-                VStack(spacing: 8) {
-                    if search.isEmpty {
-                        Picker("View", selection: Binding(get: { kind }, set: { k in
-                            withAnimation { kindRaw = k.rawValue; offset = 0 }
-                        })) {
-                            ForEach(PeriodKind.allCases) { Text($0.rawValue).tag($0) }
-                        }
-                        .pickerStyle(.segmented)
-                        .padding(.horizontal)
-
-                        header
+            Group { if ledger.data.txns.isEmpty { Welcome { sheet = EntryRequest() } } else { main } }
+                .background(Look.page.ignoresSafeArea())
+                .navigationTitle("Sou").navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .navigationBarLeading) {
+                        if !ledger.data.txns.isEmpty { Button(selecting ? "Done" : "Select") { withAnimation { selecting.toggle(); selected = [] } } }
                     }
-
-                    ZStack {
-                        content
-                            .id("\(kindRaw)|\(offset)|\(search.isEmpty)")
-                            .transition(.asymmetric(insertion: .move(edge: forward ? .trailing : .leading).combined(with: .opacity),
-                                                    removal: .move(edge: forward ? .leading : .trailing).combined(with: .opacity)))
-                    }
-                    .clipped()
-                }
-
-                if selecting {
-                    bulkBar
-                } else {
-                HStack(alignment: .bottom) {
-                    if let d = ledger.lastDeleted {
-                        UndoToast(t: d)
-                    }
-                    Spacer()
-                    Button {
-                        haptic(.medium)
-                        addIncome = false
-                        adding = true
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.title.weight(.semibold))
-                            .foregroundColor(.white)
-                            .frame(width: 64, height: 64)
-                            .background(Circle().fill(Color.accentColor))
-                            .shadow(color: .black.opacity(0.25), radius: 8, y: 4)
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        if selecting { Button("All") { let ids = Set(list.map(\.id)); selected = selected == ids ? [] : ids } }
+                        else if !ledger.data.txns.isEmpty { Button { searching = true } label: { Image(systemName: "magnifyingglass") }.accessibilityLabel("Search").accessibilityIdentifier("search") }
                     }
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 14)
-                }
-            }
-            .navigationTitle("Sou")
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button(selecting ? "Done" : "Select") {
-                        withAnimation { selecting.toggle(); selected.removeAll() }
-                    }
-                }
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    if selecting {
-                        Button(selected.count == list.count && !list.isEmpty ? "None" : "All") {
-                            selected = selected.count == list.count ? [] : Set(list.map { $0.id })
-                        }
-                    }
-                }
-            }
-            .confirmationDialog("Delete \(selected.count) entries? This can't be undone.", isPresented: $confirmBulkDelete, titleVisibility: .visible) {
-                Button("Delete \(selected.count)", role: .destructive) {
-                    ledger.deleteMany(selected)
-                    selected.removeAll()
-                    selecting = false
-                }
-            }
-            .onChange(of: ledger.quickAdd) { _ in openQuickAdd() }
-            .onAppear { openQuickAdd() }
-            .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $search, prompt: "Search all entries")
-            .sheet(isPresented: $adding) {
-                EntrySheet(existing: nil, defaultDate: kind == .day ? range.start : nil, startIncome: addIncome)
-            }
-            .sheet(item: $editing) { t in EntrySheet(existing: t) }
+                .navigationDestination(isPresented: $searching) { SearchView() }
         }
+        .sheet(item: $sheet) { r in EntrySheet(existing: r.existing, day: r.day, income: r.income, template: r.template) }
+        .confirmationDialog("Delete \(selected.count) entries?", isPresented: $confirmDelete, titleVisibility: .visible) {
+            Button("Delete \(selected.count)", role: .destructive) { ledger.delete(selected); selected = []; selecting = false }
+        }
+        .onChange(of: ledger.quickAdd) { _ in openQuick() }
+        .onAppear(perform: openQuick)
     }
 
-    private var header: some View {
-        HStack {
-            Button { step(-1) } label: { Image(systemName: "chevron.left").font(.headline).padding(10) }
-            Spacer()
-            VStack(spacing: 1) {
-                Text(range.title).font(.headline)
-                if let sub = range.subtitle { Text(sub).font(.caption).foregroundColor(.secondary) }
-            }
-            .onTapGesture { if offset != 0 { forward = offset < 0; withAnimation(.easeInOut(duration: 0.25)) { offset = 0 } } }
-            Spacer()
-            Button { step(1) } label: { Image(systemName: "chevron.right").font(.headline).padding(10) }
-        }
-        .padding(.horizontal, 6)
-        .overlay(alignment: .trailing) {
-            if offset != 0 {
-                Button("Today") { forward = offset < 0; withAnimation(.easeInOut(duration: 0.25)) { offset = 0 } }
-                    .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 8).padding(.vertical, 4)
-                    .background(Capsule().fill(Color.accentColor.opacity(0.15)))
-                    .offset(x: -44)
-            }
-        }
-    }
-
-    private func openQuickAdd() {
-        guard let income = ledger.quickAdd else { return }
+    private func openQuick() {
+        guard let i = ledger.quickAdd else { return }
         ledger.quickAdd = nil
-        addIncome = income
-        editing = nil
-        adding = true
-    }
-
-    private var bulkBar: some View {
-        HStack(spacing: 18) {
-            Text("\(selected.count) selected").font(.subheadline.weight(.semibold))
-            Spacer()
-            Menu {
-                ForEach(ledger.data.categories) { c in
-                    Button("\(c.emoji) \(c.name)") { ledger.setCategory(selected, to: c.id); haptic() }
-                }
-            } label: { Label("Category", systemImage: "tag") }
-            Menu {
-                Button { ledger.setExcluded(selected, true); haptic() } label: { Label("Don't count in totals", systemImage: "eye.slash") }
-                Button { ledger.setExcluded(selected, false); haptic() } label: { Label("Count in totals", systemImage: "eye") }
-            } label: { Image(systemName: "eye.slash") }
-            Button(role: .destructive) { confirmBulkDelete = true } label: { Image(systemName: "trash") }
-        }
-        .disabled(selected.isEmpty)
-        .labelStyle(.iconOnly)
-        .font(.title3)
-        .padding(.horizontal, 20).padding(.vertical, 14)
-        .background(.regularMaterial, in: Capsule())
-        .padding(.horizontal, 16).padding(.bottom, 12)
-    }
-
-    private func step(_ n: Int) {
-        haptic(.soft)
-        forward = n > 0
-        withAnimation(.easeInOut(duration: 0.25)) { offset += n }
+        searching = false
+        sheet = nil
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { sheet = EntryRequest(income: i) }
     }
 
     private var list: [Txn] {
-        if !search.isEmpty {
-            let q = search.lowercased()
-            return ledger.data.txns.filter { t in
-                t.note.lowercased().contains(q)
-                    || (ledger.category(t.categoryID)?.name.lowercased().contains(q) ?? false)
-                    || String(format: "%.2f", Double(t.cents) / 100).contains(q)
-            }
-            .sorted { $0.date > $1.date }
+        let l = ledger.txns(from: period.start, to: period.end)
+        switch show { case .all: return l; case .out: return l.filter { !$0.isIncome || $0.isRefund }; case .in: return l.filter { $0.isIncome && !$0.isRefund } }
+    }
+
+    private var main: some View {
+        VStack(spacing: 6) {
+            Picker("Period", selection: Binding(get: { kind }, set: { k in if period.isNow { anchor = Date() }; kindRaw = k.rawValue })) {
+                ForEach(PeriodKind.allCases) { Text($0.rawValue).tag($0) }
+            }.pickerStyle(.segmented).padding(.horizontal, 16).padding(.top, 4)
+            Stepper2(title: period.title, sub: period.subtitle ?? (period.isNow ? nil : "Tap to go back to now"), canGoOn: period.moved(1).start < Date().addingTimeInterval(400 * 86_400), step: step) { go(to: Date()) }
+                .padding(.horizontal, 6)
+            ZStack(alignment: .bottomTrailing) {
+                page.id("\(kindRaw)\(period.start.timeIntervalSince1970)")
+                    .transition(.asymmetric(insertion: .move(edge: forward ? .trailing : .leading), removal: .move(edge: forward ? .leading : .trailing)))
+                if selecting { bulkBar } else {
+                    Button { haptic(.medium); sheet = EntryRequest(day: kind == .day ? period.start : nil) } label: {
+                        Image(systemName: "plus").font(.title.weight(.semibold)).foregroundColor(.white).frame(width: 62, height: 62)
+                            .background(Look.accent(ledger), in: Circle()).shadow(color: .black.opacity(0.22), radius: 8, y: 4)
+                    }
+                    .padding(.trailing, 18).padding(.bottom, 14).accessibilityLabel("Add entry").accessibilityIdentifier("add")
+                }
+            }.clipped()
         }
-        return ledger.txns(from: range.start, to: range.end)
     }
 
-    private var groups: [DayGroup] {
-        Dictionary(grouping: list) { Calendar.current.startOfDay(for: $0.date) }
-            .map { DayGroup(day: $0.key, items: $0.value.sorted { $0.date > $1.date }) }
-            .sorted { $0.day > $1.day }
-    }
-
-    private var content: some View {
-        let items = list
+    private var page: some View {
+        let items = list, all = ledger.txns(from: period.start, to: period.end)
         return ScrollView {
             LazyVStack(spacing: 12) {
-                if search.isEmpty {
-                    PeriodSummary(range: range, items: items)
-                    if offset == 0 && kind != .year { UpcomingCard() }
-                    if kind == .month { SpendingPace(month: range.start) }
-                    if kind == .month {
-                        MonthCalendar(month: range.start, items: items) { day in jump(toDay: day) }
-                    }
-                    if kind == .year {
-                        YearMonths(year: range.start) { m in jump(toMonth: m) }
-                    }
+                summary(all)
+                ReviewCard { sheet = EntryRequest(existing: $0) }
+                if period.isNow, show == .all { UpcomingCard() }
+                if kind == .month { calendarCard(all) }
+                if kind == .year {
+                    YearMonths(year: period.start) { m in kindRaw = PeriodKind.month.rawValue; go(to: m) }
+                } else if items.isEmpty {
+                    Text(show == .all ? "Nothing here. Tap + to add an entry." : "None in this period.").foregroundStyle(.secondary).padding(.vertical, 40)
                 } else {
-                    Text("\(items.count) results · \(ledger.money(items.reduce(0) { $0 + ($1.isIncome ? $1.cents : -$1.cents) }))")
-                        .font(.caption).foregroundColor(.secondary)
+                    ForEach(byDay(items)) { g in group(g) }
                 }
-
-                if kind != .year || !search.isEmpty {
-                    ForEach(kind == .day && search.isEmpty ? [] : groups) { g in
-                        VStack(alignment: .leading, spacing: 0) {
-                            DayHeader(day: g.day, items: g.items)
-                                .foregroundColor(.secondary)
-                                .padding(.horizontal, 14).padding(.top, 10).padding(.bottom, 4)
-                            rows(g.items)
-                        }
-                        .background(RoundedRectangle(cornerRadius: 16).fill(Color(uiColor: .secondarySystemGroupedBackground)))
-                    }
-                    if kind == .day && search.isEmpty && !items.isEmpty {
-                        VStack(spacing: 0) { rows(items) }
-                            .padding(.top, 4)
-                            .background(RoundedRectangle(cornerRadius: 16).fill(Color(uiColor: .secondarySystemGroupedBackground)))
-                    }
-                    if items.isEmpty {
-                        VStack(spacing: 6) {
-                            Text(search.isEmpty ? "No entries" : "No results").font(.headline)
-                            if search.isEmpty {
-                                Text(kind == .day ? "Tap + to add one to this day. Swipe left or right to change day." :
-                                        "Swipe left or right to move through \(kind.rawValue.lowercased())s.")
-                                    .font(.caption).foregroundColor(.secondary).multilineTextAlignment(.center)
-                            }
-                        }
-                        .padding(.vertical, 30)
-                    }
-                }
-                Color.clear.frame(height: 90)
-            }
-            .padding(.horizontal)
+                Color.clear.frame(height: 84)
+            }.padding(.horizontal, 16).padding(.top, 4)
         }
-        .background(Color(uiColor: .systemGroupedBackground))
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 25).onEnded { v in
-                guard search.isEmpty else { return }
-                let dx = v.translation.width, dy = v.translation.height
-                guard abs(dx) > 60, abs(dx) > abs(dy) * 1.6 else { return }
-                step(dx < 0 ? 1 : -1)
+        .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
+            let x = v.translation.width, y = v.translation.height
+            if abs(x) > 70, abs(x) > abs(y) * 1.8 { step(x < 0 ? 1 : -1) }
+        })
+    }
+
+    private func step(_ n: Int) { let p = period.moved(n); forward = n > 0; haptic(.soft); withAnimation(.easeOut(duration: 0.22)) { anchor = p.isNow ? Date() : p.start.addingTimeInterval(3600) } }
+    private func go(to d: Date) { forward = d > anchor; withAnimation(.easeOut(duration: 0.22)) { anchor = d } }
+
+    // MARK: Summary
+
+    private func summary(_ all: [Txn]) -> some View {
+        let t = Ledger.totals(all), net = t.income - t.expense, day = kind == .day
+        return VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(day ? "Spent" : "Balance").font(.subheadline).foregroundStyle(.secondary)
+                Text(ledger.money(day ? t.expense : net, sign: !day)).font(.system(size: 36, weight: .bold, design: .rounded)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+                    .foregroundStyle(day ? Color.primary : net < 0 ? Look.over : Look.income).accessibilityIdentifier("headline")
             }
-        )
-    }
-
-    private func rows(_ items: [Txn]) -> some View {
-        ForEach(Array(items.enumerated()), id: \.element.id) { i, t in
-            VStack(spacing: 0) {
-                if i > 0 { Divider().padding(.leading, 66) }
-                HStack(spacing: 10) {
-                    if selecting {
-                        Image(systemName: selected.contains(t.id) ? "checkmark.circle.fill" : "circle")
-                            .font(.title3)
-                            .foregroundColor(selected.contains(t.id) ? .accentColor : .secondary)
-                    }
-                    TxnRow(t: t)
-                }
-                    .padding(.horizontal, 14).padding(.vertical, 8)
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        if selecting {
-                            if selected.contains(t.id) { selected.remove(t.id) } else { selected.insert(t.id) }
-                            haptic(.soft)
-                        } else {
-                            editing = t
-                        }
-                    }
-                    .contextMenu {
-                        Button { editing = t } label: { Label("Edit", systemImage: "pencil") }
-                        Button { duplicate(t, sameDay: false) } label: { Label("Add again today", systemImage: "plus.square.on.square") }
-                        Button { duplicate(t, sameDay: true) } label: { Label("Duplicate on this day", systemImage: "doc.on.doc") }
-                        Button(role: .destructive) { withAnimation { ledger.delete(t) } } label: { Label("Delete", systemImage: "trash") }
-                    }
-            }
-        }
-    }
-
-    private func duplicate(_ t: Txn, sameDay: Bool) {
-        var c = t
-        c.id = UUID().uuidString
-        c.date = sameDay ? t.date : Date()
-        c.recurringID = nil
-        ledger.upsert(c)
-        haptic()
-    }
-
-    private func jump(toDay day: Date) {
-        let cal = Calendar.current
-        let n = cal.dateComponents([.day], from: cal.startOfDay(for: Date()), to: cal.startOfDay(for: day)).day ?? 0
-        forward = true
-        withAnimation(.easeInOut(duration: 0.25)) { kindRaw = PeriodKind.day.rawValue; offset = n }
-    }
-
-    private func jump(toMonth m: Date) {
-        let n = Calendar.current.dateComponents([.month], from: Ledger.monthStart(Date()), to: Ledger.monthStart(m)).month ?? 0
-        forward = true
-        withAnimation(.easeInOut(duration: 0.25)) { kindRaw = PeriodKind.month.rawValue; offset = n }
-    }
-}
-
-struct UndoToast: View {
-    @EnvironmentObject var ledger: Ledger
-    let t: Txn
-    var body: some View {
-        HStack(spacing: 12) {
-            Text("Deleted \(ledger.money(t.cents))").font(.subheadline)
-            Button("Undo") {
-                ledger.upsert(t)
-                ledger.lastDeleted = nil
-                haptic()
-            }
-            .font(.subheadline.weight(.bold))
-        }
-        .padding(.horizontal, 16).padding(.vertical, 12)
-        .background(Capsule().fill(Color(uiColor: .label).opacity(0.9)))
-        .foregroundColor(Color(uiColor: .systemBackground))
-        .padding(.bottom, 10)
-        .task(id: t.id) {
-            try? await Task.sleep(nanoseconds: 5_000_000_000)
-            if ledger.lastDeleted?.id == t.id { withAnimation { ledger.lastDeleted = nil } }
-        }
-    }
-}
-
-// MARK: - Summary
-
-struct PeriodSummary: View {
-    @EnvironmentObject var ledger: Ledger
-    let range: PeriodRange
-    let items: [Txn]
-
-    var body: some View {
-        let tot = ledger.totals(items)
-        let net = tot.income - tot.expense
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(range.kind == .day ? "Spent" : "Balance").font(.caption).foregroundColor(.secondary)
-                    Text(range.kind == .day ? ledger.money(tot.expense) : ledger.money(net))
-                        .font(.system(size: 32, weight: .bold, design: .rounded))
-                        .monospacedDigit()
-                        .foregroundColor(range.kind == .day ? .primary : (net >= 0 ? incomeColor : expenseColor))
-                        .lineLimit(1).minimumScaleFactor(0.5)
-                }
-                Spacer()
-                VStack(alignment: .trailing, spacing: 4) {
-                    Label(ledger.money(tot.income), systemImage: "arrow.down.circle.fill")
-                        .foregroundColor(incomeColor)
-                    Label(ledger.money(tot.expense), systemImage: "arrow.up.circle.fill")
-                        .foregroundColor(expenseColor)
-                }
-                .font(.subheadline.weight(.semibold))
-                .monospacedDigit()
+            HStack(spacing: 10) {
+                side("In", t.income, "arrow.down.left", Look.income, .in)
+                side("Out", t.expense, "arrow.up.right", .primary, .out)
             }
             budgetLine
-        }
-        .padding(16)
-        .background(RoundedRectangle(cornerRadius: 18).fill(Color(uiColor: .secondarySystemGroupedBackground)))
+        }.card()
+    }
+
+    private func side(_ title: String, _ cents: Int, _ icon: String, _ color: Color, _ s: Show) -> some View {
+        let on = show == s
+        return Button { withAnimation { show = on ? .all : s }; haptic(.soft) } label: {
+            HStack(spacing: 8) {
+                Image(systemName: icon).font(.footnote.weight(.bold)).foregroundStyle(color)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title).font(.caption).foregroundStyle(.secondary)
+                    Text(ledger.money(cents)).font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(color).lineLimit(1).minimumScaleFactor(0.7)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 12).padding(.vertical, 9)
+            .background(Color.primary.opacity(on ? 0.13 : 0.05), in: RoundedRectangle(cornerRadius: 12))
+        }.buttonStyle(.plain).accessibilityHint(on ? "Shows everything again" : "Shows only these")
     }
 
     @ViewBuilder private var budgetLine: some View {
-        let budget = ledger.totalBudget
-        if budget > 0 && (range.kind == .day || range.kind == .month) {
-            let month = Ledger.monthStart(range.start)
-            let spent = ledger.totals(ledger.txns(inMonth: month)).expense
-            let frac = min(Double(spent) / Double(budget), 1)
+        let b = ledger.budget
+        if b > 0, kind == .month || (kind == .day && period.isNow) {
+            let spent = Ledger.totals(ledger.txns(inMonth: period.start)).expense, left = b - spent, c = Calendar.current
             VStack(alignment: .leading, spacing: 6) {
-                ProgressView(value: frac)
-                    .tint(frac >= 1 ? expenseColor : (frac > 0.8 ? .orange : incomeColor))
+                Bar(value: Double(spent) / Double(b), color: left < 0 ? Look.over : spent > b * 85 / 100 ? Look.warn : Look.accent(ledger))
                 HStack {
-                    Text("\(monthTitle(month)): \(ledger.money(max(budget - spent, 0))) left of \(ledger.money(budget))")
+                    Text(left < 0 ? "\(ledger.money(-left)) over budget" : "\(ledger.money(left)) left of \(ledger.round(b))")
                     Spacer()
-                    if let safe = safePerDay(budget: budget, spent: spent, month: month) {
-                        Text("≈ \(ledger.money(safe))/day")
+                    if left > 0, Period(.month, containing: Date()).start == Period(.month, containing: period.start).start {
+                        let days = (c.range(of: .day, in: .month, for: Date())?.count ?? 30) - c.component(.day, from: Date()) + 1
+                        Text("\(ledger.money(left / max(1, days))) a day")
                     }
-                }
-                .font(.caption).foregroundColor(.secondary)
+                }.font(.footnote).foregroundStyle(.secondary).monospacedDigit()
             }
         }
     }
 
-    private func safePerDay(budget: Int, spent: Int, month: Date) -> Int? {
-        let cal = Calendar.current
-        guard cal.isDate(month, equalTo: Date(), toGranularity: .month),
-              let r = cal.range(of: .day, in: .month, for: Date()) else { return nil }
-        let left = r.count - cal.component(.day, from: Date()) + 1
-        guard left > 0, budget > spent else { return nil }
-        return (budget - spent) / left
+    // MARK: Calendar
+
+    private func calendarCard(_ all: [Txn]) -> some View {
+        VStack(spacing: 10) {
+            Button { withAnimation(.easeInOut(duration: 0.2)) { calendar.toggle() } } label: {
+                HStack { Label("Calendar", systemImage: "calendar").font(.subheadline.weight(.medium)); Spacer(); Image(systemName: calendar ? "chevron.up" : "chevron.down").font(.footnote.weight(.semibold)).foregroundStyle(.secondary) }.contentShape(Rectangle())
+            }.buttonStyle(.plain).accessibilityIdentifier("calendar")
+            if calendar { MonthGrid(month: period.start, items: all) { d in kindRaw = PeriodKind.day.rawValue; go(to: d.addingTimeInterval(3600)) } }
+        }.card(14)
+    }
+
+    // MARK: Rows
+
+    private func group(_ g: DayGroup) -> some View {
+        let t = Ledger.totals(g.items)
+        return VStack(alignment: .leading, spacing: 0) {
+            if kind != .day {
+                HStack {
+                    Text(dayTitle(g.day))
+                    Spacer()
+                    Text(ledger.money(t.income - t.expense, sign: true)).monospacedDigit()
+                }.font(.footnote.weight(.semibold)).foregroundStyle(.secondary).padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 2)
+            }
+            ForEach(g.items) { x in
+                HStack(spacing: 10) {
+                    if selecting { Image(systemName: selected.contains(x.id) ? "checkmark.circle.fill" : "circle").font(.title3).foregroundStyle(selected.contains(x.id) ? Look.accent(ledger) : .secondary) }
+                    TxnRow(t: x)
+                }
+                .padding(.horizontal, 14).padding(.vertical, 9).contentShape(Rectangle())
+                .onTapGesture {
+                    if selecting { if selected.remove(x.id) == nil { selected.insert(x.id) }; haptic(.soft) } else { sheet = EntryRequest(existing: x) }
+                }
+                .contextMenu { if !selecting { RowMenu(t: x, edit: { sheet = EntryRequest(existing: x) }) } }
+                .accessibilityAddTraits(.isButton).accessibilityIdentifier("row")
+                if x.id != g.items.last?.id { Divider().padding(.leading, 66) }
+            }
+        }
+        .padding(.bottom, 3).background(Look.card, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    private var bulkBar: some View {
+        HStack(spacing: 22) {
+            Text("\(selected.count)").font(.headline).monospacedDigit()
+            Spacer()
+            Menu { ForEach(ledger.data.categories) { c in Button("\(c.emoji) \(c.name)") { ledger.edit(selected, "Moved \(selected.count) to \(c.name)") { $0.categoryID = c.id }; selecting = false } } } label: { Image(systemName: "tag") }.accessibilityLabel("Category")
+            Menu {
+                Button("Don't count") { ledger.edit(selected, "\(selected.count) not counted") { $0.excluded = true }; selecting = false }
+                Button("Count") { ledger.edit(selected, "\(selected.count) counted") { $0.excluded = nil }; selecting = false }
+            } label: { Image(systemName: "eye.slash") }.accessibilityLabel("Counting")
+            Button(role: .destructive) { confirmDelete = true } label: { Image(systemName: "trash") }.accessibilityLabel("Delete")
+        }
+        .font(.title3).disabled(selected.isEmpty).padding(.horizontal, 22).padding(.vertical, 15).background(.regularMaterial, in: Capsule()).padding(16)
     }
 }
 
-// MARK: - Month calendar
+/// Long-press on any entry.
+struct RowMenu: View {
+    @EnvironmentObject var ledger: Ledger
+    let t: Txn
+    let edit: () -> Void
+    var body: some View {
+        Button(action: edit) { Label("Edit", systemImage: "pencil") }
+        Button { var c = t; c.id = UUID().uuidString; c.date = Date(); c.recurringID = nil; c.importKey = nil; c.receipt = nil; c.returned = nil; c.review = nil; ledger.save(c) } label: { Label("Add again today", systemImage: "plus.square.on.square") }
+        if !t.isIncome {
+            if (t.returned ?? 0) >= t.cents { Button { ledger.edit([t.id], "Return removed") { $0.returned = nil } } label: { Label("Not returned", systemImage: "arrow.uturn.right") } }
+            else { Button { ledger.edit([t.id], "Marked as returned") { $0.returned = $0.cents } } label: { Label("I returned it", systemImage: "arrow.uturn.left") } }
+        }
+        Menu { ForEach(ledger.categories(income: t.isIncome && !t.isRefund)) { c in Button("\(c.emoji) \(c.name)") { ledger.edit([t.id], "Moved to \(c.name)") { $0.categoryID = c.id; $0.review = nil } } } } label: { Label("Change category", systemImage: "tag") }
+        Button { ledger.edit([t.id], t.isExcluded ? "Counted" : "Not counted") { $0.excluded = t.isExcluded ? nil : true } } label: { Label(t.isExcluded ? "Count it" : "Don't count it", systemImage: t.isExcluded ? "eye" : "eye.slash") }
+        Button(role: .destructive) { ledger.delete([t.id]) } label: { Label("Delete", systemImage: "trash") }
+    }
+}
 
-struct MonthCalendar: View {
+struct Welcome: View {
+    @EnvironmentObject var ledger: Ledger
+    let add: () -> Void
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Spacer()
+            Text("Bring your history over").font(.largeTitle.bold())
+            Text("In Fin: Settings › Export › CSV. Then pick the file here. Every row comes across, and importing again later only adds what's new.").foregroundStyle(.secondary)
+            Button { FilePicker.shared.pick { ledger.startImport($0) } } label: { Label("Import a CSV", systemImage: "square.and.arrow.down").font(.headline).frame(maxWidth: .infinity, minHeight: 40) }
+                .buttonStyle(.borderedProminent).accessibilityIdentifier("import")
+            Button(action: add) { Text("Start with a first entry").font(.headline).frame(maxWidth: .infinity, minHeight: 40) }.buttonStyle(.bordered).accessibilityIdentifier("add")
+            Spacer(); Spacer()
+        }.padding(26)
+    }
+}
+
+/// Entries logged by Apple Pay or Siri that Sou couldn't sort by itself.
+struct ReviewCard: View {
+    @EnvironmentObject var ledger: Ledger
+    let edit: (Txn) -> Void
+    var body: some View {
+        let l = ledger.toReview
+        if let t = l.first {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack { Text(l.count == 1 ? "Which category?" : "Which category? (\(l.count))").font(.subheadline.weight(.semibold)); Spacer(); Button("Edit") { edit(t) }.font(.subheadline) }
+                HStack { Text(t.name.isEmpty ? "New entry" : t.name).font(.headline).lineLimit(1); Spacer(); Text(ledger.money(t.signedNet, sign: true)).font(.headline).monospacedDigit() }
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(ledger.categories(income: t.isIncome)) { c in
+                            Button { ledger.edit([t.id], "\(t.name.isEmpty ? "Entry" : t.name) is \(c.name)") { $0.categoryID = c.id; $0.review = nil }; haptic() } label: {
+                                Text("\(c.emoji) \(c.name)").font(.footnote.weight(.medium)).padding(.horizontal, 12).padding(.vertical, 8).background(ledger.color(c).opacity(0.18), in: Capsule())
+                            }.buttonStyle(.plain)
+                        }
+                    }
+                }
+            }.card(14)
+        }
+    }
+}
+
+struct UpcomingCard: View {
+    @EnvironmentObject var ledger: Ledger
+    @State private var open = false
+    var body: some View {
+        let l = ledger.upcoming(days: 7)
+        if !l.isEmpty {
+            let out = l.filter { !$0.rule.isIncome }.reduce(0) { $0 + $1.rule.cents }
+            VStack(spacing: 8) {
+                Button { withAnimation(.easeInOut(duration: 0.2)) { open.toggle() } } label: {
+                    HStack {
+                        Label("\(l.count) coming this week", systemImage: "repeat").font(.subheadline.weight(.medium))
+                        Spacer()
+                        if out > 0 { Text(ledger.money(-out)).font(.subheadline).monospacedDigit().foregroundStyle(.secondary) }
+                        Image(systemName: open ? "chevron.up" : "chevron.down").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+                    }.contentShape(Rectangle())
+                }.buttonStyle(.plain)
+                if open {
+                    ForEach(l) { u in
+                        HStack {
+                            Text(ledger.category(u.rule.categoryID)?.emoji ?? "🔁")
+                            Text(u.rule.note.isEmpty ? (ledger.category(u.rule.categoryID)?.name ?? "") : u.rule.note).lineLimit(1)
+                            Spacer()
+                            Text(dayTitle(u.date)).foregroundStyle(.secondary)
+                            Text(ledger.money(u.rule.isIncome ? u.rule.cents : -u.rule.cents, sign: true)).monospacedDigit()
+                        }.font(.subheadline)
+                    }
+                }
+            }.card(14)
+        }
+    }
+}
+
+struct MonthGrid: View {
     @EnvironmentObject var ledger: Ledger
     let month: Date
     let items: [Txn]
-    let onTap: (Date) -> Void
-
+    let tap: (Date) -> Void
     var body: some View {
-        let cal = Calendar.current
-        let days = cal.range(of: .day, in: .month, for: month)?.count ?? 30
-        let firstWeekday = cal.component(.weekday, from: month)
-        let lead = (firstWeekday - cal.firstWeekday + 7) % 7
-        var spent: [Int: Int] = [:]
-        var earned: [Int: Int] = [:]
-        for t in items {
-            let d = cal.component(.day, from: t.date)
-            if t.isIncome { earned[d, default: 0] += t.cents } else { spent[d, default: 0] += t.cents }
-        }
-        let maxSpent = max(spent.values.max() ?? 1, 1)
-        let symbols = Array(cal.veryShortWeekdaySymbols[(cal.firstWeekday - 1)...] + cal.veryShortWeekdaySymbols[..<(cal.firstWeekday - 1)])
-        let cols = Array(repeating: GridItem(.flexible(), spacing: 4), count: 7)
-
-        return VStack(spacing: 6) {
-            LazyVGrid(columns: cols, spacing: 4) {
-                ForEach(0..<7, id: \.self) { i in
-                    Text(symbols[i]).font(.caption2.weight(.semibold)).foregroundColor(.secondary)
-                }
-                ForEach(0..<(lead + days), id: \.self) { i in
-                    if i < lead {
-                        Color.clear.frame(height: 44)
-                    } else {
-                        let d = i - lead + 1
-                        let date = cal.date(byAdding: .day, value: d - 1, to: month) ?? month
-                        let s = spent[d] ?? 0
-                        Button { onTap(date) } label: {
-                            VStack(spacing: 1) {
-                                Text("\(d)")
-                                    .font(.caption.weight(cal.isDateInToday(date) ? .heavy : .regular))
-                                    .foregroundColor(cal.isDateInToday(date) ? .accentColor : .primary)
-                                Text(s > 0 ? compact(s) : (earned[d] != nil ? "+" : " "))
-                                    .font(.system(size: 9, weight: .semibold))
-                                    .foregroundColor(s > 0 ? expenseColor : incomeColor)
-                                    .lineLimit(1).minimumScaleFactor(0.6)
-                            }
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .background(RoundedRectangle(cornerRadius: 8)
-                                .fill(expenseColor.opacity(s > 0 ? 0.08 + 0.35 * Double(s) / Double(maxSpent) : 0.0)))
-                            .overlay(RoundedRectangle(cornerRadius: 8)
-                                .stroke(cal.isDateInToday(date) ? Color.accentColor : .clear, lineWidth: 1.5))
+        let c = Calendar.current, n = c.range(of: .day, in: .month, for: month)?.count ?? 30, lead = (c.component(.weekday, from: month) - c.firstWeekday + 7) % 7
+        let days = Dictionary(grouping: items) { c.component(.day, from: $0.date) }.mapValues { Ledger.totals($0) }
+        let top = max(1, days.values.map(\.expense).max() ?? 1), sym = c.veryShortWeekdaySymbols
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 7), spacing: 4) {
+            ForEach(0..<7, id: \.self) { Text(sym[($0 + c.firstWeekday - 1) % 7]).font(.caption2.weight(.semibold)).foregroundStyle(.secondary) }
+            ForEach(0..<(lead + n), id: \.self) { i in
+                if i < lead { Color.clear.frame(height: 44) } else {
+                    let d = i - lead + 1, date = c.date(byAdding: .day, value: d - 1, to: month) ?? month, t = days[d], out = max(0, t?.expense ?? 0), today = c.isDateInToday(date)
+                    Button { tap(date) } label: {
+                        VStack(spacing: 1) {
+                            Text("\(d)").font(.footnote.weight(today ? .bold : .regular))
+                            Text(out > 0 ? short(out) : (t?.income ?? 0) > 0 ? "+" + short(t!.income) : " ").font(.system(size: 10, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6)
+                                .foregroundStyle(out > 0 ? Color.primary : Look.income)
                         }
-                        .buttonStyle(.plain)
-                    }
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(Look.over.opacity(out > 0 ? 0.08 + 0.34 * Double(out) / Double(top) : 0), in: RoundedRectangle(cornerRadius: 8))
+                        .overlay(RoundedRectangle(cornerRadius: 8).stroke(today ? Look.accent(ledger) : .clear, lineWidth: 2))
+                    }.buttonStyle(.plain)
                 }
             }
-            Text("Tap a day to open it. Darker = more spent.").font(.caption2).foregroundColor(.secondary)
         }
-        .padding(12)
-        .background(RoundedRectangle(cornerRadius: 18).fill(Color(uiColor: .secondarySystemGroupedBackground)))
     }
-
-    private func compact(_ cents: Int) -> String {
-        let v = Double(cents) / 100
-        if v >= 1000 { return String(format: "%.1fk", v / 1000) }
-        return String(format: "%.0f", v)
-    }
+    private func short(_ c: Int) -> String { c >= 100_000 ? String(format: "%.1fk", Double(c) / 100_000) : "\(Int((Double(c) / 100).rounded()))" }
 }
-
-// MARK: - Year by month
 
 struct YearMonths: View {
     @EnvironmentObject var ledger: Ledger
     let year: Date
-    let onTap: (Date) -> Void
-
+    let tap: (Date) -> Void
     var body: some View {
-        let cal = Calendar.current
-        let months = (0..<12).compactMap { cal.date(byAdding: .month, value: $0, to: year) }
-        let totals = months.map { ledger.totals(ledger.txns(inMonth: $0)) }
-        let maxV = max(totals.map { max($0.income, $0.expense) }.max() ?? 1, 1)
-        let f = DateFormatter()
-        f.dateFormat = "MMMM"
-        return VStack(spacing: 0) {
+        let months = (0..<12).map { addMonths(year, $0) }, t = months.map { Ledger.totals(ledger.txns(inMonth: $0)) }, top = Double(max(1, t.map { max($0.income, $0.expense) }.max() ?? 1))
+        VStack(spacing: 0) {
             ForEach(0..<12, id: \.self) { i in
-                let t = totals[i]
-                Button { onTap(months[i]) } label: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack {
-                            Text(f.string(from: months[i])).font(.subheadline.weight(.medium))
-                            Spacer()
-                            Text(ledger.money(t.income - t.expense))
-                                .font(.subheadline.weight(.semibold)).monospacedDigit()
-                                .foregroundColor(t.income - t.expense >= 0 ? incomeColor : expenseColor)
-                            Image(systemName: "chevron.right").font(.caption).foregroundColor(.secondary)
-                        }
-                        GeometryReader { g in
-                            VStack(alignment: .leading, spacing: 2) {
-                                Capsule().fill(incomeColor).frame(width: max(2, g.size.width * CGFloat(t.income) / CGFloat(maxV)), height: 4)
-                                Capsule().fill(expenseColor).frame(width: max(2, g.size.width * CGFloat(t.expense) / CGFloat(maxV)), height: 4)
+                if t[i] != Ledger.Totals() {
+                    Button { tap(months[i].addingTimeInterval(3600)) } label: {
+                        VStack(spacing: 6) {
+                            HStack {
+                                Text(monthTitle(months[i]).components(separatedBy: " ")[0]).font(.subheadline.weight(.medium))
+                                Spacer()
+                                Text(ledger.money(t[i].income - t[i].expense, sign: true)).font(.subheadline.weight(.semibold)).monospacedDigit().foregroundStyle(t[i].income >= t[i].expense ? Look.income : Look.over)
+                                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
                             }
-                        }
-                        .frame(height: 10)
-                    }
-                    .padding(.horizontal, 14).padding(.vertical, 9)
-                    .contentShape(Rectangle())
+                            Bar(value: Double(t[i].income) / top, color: Look.income)
+                            Bar(value: Double(t[i].expense) / top, color: Color.primary.opacity(0.45))
+                        }.padding(.vertical, 11).contentShape(Rectangle())
+                    }.buttonStyle(.plain)
+                    Divider()
                 }
-                .buttonStyle(.plain)
-                if i < 11 { Divider().padding(.leading, 14) }
             }
-        }
-        .background(RoundedRectangle(cornerRadius: 18).fill(Color(uiColor: .secondarySystemGroupedBackground)))
+            HStack(spacing: 14) { Label("In", systemImage: "circle.fill").foregroundStyle(Look.income); Label("Out", systemImage: "circle.fill").foregroundStyle(Color.primary.opacity(0.45)) }.font(.caption).padding(.top, 10)
+        }.card()
     }
 }
 
-// MARK: - Recurring
+// MARK: - Search
 
-struct RecurringView: View {
+struct SearchView: View {
     @EnvironmentObject var ledger: Ledger
-    @State private var editing: Recurring?
-    @State private var creating = false
-
-    var body: some View {
-        List {
-            Section {
-                Text("Rent, salary, subscriptions, phone bill… Sou adds each one automatically on its date, so you never have to type it again.")
-                    .font(.footnote).foregroundColor(.secondary)
-            }
-            if !ledger.data.recurring.isEmpty {
-                let monthly = ledger.data.recurring.reduce(0) { (sum: Int, r: Recurring) -> Int in
-                    let perMonth: Double
-                    switch r.frequency {
-                    case .daily: perMonth = 30.4
-                    case .weekly: perMonth = 4.35
-                    case .biweekly: perMonth = 2.17
-                    case .monthly: perMonth = 1
-                    case .quarterly: perMonth = 1.0 / 3
-                    case .yearly: perMonth = 1.0 / 12
-                    case .none: perMonth = 0
-                    }
-                    return sum + Int(Double(r.isIncome ? r.cents : -r.cents) * perMonth)
-                }
-                Section {
-                    HStack {
-                        Text("Net per month (approx.)")
-                        Spacer()
-                        Text(ledger.money(monthly)).monospacedDigit().foregroundColor(monthly >= 0 ? incomeColor : expenseColor)
-                    }
-                }
-            }
-            let found = ledger.detectedRecurring()
-            if !found.isEmpty {
-                Section {
-                    ForEach(found) { d in
-                        HStack {
-                            Text(ledger.category(d.categoryID)?.emoji ?? "🔁").font(.title3)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(d.name).lineLimit(1)
-                                Text("\(d.frequency.rawValue) · \(d.count)× · last \(d.last.formatted(date: .abbreviated, time: .omitted))")
-                                    .font(.caption).foregroundColor(.secondary)
-                            }
-                            Spacer()
-                            VStack(alignment: .trailing, spacing: 4) {
-                                Text(ledger.money(d.cents, signed: true, isIncome: d.isIncome)).monospacedDigit()
-                                Button("Track") { withAnimation { ledger.track(d) }; haptic() }
-                                    .buttonStyle(.bordered).controlSize(.small)
-                            }
-                        }
-                    }
-                } header: {
-                    Text("Spotted in your history")
-                } footer: {
-                    Text("Regular payments found by name and timing. Tap Track to have Sou add them on their own from the next date. Past dates are never added.")
-                }
-            }
-            Section {
-                ForEach(ledger.data.recurring.sorted { $0.nextDate < $1.nextDate }) { r in
-                    Button { editing = r } label: {
-                        HStack {
-                            Text(ledger.category(r.categoryID)?.emoji ?? "🔁").font(.title3)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(r.note.isEmpty ? (ledger.category(r.categoryID)?.name ?? "") : r.note)
-                                Text("\(r.frequency.rawValue) · next \(r.nextDate.formatted(date: .abbreviated, time: .omitted))"
-                                     + (r.endDate.map { " · until \($0.formatted(date: .abbreviated, time: .omitted))" } ?? ""))
-                                    .font(.caption).foregroundColor(.secondary)
-                            }
-                            Spacer()
-                            Text(ledger.money(r.cents, signed: true, isIncome: r.isIncome))
-                                .monospacedDigit().foregroundColor(r.isIncome ? incomeColor : .primary)
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                }
-                .onDelete { idx in
-                    let sorted = ledger.data.recurring.sorted { $0.nextDate < $1.nextDate }
-                    idx.map { sorted[$0] }.forEach { ledger.deleteRecurring($0) }
-                }
-                Button { creating = true } label: { Label("Add recurring entry", systemImage: "plus.circle.fill") }
-            } footer: {
-                Text("Swipe left to stop one; entries already added stay in your history.")
-            }
-        }
-        .navigationTitle("Recurring")
-        .sheet(item: $editing) { r in RecurringEditor(rec: r, isNew: false) }
-        .sheet(isPresented: $creating) {
-            RecurringEditor(rec: Recurring(cents: 0, isIncome: false,
-                                           categoryID: ledger.categories(income: false).first?.id ?? "",
-                                           note: "", frequency: .monthly, nextDate: Date()), isNew: true)
-        }
-    }
-}
-
-struct RecurringEditor: View {
-    @EnvironmentObject var ledger: Ledger
-    @Environment(\.dismiss) private var dismiss
-    @State var rec: Recurring
-    let isNew: Bool
-    @State private var amountText = ""
-    @State private var hasEnd = false
-    @State private var end = Date()
-    @State private var backfill = false
-    @State private var confirmStop = false
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Picker("Type", selection: $rec.isIncome) {
-                    Text("Expense").tag(false)
-                    Text("Income").tag(true)
-                }
-                .pickerStyle(.segmented)
-                .onChange(of: rec.isIncome) { inc in
-                    if ledger.category(rec.categoryID)?.isIncome != inc {
-                        rec.categoryID = ledger.categories(income: inc).first?.id ?? ""
-                    }
-                }
-                Section("Amount") {
-                    TextField("0.00", text: $amountText).keyboardType(.decimalPad).font(.title2.weight(.semibold))
-                }
-                Section {
-                    Picker("Category", selection: $rec.categoryID) {
-                        ForEach(ledger.categories(income: rec.isIncome)) { c in Text("\(c.emoji) \(c.name)").tag(c.id) }
-                    }
-                    TextField("Note (e.g. Netflix, Rent)", text: $rec.note)
-                }
-                Section {
-                    Picker("Repeats", selection: $rec.frequency) {
-                        ForEach(Frequency.allCases.filter { $0 != .none }) { f in Text(f.rawValue).tag(f) }
-                    }
-                    DatePicker(isNew ? "First date" : "Next date", selection: $rec.nextDate, displayedComponents: .date)
-                    if rec.nextDate < Calendar.current.startOfDay(for: Date()) {
-                        Toggle("Also add the past dates", isOn: $backfill)
-                    }
-                    Toggle("Ends", isOn: $hasEnd)
-                    if hasEnd {
-                        DatePicker("Last date", selection: $end, in: rec.nextDate..., displayedComponents: .date)
-                    }
-                } footer: {
-                    Text(rec.nextDate < Calendar.current.startOfDay(for: Date())
-                         ? (backfill ? "Every date from \(rec.nextDate.formatted(date: .abbreviated, time: .omitted)) until today will be added now." :
-                            "Past dates are skipped (they're probably already in your history); it starts from the next date after today.")
-                         : "It's added automatically on each date.")
-                }
-                if !isNew {
-                    Section {
-                        Button("Stop this recurring entry", role: .destructive) { confirmStop = true }
-                    }
-                }
-            }
-            .navigationTitle(isNew ? "New recurring" : "Edit recurring")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
-                        rec.cents = max(0, Int(((Ledger.parseAmount(amountText) ?? 0) * 100).rounded()))
-                        rec.endDate = hasEnd ? end : nil
-                        ledger.upsertRecurring(rec, backfill: backfill)
-                        dismiss()
-                    }
-                    .disabled((Ledger.parseAmount(amountText) ?? 0) <= 0 || rec.categoryID.isEmpty)
-                }
-            }
-            .confirmationDialog("Stop “\(rec.note.isEmpty ? (ledger.category(rec.categoryID)?.name ?? "") : rec.note)”?",
-                                isPresented: $confirmStop, titleVisibility: .visible) {
-                Button("Stop, keep its \(ledger.entriesCount(of: rec)) entries") { ledger.deleteRecurring(rec); dismiss() }
-                Button("Stop and delete its \(ledger.entriesCount(of: rec)) entries", role: .destructive) {
-                    ledger.deleteRecurring(rec, removeEntries: true); dismiss()
-                }
-            }
-            .onAppear {
-                if rec.cents > 0 { amountText = String(format: "%.2f", Double(rec.cents) / 100) }
-                if let e = rec.endDate { hasEnd = true; end = e }
-                if rec.frequency == .none { rec.frequency = .monthly }
-            }
-        }
-    }
-}
-
-// MARK: - Reminder settings row
-
-struct ReminderRow: View {
-    @EnvironmentObject var ledger: Ledger
-
-    var body: some View {
-        let on = Binding<Bool>(
-            get: { ledger.data.settings.reminderHour != nil },
-            set: { v in
-                ledger.data.settings.reminderHour = v ? 21 : nil
-                ledger.data.settings.reminderMinute = v ? 0 : nil
-                ledger.save()
-                ledger.scheduleReminder()
-            })
-        let time = Binding<Date>(
-            get: {
-                Calendar.current.date(bySettingHour: ledger.data.settings.reminderHour ?? 21,
-                                      minute: ledger.data.settings.reminderMinute ?? 0, second: 0, of: Date()) ?? Date()
-            },
-            set: { d in
-                let c = Calendar.current.dateComponents([.hour, .minute], from: d)
-                ledger.data.settings.reminderHour = c.hour
-                ledger.data.settings.reminderMinute = c.minute
-                ledger.save()
-                ledger.scheduleReminder()
-            })
-        Toggle("Daily reminder to log spending", isOn: on)
-        if ledger.data.settings.reminderHour != nil {
-            DatePicker("Time", selection: time, displayedComponents: .hourAndMinute)
-        }
-    }
-}
-
-// MARK: - Category detail (from Insights)
-
-struct CategoryDetail: View {
-    @EnvironmentObject var ledger: Ledger
-    @Environment(\.dismiss) private var dismiss
-    let category: Category
-    let month: Date
+    @State private var q: String
+    @State private var type = 0
+    @State private var cat = ""
     @State private var editing: Txn?
+    @State private var limit = 100
+    @FocusState private var focus: Bool
+    init(_ start: String = "") { _q = State(initialValue: start) }
 
-    struct Point: Identifiable { let id = UUID(); let label: String; let amount: Double }
+    private var hits: [Txn] {
+        let words = q.lowercased().split(separator: " ").map(String.init)
+        return ledger.all.filter { t in
+            if type == 1, t.isIncome { return false }
+            if type == 2, !t.isIncome { return false }
+            if !cat.isEmpty, t.categoryID != cat { return false }
+            guard !words.isEmpty else { return true }
+            let hay = "\(t.note) \(t.memo ?? "") \(ledger.category(t.categoryID)?.name ?? "") \(Keypad.plain(t.cents))".lowercased()
+            return words.allSatisfy(hay.contains)
+        }
+    }
 
     var body: some View {
-        let items = ledger.txns(inMonth: month).filter { $0.categoryID == category.id }
-        let net = ledger.spentByCategory(items).first?.1 ?? 0
+        let h = hits, t = Ledger.totals(h), word = q.trimmingCharacters(in: .whitespaces)
         List {
             Section {
                 HStack {
-                    Text("\(monthTitle(month)) total")
-                    Spacer()
-                    Text(ledger.money(net)).font(.headline).monospacedDigit()
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                    TextField("Name, category, amount", text: $q).focused($focus).autocorrectionDisabled().submitLabel(.search).accessibilityIdentifier("search-field")
+                    if !q.isEmpty { Button { q = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }.buttonStyle(.plain).accessibilityLabel("Clear") }
                 }
-                if category.budget > 0 {
-                    ProgressView(value: min(Double(net) / Double(category.budget), 1))
-                        .tint(net > category.budget ? expenseColor : incomeColor)
-                    Text("Budget \(ledger.money(category.budget))").font(.caption).foregroundColor(.secondary)
-                }
-                Chart(trend) { p in
-                    BarMark(x: .value("Month", p.label), y: .value("Amount", p.amount))
-                        .foregroundStyle(Color.accentColor.gradient)
-                        .cornerRadius(4)
-                }
-                .frame(height: 140)
-            }
-            Section("\(items.count) entries") {
-                ForEach(items) { t in
-                    TxnRow(t: t, showDate: true)
-                        .contentShape(Rectangle())
-                        .onTapGesture { editing = t }
-                }
-            }
-        }
-        .navigationTitle("\(category.emoji) \(category.name)")
-        .sheet(item: $editing) { t in EntrySheet(existing: t) }
-    }
-
-    private var trend: [Point] {
-        let f = DateFormatter()
-        f.dateFormat = "MMM"
-        return stride(from: 5, through: 0, by: -1).map { i in
-            let m = addMonths(month, -i)
-            let v = ledger.spentByCategory(ledger.txns(inMonth: m).filter { $0.categoryID == category.id }).first?.1 ?? 0
-            return Point(label: f.string(from: m), amount: Double(v) / 100)
-        }
-    }
-}
-
-// MARK: - Upcoming bills (Home)
-
-struct UpcomingCard: View {
-    @EnvironmentObject var ledger: Ledger
-
-    var body: some View {
-        let items = ledger.upcoming(days: 7)
-        if !items.isEmpty {
-            VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Text("Coming up this week").font(.subheadline.weight(.semibold))
-                    Spacer()
-                    let out = items.filter { !$0.isIncome }.reduce(0) { $0 + $1.cents }
-                    if out > 0 { Text("−\(ledger.money(out))").font(.subheadline).monospacedDigit().foregroundColor(.secondary) }
-                }
-                ForEach(items) { r in
-                    HStack {
-                        Text(ledger.category(r.categoryID)?.emoji ?? "🔁")
-                        Text(r.note.isEmpty ? (ledger.category(r.categoryID)?.name ?? "") : r.note).lineLimit(1)
-                        Spacer()
-                        Text(r.nextDate.formatted(.dateTime.weekday(.abbreviated).day())).font(.caption).foregroundColor(.secondary)
-                        Text(ledger.money(r.cents, signed: true, isIncome: r.isIncome)).monospacedDigit()
-                            .foregroundColor(r.isIncome ? incomeColor : .primary)
-                    }
-                    .font(.subheadline)
+                    Picker("Type", selection: $type) { Text("All").tag(0); Text("Out").tag(1); Text("In").tag(2) }.pickerStyle(.segmented)
+                    Picker("Category", selection: $cat) { Text("Any category").tag(""); ForEach(ledger.data.categories) { Text("\($0.emoji) \($0.name)").tag($0.id) } }.labelsHidden()
                 }
             }
-            .padding(14)
-            .background(RoundedRectangle(cornerRadius: 18).fill(Color(uiColor: .secondarySystemGroupedBackground)))
+            if !word.isEmpty || type > 0 || !cat.isEmpty {
+                Section {
+                    HStack { Text("\(h.count) entries"); Spacer(); Text(ledger.money(t.income - t.expense, sign: true)).monospacedDigit().fontWeight(.semibold) }
+                    if !h.isEmpty { MonthBars(items: h, months: 12) }
+                    if !word.isEmpty, !h.isEmpty {
+                        let on = ledger.data.pins.contains { $0.lowercased() == word.lowercased() }
+                        Button { ledger.change(on ? "Unfollowed “\(word)”" : "“\(word)” is in Insights now") { d in if on { d.pins.removeAll { $0.lowercased() == word.lowercased() } } else { d.pins.append(word) } } } label: {
+                            Label(on ? "Stop following “\(word)”" : "Follow “\(word)” in Insights", systemImage: on ? "pin.slash" : "pin")
+                        }
+                    }
+                }
+            }
+            Section {
+                ForEach(h.prefix(limit)) { x in
+                    TxnRow(t: x, showDate: true).contentShape(Rectangle()).onTapGesture { focus = false; editing = x }
+                        .swipeActions { Button("Delete", role: .destructive) { ledger.delete([x.id]) } }
+                }
+                if h.count > limit { Button("Show more (\(h.count - limit))") { limit += 200 } }
+            }
         }
+        .scrollDismissesKeyboard(.immediately)
+        .navigationTitle("Search").navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $editing) { EntrySheet(existing: $0) }
+        .onAppear { if q.isEmpty { focus = true } }
     }
 }
 
-// MARK: - Spending pace (Month view): this month vs last month, day by day
-
-struct SpendingPace: View {
+/// Monthly spending of any list of entries.
+struct MonthBars: View {
     @EnvironmentObject var ledger: Ledger
-    let month: Date
-
-    struct P: Identifiable {
-        let id = UUID()
-        let day: Int
-        let amount: Double
-        let series: String
-    }
-
+    let items: [Txn]
+    let months: Int
+    var end = Date()
+    private struct Month: Identifiable { let id: Int; let cents: Int }
     var body: some View {
-        let cal = Calendar.current
-        let isCurrent = cal.isDate(month, equalTo: Date(), toGranularity: .month)
-        let today = cal.component(.day, from: Date())
-        let this = cumulative(month, upTo: isCurrent ? today : nil)
-        let last = cumulative(addMonths(month, -1), upTo: nil)
-        let pts = this.enumerated().map { P(day: $0.offset + 1, amount: Double($0.element) / 100, series: "This month") }
-            + last.enumerated().map { P(day: $0.offset + 1, amount: Double($0.element) / 100, series: "Last month") }
-        let at = min(this.count, last.count)
-        let diff = at > 0 ? this[at - 1] - last[at - 1] : 0
-        return VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Text("Spending pace").font(.subheadline.weight(.semibold))
-                Spacer()
-                if at > 0 && last.contains(where: { $0 > 0 }) {
-                    Text(diff > 0 ? "\(ledger.money(diff)) more than last month" : "\(ledger.money(-diff)) less than last month")
-                        .font(.caption.weight(.semibold))
-                        .foregroundColor(diff > 0 ? expenseColor : incomeColor)
-                }
+        let now = Ledger.monthKey(end), sums = Dictionary(grouping: items) { Ledger.monthKey($0.date) }.mapValues { l -> Int in let t = Ledger.totals(l); return t.expense != 0 ? t.expense : t.income }
+        let v = (0..<months).map { now - months + 1 + $0 }.map { Month(id: $0, cents: max(0, sums[$0] ?? 0)) }, top = max(1, v.map(\.cents).max() ?? 1)
+        HStack(alignment: .bottom, spacing: 5) {
+            ForEach(v) { x in
+                VStack(spacing: 4) {
+                    Text(x.cents > 0 ? short(x.cents) : " ").font(.system(size: 9)).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.6)
+                    RoundedRectangle(cornerRadius: 3).fill(x.id == now ? Look.accent(ledger) : Look.accent(ledger).opacity(0.45)).frame(height: max(2, 74 * Double(x.cents) / Double(top)))
+                    Text(Calendar.current.veryShortMonthSymbols[x.id % 12]).font(.system(size: 10)).foregroundStyle(.secondary)
+                }.frame(maxWidth: .infinity)
             }
-            Chart(pts) { p in
-                LineMark(x: .value("Day", p.day), y: .value("Spent", p.amount))
-                    .foregroundStyle(by: .value("Month", p.series))
-                    .interpolationMethod(.monotone)
-            }
-            .chartForegroundStyleScale(["This month": Color.accentColor, "Last month": Color.gray.opacity(0.5)])
-            .chartLegend(position: .bottom)
-            .frame(height: 150)
-        }
-        .padding(14)
-        .background(RoundedRectangle(cornerRadius: 18).fill(Color(uiColor: .secondarySystemGroupedBackground)))
+        }.frame(height: 104, alignment: .bottom).accessibilityElement(children: .ignore).accessibilityLabel("Spending in the last \(months) months")
     }
-
-    /// Running total of spending (refunds subtracted, excluded entries ignored) for each day of a month.
-    private func cumulative(_ m: Date, upTo: Int?) -> [Int] {
-        let cal = Calendar.current
-        let days = upTo ?? (cal.range(of: .day, in: .month, for: m)?.count ?? 30)
-        let items = ledger.txns(inMonth: m)
-        var perDay = Array(repeating: 0, count: days + 1)
-        for t in items {
-            let d = cal.component(.day, from: t.date)
-            guard d <= days else { continue }
-            perDay[d] += ledger.totals([t]).expense
-        }
-        var run = 0
-        return (1...max(days, 1)).map { d in run += perDay[min(d, days)]; return run }
-    }
+    private func short(_ c: Int) -> String { c >= 100_000 ? String(format: "%.1fk", Double(c) / 100_000) : "\(Int((Double(c) / 100).rounded()))" }
 }

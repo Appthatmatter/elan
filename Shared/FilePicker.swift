@@ -10,7 +10,15 @@ final class FilePicker: NSObject, UIDocumentPickerDelegate {
     static let shared = FilePicker()
     private var completion: (([URL]) -> Void)?
 
+    #if TESTING
+    /// In tests: the file "chosen" without opening the picker.
+    static var testFile: URL?
+    #endif
+
     func pick(_ types: [UTType] = [.item], completion: @escaping (URL) -> Void) {
+        #if TESTING
+        if let u = FilePicker.testFile { completion(u); return }
+        #endif
         present(types, multiple: false) { urls in if let u = urls.first { completion(u) } }
     }
 

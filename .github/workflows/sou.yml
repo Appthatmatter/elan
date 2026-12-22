@@ -1,0 +1,56 @@
+name: Test Sou in the iPhone simulator
+
+on:
+  push:
+    branches: [sou]
+  workflow_dispatch:
+
+concurrency:
+  group: sou-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: macos-15-intel, look: light}
+          - {os: macos-15-intel, look: dark}
+          - {os: macos-15, look: light}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sL -o /tmp/xg.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip && unzip -q /tmp/xg.zip -d /tmp/xg && echo "/tmp/xg/xcodegen/bin" >> "$GITHUB_PATH"
+      - run: |
+          xcodegen generate
+      - name: Test
+        run: |
+          set -o pipefail
+          DEV=$(xcrun simctl list devices available | grep -E "iPhone 16 \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+          echo "device $DEV"
+          xcrun simctl boot $DEV; xcrun simctl bootstatus $DEV -b; xcrun simctl ui $DEV appearance ${{ matrix.look }}
+          xcodebuild test -project Elan.xcodeproj -scheme SouTest -configuration Release \
+            -destination "id=$DEV" -resultBundlePath out.xcresult \
+            ENABLE_TESTABILITY=YES SWIFT_ACTIVE_COMPILATION_CONDITIONS=TESTING CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES \
+            > test.log 2>&1 || true
+          mkdir -p report
+          grep -E "error:|Test Case .*(passed|failed)|IMPORT |SPEED |TEST (SUCCEEDED|FAILED)|Executed" test.log | sort -u > report/summary.txt || true
+          tail -60 test.log > report/tail.txt
+          xcrun xcresulttool export attachments --path out.xcresult --output-path report/shots || true
+          cat report/summary.txt
+      - name: Publish the report on the sou-report branches
+        if: always()
+        run: |
+          mkdir -p pub && cp -R report/. pub/ 2>/dev/null || true
+          for f in pub/shots/*.png; do [ -f "$f" ] && sips -Z 1100 "$f" >/dev/null || true; done
+          cd pub && git init -q && git checkout -q -b sou-report-${{ matrix.os }}-${{ matrix.look }}
+          git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "report for ${GITHUB_SHA}" --allow-empty
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" sou-report-${{ matrix.os }}-${{ matrix.look }}
+      - name: Result
+        run: grep -q "TEST SUCCEEDED" test.log
