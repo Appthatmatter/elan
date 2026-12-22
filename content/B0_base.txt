@@ -117,7 +117,7 @@
 ✏️ | Tu ___ souvent au bord du lac ? (se promener) | **te promènes** | Tu **te promènes** souvent au bord du lac ? | Do you often go for a walk by the lake? | tu → te. Accent: je me prom**è**ne, but nous nous promenons.
 ✏️ | Les enfants ___ les dents. (se brosser) | **se brossent** | Les enfants **se brossent** les dents. | The children are brushing their teeth. | ⚠️ **les** dents, not « leurs dents »: se already says whose.
 ✏️ | On ___ devant le cinéma à huit heures. (se retrouver) | **se retrouve** | On **se retrouve** devant le cinéma à huit heures. | We're meeting in front of the cinema at eight. | on → se, with the il/elle form.
-✏️ | Après le dîner, je vais ___ . (se reposer) | **me reposer** | Après le dîner, je vais **me reposer**. | After dinner, I'm going to rest. | Infinitive, but the pronoun still matches je → me.
+✏️ | Après le repas, je vais ___ . (se reposer) | **me reposer** | Après le repas, je vais **me reposer**. | After the meal, I'm going to rest. | Infinitive, but the pronoun still matches je → me.
 >🗣️ | He shaves every morning. | Il **se rase** tous les matins. | | | il → se.
 >🗣️ | I don't feel well. | Je **ne me sens pas** bien. | | | se sentir = to feel. Order: ne + me + verb + pas.
 >🗣️ | You always worry too much. (vous, s'inquiéter) | Vous **vous inquiétez** toujours trop. | | | vous vous: subject, then pronoun.
@@ -131,7 +131,7 @@
 >🗣️ | We saw the film and we read the book. (nous) | Nous avons **vu** le film et nous avons **lu** le livre. | | | voir → vu · lire → lu.
 ✏️ | J'ai ___ mes bottes et j'ai ___ la porte. (mettre, ouvrir) | **mis**, **ouvert** | J'ai **mis** mes bottes et j'ai **ouvert** la porte. | I put on my boots and opened the door. | mettre → mis · ouvrir → ouvert.
 ✏️ | Il n'a pas ___ répondre et il n'a pas ___ finir le test. (savoir, pouvoir) | **su**, **pu** | Il n'a pas **su** répondre et il n'a pas **pu** finir le test. | He didn't know how to answer and he couldn't finish the test. | savoir → su · pouvoir → pu.
-✏️ | Nous avons ___ sortir, mais nous avons ___ travailler. (vouloir, devoir) | **voulu**, **dû** | Nous avons **voulu** sortir, mais nous avons **dû** travailler. | We wanted to go out, but we had to work. | vouloir → voulu · devoir → dû (with a hat, to tell it from « du »).
+✏️ | Elle a ___ payer, mais elle a ___ appeler sa banque. (vouloir, devoir) | **voulu**, **dû** | Elle a **voulu** payer, mais elle a **dû** appeler sa banque. | She wanted to pay, but she had to call her bank. | vouloir → voulu · devoir → dû (with a hat, to tell it from « du »).
 >🗣️ | I drank my coffee and I received your message. (ton) | J'ai **bu** mon café et j'ai **reçu** ton message. | | | boire → bu · recevoir → reçu.
 # ---------- 12 ----------
 !🪜 | Base 12/12 · Passé composé | Most verbs: **avoir** + participle. About 15 verbs of coming, going and changing, and ALL reflexive verbs: **être** + participle | J'**ai** mangé, puis je **suis** sorti. | I ate, then I went out. | **être**: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rentrer, retourner, rester, tomber, devenir, naître, mourir. // **Agreement**: with être, the participle follows the subject: elle est parti**e**, ils sont parti**s**. With avoir, it doesn't: elle a mangé. // **Small words go before the participle**: je n'ai **pas** dormi · j'ai **bien** dormi · il a **déjà** mangé. // **After doing something**: après **avoir** mangé · après **être** sorti(e). Same choice, avoir or être.
