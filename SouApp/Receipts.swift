@@ -45,7 +45,7 @@ enum Receipts {
         }
         let low = lines.map { $0.lowercased() }
         func find(_ yes: [String], _ no: [String]) -> Int? {
-            for i in low.indices.reversed() where yes.contains(where: low[i].contains) && !no.contains(where: low[i].contains) {
+            for i in low.indices.reversed() where yes.contains(where: { low[i].contains($0) }) && !no.contains(where: { low[i].contains($0) }) {
                 if let a = amounts(low[i]).max() { return a }
                 if i + 1 < low.count, let a = amounts(low[i + 1]).max() { return a }
             }

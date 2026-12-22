@@ -147,7 +147,7 @@ enum Importer {
                 cents = anyNegative ? v : -v
                 if ti != nil {
                     let t = f(r, ti).lowercased()
-                    if ["inc", "rev", "cred", "dep"].contains(where: t.hasPrefix) { cents = abs(v) } else if ["exp", "deb", "with"].contains(where: t.hasPrefix) { cents = -abs(v) }
+                    if ["inc", "rev", "cred", "dep"].contains(where: { t.hasPrefix($0) }) { cents = abs(v) } else if ["exp", "deb", "with"].contains(where: { t.hasPrefix($0) }) { cents = -abs(v) }
                 }
             } else if let v = amount(f(r, debit)), v != 0 { cents = -abs(v) } else if let v = amount(f(r, credit)) { cents = abs(v) }
             guard let d = readDate(f(r, di)), let c = cents else {

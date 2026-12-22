@@ -441,7 +441,7 @@ struct SearchView: View {
             if !cat.isEmpty, t.categoryID != cat { return false }
             guard !words.isEmpty else { return true }
             let hay = "\(t.note) \(t.memo ?? "") \(ledger.category(t.categoryID)?.name ?? "") \(Keypad.plain(t.cents))".lowercased()
-            return words.allSatisfy(hay.contains)
+            return words.allSatisfy { hay.contains($0) }
         }
     }
 
