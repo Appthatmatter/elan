@@ -319,6 +319,27 @@ final class ElanTests: XCTestCase {
         XCTAssertNil(Store(directory: dir).importMessage)
     }
 
+    /// The Base was first available as an import into Élan 2.0: what was learned there moves to the built-in Base.
+    func testImportedBaseIsMerged() throws {
+        let dir = folder()
+        let r = try ApkgImporter.parseAny(data: fixture("ElanCLB7"), fileName: "Elan CLB 7.apkg")
+        let base = Set(r.decks.filter { $0.name.contains("Base") }.map { $0.id })
+        var only = r
+        only.guids = [:]
+        only.decks = r.decks.filter { base.contains($0.id) }
+        only.cards = r.cards.filter { base.contains($0.deck) }
+        XCTAssertEqual(only.cards.count, 132)
+        let old = Store(directory: dir)
+        let total = old.cards.count
+        XCTAssertEqual(old.addImported(only).added, 132)
+        for c in only.cards.prefix(30) { _ = old.answer(c.id, rating: .good, seconds: 4) }
+        old.waitForSaves()
+        let new = Store(directory: dir)
+        XCTAssertEqual(new.cards.count, total)
+        let first = new.cards.filter { $0.deck == "B0" }.prefix(30)
+        XCTAssertTrue(first.allSatisfy { $0.isLesson ? new.isLessonSeen($0.id) : new.state($0.id).reps == 1 })
+    }
+
     // MARK: Safety
 
     func testBackupRoundTrip() throws {

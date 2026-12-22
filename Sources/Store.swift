@@ -167,7 +167,8 @@ final class Store: ObservableObject {
 
     // MARK: Élan's own deck (built in, and also available as "Elan CLB 7.apkg")
 
-    static let ownDeckPrefix = "Élan CLB 7"
+    /// Names the .apkg has used (the second one since the Base section was added).
+    static let ownDeckPrefixes = ["Élan CLB 7", "Élan · CLB 7"]
 
     /// Same identifier as tools/build_apkg.py: first 10 hex digits of the SHA-1 of the card id.
     nonisolated static func guid(for cardID: String) -> String {
@@ -222,7 +223,7 @@ final class Store: ObservableObject {
     /// Earlier versions imported "Elan CLB 7.apkg" as a second copy of the built-in deck. Merge it: one copy,
     /// all progress kept, and future app updates can improve the cards without touching what was learned.
     private func mergeImportedCopyOfOwnDeck() {
-        let deckIDs = Set(imported.decks.filter { $0.name.hasPrefix(Store.ownDeckPrefix) }.map { $0.id })
+        let deckIDs = Set(imported.decks.filter { d in Store.ownDeckPrefixes.contains { d.name.hasPrefix($0) } }.map { $0.id })
         guard !deckIDs.isEmpty, !saveBlocked, !bundleCards.isEmpty else { return }
         let dir = fileURL.deletingLastPathComponent()
         if let safety = encodedBackup() {

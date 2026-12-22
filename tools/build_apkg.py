@@ -13,7 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data = json.load(open(os.path.join(ROOT, "Resources", "cards.json"), encoding="utf-8"))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "Elan CLB 7.apkg")
 DIAG = os.path.join(ROOT, "Resources", "Diagrams")
-PARENT = "Élan CLB 7"
+# Not "Élan CLB 7": Élan 2.0 clears unknown cards from decks with that name when it starts, which would remove the Base.
+PARENT = "Élan · CLB 7"
 
 
 def md(s):
