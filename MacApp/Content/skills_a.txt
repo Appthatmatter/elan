@@ -1,0 +1,265 @@
+# genre | Genre et articles | Gender & articles | A2 | 5
+> The article must match the noun: **un / le** (masc.), **une / la** (fem.).
+> Endings help: -tion, -té, -ure, -ence, -ette are usually feminine; -age, -ment, -isme, -eau, -oir are usually masculine.
+> Traps: **un** problème, **un** programme, **un** musée, **une** main, **une** eau.
++ C'est une solution à un problème sérieux. = It's a solution to a serious problem.
+? ___ problème est plus grave qu'on ne le pensait. | Le | La | Les :: "Problème" is masculine even though it ends in -e.
+? Il faut trouver ___ solution rapidement. | une | un | des :: Nouns in -tion are feminine.
+? ___ qualité de vie est meilleure ici. | La | Le | Les :: Nouns in -té are usually feminine: la qualité, la santé, la société.
+? J'ai lu ___ article intéressant sur ce sujet. | un | une | des :: "Article" is masculine.
+? ___ chômage a baissé cette année. | Le | La | Les :: Nouns in -age are usually masculine: le chômage, le voyage, le ménage.
+~ C'est ___ avantage important. (indefinite article) | un :: "Avantage" is masculine: un avantage.
+~ Nous avons eu ___ expérience formidable. (indefinite article) | une :: "Expérience" is feminine: une expérience.
+~ Le gouvernement a lancé ___ programme d'aide. (indefinite article) | un :: "Programme" is masculine.
+! It's a big problem for the environment. | C'est un gros problème pour l'environnement ; C'est un grand problème pour l'environnement ; C'est un problème important pour l'environnement :: Un problème (m.), l'environnement (m.).
+! The situation has become difficult. | La situation est devenue difficile :: La situation (f.) → devenue.
+
+# accord_adj | Accord de l'adjectif | Adjective agreement | A2 | 5
+> Adjectives agree with the noun: **un quartier calme et vivant**, **une ville calme et vivante**.
+> Irregular feminines: beau → belle, nouveau → nouvelle, vieux → vieille, public → publique, actif → active, long → longue.
+> Before a masculine noun starting with a vowel sound: un **nouvel** appartement, un **bel** endroit, un **vieil** ami.
++ Les nouvelles mesures sont efficaces. = The new measures are effective.
+? Elle habite dans un ___ appartement. | nouvel | nouveau | nouvelle :: Before a vowel sound, nouveau becomes nouvel (still masculine).
+? Ce sont des questions très ___. | importantes | importants | important :: Questions = feminine plural.
+? Les transports ___ devraient être gratuits. | publics | publiques | public :: Transports = masculine plural.
+? C'est une décision ___. | sérieuse | sérieux | sérieuses :: Sérieux → sérieuse in the feminine.
+? Nous avons passé une ___ journée. | belle | beau | bel :: Journée is feminine.
+~ L'opinion ___ est divisée. (public) | publique :: Opinion is feminine: publique.
+~ Les parents sont très ___. (inquiet) | inquiets :: Parents = masculine plural.
+~ Il a donné des raisons ___. (convaincant) | convaincantes :: Raisons = feminine plural.
+! She is a very active person. | C'est une personne très active ; Elle est une personne très active :: "Personne" is always feminine.
+! The rents are too high. | Les loyers sont trop élevés ; Les loyers sont trop chers :: Loyers = masculine plural.
+
+# articles | Partitif, contractions et « de » | Partitives, contractions & "de" | A2 | 4
+> Uncountable quantity: **du** pain, **de la** patience, **de l'**eau. After a negative or a quantity word: **de** (pas de temps, beaucoup de gens).
+> Contractions: à + le = **au**, à + les = **aux**, de + le = **du**, de + les = **des**.
+> After aimer / préférer / détester, use le, la, les: J'aime **le** café.
++ Beaucoup de gens n'ont pas de voiture. = Many people don't have a car.
+? Je n'ai pas ___ temps pour cuisiner. | de | du | le :: After a negative, du becomes de.
+? Beaucoup ___ jeunes partagent cet avis. | de | des | les :: Beaucoup + de, with no "des".
+? Il faut ___ patience pour apprendre une langue. | de la | la | de :: An uncountable quantity of something feminine: de la.
+? Nous parlons ___ avantages du télétravail. | des | de | du :: Parler de + les avantages = des avantages.
+? Elle adore ___ musique classique. | la | de la | une :: After adorer, use the definite article.
+~ Il s'intéresse ___ problèmes de société. (à + les) | aux :: À + les = aux.
+~ J'ai besoin ___ aide. (de + aide) | d' ; d’ :: Avoir besoin de, with no article: besoin d'aide.
+~ Le prix ___ logement augmente. (de + le) | du :: De + le = du.
+! There isn't enough public transport. | Il n'y a pas assez de transports en commun ; Il n'y a pas assez de transport en commun ; Il n'y a pas suffisamment de transports en commun :: Assez + de.
+! I drink coffee every morning. | Je bois du café tous les matins ; Je bois du café chaque matin ; Tous les matins, je bois du café ; Chaque matin, je bois du café :: Some coffee = du café.
+
+# present | Présent des verbes irréguliers | Present tense, irregular verbs | A2 | 4
+> Learn these as blocks: ils **prennent**, ils **viennent**, ils **peuvent**, ils **veulent**, ils **doivent**, ils **savent**, ils **font**, ils **vont**.
+> Vous **faites**, vous **dites**, vous **êtes** (never "vous faisez", "vous disez").
+> After "les gens" the verb is plural; after "tout le monde" and "on" it is singular.
++ Les gens veulent vivre mieux, mais tout le monde n'est pas d'accord. = People want to live better, but not everyone agrees.
+? Les gens ___ plus de temps libre. | veulent | veut | voulent :: Les gens = ils → veulent.
+? Tout le monde ___ besoin de repos. | a | ont | as :: Tout le monde is singular.
+? Que ___-vous dans la vie ? | faites | faisez | faisiez :: Vous faites.
+? Mes voisins ___ souvent nous voir. | viennent | vient | venent :: Ils viennent, with two n's.
+? La plupart des étudiants ___ les transports en commun. | prennent | prend | prenent :: La plupart des + plural noun → plural verb.
+~ Ils ___ trouver un logement avant juin. (devoir, present) | doivent :: Ils doivent.
+~ Certains parents ne ___ pas quoi faire. (savoir, present) | savent :: Ils savent.
+~ Vous ___ que c'est impossible ? (dire, present) | dites :: Vous dites.
+! Young people read less than before. | Les jeunes lisent moins qu'avant ; Les jeunes lisent moins qu'auparavant :: Les jeunes = ils lisent.
+! Many people can work from home. | Beaucoup de gens peuvent travailler de chez eux ; Beaucoup de gens peuvent travailler à la maison ; Beaucoup de personnes peuvent travailler de chez elles ; Beaucoup de gens peuvent travailler à domicile ; Beaucoup de gens peuvent faire du télétravail :: Beaucoup de gens → plural: peuvent.
+
+# passe_compose | Passé composé | Passé composé | A2 | 5
+> Avoir or être + past participle. **Être** with aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, devenir, and all reflexive verbs.
+> Irregular participles: pris, mis, fait, dit, vu, lu, su, pu, dû, voulu, reçu, ouvert, vécu.
+> Negative: je **n'ai pas** compris.
++ Je suis arrivé en 2021 et j'ai trouvé un emploi. = I arrived in 2021 and found a job.
+? Nous ___ partis à huit heures. | sommes | avons | étons :: Partir takes être.
+? Elle a ___ la porte. | ouvert | ouvri | ouverte :: Ouvrir → ouvert. With avoir and the object after it, no agreement.
+? Ils ___ vécu trois ans à Montréal. | ont | sont | étaient :: Vivre takes avoir.
+? Je me ___ inscrit à un cours. | suis | ai | es :: Reflexive verbs take être.
+? Il n'a pas ___ venir hier. | pu | pouvu | peut :: Pouvoir → pu.
+~ J'ai ___ une lettre hier. (recevoir) | reçu :: Recevoir → reçu.
+~ Elle a ___ attendre longtemps. (devoir) | dû :: Devoir → dû, with a circumflex.
+~ Nous avons ___ le bus. (prendre) | pris :: Prendre → pris.
+! I didn't understand the question. | Je n'ai pas compris la question :: Ne … pas goes around the auxiliary.
+! They stayed at home. | Ils sont restés à la maison ; Ils sont restés chez eux ; Elles sont restées à la maison ; Elles sont restées chez elles :: Rester takes être, so the participle agrees.
+
+# accord_pp | Accord du participe passé | Past participle agreement | B1 | 4
+> With **être**: agree with the subject → Elle est arrivé**e**. Ils sont parti**s**.
+> With **avoir**: no agreement, unless the direct object comes **before** the verb → la lettre que j'ai écrit**e**, je les ai vu**s**.
+> No agreement when a reflexive verb has its object after it: Elle s'est lavé les mains.
++ Les photos que tu as prises sont magnifiques. = The photos you took are beautiful.
+? Ma sœur est ___ hier soir. | rentrée | rentré | rentrer :: Être → agrees with ma sœur.
+? Les lettres que j'ai ___ sont sur la table. | écrites | écrit | écrits :: "Que" stands for les lettres (f. pl.), before the verb.
+? Elles ont ___ leurs amis. | invité | invitées | invités :: Object after the verb: no agreement.
+? La décision qu'il a ___ m'a surpris. | prise | pris | prises :: "Qu'" stands for la décision (f. sing.).
+? Nous nous sommes ___ au café, dit Paul à Marc. | rencontrés | rencontré | rencontrer :: Two men met each other: masculine plural.
+~ Les enfants sont ___ dans le jardin. (tomber) | tombés :: Être → masculine plural.
+~ Ces chansons, je les ai ___ à la radio. (entendre) | entendues :: "Les" = ces chansons (f. pl.), before the verb.
+~ Sa mère est ___ médecin. (devenir) | devenue :: Être → feminine singular.
+! The mistakes I made helped me. | Les erreurs que j'ai faites m'ont aidé ; Les erreurs que j'ai faites m'ont aidée ; Les fautes que j'ai faites m'ont aidé ; Les fautes que j'ai faites m'ont aidée ; Les erreurs que j'ai commises m'ont aidé ; Les erreurs que j'ai commises m'ont aidée :: "Que" = les erreurs (f. pl.) → faites.
+! My friends (f.) came to see me. | Mes amies sont venues me voir :: Être → venues.
+
+# imparfait_pc | Imparfait ou passé composé ? | Imparfait vs passé composé | B1 | 5
+> **Passé composé** = what happened (events). **Imparfait** = the background: descriptions, habits, feelings, what was going on.
+> Typical pattern: background in the imparfait, then an event in the passé composé.
+> Clues: soudain, un jour, hier → passé composé. D'habitude, chaque jour, à l'époque → usually imparfait.
++ Je dormais quand le téléphone a sonné. = I was sleeping when the phone rang.
+? Je ___ la télé quand tu as appelé. | regardais | ai regardé | regarde :: An action in progress, interrupted by an event.
+? Quand j'étais petit, nous ___ à la mer chaque été. | allions | sommes allés | irions :: A past habit.
+? Hier soir, soudain, la lumière ___. | s'est éteinte | s'éteignait | s'éteindra :: A sudden event in the past.
+? Il ___ froid et les rues étaient vides. | faisait | a fait | fera :: Scene setting.
+? Hier, elle ___ son ancien patron au marché. | a croisé | croisait | croise :: A single event.
+~ À l'époque, je ne ___ pas français. (parler) | parlais :: A state in the past.
+~ Un matin, il ___ une lettre étrange. (recevoir) | a reçu :: A single event.
+~ Pendant que je ___, mon frère a préparé le repas. (travailler) | travaillais :: An action in progress.
+! I was tired, so I went home. | J'étais fatigué, alors je suis rentré chez moi ; J'étais fatiguée, alors je suis rentrée chez moi ; J'étais fatigué, donc je suis rentré chez moi ; J'étais fatiguée, donc je suis rentrée chez moi ; J'étais fatigué, alors je suis rentré à la maison ; J'étais fatiguée, alors je suis rentrée à la maison :: A state, then an event.
+! When I was young, I played soccer every weekend. | Quand j'étais jeune, je jouais au soccer toutes les fins de semaine ; Quand j'étais jeune, je jouais au foot tous les week-ends ; Quand j'étais jeune, je jouais au foot chaque week-end ; Quand j'étais jeune, je jouais au soccer chaque fin de semaine ; Quand j'étais jeune, je jouais au soccer chaque week-end ; Quand j'étais jeune, je jouais au soccer tous les week-ends :: A habit: imparfait.
+
+# pqp | Plus-que-parfait | Pluperfect (had done) | B1 | 3
+> An action finished **before** another past action: avoir or être in the imparfait + participle.
+> J'**avais** déjà mangé quand il **est arrivé**.
++ Elle avait perdu ses clés, alors elle a attendu dehors. = She had lost her keys, so she waited outside.
+? Quand je suis arrivé, le film ___ déjà commencé. | avait | a | était :: The film started before I arrived.
+? Il m'a dit qu'il ___ ce livre l'année d'avant. | avait lu | lise | avoir lu :: He read it before he told me.
+? Elle était triste parce que ses amis ___ partis. | étaient | avaient | sont :: Partir takes être.
+? Nous n'avions jamais ___ autant de neige. | vu | voir | vus :: Avions + participle.
+~ Je ne savais pas que tu ___ déjà ___. (manger: two words) | avais mangé :: Avoir in the imparfait + mangé.
+~ Le train ___ quand nous sommes arrivés à la gare. (partir) | était parti :: Partir with être.
+~ Il a retrouvé la bague qu'il ___. (perdre) | avait perdue :: The ring was lost earlier; "que" = la bague → perdue.
+! I had forgotten my passport. | J'avais oublié mon passeport :: Avoir in the imparfait + oublié.
+! They had already left. | Ils étaient déjà partis ; Elles étaient déjà parties :: Partir takes être.
+
+# futur | Futur simple et futur proche | Future tenses | A2 | 3
+> Stem = infinitive + ai, as, a, ons, ez, ont: je **parlerai**, ils **prendront**.
+> Irregular stems: ser-, aur-, ir-, fer-, viendr-, pourr-, devr-, voudr-, verr-, saur-, enverr-, faudr-.
+> After **quand / dès que / lorsque** about the future, French uses the future: Quand je **serai** prêt, je t'appellerai.
++ Quand tu arriveras, nous mangerons. = When you arrive, we'll eat.
+? L'année prochaine, nous ___ une maison. | achèterons | achetions | achèteront :: Future of acheter: achèter-.
+? Quand il ___ là, je lui parlerai. | sera | est | serait :: Quand + future idea = future.
+? Tu ___ faire attention. | devras | deveras | devrai :: Irregular stem devr-.
+? Ils ___ nous voir demain. | viendront | viendrons | viendrez :: Ils → -ont.
+? Je t'___ un message ce soir. | enverrai | envoierai | envoyerai :: Envoyer → enverr-.
+~ Nous ___ bientôt la réponse. (avoir, futur simple) | aurons :: Stem aur-.
+~ Il ___ partir tôt demain. (falloir, futur simple) | faudra :: Il faudra.
+~ Vous ___ la différence. (voir, futur simple) | verrez :: Stem verr-.
+! I will call you when I arrive. | Je t'appellerai quand j'arriverai ; Je vous appellerai quand j'arriverai ; Je t'appellerai dès que j'arriverai ; Je t'appellerai lorsque j'arriverai ; Quand j'arriverai, je t'appellerai :: Two futures in French.
+! It will be easier next year. | Ce sera plus facile l'année prochaine ; Ça sera plus facile l'année prochaine ; Ce sera plus facile l'an prochain ; L'année prochaine, ce sera plus facile :: Être → ser-.
+
+# conditionnel | Conditionnel | Conditional (would, could, should) | B1 | 5
+> Future stem + imparfait endings: je **pourrais**, il **devrait**, on **aurait**.
+> Use it to be polite (Je **voudrais**…), to suggest (On **pourrait**…), to give advice (Vous **devriez**…).
+> Examiners love it in opinions: Il **faudrait** réduire le trafic.
++ On devrait investir davantage dans les écoles. = We should invest more in schools.
+? ___-vous m'aider, s'il vous plaît ? | Pourriez | Pouvrez | Pourrais :: A polite request: conditional of pouvoir.
+? À mon avis, le gouvernement ___ agir. | devrait | devrais | devraient :: Il → -ait.
+? J'___ vous poser quelques questions. | aimerais | aimerai | aimais :: Polite wish: aimerais.
+? Il ___ mieux attendre. | vaudrait | valerait | voudrait :: Valoir mieux → il vaudrait mieux.
+? Si on pouvait tout changer, la ville ___ plus agréable. | serait | sera | serais :: An imagined situation: si + imparfait → conditional, elle → -ait.
+~ On ___ créer plus d'espaces verts. (pouvoir) | pourrait :: On → pourrait.
+~ Il ___ réduire les prix. (falloir) | faudrait :: Il faudrait.
+~ Je ___ savoir si le prix comprend les repas. (vouloir) | voudrais :: Polite: je voudrais.
+! You should take a break. | Tu devrais faire une pause ; Vous devriez faire une pause ; Tu devrais prendre une pause ; Vous devriez prendre une pause :: Should = devoir in the conditional.
+! I would like some information. | Je voudrais des renseignements ; J'aimerais des renseignements ; Je voudrais avoir des renseignements ; J'aimerais avoir des renseignements ; J'aimerais avoir quelques renseignements ; Je voudrais avoir quelques renseignements ; Je voudrais des informations ; J'aimerais avoir des informations ; Je voudrais quelques renseignements :: Conditional for politeness.
+
+# si_clauses | Phrases avec « si » | If-sentences | B1 | 5
+> Si + **présent** → **futur** (real): Si j'ai le temps, je viendrai.
+> Si + **imparfait** → **conditionnel** (imagined): Si j'avais le temps, je viendrais.
+> Si + **plus-que-parfait** → **conditionnel passé** (regret): Si j'avais su, je serais venu.
+> Never put the conditional right after this "si".
++ Si les bus étaient gratuits, les gens les prendraient plus. = If buses were free, people would take them more.
+? Si j'___ plus d'argent, je voyagerais. | avais | aurais | ai eu :: No conditional after si: imparfait.
+? S'il fait beau demain, nous ___ au parc. | irons | irions | allions :: Si + present → future.
+? Si tu avais étudié, tu ___ réussi. | aurais | avais | auras :: Si + plus-que-parfait → conditionnel passé.
+? Si on interdisait les voitures, l'air ___ plus pur. | serait | sera | était :: Si + imparfait → conditional.
+? Qu'est-ce que tu ferais si tu ___ ton emploi ? | perdais | perdrais | perdras :: After si: imparfait.
+~ Si vous veniez, nous ___ contents. (être) | serions :: Conditional in the result.
+~ Si j'___ su, je serais resté. (avoir) | avais :: Plus-que-parfait: avais su.
+~ Si tu ___ de l'aide, appelle-moi. (vouloir) | veux :: A real condition: present.
+! If I were rich, I would buy a house. | Si j'étais riche, j'achèterais une maison :: Si + imparfait, then conditional.
+! If it rains, we will stay at home. | S'il pleut, nous resterons à la maison ; S'il pleut, on restera à la maison ; S'il pleut, nous resterons chez nous ; S'il pleut, on restera chez nous :: Si + present, then future.
+
+# subjonctif | Subjonctif | Subjunctive | B1 | 5
+> After **il faut que, il est important que, je veux que, je suis content que, bien que, pour que, avant que**.
+> Not after je pense que, je crois que, j'espère que, après que (indicative).
+> Irregular: sois, aie, aille, fasse, puisse, sache, veuille, vaille.
++ Il faut que nous fassions un effort. = We have to make an effort.
+? Il faut que tu ___ patient. | sois | es | seras :: Il faut que + subjunctive.
+? Je veux qu'il ___ la vérité. | sache | sait | saura :: Vouloir que + subjunctive.
+? Je pense qu'il ___ raison. | a | ait | aie :: Penser que (affirmative) + indicative.
+? Il est essentiel que les enfants ___ du sport. | fassent | font | feront :: Il est essentiel que + subjunctive.
+? J'espère que vous ___ venir. | pourrez | puissiez | puissez :: Espérer que + indicative.
+~ Il est important que chacun ___ participer. (pouvoir) | puisse :: Pouvoir → puisse.
+~ Je suis content que tu ___ là. (être) | sois :: A feeling + que → subjunctive.
+~ Il faut que nous ___ une décision. (prendre) | prenions :: Nous prenions.
+! It is necessary that people understand the problem. | Il faut que les gens comprennent le problème ; Il est nécessaire que les gens comprennent le problème :: Subjunctive of comprendre: comprennent.
+! I want you to come with me. | Je veux que tu viennes avec moi ; Je veux que vous veniez avec moi :: Vouloir que + subjunctive.
+
+# cod_coi | Pronoms le, la, les, lui, leur | Object pronouns | B1 | 4
+> Direct object (no preposition): **le, la, l', les**. Indirect object (à + person): **lui, leur**.
+> Téléphoner **à**, demander **à**, répondre **à**, parler **à** → lui / leur. Aider, écouter, attendre, regarder, chercher → le / la / les.
+> The pronoun goes before the verb: Je **leur** ai parlé.
++ Je l'aide parce qu'il me l'a demandé. = I help him because he asked me to.
+? Tu téléphones à ta mère ? Oui, je ___ téléphone. | lui | la | le :: Téléphoner à → lui.
+? Ces documents ? Je ___ ai envoyés hier. | les | leur | lui :: Envoyer quelque chose → les.
+? Mes parents ? Je ___ écris souvent. | leur | les | lui :: Écrire à quelqu'un → leur.
+? Tu attends Paul ? Oui, je ___ attends. | l' | lui | le :: Attendre quelqu'un (no "for") → l'.
+? Le propriétaire ? Je ___ ai demandé le prix. | lui | l' | le :: Demander à quelqu'un → lui.
+~ Mes enfants ont des devoirs ; je ___ aide. (them) | les :: Aider quelqu'un → les.
+~ Mes collègues ? Je ___ ai répondu ce matin. (to them) | leur :: Répondre à → leur, with no s.
+~ Cette idée, je ___ trouve excellente. (it) | la :: Trouver quelque chose → la.
+! I told him the truth. | Je lui ai dit la vérité :: Dire à quelqu'un → lui.
+! I know them well. | Je les connais bien :: Connaître quelqu'un → les.
+
+# y_en | Y et en | The pronouns y and en | B1 | 4
+> **Y** replaces à + thing or a place: J'y pense. J'y vais.
+> **En** replaces de + thing or a quantity: J'en parle. J'en ai trois.
+> With a number, keep the number: Des amis ? J'en ai **beaucoup**.
++ Ce projet ? J'y pense souvent et j'en parle à tout le monde. = That project? I often think about it and tell everyone about it.
+? Tu vas au bureau ? Oui, j'___ vais. | y | en | le :: Y replaces a place.
+? Tu as des enfants ? Oui, j'___ ai deux. | en | y | les :: A quantity → en.
+? Tu as besoin de ce livre ? Oui, j'___ ai besoin. | en | y | le :: Avoir besoin de → en.
+? Il s'intéresse à la politique ? Non, il ne s'___ intéresse pas. | y | en | la :: S'intéresser à + thing → y.
+? Tu te souviens de ce voyage ? Oui, je m'___ souviens. | en | y | le :: Se souvenir de → en.
+~ Le café ? J'___ bois trop. (some / of it) | en :: A quantity → en.
+~ Cette solution ? J'___ crois vraiment. (croire à) | y :: Croire à + thing → y.
+~ Du sucre ? Il n'y ___ a plus. (any) | en :: Il n'y en a plus.
+! There are too many of them. | Il y en a trop :: Y stays in il y a, and en replaces the quantity.
+! I am thinking about it. | J'y pense ; Je suis en train d'y penser ; J'y réfléchis :: Penser à + thing → y.
+
+# ordre_pronoms | Ordre des pronoms | Order of two pronouns | B2 | 2
+> Before the verb: **me te se nous vous** → **le la les** → **lui leur** → **y** → **en**.
+> Affirmative commands go the other way: Donne-**le-moi**. Dis-**le-lui**. Negative: Ne **me le** donne pas.
++ Je te l'ai déjà expliqué. = I've already explained it to you.
+? Tu m'envoies le dossier ? Oui, je ___ envoie. | te l' | l'te | le t' :: Te before le: te l'.
+? Tu as donné la clé à Marie ? Oui, je ___ ai donnée. | la lui | lui la | la leur :: Le/la/les before lui/leur.
+? Parle-___ ! (to him, about it) | lui-en | en-lui | y-lui :: Lui before en: parle-lui-en.
+? Il y a du gâteau : donne-___ un morceau ! | m'en | moi-en | en-moi :: Moi + en → m'en.
+~ Ce livre est à Paul : rends-___-lui ! (it) | le :: Command: le before lui.
+~ Des conseils ? Elle ___ en a donné. (to me) | m' ; m’ :: Me + en → m'en.
+! Give it to me! (le livre) | Donne-le-moi ; Donnez-le-moi :: Command: verb + le + moi.
+! I'll explain it to you. (le problème) | Je te l'expliquerai ; Je vous l'expliquerai ; Je vais te l'expliquer ; Je vais vous l'expliquer :: Te / vous before le.
+
+# relatifs | Qui, que, dont, où | Relative pronouns qui, que, dont, où | B1 | 5
+> **qui** = subject (a verb follows). **que** = object (a subject follows). **où** = place or time. **dont** = replaces "de…".
+> Avoir besoin **de** → la chose **dont** j'ai besoin. Parler **de** → le film **dont** je parle.
++ C'est un sujet dont on parle beaucoup et qui divise les gens. = It's a topic people talk about a lot and that divides them.
+? C'est une ville ___ attire beaucoup de touristes. | qui | que | dont :: Subject of "attire" → qui.
+? Le film ___ je t'ai parlé est au cinéma. | dont | que | qui :: Parler de → dont.
+? L'année ___ je suis arrivé, il a beaucoup neigé. | où | quand | que :: Time: l'année où.
+? Les arguments ___ il donne sont faibles. | qu' | qui | dont :: Object of "donne" → que / qu'.
+? C'est l'outil ___ j'ai besoin. | dont | que | où :: Avoir besoin de → dont.
+~ Le quartier ___ j'habite est calme. (where) | où :: A place → où.
+~ La personne ___ m'a aidé était très gentille. (who) | qui :: Subject of "a aidé".
+~ C'est une expérience ___ je suis fier. (that … of) | dont :: Être fier de → dont.
+! The apartment that I visited is too small. | L'appartement que j'ai visité est trop petit :: Object of "ai visité" → que.
+! It's a problem that concerns everyone. | C'est un problème qui concerne tout le monde :: Subject of "concerne" → qui.
+
+# relatifs_composes | Lequel, ce qui, ce que | Lequel, ce qui, ce que, ce dont | B2 | 3
+> After a preposition, for things: **lequel, laquelle, lesquels, lesquelles**. À + → **auquel, à laquelle, auxquels**. De + → usually **dont**, or **duquel** after "près de, à côté de".
+> "What" in the middle of a sentence: **ce qui** (subject), **ce que** (object), **ce dont** (de).
++ Ce qui m'inquiète, c'est le prix. C'est la raison pour laquelle j'hésite. = What worries me is the price. That's the reason I'm hesitating.
+? C'est la raison pour ___ je vous écris. | laquelle | lequel | que :: Raison is feminine: pour laquelle.
+? ___ me plaît, c'est l'ambiance. | Ce qui | Ce que | Qui :: Subject of "plaît" → ce qui.
+? Je ne comprends pas ___ tu veux dire. | ce que | ce qui | que :: Object of "veux dire" → ce que.
+? C'est un projet ___ je participe. | auquel | à qui | dont :: Participer à + le projet → auquel.
+? ___ j'ai besoin, c'est de vacances. | Ce dont | Ce que | Ce qui :: Avoir besoin de → ce dont.
+~ Les outils avec ___ nous travaillons sont vieux. (which) | lesquels :: Outils = masculine plural.
+~ La réunion à ___ j'ai assisté était longue. (which) | laquelle :: Réunion = feminine.
+~ Voici ___ je pense. (what) | ce que :: Object of "pense".
+! What I like is the freedom. | Ce que j'aime, c'est la liberté :: Object of "aime" → ce que.
+! That's the reason why I am calling you. | C'est la raison pour laquelle je vous appelle ; C'est la raison pour laquelle je t'appelle ; C'est pourquoi je vous appelle ; C'est pour cette raison que je vous appelle ; C'est pour ça que je t'appelle ; C'est pour cela que je vous appelle :: Pour laquelle, because raison is feminine.

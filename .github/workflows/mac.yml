@@ -1,0 +1,52 @@
+name: Test and build Élan Coach (Mac)
+
+on:
+  push:
+    branches: [mac]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sL -o /tmp/xg.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip && unzip -q /tmp/xg.zip -d /tmp/xg && echo "/tmp/xg/xcodegen/bin" >> "$GITHUB_PATH"
+      - run: python3 tools/build_cards.py >/dev/null && python3 tools/build_skills.py && python3 tools/build_mac_sentences.py && xcodegen generate
+      - name: Build the app (Apple chip + Intel)
+        run: |
+          mkdir -p report
+          xcodebuild -project Elan.xcodeproj -target ElanCoach -configuration Release -sdk macosx SYMROOT="$PWD/build" \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO build > build.log 2>&1 || true
+          grep -E "error:|warning: .*(never|unused)" build.log | sort -u | head -60 > report/build.txt || true
+          cat report/build.txt
+          APP=build/Release/ElanCoach.app
+          if [ -d "$APP" ]; then
+            mkdir -p dmg && cp -R "$APP" "dmg/Elan Coach.app" && ln -s /Applications dmg/Applications
+            codesign --force --deep --sign - "dmg/Elan Coach.app"
+            codesign --verify --deep --strict --verbose=2 "dmg/Elan Coach.app" 2>&1 | tee -a report/build.txt
+            lipo -info "dmg/Elan Coach.app/Contents/MacOS/ElanCoach" | tee -a report/build.txt
+            hdiutil create -volname "Elan Coach" -srcfolder dmg -ov -format UDZO report/ElanCoach.dmg
+          fi
+      - name: Test
+        run: |
+          defaults write -g AppleInterfaceStyle -string "${{ vars.LOOK || 'Light' }}" || true
+          xcodebuild test -project Elan.xcodeproj -scheme CoachTest -configuration Release -destination "platform=macOS,arch=x86_64" -resultBundlePath out.xcresult \
+            ENABLE_TESTABILITY=YES SWIFT_ACTIVE_COMPILATION_CONDITIONS=TESTING ONLY_ACTIVE_ARCH=YES > test.log 2>&1 || true
+          grep -E "error:|Test Case .*(passed|failed)|SIM |PLAN |ABILITY |TEST (SUCCEEDED|FAILED)|Executed" test.log | sort -u > report/summary.txt || true
+          tail -60 test.log > report/tail.txt
+          xcrun xcresulttool export attachments --path out.xcresult --output-path report/shots || true
+          cat report/summary.txt
+      - name: Publish the report
+        if: always()
+        run: |
+          mkdir -p pub && cp -R report/. pub/ 2>/dev/null || true
+          for f in pub/shots/*.png; do [ -f "$f" ] && sips -Z 1300 "$f" >/dev/null || true; done
+          cd pub && git init -q && git checkout -q -b mac-report && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "report for ${GITHUB_SHA}" --allow-empty
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" mac-report
+      - run: grep -q "TEST SUCCEEDED" test.log

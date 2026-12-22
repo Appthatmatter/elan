@@ -1,0 +1,288 @@
+# prep_verbes | Verbes + à / de | Verbs followed by à or de | B1 | 4
+> + **à**: aider à, apprendre à, commencer à, réussir à, s'habituer à, hésiter à, inviter à, continuer à.
+> + **de**: essayer de, décider de, arrêter de, refuser de, éviter de, permettre de, oublier de, proposer de, avoir besoin de.
+> + nothing: vouloir, pouvoir, devoir, aimer, préférer, espérer, il faut.
++ Cela permet de gagner du temps et aide à se concentrer. = It saves time and helps you concentrate.
+? Le télétravail permet ___ gagner du temps. | de | à | pour :: Permettre de + infinitive.
+? J'ai réussi ___ trouver un emploi. | à | de | pour :: Réussir à.
+? Il a décidé ___ changer de métier. | de | à | pour :: Décider de.
+? J'espère ___ vous voir bientôt. | (rien) | de | à :: Espérer + infinitive, with no preposition.
+? Elle apprend ___ conduire. | à | de | pour :: Apprendre à.
+~ Essaie ___ parler plus lentement. (à or de) | de :: Essayer de.
+~ Je m'habitue ___ vivre ici. (à or de) | à :: S'habituer à.
+~ N'oublie pas ___ fermer la porte. (à or de) | de :: Oublier de.
+! I tried to call you yesterday. | J'ai essayé de t'appeler hier ; J'ai essayé de vous appeler hier ; Hier, j'ai essayé de t'appeler ; Hier, j'ai essayé de vous appeler :: Essayer de.
+! This helps people save money. | Cela aide les gens à économiser ; Ça aide les gens à économiser ; Cela aide les gens à économiser de l'argent ; Ça aide les gens à économiser de l'argent ; Cela aide les gens à faire des économies ; Ça aide les gens à faire des économies ; Cela permet aux gens d'économiser :: Aider quelqu'un à faire quelque chose.
+
+# prep_temps_lieu | Prépositions de lieu et de temps | Prepositions of place & time | A2 | 4
+> Countries: **en** France, **en** Ontario; **au** Canada, **au** Québec (masculine), **aux** États-Unis. Cities: **à** Toronto.
+> **Depuis** + present = still going on: J'habite ici **depuis** 2020. **Pendant** = a finished duration. **Il y a** = ago. **Dans** = from now. **En** = time needed.
++ J'habite au Canada depuis trois ans ; je suis arrivé il y a trois ans. = I've lived in Canada for three years; I arrived three years ago.
+? Elle vit ___ Canada depuis 2019. | au | en | à :: Le Canada → au.
+? J'étudie le français ___ deux ans. | depuis | pendant | il y a :: Still true now: depuis + present.
+? Je suis arrivé ___ trois ans. | il y a | depuis | pour :: Ago = il y a.
+? Le bus part ___ dix minutes. | dans | en | pendant :: Ten minutes from now: dans.
+? J'ai travaillé à Paris ___ six mois, puis je suis parti. | pendant | depuis | il y a :: A finished period: pendant.
+~ Il habite ___ États-Unis. (in the) | aux :: Plural country → aux.
+~ J'ai lu ce livre ___ deux jours. (it took me) | en :: Time needed → en.
+~ Nous allons ___ Montréal ce week-end. (to) | à :: Cities → à.
+! I have been working here for five years. | Je travaille ici depuis cinq ans ; Ça fait cinq ans que je travaille ici ; Cela fait cinq ans que je travaille ici ; Il y a cinq ans que je travaille ici :: Still true: present + depuis.
+! I moved to Canada two years ago. | J'ai déménagé au Canada il y a deux ans ; Je suis venu au Canada il y a deux ans ; Je suis venue au Canada il y a deux ans ; Je suis arrivé au Canada il y a deux ans ; Je suis arrivée au Canada il y a deux ans ; Il y a deux ans, j'ai déménagé au Canada :: Ago = il y a.
+
+# negation | Négation | Negatives beyond ne…pas | B1 | 3
+> ne … **jamais**, **plus**, **rien**, **personne**, **aucun(e)**, **que** (only), **ni … ni**.
+> In writing, always keep **ne / n'**: Je **ne** sais pas. **Personne n'**est venu. **Rien n'**a changé.
+> Passé composé: je n'ai **rien** vu, but je n'ai vu **personne**.
++ Il ne reste que deux places et personne ne répond. = There are only two places left and nobody answers.
+? Je n'ai ___ mangé ce matin. | rien | personne | aucun :: Nothing = rien, before the participle.
+? Tout le monde était malade : ___ n'est venu à la réunion. | personne | rien | aucune :: Nobody came = personne n'est venu.
+? Il n'a ___ ami dans cette ville. | aucun | rien | pas :: Aucun + masculine singular noun.
+? Elle ne travaille ___ ici ; elle a changé d'emploi. | plus | aucun | rien :: No longer = ne … plus.
+? Ce forfait ne coûte ___ dix dollars. | que | rien | plus de :: Only = ne … que.
+~ Je n'aime ___ le thé ni le café. (neither) | ni :: Ni … ni.
+~ Nous n'avons vu ___. (nobody) | personne :: Personne after the participle.
+~ Il n'est ___ allé à Québec. (never) | jamais :: Ne … jamais.
+! Nothing has changed. | Rien n'a changé :: Rien as the subject + ne.
+! I don't smoke anymore. | Je ne fume plus :: Ne … plus.
+
+# comparaison | Comparaison | Comparing | A2 | 3
+> **plus / moins / aussi** + adjective + **que**. **plus de / moins de / autant de** + noun + **que**.
+> bon → **meilleur**; bien → **mieux**. Superlative: **le plus** cher, **la meilleure** solution.
++ La vie est moins chère ici, mais il y a autant de travail. = Life is cheaper here, but there's as much work.
+? Il nous faut une ___ solution. | meilleure | mieux | plus bonne :: Before a noun you need the adjective: meilleure.
+? Elle parle ___ que moi. | mieux | meilleure | plus bien :: Adverb with a verb → mieux.
+? Il y a ___ de circulation qu'avant. | plus | plus que | aussi :: Plus de + noun.
+? Le train est ___ rapide que l'autobus. | aussi | autant | autant de :: As + adjective + as → aussi.
+? C'est ___ ville du pays. | la plus grande | la plus grand | plus grande :: Superlative: la plus + feminine adjective.
+~ Je gagne ___ d'argent que mon frère. (less) | moins :: Moins de + noun.
+~ Il y a ___ de femmes que d'hommes. (as many) | autant :: Autant de + noun.
+~ C'est le ___ moyen d'apprendre. (best) | meilleur :: Bon → le meilleur.
+! It's more expensive than before. | C'est plus cher qu'avant ; C'est plus cher qu'auparavant :: Plus + adjective + que.
+! There are fewer jobs in small towns. | Il y a moins d'emplois dans les petites villes ; Il y a moins de travail dans les petites villes :: Moins de + noun.
+
+# questions | Poser des questions | Asking questions | A2 | 5
+> Three ways: **Est-ce que** vous acceptez…? **Acceptez-vous**…? Vous acceptez…? (informal)
+> **Quel / quelle / quels / quelles** agrees with the noun: **Quels** documents ? **Quelle** est l'adresse ?
+> With a noun subject: Le prix **comprend-il** les repas ? After a vowel, add -t-: **Y a-t-il** des places ?
++ Y a-t-il des frais supplémentaires et faut-il réserver ? = Are there extra fees and do I need to book?
+? ___ sont les horaires ? | Quels | Quelles | Que :: Horaires = masculine plural.
+? ___ des places disponibles ? | Y a-t-il | Y a il | Est-ce qu'y a :: Inversion of il y a → y a-t-il.
+? ___ est-ce que je dois payer : par carte ou en argent comptant ? | Comment | Combien | Quel :: The way of paying: comment.
+? Est-ce ___ le prix comprend le matériel ? | que | qui | quoi :: Est-ce que + subject + verb.
+? ___ temps dure le cours ? | Combien de | Comment | Quel de :: How much time = combien de temps.
+~ ___ est l'adresse exacte ? (what) | quelle :: Adresse is feminine: quelle.
+~ ___-vous me donner plus de détails ? (pouvoir, polite) | pourriez :: Polite inversion: pourriez-vous.
+~ À ___ heure commence l'atelier ? (what) | quelle :: Heure is feminine.
+! What documents do I have to bring? | Quels documents dois-je apporter ; Quels documents est-ce que je dois apporter ; Quels documents faut-il apporter ; Quels documents je dois apporter :: Documents = masculine plural → quels.
+! Is it possible to cancel? | Est-il possible d'annuler ; Est-ce qu'il est possible d'annuler ; Est-ce possible d'annuler ; Est-ce que c'est possible d'annuler ; C'est possible d'annuler :: Possible de + infinitive.
+
+# discours_indirect | Discours rapporté | Reported speech | B2 | 3
+> Il a dit **que**… / Il m'a demandé **si**… / Il m'a dit **de** + infinitive (orders).
+> After a past verb: présent → **imparfait**; passé composé → **plus-que-parfait**; futur → **conditionnel**.
++ Elle a dit qu'elle viendrait et m'a demandé si j'étais prêt. = She said she would come and asked if I was ready.
+? Il m'a demandé ___ j'étais libre. | si | que | est-ce que :: A yes/no question → si.
+? Elle a dit qu'elle ___ malade. | était | est été | soit :: Present → imparfait after a past verb.
+? Le maire a annoncé que la bibliothèque ___ en mai. | ouvrirait | ouvrirais | ouvriraient :: Future → conditional after a past verb.
+? Le médecin m'a dit ___ me reposer. | de | que | à :: Orders: dire de + infinitive.
+? Il voulait savoir ___ je faisais. | ce que | qu'est-ce que | que :: Qu'est-ce que → ce que.
+~ Il a dit qu'il ___ le lendemain. (partir: « Je partirai ») | partirait :: Future → conditional.
+~ Elle m'a raconté qu'elle ___ son sac. (perdre: « J'ai perdu ») | avait perdu :: Passé composé → plus-que-parfait.
+~ On m'a demandé ___ j'habitais. (where) | où :: Question words stay.
+! She told me that she was tired. | Elle m'a dit qu'elle était fatiguée :: Present → imparfait.
+! He asked me if I had finished. | Il m'a demandé si j'avais fini ; Il m'a demandé si j'avais terminé :: Passé composé → plus-que-parfait.
+
+# passif | Voix passive | Passive voice | B1 | 2
+> **Être** (in the right tense) + participle that **agrees** + **par**: La loi **a été votée par** le Parlement.
+> Often more natural: **on** (On a construit une école) or a reflexive verb (Ça se vend bien).
++ Le projet a été refusé par la ville. = The project was rejected by the city.
+? La maison a ___ vendue. | été | étée | était :: Passive in the passé composé: a été + participle. "Été" never changes.
+? Ces mesures seront ___ en janvier. | appliquées | appliqué | appliquer :: Agrees with mesures (f. pl.).
+? Le conducteur a été arrêté ___ la police. | par | de | avec :: By = par.
+? Les résultats ___ publiés demain. | seront | sont été | auront :: Future of être + participle.
+~ La décision ___ prise hier. (être, passé composé) | a été :: A été prise.
+~ Une enquête a été ___. (ouvrir) | ouverte :: Agrees with enquête (f.).
+! French is spoken here. | On parle français ici ; Ici, on parle français ; Le français est parlé ici ; Le français se parle ici :: "On" is the most natural.
+! The bridge was built in 1930. | Le pont a été construit en 1930 ; On a construit le pont en 1930 :: A été + construit.
+
+# gerondif | Gérondif et participe présent | En + -ant | B1 | 2
+> **En** + -ant = while / by doing: J'apprends **en écoutant** la radio. Both actions have the same subject.
+> Built from "nous": nous finissons → finissant. Irregular: étant, ayant, sachant.
++ On protège la planète en prenant le vélo. = We protect the planet by taking the bike.
+? Il s'est blessé en ___ du ski. | faisant | faire | fait :: En + present participle.
+? On apprend mieux ___ pratiquant. | en | par | à :: By doing = en + -ant.
+? En ___ les transports, on pollue moins. | prenant | prendant | prendre :: Nous prenons → prenant.
+? ___ malade, elle est restée chez elle. | Étant | Être | Ayant :: Being ill = étant malade.
+~ J'écoute des balados en ___. (conduire) | conduisant :: Nous conduisons → conduisant.
+~ En ___ plus tôt, tu aurais eu une place. (arriver) | arrivant :: En arrivant.
+! I learned French by watching TV. | J'ai appris le français en regardant la télé ; J'ai appris le français en regardant la télévision :: By doing = en + -ant.
+! She sings while cooking. | Elle chante en cuisinant ; Elle chante en faisant la cuisine :: Same subject: en + -ant.
+
+# cause | Exprimer la cause | Because, thanks to, due to | B1 | 4
+> + sentence: **parce que, car, puisque, comme** (comme goes first).
+> + noun: **à cause de** (bad), **grâce à** (good), **en raison de** (neutral, formal).
++ Grâce à ce cours, j'ai progressé ; en raison de la grève, il est annulé. = Thanks to this course I improved; due to the strike, it's cancelled.
+? ___ ton aide, j'ai réussi. | Grâce à | À cause de | Parce que :: A good result + noun → grâce à.
+? L'école est fermée ___ la tempête. | à cause de | parce que | grâce à :: A noun + bad result → à cause de.
+? ___ il pleuvait, nous sommes restés à la maison. | Comme | Car | À cause de :: At the start of the sentence: comme.
+? Je ne viendrai pas, ___ je suis malade. | car | grâce à | à cause de :: A sentence follows: car.
+? Le vol est retardé ___ mauvais temps. | en raison du | parce que le | puisque le :: + noun, formal: en raison de + le = du.
+~ ___ tu es là, aide-moi ! (since, as we both know) | puisque ; comme ; vu que :: Puisque gives a reason already known.
+~ J'ai trouvé un emploi ___ à un ami. (thanks) | grâce :: Grâce à.
+~ Il est en retard à cause ___ trafic. (de + le) | du :: À cause de + le = du.
+! The game was cancelled because of the rain. | Le match a été annulé à cause de la pluie ; Le match a été annulé en raison de la pluie :: + noun.
+! Thanks to the internet, we can learn anywhere. | Grâce à Internet, on peut apprendre partout ; Grâce à Internet, nous pouvons apprendre partout ; Grâce à Internet, on peut apprendre n'importe où ; Grâce à internet, on peut apprendre partout :: A good result: grâce à.
+
+# opposition | Opposition et concession | However, although, despite | B1 | 5
+> Contrast: **mais, par contre, en revanche, alors que, tandis que**.
+> Concession: **pourtant, cependant, quand même**; **bien que** + subjunctive; **malgré** + noun; **même si** + indicative.
+> Exam favourite: **Certes**…, **mais**…
++ Bien que ce soit cher, c'est utile. Malgré le prix, j'y vais. = Although it's expensive, it's useful. Despite the price, I'm going.
+? ___ la pluie, ils sont sortis. | Malgré | Bien que | Même si :: + noun → malgré.
+? ___ il soit tard, je continue. | Bien qu' | Même s' | Malgré qu'il :: + subjunctive (soit) → bien que.
+? Même si c'___ difficile, je vais essayer. | est | soit | fût :: Même si + indicative.
+? Il aime la ville, ___ sa femme préfère la campagne. | alors que | malgré | bien que :: Contrast between two facts: alors que.
+? C'est interdit ; ___, beaucoup de gens le font. | pourtant | malgré | grâce à :: Yet = pourtant.
+~ Bien qu'elle ___ fatiguée, elle travaille. (être) | soit :: Bien que + subjunctive.
+~ ___, c'est pratique, mais c'est aussi dangereux. (admittedly) | certes :: Certes …, mais …
+~ Je n'ai pas le temps ; en ___, je peux t'aider demain. (however) | revanche :: En revanche.
+! Although it is expensive, many people buy it. | Bien que ce soit cher, beaucoup de gens l'achètent ; Même si c'est cher, beaucoup de gens l'achètent ; Bien que ce soit cher, beaucoup de personnes l'achètent ; Même si c'est cher, beaucoup de personnes l'achètent :: Bien que + subjunctive, or même si + indicative.
+! Despite the cold, I love winter. | Malgré le froid, j'adore l'hiver ; Malgré le froid, j'aime l'hiver :: Malgré + noun.
+
+# but_consequence | But et conséquence | So that, in order to, so | B1 | 4
+> Purpose: **pour / afin de** + infinitive (same person); **pour que / afin que** + subjunctive (different people).
+> Result: **donc, alors, c'est pourquoi, par conséquent, si bien que** + indicative.
++ Je parle lentement pour que tu comprennes ; c'est pourquoi on me suit bien. = I speak slowly so that you understand; that's why people follow me well.
+? J'étudie ___ réussir mon examen. | afin de | afin que | pour que :: Same person → afin de + infinitive.
+? Parlez plus fort pour que tout le monde ___. | entende | entend | entendra :: Pour que + subjunctive.
+? Il a raté le bus, ___ il est arrivé en retard. | si bien qu' | pour qu' | afin d' :: A result → si bien que.
+? Les loyers augmentent ; ___, les jeunes partent. | par conséquent | pour que | parce que :: A result → par conséquent.
+~ Je t'explique pour que tu ___ comprendre. (pouvoir) | puisses :: Pour que + subjunctive.
+~ C'est ___ je vous écris. (that's why) | pourquoi :: C'est pourquoi.
+~ Nous économisons ___ de voyager. (in order) | afin :: Afin de + infinitive.
+! I am writing to you to complain. | Je vous écris pour me plaindre ; Je vous écris afin de me plaindre ; Je t'écris pour me plaindre :: Same person: pour + infinitive.
+! We must act so that children have a better future. | Il faut agir pour que les enfants aient un meilleur avenir ; Nous devons agir pour que les enfants aient un meilleur avenir ; On doit agir pour que les enfants aient un meilleur avenir ; Il faut agir afin que les enfants aient un meilleur avenir :: Different people: pour que + subjunctive (aient).
+
+# argumenter | Organiser ses arguments | Linking an argument | B1 | 5
+> Order: **Tout d'abord… Ensuite… / De plus… Enfin…** Example: **Par exemple, … / Prenons l'exemple de…**
+> Opinion: **À mon avis, … / Selon moi, … / Je suis convaincu(e) que…** Conclusion: **Pour conclure, … / En somme, …**
+> "D'une part" must be followed by "d'autre part".
++ Tout d'abord, c'est écologique. De plus, cela coûte moins cher. = First of all, it's green. Moreover, it costs less.
+? ___, le vélo est bon pour la santé. Ensuite, il ne pollue pas. | Tout d'abord | Enfin | Par contre :: The first argument.
+? D'une part, c'est rapide ; ___, c'est économique. | d'autre part | d'un autre | par contre :: D'une part … d'autre part.
+? Le sport est utile. ___, il réduit le stress. | En effet | Pourtant | Malgré :: Explains or proves what came before.
+? ___ moi, cette mesure est nécessaire. | Selon | À l'avis | D'après de :: Selon moi = in my view.
+? ___, je pense que les avantages sont plus nombreux. | En conclusion | Par exemple | Tout d'abord :: Closing the argument.
+~ À mon ___, il faut agir maintenant. (opinion) | avis :: À mon avis.
+~ Je suis ___ que c'est possible. (convinced, masc.) | convaincu :: Je suis convaincu que + indicative.
+~ Prenons l'___ des transports. (example) | exemple :: Prenons l'exemple de…
+! In my opinion, public transport should be free. | À mon avis, les transports en commun devraient être gratuits ; Selon moi, les transports en commun devraient être gratuits ; À mon avis, le transport en commun devrait être gratuit ; Selon moi, le transport en commun devrait être gratuit ; À mon avis, les transports publics devraient être gratuits :: Conditional for a recommendation.
+! Moreover, it is good for the environment. | De plus, c'est bon pour l'environnement ; En outre, c'est bon pour l'environnement ; Par ailleurs, c'est bon pour l'environnement :: De plus opens a new argument.
+
+# pronominaux | Verbes pronominaux | Reflexive verbs | A2 | 3
+> The pronoun matches the subject: je **me** lève, nous **nous** occupons, ils **se** plaignent.
+> Infinitive: Je vais **me** reposer. Past: with être → Elle **s'est** installée.
+> Useful: s'inscrire, se renseigner, se rendre compte, se plaindre, s'occuper de, se passer.
++ Nous nous sommes installés ici et nous nous occupons des enfants. = We settled here and we take care of the children.
+? Je voudrais ___ inscrire à ce cours. | m' | s' | me :: I → m' before a vowel, even with an infinitive.
+? Nous ___ occupons des enfants. | nous | se | vous :: Nous nous occupons.
+? Elle s'___ trompée d'adresse. | est | a | ont :: Reflexive verbs take être.
+? Comment ça s'est ___ ? | passé | passée | passer :: Ça s'est passé.
+~ Vous ___ levez à quelle heure ? (reflexive pronoun) | vous :: Vous vous levez.
+~ Les voisins ___ plaignent du bruit. (reflexive pronoun) | se :: Ils se plaignent.
+~ Elle s'est ___ à un cours de yoga. (inscrire) | inscrite :: Agrees with elle.
+! I realized that it was too late. | Je me suis rendu compte que c'était trop tard ; Je me suis rendu compte qu'il était trop tard ; J'ai réalisé que c'était trop tard ; J'ai réalisé qu'il était trop tard :: Se rendre compte; "rendu" does not agree here.
+! We have to hurry. | Nous devons nous dépêcher ; Il faut se dépêcher ; On doit se dépêcher ; Il faut nous dépêcher :: The pronoun matches the subject.
+
+# possessifs_demonstratifs | Ce, celui, mon, le mien | This, that one, my, mine | B1 | 3
+> **ce / cet / cette / ces** + noun. **Celui, celle, ceux, celles** replace a noun: **celui-ci**, **celui de** Paul, **celle qui**…
+> **son / sa / ses** agree with the thing owned, not the owner. Before a vowel sound: **mon** amie, **son** opinion.
+> **leur** (one thing each or shared) / **leurs** (several things).
++ Cet appartement est plus grand que celui de mes parents. = This apartment is bigger than my parents'.
+? ___ homme est mon voisin. | Cet | Ce | Cette :: Before a vowel sound, masculine: cet.
+? Ma voiture est plus vieille que ___ de Luc. | celle | celui | cela :: Voiture is feminine: celle de.
+? Elle m'a donné ___ opinion. | son | sa | ses :: Feminine but starts with a vowel: son opinion.
+? Les parents aiment ___ enfants. | leurs | leur | ses :: Several children → leurs.
+? ___ qui travaillent la nuit sont fatigués. | Ceux | Celui | Ces :: Those who = ceux qui.
+~ ___ quartier est tranquille. (this) | ce :: Quartier = masculine, consonant.
+~ Mon téléphone ne marche plus ; tu me prêtes le ___ ? (yours, tu) | tien :: Le tien.
+~ De tous les films, ___ -ci est le meilleur. (this one) | celui :: Celui-ci.
+! Those who live downtown don't need a car. | Ceux qui habitent au centre-ville n'ont pas besoin de voiture ; Ceux qui vivent au centre-ville n'ont pas besoin de voiture ; Ceux qui habitent au centre-ville n'ont pas besoin d'une voiture ; Ceux qui vivent au centre-ville n'ont pas besoin d'une voiture :: Those who = ceux qui.
+! Her apartment is near mine. | Son appartement est près du mien :: Près de + le mien = du mien.
+
+# homophones | Homophones | Words that sound the same | A2 | 5
+> **a** (has) / **à** (to, at). **ou** (or) / **où** (where). **et** (and) / **est** (is). **ce** / **se**. **ces** / **ses** / **c'est** / **s'est**. **leur** / **leurs**. **on** / **ont**. **son** / **sont**. **sa** / **ça**.
+> -er or -é? Replace with **vendre / vendu**: "Il faut vendre" → travaill**er**; "J'ai vendu" → travaill**é**.
+> **quand** (when) / **quant à** (as for) / **qu'en**.
++ Ils ont dit où ils vont ; c'est à côté. = They said where they're going; it's nearby.
+? Il ___ parlé à son patron. | a | à | as :: Il avait parlé works → a.
+? Les enfants ___ fatigués. | sont | son | sons :: Étaient works → sont.
+? Il faut ___ avant midi. | arriver | arrivé | arrivez :: Il faut vendre → infinitive.
+? ___ une bonne idée. | C'est | S'est | Ces :: It is = c'est.
+? Tu préfères le thé ___ le café ? | ou | où | houx :: Or = ou, without an accent.
+~ Ils ___ réservé une table. (on or ont) | ont :: Avaient works → ont.
+~ Il ___ trompé. (c'est or s'est) | s'est ; s’est :: Reflexive verb: se tromper.
+~ J'ai ___ toute la journée. (travailler or travaillé) | travaillé :: J'ai vendu → participle.
+! He has to talk to his friends. | Il doit parler à ses amis ; Il doit discuter avec ses amis ; Il faut qu'il parle à ses amis :: Parler (infinitive), à, ses.
+! Where are they going? | Où vont-ils ; Où est-ce qu'ils vont ; Ils vont où ; Où vont-elles ; Où est-ce qu'elles vont :: Where = où.
+
+# orthographe | Accents et orthographe | Accents & spelling | A2 | 4
+> é = "ay": **é**t**é**, soci**é**t**é**. è = "eh": probl**è**me, m**è**re. ê often marks a lost s: for**ê**t, h**ô**pital.
+> Often misspelled: **développement, appartement, environnement, malheureusement, langage, connaître, beaucoup, parmi, quelqu'un, aujourd'hui, professionnel**.
+> Plurals: -al → **-aux** (journaux), -eau → **-eaux**.
++ Malheureusement, l'environnement se dégrade. = Unfortunately, the environment is getting worse.
+? Le bon mot : | environnement | environement | environment :: Two n's: environnement.
+? Le bon mot : | langage | language | languague :: French spelling: langage, no u.
+? Le bon mot : | développement | dévelopement | developpement :: One l, two p's, é at the start.
+? Le bon pluriel : des ___ | journaux | journals | journeaux :: -al → -aux.
+? Le bon mot : | parmi | parmis | par mi :: Never an s.
+~ Il y a un ___. (problem) | problème :: è.
+~ J'habite dans un petit ___. (apartment) | appartement :: Two p's.
+~ La ___ est importante. (health) | santé :: é.
+! Unfortunately, I cannot come. | Malheureusement, je ne peux pas venir ; Malheureusement je ne peux pas venir ; Malheureusement, je ne pourrai pas venir :: Malheureusement: eu-eu.
+! Nowadays, people are always connected. | De nos jours, les gens sont toujours connectés ; Aujourd'hui, les gens sont toujours connectés ; De nos jours, on est toujours connecté :: Aujourd'hui is one word with an apostrophe in it.
+
+# registre | Tu, vous et ton adapté | Tu / vous & the right tone | B1 | 4
+> Formal: **vous**, conditional, **Madame, Monsieur,** and a closing formula. Friend: **tu**, Salut, À bientôt.
+> Stay consistent: don't mix tu and vous (or ton and votre).
+> TEF speaking: Section A = **vous**; Section B (a friend) = **tu**.
++ Pourriez-vous m'indiquer vos tarifs ? = Could you tell me your rates?
+? Lettre au journal : on commence par… | Madame, Monsieur, | Salut ! | Coucou à tous :: Formal opening.
+? Pour demander poliment à un inconnu : | Pourriez-vous m'aider ? | Tu peux m'aider ? | Aide-moi ! :: Vous + conditional.
+? Tu devrais venir avec ___ amis ! | tes | vos | votre :: Tu → tes.
+? Fin d'une lettre formelle : | Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées. | Gros bisous, | À plus ! :: Formal closing.
+? Message à un ami : | J'ai hâte de te voir ! | Je vous prie d'agréer mes salutations. | Veuillez me répondre. :: Friendly tone.
+~ Je vous remercie de ___ réponse. (your, formal) | votre :: Vous → votre.
+~ Si vous voulez, vous pouvez ___ inscrire en ligne. (reflexive, vous) | vous :: Vous pouvez vous inscrire.
+! I am writing to you about your ad. | Je vous écris au sujet de votre annonce ; Je vous écris à propos de votre annonce ; Je vous écris concernant votre annonce :: Formal: vous, votre.
+! Thank you in advance for your answer. | Je vous remercie d'avance de votre réponse ; Je vous remercie d'avance pour votre réponse ; Merci d'avance pour votre réponse ; Merci d'avance de votre réponse ; Je vous remercie par avance de votre réponse :: Remercier de / pour.
+
+# anglicismes | Faux amis et calques | False friends & English habits | B1 | 4
+> **assister à** = attend (help = aider). **actuellement** = currently (actually = en fait). **rester** = stay (rest = se reposer). **la librairie** = bookstore (library = bibliothèque). **passer un examen** = take an exam (pass = réussir).
+> Don't translate word for word: I'm 30 = **J'ai** 30 ans. I miss you = **Tu me manques**. It makes sense = **C'est logique**.
+> Visit a person = **rendre visite à**. Visit a place = **visiter**.
++ J'ai assisté à une réunion ; en fait, c'était utile. = I attended a meeting; actually, it was useful.
+? J'ai ___ une conférence hier. | assisté à | attendu | assisté :: Attend = assister à. Attendre = wait for.
+? ___, je pensais que tu étais parti. | En fait | Actuellement | Présentement :: Actually = en fait.
+? Je vais ___ mes grands-parents. | rendre visite à | visiter | visiter à :: A person: rendre visite à.
+? J'emprunte des livres à la ___. | bibliothèque | librairie | papeterie :: Library = bibliothèque.
+? Elle a étudié et elle a ___ son examen. (she got it!) | réussi | passé à | assisté :: Pass (succeed) = réussir.
+~ J'___ vingt-huit ans. (am) | ai :: Age uses avoir.
+~ Tu me ___ beaucoup. (I miss you) | manques :: The person missed is the subject.
+~ Je suis malade, je dois me ___. (rest) | reposer :: Rester = stay.
+! I miss my family. | Ma famille me manque :: The family is the subject.
+! It makes sense. | C'est logique ; Ça a du sens ; Cela a du sens ; C'est sensé :: Not "ça fait du sens" in formal French.
+
+# lexique | Vocabulaire précis | Precise vocabulary | B1 | 5
+> Replace the vague words: **avoir** → posséder, bénéficier de. **faire** → réaliser, effectuer. **dire** → affirmer, expliquer. **chose** → aspect, élément. **bon** → efficace, bénéfique. **problème** → difficulté, obstacle.
+> B2 graders notice words you don't repeat.
++ Cette mesure présente plusieurs avantages. = This measure has several advantages.
+? Cette mesure ___ plusieurs avantages. | présente | fait | dit :: Présenter des avantages.
+? Le manque d'argent est un ___ important. | obstacle | chose | truc :: More precise than "problème".
+? Il faut ___ une solution durable. | trouver | faire | prendre :: Trouver une solution.
+? Les réseaux sociaux ___ un rôle essentiel. | jouent | font | prennent :: Jouer un rôle.
+? Le gouvernement a ___ des mesures. | pris | fait | donné :: Prendre des mesures.
+~ Le sport est ___ pour la santé. (beneficial, masc.) | bénéfique ; bon :: Bénéfique pour.
+~ Il faut ___ compte des besoins de chacun. (take … into account) | tenir :: Tenir compte de.
+~ Cette activité permet de faire des ___. (to meet people) | rencontres :: Faire des rencontres.
+! This has a negative impact on health. | Cela a un impact négatif sur la santé ; Ça a un impact négatif sur la santé ; Cela a un effet négatif sur la santé ; Ça a un effet négatif sur la santé ; Cela nuit à la santé :: Avoir un impact sur.
+! We must take the cost into account. | Il faut tenir compte du coût ; Nous devons tenir compte du coût ; On doit tenir compte du coût ; Il faut prendre en compte le coût ; Nous devons prendre en compte le coût ; Il faut prendre le coût en compte :: Tenir compte de + le = du.

@@ -3,6 +3,7 @@ options:
   bundleIdPrefix: io.github.elanfr
   deploymentTarget:
     iOS: "16.0"
+    macOS: "14.0"
   createIntermediateGroups: true
 settings:
   base:
@@ -74,6 +75,49 @@ targets:
         CODE_SIGNING_REQUIRED: NO
         CODE_SIGNING_ALLOWED: NO
         DEVELOPMENT_TEAM: ""
+  ElanCoach:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: MacApp/Sources
+      - path: MacApp/Resources
+      - path: Sources/PracticeData.swift
+      - path: Sources/ComprehensionData.swift
+    settings:
+      base:
+        PRODUCT_NAME: ElanCoach
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.elanfr.ElanCoach
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "Élan Coach"
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Élan Coach records your answers so they can be written down and corrected."
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "Élan Coach turns what you say into text, on this Mac when possible, otherwise with Apple's servers."
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+  ElanCoachTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources: [MacApp/Tests/Unit]
+    dependencies: [{target: ElanCoach}]
+    settings:
+      base: {GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: io.github.elanfr.ElanCoachTests, CODE_SIGN_IDENTITY: "-", CODE_SIGN_STYLE: Manual}
+  ElanCoachUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources: [MacApp/Tests/UI]
+    dependencies: [{target: ElanCoach}]
+    settings:
+      base: {GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: io.github.elanfr.ElanCoachUITests, CODE_SIGN_IDENTITY: "-", CODE_SIGN_STYLE: Manual}
   ElanTests:
     type: bundle.unit-test
     platform: iOS
@@ -112,3 +156,14 @@ schemes:
       targets:
         - ElanTests
         - ElanUITests
+  CoachTest:
+    build:
+      targets:
+        ElanCoach: all
+        ElanCoachTests: [test]
+        ElanCoachUITests: [test]
+    test:
+      config: Release
+      targets:
+        - ElanCoachTests
+        - ElanCoachUITests

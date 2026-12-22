@@ -1,0 +1,5069 @@
+[
+{
+"id": "genre",
+"fr": "Genre et articles",
+"en": "Gender & articles",
+"level": "A2",
+"weight": 5,
+"lesson": [
+"The article must match the noun: **un / le** (masc.), **une / la** (fem.).",
+"Endings help: -tion, -té, -ure, -ence, -ette are usually feminine; -age, -ment, -isme, -eau, -oir are usually masculine.",
+"Traps: **un** problème, **un** programme, **un** musée, **une** main, **une** eau."
+],
+"examples": [
+{
+"fr": "C'est une solution à un problème sérieux.",
+"en": "It's a solution to a serious problem."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "___ problème est plus grave qu'on ne le pensait.",
+"why": "\"Problème\" is masculine even though it ends in -e.",
+"answers": [
+"Le"
+],
+"options": [
+"Le",
+"La",
+"Les"
+],
+"id": "bb0828e9f8"
+},
+{
+"kind": "choice",
+"prompt": "Il faut trouver ___ solution rapidement.",
+"why": "Nouns in -tion are feminine.",
+"answers": [
+"une"
+],
+"options": [
+"une",
+"un",
+"des"
+],
+"id": "a17b645860"
+},
+{
+"kind": "choice",
+"prompt": "___ qualité de vie est meilleure ici.",
+"why": "Nouns in -té are usually feminine: la qualité, la santé, la société.",
+"answers": [
+"La"
+],
+"options": [
+"La",
+"Le",
+"Les"
+],
+"id": "8734e23566"
+},
+{
+"kind": "choice",
+"prompt": "J'ai lu ___ article intéressant sur ce sujet.",
+"why": "\"Article\" is masculine.",
+"answers": [
+"un"
+],
+"options": [
+"un",
+"une",
+"des"
+],
+"id": "64c39d2e7e"
+},
+{
+"kind": "choice",
+"prompt": "___ chômage a baissé cette année.",
+"why": "Nouns in -age are usually masculine: le chômage, le voyage, le ménage.",
+"answers": [
+"Le"
+],
+"options": [
+"Le",
+"La",
+"Les"
+],
+"id": "b59265c6c9"
+},
+{
+"kind": "type",
+"prompt": "C'est ___ avantage important. (indefinite article)",
+"why": "\"Avantage\" is masculine: un avantage.",
+"answers": [
+"un"
+],
+"options": [],
+"id": "2d3d0b6184"
+},
+{
+"kind": "type",
+"prompt": "Nous avons eu ___ expérience formidable. (indefinite article)",
+"why": "\"Expérience\" is feminine: une expérience.",
+"answers": [
+"une"
+],
+"options": [],
+"id": "ddc64eb929"
+},
+{
+"kind": "type",
+"prompt": "Le gouvernement a lancé ___ programme d'aide. (indefinite article)",
+"why": "\"Programme\" is masculine.",
+"answers": [
+"un"
+],
+"options": [],
+"id": "0b938d74b2"
+},
+{
+"kind": "translate",
+"prompt": "It's a big problem for the environment.",
+"why": "Un problème (m.), l'environnement (m.).",
+"answers": [
+"C'est un gros problème pour l'environnement",
+"C'est un grand problème pour l'environnement",
+"C'est un problème important pour l'environnement"
+],
+"options": [],
+"id": "2fe522f4d9"
+},
+{
+"kind": "translate",
+"prompt": "The situation has become difficult.",
+"why": "La situation (f.) → devenue.",
+"answers": [
+"La situation est devenue difficile"
+],
+"options": [],
+"id": "82d3b410c2"
+}
+]
+},
+{
+"id": "accord_adj",
+"fr": "Accord de l'adjectif",
+"en": "Adjective agreement",
+"level": "A2",
+"weight": 5,
+"lesson": [
+"Adjectives agree with the noun: **un quartier calme et vivant**, **une ville calme et vivante**.",
+"Irregular feminines: beau → belle, nouveau → nouvelle, vieux → vieille, public → publique, actif → active, long → longue.",
+"Before a masculine noun starting with a vowel sound: un **nouvel** appartement, un **bel** endroit, un **vieil** ami."
+],
+"examples": [
+{
+"fr": "Les nouvelles mesures sont efficaces.",
+"en": "The new measures are effective."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Elle habite dans un ___ appartement.",
+"why": "Before a vowel sound, nouveau becomes nouvel (still masculine).",
+"answers": [
+"nouvel"
+],
+"options": [
+"nouvel",
+"nouveau",
+"nouvelle"
+],
+"id": "80b0cd79e3"
+},
+{
+"kind": "choice",
+"prompt": "Ce sont des questions très ___.",
+"why": "Questions = feminine plural.",
+"answers": [
+"importantes"
+],
+"options": [
+"importantes",
+"importants",
+"important"
+],
+"id": "52f644fe74"
+},
+{
+"kind": "choice",
+"prompt": "Les transports ___ devraient être gratuits.",
+"why": "Transports = masculine plural.",
+"answers": [
+"publics"
+],
+"options": [
+"publics",
+"publiques",
+"public"
+],
+"id": "83147c0daf"
+},
+{
+"kind": "choice",
+"prompt": "C'est une décision ___.",
+"why": "Sérieux → sérieuse in the feminine.",
+"answers": [
+"sérieuse"
+],
+"options": [
+"sérieuse",
+"sérieux",
+"sérieuses"
+],
+"id": "e4f14a72a7"
+},
+{
+"kind": "choice",
+"prompt": "Nous avons passé une ___ journée.",
+"why": "Journée is feminine.",
+"answers": [
+"belle"
+],
+"options": [
+"belle",
+"beau",
+"bel"
+],
+"id": "f75c61bc3f"
+},
+{
+"kind": "type",
+"prompt": "L'opinion ___ est divisée. (public)",
+"why": "Opinion is feminine: publique.",
+"answers": [
+"publique"
+],
+"options": [],
+"id": "410191eebb"
+},
+{
+"kind": "type",
+"prompt": "Les parents sont très ___. (inquiet)",
+"why": "Parents = masculine plural.",
+"answers": [
+"inquiets"
+],
+"options": [],
+"id": "8696b81334"
+},
+{
+"kind": "type",
+"prompt": "Il a donné des raisons ___. (convaincant)",
+"why": "Raisons = feminine plural.",
+"answers": [
+"convaincantes"
+],
+"options": [],
+"id": "fd757bed8d"
+},
+{
+"kind": "translate",
+"prompt": "She is a very active person.",
+"why": "\"Personne\" is always feminine.",
+"answers": [
+"C'est une personne très active",
+"Elle est une personne très active"
+],
+"options": [],
+"id": "dcdf26aeed"
+},
+{
+"kind": "translate",
+"prompt": "The rents are too high.",
+"why": "Loyers = masculine plural.",
+"answers": [
+"Les loyers sont trop élevés",
+"Les loyers sont trop chers"
+],
+"options": [],
+"id": "42f713251c"
+}
+]
+},
+{
+"id": "articles",
+"fr": "Partitif, contractions et « de »",
+"en": "Partitives, contractions & \"de\"",
+"level": "A2",
+"weight": 4,
+"lesson": [
+"Uncountable quantity: **du** pain, **de la** patience, **de l'**eau. After a negative or a quantity word: **de** (pas de temps, beaucoup de gens).",
+"Contractions: à + le = **au**, à + les = **aux**, de + le = **du**, de + les = **des**.",
+"After aimer / préférer / détester, use le, la, les: J'aime **le** café."
+],
+"examples": [
+{
+"fr": "Beaucoup de gens n'ont pas de voiture.",
+"en": "Many people don't have a car."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Je n'ai pas ___ temps pour cuisiner.",
+"why": "After a negative, du becomes de.",
+"answers": [
+"de"
+],
+"options": [
+"de",
+"du",
+"le"
+],
+"id": "94f58b0758"
+},
+{
+"kind": "choice",
+"prompt": "Beaucoup ___ jeunes partagent cet avis.",
+"why": "Beaucoup + de, with no \"des\".",
+"answers": [
+"de"
+],
+"options": [
+"de",
+"des",
+"les"
+],
+"id": "7300f606b8"
+},
+{
+"kind": "choice",
+"prompt": "Il faut ___ patience pour apprendre une langue.",
+"why": "An uncountable quantity of something feminine: de la.",
+"answers": [
+"de la"
+],
+"options": [
+"de la",
+"la",
+"de"
+],
+"id": "42beb16786"
+},
+{
+"kind": "choice",
+"prompt": "Nous parlons ___ avantages du télétravail.",
+"why": "Parler de + les avantages = des avantages.",
+"answers": [
+"des"
+],
+"options": [
+"des",
+"de",
+"du"
+],
+"id": "9adcfc6328"
+},
+{
+"kind": "choice",
+"prompt": "Elle adore ___ musique classique.",
+"why": "After adorer, use the definite article.",
+"answers": [
+"la"
+],
+"options": [
+"la",
+"de la",
+"une"
+],
+"id": "af5ff1ba14"
+},
+{
+"kind": "type",
+"prompt": "Il s'intéresse ___ problèmes de société. (à + les)",
+"why": "À + les = aux.",
+"answers": [
+"aux"
+],
+"options": [],
+"id": "fab617d72a"
+},
+{
+"kind": "type",
+"prompt": "J'ai besoin ___ aide. (de + aide)",
+"why": "Avoir besoin de, with no article: besoin d'aide.",
+"answers": [
+"d'",
+"d’"
+],
+"options": [],
+"id": "6a7aca7e33"
+},
+{
+"kind": "type",
+"prompt": "Le prix ___ logement augmente. (de + le)",
+"why": "De + le = du.",
+"answers": [
+"du"
+],
+"options": [],
+"id": "72baf68f97"
+},
+{
+"kind": "translate",
+"prompt": "There isn't enough public transport.",
+"why": "Assez + de.",
+"answers": [
+"Il n'y a pas assez de transports en commun",
+"Il n'y a pas assez de transport en commun",
+"Il n'y a pas suffisamment de transports en commun"
+],
+"options": [],
+"id": "36faa4d9ed"
+},
+{
+"kind": "translate",
+"prompt": "I drink coffee every morning.",
+"why": "Some coffee = du café.",
+"answers": [
+"Je bois du café tous les matins",
+"Je bois du café chaque matin",
+"Tous les matins, je bois du café",
+"Chaque matin, je bois du café"
+],
+"options": [],
+"id": "e1c006d734"
+}
+]
+},
+{
+"id": "present",
+"fr": "Présent des verbes irréguliers",
+"en": "Present tense, irregular verbs",
+"level": "A2",
+"weight": 4,
+"lesson": [
+"Learn these as blocks: ils **prennent**, ils **viennent**, ils **peuvent**, ils **veulent**, ils **doivent**, ils **savent**, ils **font**, ils **vont**.",
+"Vous **faites**, vous **dites**, vous **êtes** (never \"vous faisez\", \"vous disez\").",
+"After \"les gens\" the verb is plural; after \"tout le monde\" and \"on\" it is singular."
+],
+"examples": [
+{
+"fr": "Les gens veulent vivre mieux, mais tout le monde n'est pas d'accord.",
+"en": "People want to live better, but not everyone agrees."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Les gens ___ plus de temps libre.",
+"why": "Les gens = ils → veulent.",
+"answers": [
+"veulent"
+],
+"options": [
+"veulent",
+"veut",
+"voulent"
+],
+"id": "e7ad09e8c6"
+},
+{
+"kind": "choice",
+"prompt": "Tout le monde ___ besoin de repos.",
+"why": "Tout le monde is singular.",
+"answers": [
+"a"
+],
+"options": [
+"a",
+"ont",
+"as"
+],
+"id": "e91b1e0528"
+},
+{
+"kind": "choice",
+"prompt": "Que ___-vous dans la vie ?",
+"why": "Vous faites.",
+"answers": [
+"faites"
+],
+"options": [
+"faites",
+"faisez",
+"faisiez"
+],
+"id": "b9fc822dd7"
+},
+{
+"kind": "choice",
+"prompt": "Mes voisins ___ souvent nous voir.",
+"why": "Ils viennent, with two n's.",
+"answers": [
+"viennent"
+],
+"options": [
+"viennent",
+"vient",
+"venent"
+],
+"id": "12266a396d"
+},
+{
+"kind": "choice",
+"prompt": "La plupart des étudiants ___ les transports en commun.",
+"why": "La plupart des + plural noun → plural verb.",
+"answers": [
+"prennent"
+],
+"options": [
+"prennent",
+"prend",
+"prenent"
+],
+"id": "4ae236ee74"
+},
+{
+"kind": "type",
+"prompt": "Ils ___ trouver un logement avant juin. (devoir, present)",
+"why": "Ils doivent.",
+"answers": [
+"doivent"
+],
+"options": [],
+"id": "036b826b29"
+},
+{
+"kind": "type",
+"prompt": "Certains parents ne ___ pas quoi faire. (savoir, present)",
+"why": "Ils savent.",
+"answers": [
+"savent"
+],
+"options": [],
+"id": "a89a20d663"
+},
+{
+"kind": "type",
+"prompt": "Vous ___ que c'est impossible ? (dire, present)",
+"why": "Vous dites.",
+"answers": [
+"dites"
+],
+"options": [],
+"id": "4c090b5898"
+},
+{
+"kind": "translate",
+"prompt": "Young people read less than before.",
+"why": "Les jeunes = ils lisent.",
+"answers": [
+"Les jeunes lisent moins qu'avant",
+"Les jeunes lisent moins qu'auparavant"
+],
+"options": [],
+"id": "575d6a2e37"
+},
+{
+"kind": "translate",
+"prompt": "Many people can work from home.",
+"why": "Beaucoup de gens → plural: peuvent.",
+"answers": [
+"Beaucoup de gens peuvent travailler de chez eux",
+"Beaucoup de gens peuvent travailler à la maison",
+"Beaucoup de personnes peuvent travailler de chez elles",
+"Beaucoup de gens peuvent travailler à domicile",
+"Beaucoup de gens peuvent faire du télétravail"
+],
+"options": [],
+"id": "63825399bc"
+}
+]
+},
+{
+"id": "passe_compose",
+"fr": "Passé composé",
+"en": "Passé composé",
+"level": "A2",
+"weight": 5,
+"lesson": [
+"Avoir or être + past participle. **Être** with aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, devenir, and all reflexive verbs.",
+"Irregular participles: pris, mis, fait, dit, vu, lu, su, pu, dû, voulu, reçu, ouvert, vécu.",
+"Negative: je **n'ai pas** compris."
+],
+"examples": [
+{
+"fr": "Je suis arrivé en 2021 et j'ai trouvé un emploi.",
+"en": "I arrived in 2021 and found a job."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Nous ___ partis à huit heures.",
+"why": "Partir takes être.",
+"answers": [
+"sommes"
+],
+"options": [
+"sommes",
+"avons",
+"étons"
+],
+"id": "21482d2df1"
+},
+{
+"kind": "choice",
+"prompt": "Elle a ___ la porte.",
+"why": "Ouvrir → ouvert. With avoir and the object after it, no agreement.",
+"answers": [
+"ouvert"
+],
+"options": [
+"ouvert",
+"ouvri",
+"ouverte"
+],
+"id": "a59c7a62bb"
+},
+{
+"kind": "choice",
+"prompt": "Ils ___ vécu trois ans à Montréal.",
+"why": "Vivre takes avoir.",
+"answers": [
+"ont"
+],
+"options": [
+"ont",
+"sont",
+"étaient"
+],
+"id": "95317f9729"
+},
+{
+"kind": "choice",
+"prompt": "Je me ___ inscrit à un cours.",
+"why": "Reflexive verbs take être.",
+"answers": [
+"suis"
+],
+"options": [
+"suis",
+"ai",
+"es"
+],
+"id": "86b125e098"
+},
+{
+"kind": "choice",
+"prompt": "Il n'a pas ___ venir hier.",
+"why": "Pouvoir → pu.",
+"answers": [
+"pu"
+],
+"options": [
+"pu",
+"pouvu",
+"peut"
+],
+"id": "3104a51061"
+},
+{
+"kind": "type",
+"prompt": "J'ai ___ une lettre hier. (recevoir)",
+"why": "Recevoir → reçu.",
+"answers": [
+"reçu"
+],
+"options": [],
+"id": "b870035e7c"
+},
+{
+"kind": "type",
+"prompt": "Elle a ___ attendre longtemps. (devoir)",
+"why": "Devoir → dû, with a circumflex.",
+"answers": [
+"dû"
+],
+"options": [],
+"id": "c53711d1a9"
+},
+{
+"kind": "type",
+"prompt": "Nous avons ___ le bus. (prendre)",
+"why": "Prendre → pris.",
+"answers": [
+"pris"
+],
+"options": [],
+"id": "7b50488816"
+},
+{
+"kind": "translate",
+"prompt": "I didn't understand the question.",
+"why": "Ne … pas goes around the auxiliary.",
+"answers": [
+"Je n'ai pas compris la question"
+],
+"options": [],
+"id": "65cd5d9020"
+},
+{
+"kind": "translate",
+"prompt": "They stayed at home.",
+"why": "Rester takes être, so the participle agrees.",
+"answers": [
+"Ils sont restés à la maison",
+"Ils sont restés chez eux",
+"Elles sont restées à la maison",
+"Elles sont restées chez elles"
+],
+"options": [],
+"id": "e24f007d96"
+}
+]
+},
+{
+"id": "accord_pp",
+"fr": "Accord du participe passé",
+"en": "Past participle agreement",
+"level": "B1",
+"weight": 4,
+"lesson": [
+"With **être**: agree with the subject → Elle est arrivé**e**. Ils sont parti**s**.",
+"With **avoir**: no agreement, unless the direct object comes **before** the verb → la lettre que j'ai écrit**e**, je les ai vu**s**.",
+"No agreement when a reflexive verb has its object after it: Elle s'est lavé les mains."
+],
+"examples": [
+{
+"fr": "Les photos que tu as prises sont magnifiques.",
+"en": "The photos you took are beautiful."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Ma sœur est ___ hier soir.",
+"why": "Être → agrees with ma sœur.",
+"answers": [
+"rentrée"
+],
+"options": [
+"rentrée",
+"rentré",
+"rentrer"
+],
+"id": "cb622d8996"
+},
+{
+"kind": "choice",
+"prompt": "Les lettres que j'ai ___ sont sur la table.",
+"why": "\"Que\" stands for les lettres (f. pl.), before the verb.",
+"answers": [
+"écrites"
+],
+"options": [
+"écrites",
+"écrit",
+"écrits"
+],
+"id": "5a279cbfa7"
+},
+{
+"kind": "choice",
+"prompt": "Elles ont ___ leurs amis.",
+"why": "Object after the verb: no agreement.",
+"answers": [
+"invité"
+],
+"options": [
+"invité",
+"invitées",
+"invités"
+],
+"id": "61f9a58cd5"
+},
+{
+"kind": "choice",
+"prompt": "La décision qu'il a ___ m'a surpris.",
+"why": "\"Qu'\" stands for la décision (f. sing.).",
+"answers": [
+"prise"
+],
+"options": [
+"prise",
+"pris",
+"prises"
+],
+"id": "2e99d2eb5e"
+},
+{
+"kind": "choice",
+"prompt": "Nous nous sommes ___ au café, dit Paul à Marc.",
+"why": "Two men met each other: masculine plural.",
+"answers": [
+"rencontrés"
+],
+"options": [
+"rencontrés",
+"rencontré",
+"rencontrer"
+],
+"id": "afb2f26eaf"
+},
+{
+"kind": "type",
+"prompt": "Les enfants sont ___ dans le jardin. (tomber)",
+"why": "Être → masculine plural.",
+"answers": [
+"tombés"
+],
+"options": [],
+"id": "9bb4b9bc03"
+},
+{
+"kind": "type",
+"prompt": "Ces chansons, je les ai ___ à la radio. (entendre)",
+"why": "\"Les\" = ces chansons (f. pl.), before the verb.",
+"answers": [
+"entendues"
+],
+"options": [],
+"id": "08b3bd6c52"
+},
+{
+"kind": "type",
+"prompt": "Sa mère est ___ médecin. (devenir)",
+"why": "Être → feminine singular.",
+"answers": [
+"devenue"
+],
+"options": [],
+"id": "b869ed1dea"
+},
+{
+"kind": "translate",
+"prompt": "The mistakes I made helped me.",
+"why": "\"Que\" = les erreurs (f. pl.) → faites.",
+"answers": [
+"Les erreurs que j'ai faites m'ont aidé",
+"Les erreurs que j'ai faites m'ont aidée",
+"Les fautes que j'ai faites m'ont aidé",
+"Les fautes que j'ai faites m'ont aidée",
+"Les erreurs que j'ai commises m'ont aidé",
+"Les erreurs que j'ai commises m'ont aidée"
+],
+"options": [],
+"id": "707e932cb2"
+},
+{
+"kind": "translate",
+"prompt": "My friends (f.) came to see me.",
+"why": "Être → venues.",
+"answers": [
+"Mes amies sont venues me voir"
+],
+"options": [],
+"id": "58d59b782f"
+}
+]
+},
+{
+"id": "imparfait_pc",
+"fr": "Imparfait ou passé composé ?",
+"en": "Imparfait vs passé composé",
+"level": "B1",
+"weight": 5,
+"lesson": [
+"**Passé composé** = what happened (events). **Imparfait** = the background: descriptions, habits, feelings, what was going on.",
+"Typical pattern: background in the imparfait, then an event in the passé composé.",
+"Clues: soudain, un jour, hier → passé composé. D'habitude, chaque jour, à l'époque → usually imparfait."
+],
+"examples": [
+{
+"fr": "Je dormais quand le téléphone a sonné.",
+"en": "I was sleeping when the phone rang."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Je ___ la télé quand tu as appelé.",
+"why": "An action in progress, interrupted by an event.",
+"answers": [
+"regardais"
+],
+"options": [
+"regardais",
+"ai regardé",
+"regarde"
+],
+"id": "f595f07a80"
+},
+{
+"kind": "choice",
+"prompt": "Quand j'étais petit, nous ___ à la mer chaque été.",
+"why": "A past habit.",
+"answers": [
+"allions"
+],
+"options": [
+"allions",
+"sommes allés",
+"irions"
+],
+"id": "dc2457d8e9"
+},
+{
+"kind": "choice",
+"prompt": "Hier soir, soudain, la lumière ___.",
+"why": "A sudden event in the past.",
+"answers": [
+"s'est éteinte"
+],
+"options": [
+"s'est éteinte",
+"s'éteignait",
+"s'éteindra"
+],
+"id": "5f20864396"
+},
+{
+"kind": "choice",
+"prompt": "Il ___ froid et les rues étaient vides.",
+"why": "Scene setting.",
+"answers": [
+"faisait"
+],
+"options": [
+"faisait",
+"a fait",
+"fera"
+],
+"id": "d59939d0b1"
+},
+{
+"kind": "choice",
+"prompt": "Hier, elle ___ son ancien patron au marché.",
+"why": "A single event.",
+"answers": [
+"a croisé"
+],
+"options": [
+"a croisé",
+"croisait",
+"croise"
+],
+"id": "d381436eea"
+},
+{
+"kind": "type",
+"prompt": "À l'époque, je ne ___ pas français. (parler)",
+"why": "A state in the past.",
+"answers": [
+"parlais"
+],
+"options": [],
+"id": "675158443a"
+},
+{
+"kind": "type",
+"prompt": "Un matin, il ___ une lettre étrange. (recevoir)",
+"why": "A single event.",
+"answers": [
+"a reçu"
+],
+"options": [],
+"id": "750e53c36e"
+},
+{
+"kind": "type",
+"prompt": "Pendant que je ___, mon frère a préparé le repas. (travailler)",
+"why": "An action in progress.",
+"answers": [
+"travaillais"
+],
+"options": [],
+"id": "f7beac7b5d"
+},
+{
+"kind": "translate",
+"prompt": "I was tired, so I went home.",
+"why": "A state, then an event.",
+"answers": [
+"J'étais fatigué, alors je suis rentré chez moi",
+"J'étais fatiguée, alors je suis rentrée chez moi",
+"J'étais fatigué, donc je suis rentré chez moi",
+"J'étais fatiguée, donc je suis rentrée chez moi",
+"J'étais fatigué, alors je suis rentré à la maison",
+"J'étais fatiguée, alors je suis rentrée à la maison"
+],
+"options": [],
+"id": "7991507c86"
+},
+{
+"kind": "translate",
+"prompt": "When I was young, I played soccer every weekend.",
+"why": "A habit: imparfait.",
+"answers": [
+"Quand j'étais jeune, je jouais au soccer toutes les fins de semaine",
+"Quand j'étais jeune, je jouais au foot tous les week-ends",
+"Quand j'étais jeune, je jouais au foot chaque week-end",
+"Quand j'étais jeune, je jouais au soccer chaque fin de semaine",
+"Quand j'étais jeune, je jouais au soccer chaque week-end",
+"Quand j'étais jeune, je jouais au soccer tous les week-ends"
+],
+"options": [],
+"id": "ab004bb877"
+}
+]
+},
+{
+"id": "pqp",
+"fr": "Plus-que-parfait",
+"en": "Pluperfect (had done)",
+"level": "B1",
+"weight": 3,
+"lesson": [
+"An action finished **before** another past action: avoir or être in the imparfait + participle.",
+"J'**avais** déjà mangé quand il **est arrivé**."
+],
+"examples": [
+{
+"fr": "Elle avait perdu ses clés, alors elle a attendu dehors.",
+"en": "She had lost her keys, so she waited outside."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Quand je suis arrivé, le film ___ déjà commencé.",
+"why": "The film started before I arrived.",
+"answers": [
+"avait"
+],
+"options": [
+"avait",
+"a",
+"était"
+],
+"id": "58459f64a6"
+},
+{
+"kind": "choice",
+"prompt": "Il m'a dit qu'il ___ ce livre l'année d'avant.",
+"why": "He read it before he told me.",
+"answers": [
+"avait lu"
+],
+"options": [
+"avait lu",
+"lise",
+"avoir lu"
+],
+"id": "e973639843"
+},
+{
+"kind": "choice",
+"prompt": "Elle était triste parce que ses amis ___ partis.",
+"why": "Partir takes être.",
+"answers": [
+"étaient"
+],
+"options": [
+"étaient",
+"avaient",
+"sont"
+],
+"id": "a08637686c"
+},
+{
+"kind": "choice",
+"prompt": "Nous n'avions jamais ___ autant de neige.",
+"why": "Avions + participle.",
+"answers": [
+"vu"
+],
+"options": [
+"vu",
+"voir",
+"vus"
+],
+"id": "a87705dfe5"
+},
+{
+"kind": "type",
+"prompt": "Je ne savais pas que tu ___ déjà ___. (manger: two words)",
+"why": "Avoir in the imparfait + mangé.",
+"answers": [
+"avais mangé"
+],
+"options": [],
+"id": "5312d2481f"
+},
+{
+"kind": "type",
+"prompt": "Le train ___ quand nous sommes arrivés à la gare. (partir)",
+"why": "Partir with être.",
+"answers": [
+"était parti"
+],
+"options": [],
+"id": "5bafb240a7"
+},
+{
+"kind": "type",
+"prompt": "Il a retrouvé la bague qu'il ___. (perdre)",
+"why": "The ring was lost earlier; \"que\" = la bague → perdue.",
+"answers": [
+"avait perdue"
+],
+"options": [],
+"id": "4b342f26c3"
+},
+{
+"kind": "translate",
+"prompt": "I had forgotten my passport.",
+"why": "Avoir in the imparfait + oublié.",
+"answers": [
+"J'avais oublié mon passeport"
+],
+"options": [],
+"id": "5ab01d414a"
+},
+{
+"kind": "translate",
+"prompt": "They had already left.",
+"why": "Partir takes être.",
+"answers": [
+"Ils étaient déjà partis",
+"Elles étaient déjà parties"
+],
+"options": [],
+"id": "eaebfb2f26"
+}
+]
+},
+{
+"id": "futur",
+"fr": "Futur simple et futur proche",
+"en": "Future tenses",
+"level": "A2",
+"weight": 3,
+"lesson": [
+"Stem = infinitive + ai, as, a, ons, ez, ont: je **parlerai**, ils **prendront**.",
+"Irregular stems: ser-, aur-, ir-, fer-, viendr-, pourr-, devr-, voudr-, verr-, saur-, enverr-, faudr-.",
+"After **quand / dès que / lorsque** about the future, French uses the future: Quand je **serai** prêt, je t'appellerai."
+],
+"examples": [
+{
+"fr": "Quand tu arriveras, nous mangerons.",
+"en": "When you arrive, we'll eat."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "L'année prochaine, nous ___ une maison.",
+"why": "Future of acheter: achèter-.",
+"answers": [
+"achèterons"
+],
+"options": [
+"achèterons",
+"achetions",
+"achèteront"
+],
+"id": "27dbca55f3"
+},
+{
+"kind": "choice",
+"prompt": "Quand il ___ là, je lui parlerai.",
+"why": "Quand + future idea = future.",
+"answers": [
+"sera"
+],
+"options": [
+"sera",
+"est",
+"serait"
+],
+"id": "cba933648c"
+},
+{
+"kind": "choice",
+"prompt": "Tu ___ faire attention.",
+"why": "Irregular stem devr-.",
+"answers": [
+"devras"
+],
+"options": [
+"devras",
+"deveras",
+"devrai"
+],
+"id": "6c42ffcb8e"
+},
+{
+"kind": "choice",
+"prompt": "Ils ___ nous voir demain.",
+"why": "Ils → -ont.",
+"answers": [
+"viendront"
+],
+"options": [
+"viendront",
+"viendrons",
+"viendrez"
+],
+"id": "f3a206c30e"
+},
+{
+"kind": "choice",
+"prompt": "Je t'___ un message ce soir.",
+"why": "Envoyer → enverr-.",
+"answers": [
+"enverrai"
+],
+"options": [
+"enverrai",
+"envoierai",
+"envoyerai"
+],
+"id": "07edeb5a0d"
+},
+{
+"kind": "type",
+"prompt": "Nous ___ bientôt la réponse. (avoir, futur simple)",
+"why": "Stem aur-.",
+"answers": [
+"aurons"
+],
+"options": [],
+"id": "2ff1583c7f"
+},
+{
+"kind": "type",
+"prompt": "Il ___ partir tôt demain. (falloir, futur simple)",
+"why": "Il faudra.",
+"answers": [
+"faudra"
+],
+"options": [],
+"id": "b708c2b98f"
+},
+{
+"kind": "type",
+"prompt": "Vous ___ la différence. (voir, futur simple)",
+"why": "Stem verr-.",
+"answers": [
+"verrez"
+],
+"options": [],
+"id": "6e2fb830b6"
+},
+{
+"kind": "translate",
+"prompt": "I will call you when I arrive.",
+"why": "Two futures in French.",
+"answers": [
+"Je t'appellerai quand j'arriverai",
+"Je vous appellerai quand j'arriverai",
+"Je t'appellerai dès que j'arriverai",
+"Je t'appellerai lorsque j'arriverai",
+"Quand j'arriverai, je t'appellerai"
+],
+"options": [],
+"id": "d5e23abd9b"
+},
+{
+"kind": "translate",
+"prompt": "It will be easier next year.",
+"why": "Être → ser-.",
+"answers": [
+"Ce sera plus facile l'année prochaine",
+"Ça sera plus facile l'année prochaine",
+"Ce sera plus facile l'an prochain",
+"L'année prochaine, ce sera plus facile"
+],
+"options": [],
+"id": "4506d4cb67"
+}
+]
+},
+{
+"id": "conditionnel",
+"fr": "Conditionnel",
+"en": "Conditional (would, could, should)",
+"level": "B1",
+"weight": 5,
+"lesson": [
+"Future stem + imparfait endings: je **pourrais**, il **devrait**, on **aurait**.",
+"Use it to be polite (Je **voudrais**…), to suggest (On **pourrait**…), to give advice (Vous **devriez**…).",
+"Examiners love it in opinions: Il **faudrait** réduire le trafic."
+],
+"examples": [
+{
+"fr": "On devrait investir davantage dans les écoles.",
+"en": "We should invest more in schools."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "___-vous m'aider, s'il vous plaît ?",
+"why": "A polite request: conditional of pouvoir.",
+"answers": [
+"Pourriez"
+],
+"options": [
+"Pourriez",
+"Pouvrez",
+"Pourrais"
+],
+"id": "3b48bc9902"
+},
+{
+"kind": "choice",
+"prompt": "À mon avis, le gouvernement ___ agir.",
+"why": "Il → -ait.",
+"answers": [
+"devrait"
+],
+"options": [
+"devrait",
+"devrais",
+"devraient"
+],
+"id": "a8fe17b502"
+},
+{
+"kind": "choice",
+"prompt": "J'___ vous poser quelques questions.",
+"why": "Polite wish: aimerais.",
+"answers": [
+"aimerais"
+],
+"options": [
+"aimerais",
+"aimerai",
+"aimais"
+],
+"id": "a4eb9ed55f"
+},
+{
+"kind": "choice",
+"prompt": "Il ___ mieux attendre.",
+"why": "Valoir mieux → il vaudrait mieux.",
+"answers": [
+"vaudrait"
+],
+"options": [
+"vaudrait",
+"valerait",
+"voudrait"
+],
+"id": "c11d982ec7"
+},
+{
+"kind": "choice",
+"prompt": "Si on pouvait tout changer, la ville ___ plus agréable.",
+"why": "An imagined situation: si + imparfait → conditional, elle → -ait.",
+"answers": [
+"serait"
+],
+"options": [
+"serait",
+"sera",
+"serais"
+],
+"id": "52497dc816"
+},
+{
+"kind": "type",
+"prompt": "On ___ créer plus d'espaces verts. (pouvoir)",
+"why": "On → pourrait.",
+"answers": [
+"pourrait"
+],
+"options": [],
+"id": "c0948feb1f"
+},
+{
+"kind": "type",
+"prompt": "Il ___ réduire les prix. (falloir)",
+"why": "Il faudrait.",
+"answers": [
+"faudrait"
+],
+"options": [],
+"id": "d659d00bb5"
+},
+{
+"kind": "type",
+"prompt": "Je ___ savoir si le prix comprend les repas. (vouloir)",
+"why": "Polite: je voudrais.",
+"answers": [
+"voudrais"
+],
+"options": [],
+"id": "54ad8ad7db"
+},
+{
+"kind": "translate",
+"prompt": "You should take a break.",
+"why": "Should = devoir in the conditional.",
+"answers": [
+"Tu devrais faire une pause",
+"Vous devriez faire une pause",
+"Tu devrais prendre une pause",
+"Vous devriez prendre une pause"
+],
+"options": [],
+"id": "ae707de0c4"
+},
+{
+"kind": "translate",
+"prompt": "I would like some information.",
+"why": "Conditional for politeness.",
+"answers": [
+"Je voudrais des renseignements",
+"J'aimerais des renseignements",
+"Je voudrais avoir des renseignements",
+"J'aimerais avoir des renseignements",
+"J'aimerais avoir quelques renseignements",
+"Je voudrais avoir quelques renseignements",
+"Je voudrais des informations",
+"J'aimerais avoir des informations",
+"Je voudrais quelques renseignements"
+],
+"options": [],
+"id": "8c574fe3a4"
+}
+]
+},
+{
+"id": "si_clauses",
+"fr": "Phrases avec « si »",
+"en": "If-sentences",
+"level": "B1",
+"weight": 5,
+"lesson": [
+"Si + **présent** → **futur** (real): Si j'ai le temps, je viendrai.",
+"Si + **imparfait** → **conditionnel** (imagined): Si j'avais le temps, je viendrais.",
+"Si + **plus-que-parfait** → **conditionnel passé** (regret): Si j'avais su, je serais venu.",
+"Never put the conditional right after this \"si\"."
+],
+"examples": [
+{
+"fr": "Si les bus étaient gratuits, les gens les prendraient plus.",
+"en": "If buses were free, people would take them more."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Si j'___ plus d'argent, je voyagerais.",
+"why": "No conditional after si: imparfait.",
+"answers": [
+"avais"
+],
+"options": [
+"avais",
+"aurais",
+"ai eu"
+],
+"id": "e6e6a537b5"
+},
+{
+"kind": "choice",
+"prompt": "S'il fait beau demain, nous ___ au parc.",
+"why": "Si + present → future.",
+"answers": [
+"irons"
+],
+"options": [
+"irons",
+"irions",
+"allions"
+],
+"id": "42734da50c"
+},
+{
+"kind": "choice",
+"prompt": "Si tu avais étudié, tu ___ réussi.",
+"why": "Si + plus-que-parfait → conditionnel passé.",
+"answers": [
+"aurais"
+],
+"options": [
+"aurais",
+"avais",
+"auras"
+],
+"id": "e0bd8bf8ba"
+},
+{
+"kind": "choice",
+"prompt": "Si on interdisait les voitures, l'air ___ plus pur.",
+"why": "Si + imparfait → conditional.",
+"answers": [
+"serait"
+],
+"options": [
+"serait",
+"sera",
+"était"
+],
+"id": "424ea45e1f"
+},
+{
+"kind": "choice",
+"prompt": "Qu'est-ce que tu ferais si tu ___ ton emploi ?",
+"why": "After si: imparfait.",
+"answers": [
+"perdais"
+],
+"options": [
+"perdais",
+"perdrais",
+"perdras"
+],
+"id": "b41082b4e8"
+},
+{
+"kind": "type",
+"prompt": "Si vous veniez, nous ___ contents. (être)",
+"why": "Conditional in the result.",
+"answers": [
+"serions"
+],
+"options": [],
+"id": "e1521369de"
+},
+{
+"kind": "type",
+"prompt": "Si j'___ su, je serais resté. (avoir)",
+"why": "Plus-que-parfait: avais su.",
+"answers": [
+"avais"
+],
+"options": [],
+"id": "66708ddfba"
+},
+{
+"kind": "type",
+"prompt": "Si tu ___ de l'aide, appelle-moi. (vouloir)",
+"why": "A real condition: present.",
+"answers": [
+"veux"
+],
+"options": [],
+"id": "9bbbeab74d"
+},
+{
+"kind": "translate",
+"prompt": "If I were rich, I would buy a house.",
+"why": "Si + imparfait, then conditional.",
+"answers": [
+"Si j'étais riche, j'achèterais une maison"
+],
+"options": [],
+"id": "ac85db371d"
+},
+{
+"kind": "translate",
+"prompt": "If it rains, we will stay at home.",
+"why": "Si + present, then future.",
+"answers": [
+"S'il pleut, nous resterons à la maison",
+"S'il pleut, on restera à la maison",
+"S'il pleut, nous resterons chez nous",
+"S'il pleut, on restera chez nous"
+],
+"options": [],
+"id": "ad413251bc"
+}
+]
+},
+{
+"id": "subjonctif",
+"fr": "Subjonctif",
+"en": "Subjunctive",
+"level": "B1",
+"weight": 5,
+"lesson": [
+"After **il faut que, il est important que, je veux que, je suis content que, bien que, pour que, avant que**.",
+"Not after je pense que, je crois que, j'espère que, après que (indicative).",
+"Irregular: sois, aie, aille, fasse, puisse, sache, veuille, vaille."
+],
+"examples": [
+{
+"fr": "Il faut que nous fassions un effort.",
+"en": "We have to make an effort."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Il faut que tu ___ patient.",
+"why": "Il faut que + subjunctive.",
+"answers": [
+"sois"
+],
+"options": [
+"sois",
+"es",
+"seras"
+],
+"id": "86acc4e86a"
+},
+{
+"kind": "choice",
+"prompt": "Je veux qu'il ___ la vérité.",
+"why": "Vouloir que + subjunctive.",
+"answers": [
+"sache"
+],
+"options": [
+"sache",
+"sait",
+"saura"
+],
+"id": "3832720d0f"
+},
+{
+"kind": "choice",
+"prompt": "Je pense qu'il ___ raison.",
+"why": "Penser que (affirmative) + indicative.",
+"answers": [
+"a"
+],
+"options": [
+"a",
+"ait",
+"aie"
+],
+"id": "450bb35588"
+},
+{
+"kind": "choice",
+"prompt": "Il est essentiel que les enfants ___ du sport.",
+"why": "Il est essentiel que + subjunctive.",
+"answers": [
+"fassent"
+],
+"options": [
+"fassent",
+"font",
+"feront"
+],
+"id": "621ffbb372"
+},
+{
+"kind": "choice",
+"prompt": "J'espère que vous ___ venir.",
+"why": "Espérer que + indicative.",
+"answers": [
+"pourrez"
+],
+"options": [
+"pourrez",
+"puissiez",
+"puissez"
+],
+"id": "6020d6065d"
+},
+{
+"kind": "type",
+"prompt": "Il est important que chacun ___ participer. (pouvoir)",
+"why": "Pouvoir → puisse.",
+"answers": [
+"puisse"
+],
+"options": [],
+"id": "59ad3b5129"
+},
+{
+"kind": "type",
+"prompt": "Je suis content que tu ___ là. (être)",
+"why": "A feeling + que → subjunctive.",
+"answers": [
+"sois"
+],
+"options": [],
+"id": "45bd52b478"
+},
+{
+"kind": "type",
+"prompt": "Il faut que nous ___ une décision. (prendre)",
+"why": "Nous prenions.",
+"answers": [
+"prenions"
+],
+"options": [],
+"id": "7521fd3525"
+},
+{
+"kind": "translate",
+"prompt": "It is necessary that people understand the problem.",
+"why": "Subjunctive of comprendre: comprennent.",
+"answers": [
+"Il faut que les gens comprennent le problème",
+"Il est nécessaire que les gens comprennent le problème"
+],
+"options": [],
+"id": "ae0e0a8051"
+},
+{
+"kind": "translate",
+"prompt": "I want you to come with me.",
+"why": "Vouloir que + subjunctive.",
+"answers": [
+"Je veux que tu viennes avec moi",
+"Je veux que vous veniez avec moi"
+],
+"options": [],
+"id": "49db5c286a"
+}
+]
+},
+{
+"id": "cod_coi",
+"fr": "Pronoms le, la, les, lui, leur",
+"en": "Object pronouns",
+"level": "B1",
+"weight": 4,
+"lesson": [
+"Direct object (no preposition): **le, la, l', les**. Indirect object (à + person): **lui, leur**.",
+"Téléphoner **à**, demander **à**, répondre **à**, parler **à** → lui / leur. Aider, écouter, attendre, regarder, chercher → le / la / les.",
+"The pronoun goes before the verb: Je **leur** ai parlé."
+],
+"examples": [
+{
+"fr": "Je l'aide parce qu'il me l'a demandé.",
+"en": "I help him because he asked me to."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Tu téléphones à ta mère ? Oui, je ___ téléphone.",
+"why": "Téléphoner à → lui.",
+"answers": [
+"lui"
+],
+"options": [
+"lui",
+"la",
+"le"
+],
+"id": "c0144167f5"
+},
+{
+"kind": "choice",
+"prompt": "Ces documents ? Je ___ ai envoyés hier.",
+"why": "Envoyer quelque chose → les.",
+"answers": [
+"les"
+],
+"options": [
+"les",
+"leur",
+"lui"
+],
+"id": "8d275ebab7"
+},
+{
+"kind": "choice",
+"prompt": "Mes parents ? Je ___ écris souvent.",
+"why": "Écrire à quelqu'un → leur.",
+"answers": [
+"leur"
+],
+"options": [
+"leur",
+"les",
+"lui"
+],
+"id": "e24bab7368"
+},
+{
+"kind": "choice",
+"prompt": "Tu attends Paul ? Oui, je ___ attends.",
+"why": "Attendre quelqu'un (no \"for\") → l'.",
+"answers": [
+"l'"
+],
+"options": [
+"l'",
+"lui",
+"le"
+],
+"id": "88ff8d3ca4"
+},
+{
+"kind": "choice",
+"prompt": "Le propriétaire ? Je ___ ai demandé le prix.",
+"why": "Demander à quelqu'un → lui.",
+"answers": [
+"lui"
+],
+"options": [
+"lui",
+"l'",
+"le"
+],
+"id": "9beabe1006"
+},
+{
+"kind": "type",
+"prompt": "Mes enfants ont des devoirs ; je ___ aide. (them)",
+"why": "Aider quelqu'un → les.",
+"answers": [
+"les"
+],
+"options": [],
+"id": "4c321311d8"
+},
+{
+"kind": "type",
+"prompt": "Mes collègues ? Je ___ ai répondu ce matin. (to them)",
+"why": "Répondre à → leur, with no s.",
+"answers": [
+"leur"
+],
+"options": [],
+"id": "2cf3c66170"
+},
+{
+"kind": "type",
+"prompt": "Cette idée, je ___ trouve excellente. (it)",
+"why": "Trouver quelque chose → la.",
+"answers": [
+"la"
+],
+"options": [],
+"id": "514ecbbbf1"
+},
+{
+"kind": "translate",
+"prompt": "I told him the truth.",
+"why": "Dire à quelqu'un → lui.",
+"answers": [
+"Je lui ai dit la vérité"
+],
+"options": [],
+"id": "6cd2366663"
+},
+{
+"kind": "translate",
+"prompt": "I know them well.",
+"why": "Connaître quelqu'un → les.",
+"answers": [
+"Je les connais bien"
+],
+"options": [],
+"id": "10d06fece0"
+}
+]
+},
+{
+"id": "y_en",
+"fr": "Y et en",
+"en": "The pronouns y and en",
+"level": "B1",
+"weight": 4,
+"lesson": [
+"**Y** replaces à + thing or a place: J'y pense. J'y vais.",
+"**En** replaces de + thing or a quantity: J'en parle. J'en ai trois.",
+"With a number, keep the number: Des amis ? J'en ai **beaucoup**."
+],
+"examples": [
+{
+"fr": "Ce projet ? J'y pense souvent et j'en parle à tout le monde.",
+"en": "That project? I often think about it and tell everyone about it."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Tu vas au bureau ? Oui, j'___ vais.",
+"why": "Y replaces a place.",
+"answers": [
+"y"
+],
+"options": [
+"y",
+"en",
+"le"
+],
+"id": "a532723f17"
+},
+{
+"kind": "choice",
+"prompt": "Tu as des enfants ? Oui, j'___ ai deux.",
+"why": "A quantity → en.",
+"answers": [
+"en"
+],
+"options": [
+"en",
+"y",
+"les"
+],
+"id": "cb1cb17d0e"
+},
+{
+"kind": "choice",
+"prompt": "Tu as besoin de ce livre ? Oui, j'___ ai besoin.",
+"why": "Avoir besoin de → en.",
+"answers": [
+"en"
+],
+"options": [
+"en",
+"y",
+"le"
+],
+"id": "97380beda2"
+},
+{
+"kind": "choice",
+"prompt": "Il s'intéresse à la politique ? Non, il ne s'___ intéresse pas.",
+"why": "S'intéresser à + thing → y.",
+"answers": [
+"y"
+],
+"options": [
+"y",
+"en",
+"la"
+],
+"id": "282ed36f62"
+},
+{
+"kind": "choice",
+"prompt": "Tu te souviens de ce voyage ? Oui, je m'___ souviens.",
+"why": "Se souvenir de → en.",
+"answers": [
+"en"
+],
+"options": [
+"en",
+"y",
+"le"
+],
+"id": "56f27dc068"
+},
+{
+"kind": "type",
+"prompt": "Le café ? J'___ bois trop. (some / of it)",
+"why": "A quantity → en.",
+"answers": [
+"en"
+],
+"options": [],
+"id": "8ce6c81df9"
+},
+{
+"kind": "type",
+"prompt": "Cette solution ? J'___ crois vraiment. (croire à)",
+"why": "Croire à + thing → y.",
+"answers": [
+"y"
+],
+"options": [],
+"id": "1bdba82959"
+},
+{
+"kind": "type",
+"prompt": "Du sucre ? Il n'y ___ a plus. (any)",
+"why": "Il n'y en a plus.",
+"answers": [
+"en"
+],
+"options": [],
+"id": "9b2d457739"
+},
+{
+"kind": "translate",
+"prompt": "There are too many of them.",
+"why": "Y stays in il y a, and en replaces the quantity.",
+"answers": [
+"Il y en a trop"
+],
+"options": [],
+"id": "cac701058b"
+},
+{
+"kind": "translate",
+"prompt": "I am thinking about it.",
+"why": "Penser à + thing → y.",
+"answers": [
+"J'y pense",
+"Je suis en train d'y penser",
+"J'y réfléchis"
+],
+"options": [],
+"id": "eb8a94f40f"
+}
+]
+},
+{
+"id": "ordre_pronoms",
+"fr": "Ordre des pronoms",
+"en": "Order of two pronouns",
+"level": "B2",
+"weight": 2,
+"lesson": [
+"Before the verb: **me te se nous vous** → **le la les** → **lui leur** → **y** → **en**.",
+"Affirmative commands go the other way: Donne-**le-moi**. Dis-**le-lui**. Negative: Ne **me le** donne pas."
+],
+"examples": [
+{
+"fr": "Je te l'ai déjà expliqué.",
+"en": "I've already explained it to you."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Tu m'envoies le dossier ? Oui, je ___ envoie.",
+"why": "Te before le: te l'.",
+"answers": [
+"te l'"
+],
+"options": [
+"te l'",
+"l'te",
+"le t'"
+],
+"id": "c3bb2ecb34"
+},
+{
+"kind": "choice",
+"prompt": "Tu as donné la clé à Marie ? Oui, je ___ ai donnée.",
+"why": "Le/la/les before lui/leur.",
+"answers": [
+"la lui"
+],
+"options": [
+"la lui",
+"lui la",
+"la leur"
+],
+"id": "c4cf05861b"
+},
+{
+"kind": "choice",
+"prompt": "Parle-___ ! (to him, about it)",
+"why": "Lui before en: parle-lui-en.",
+"answers": [
+"lui-en"
+],
+"options": [
+"lui-en",
+"en-lui",
+"y-lui"
+],
+"id": "aa958e5765"
+},
+{
+"kind": "choice",
+"prompt": "Il y a du gâteau : donne-___ un morceau !",
+"why": "Moi + en → m'en.",
+"answers": [
+"m'en"
+],
+"options": [
+"m'en",
+"moi-en",
+"en-moi"
+],
+"id": "6481c441e6"
+},
+{
+"kind": "type",
+"prompt": "Ce livre est à Paul : rends-___-lui ! (it)",
+"why": "Command: le before lui.",
+"answers": [
+"le"
+],
+"options": [],
+"id": "31f926d126"
+},
+{
+"kind": "type",
+"prompt": "Des conseils ? Elle ___ en a donné. (to me)",
+"why": "Me + en → m'en.",
+"answers": [
+"m'",
+"m’"
+],
+"options": [],
+"id": "b52aa69b7f"
+},
+{
+"kind": "translate",
+"prompt": "Give it to me! (le livre)",
+"why": "Command: verb + le + moi.",
+"answers": [
+"Donne-le-moi",
+"Donnez-le-moi"
+],
+"options": [],
+"id": "0887cb8539"
+},
+{
+"kind": "translate",
+"prompt": "I'll explain it to you. (le problème)",
+"why": "Te / vous before le.",
+"answers": [
+"Je te l'expliquerai",
+"Je vous l'expliquerai",
+"Je vais te l'expliquer",
+"Je vais vous l'expliquer"
+],
+"options": [],
+"id": "c323ef0a62"
+}
+]
+},
+{
+"id": "relatifs",
+"fr": "Qui, que, dont, où",
+"en": "Relative pronouns qui, que, dont, où",
+"level": "B1",
+"weight": 5,
+"lesson": [
+"**qui** = subject (a verb follows). **que** = object (a subject follows). **où** = place or time. **dont** = replaces \"de…\".",
+"Avoir besoin **de** → la chose **dont** j'ai besoin. Parler **de** → le film **dont** je parle."
+],
+"examples": [
+{
+"fr": "C'est un sujet dont on parle beaucoup et qui divise les gens.",
+"en": "It's a topic people talk about a lot and that divides them."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "C'est une ville ___ attire beaucoup de touristes.",
+"why": "Subject of \"attire\" → qui.",
+"answers": [
+"qui"
+],
+"options": [
+"qui",
+"que",
+"dont"
+],
+"id": "3c829726df"
+},
+{
+"kind": "choice",
+"prompt": "Le film ___ je t'ai parlé est au cinéma.",
+"why": "Parler de → dont.",
+"answers": [
+"dont"
+],
+"options": [
+"dont",
+"que",
+"qui"
+],
+"id": "61f701d923"
+},
+{
+"kind": "choice",
+"prompt": "L'année ___ je suis arrivé, il a beaucoup neigé.",
+"why": "Time: l'année où.",
+"answers": [
+"où"
+],
+"options": [
+"où",
+"quand",
+"que"
+],
+"id": "26d53abbd4"
+},
+{
+"kind": "choice",
+"prompt": "Les arguments ___ il donne sont faibles.",
+"why": "Object of \"donne\" → que / qu'.",
+"answers": [
+"qu'"
+],
+"options": [
+"qu'",
+"qui",
+"dont"
+],
+"id": "f06372b849"
+},
+{
+"kind": "choice",
+"prompt": "C'est l'outil ___ j'ai besoin.",
+"why": "Avoir besoin de → dont.",
+"answers": [
+"dont"
+],
+"options": [
+"dont",
+"que",
+"où"
+],
+"id": "a014096357"
+},
+{
+"kind": "type",
+"prompt": "Le quartier ___ j'habite est calme. (where)",
+"why": "A place → où.",
+"answers": [
+"où"
+],
+"options": [],
+"id": "d052f2ef73"
+},
+{
+"kind": "type",
+"prompt": "La personne ___ m'a aidé était très gentille. (who)",
+"why": "Subject of \"a aidé\".",
+"answers": [
+"qui"
+],
+"options": [],
+"id": "cce8996c0d"
+},
+{
+"kind": "type",
+"prompt": "C'est une expérience ___ je suis fier. (that … of)",
+"why": "Être fier de → dont.",
+"answers": [
+"dont"
+],
+"options": [],
+"id": "8f6068313c"
+},
+{
+"kind": "translate",
+"prompt": "The apartment that I visited is too small.",
+"why": "Object of \"ai visité\" → que.",
+"answers": [
+"L'appartement que j'ai visité est trop petit"
+],
+"options": [],
+"id": "2650f3badc"
+},
+{
+"kind": "translate",
+"prompt": "It's a problem that concerns everyone.",
+"why": "Subject of \"concerne\" → qui.",
+"answers": [
+"C'est un problème qui concerne tout le monde"
+],
+"options": [],
+"id": "b28dacf571"
+}
+]
+},
+{
+"id": "relatifs_composes",
+"fr": "Lequel, ce qui, ce que",
+"en": "Lequel, ce qui, ce que, ce dont",
+"level": "B2",
+"weight": 3,
+"lesson": [
+"After a preposition, for things: **lequel, laquelle, lesquels, lesquelles**. À + → **auquel, à laquelle, auxquels**. De + → usually **dont**, or **duquel** after \"près de, à côté de\".",
+"\"What\" in the middle of a sentence: **ce qui** (subject), **ce que** (object), **ce dont** (de)."
+],
+"examples": [
+{
+"fr": "Ce qui m'inquiète, c'est le prix. C'est la raison pour laquelle j'hésite.",
+"en": "What worries me is the price. That's the reason I'm hesitating."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "C'est la raison pour ___ je vous écris.",
+"why": "Raison is feminine: pour laquelle.",
+"answers": [
+"laquelle"
+],
+"options": [
+"laquelle",
+"lequel",
+"que"
+],
+"id": "84ddeb68a8"
+},
+{
+"kind": "choice",
+"prompt": "___ me plaît, c'est l'ambiance.",
+"why": "Subject of \"plaît\" → ce qui.",
+"answers": [
+"Ce qui"
+],
+"options": [
+"Ce qui",
+"Ce que",
+"Qui"
+],
+"id": "93b418f9dd"
+},
+{
+"kind": "choice",
+"prompt": "Je ne comprends pas ___ tu veux dire.",
+"why": "Object of \"veux dire\" → ce que.",
+"answers": [
+"ce que"
+],
+"options": [
+"ce que",
+"ce qui",
+"que"
+],
+"id": "67d0199c27"
+},
+{
+"kind": "choice",
+"prompt": "C'est un projet ___ je participe.",
+"why": "Participer à + le projet → auquel.",
+"answers": [
+"auquel"
+],
+"options": [
+"auquel",
+"à qui",
+"dont"
+],
+"id": "10c3a86d4d"
+},
+{
+"kind": "choice",
+"prompt": "___ j'ai besoin, c'est de vacances.",
+"why": "Avoir besoin de → ce dont.",
+"answers": [
+"Ce dont"
+],
+"options": [
+"Ce dont",
+"Ce que",
+"Ce qui"
+],
+"id": "53dd08d59f"
+},
+{
+"kind": "type",
+"prompt": "Les outils avec ___ nous travaillons sont vieux. (which)",
+"why": "Outils = masculine plural.",
+"answers": [
+"lesquels"
+],
+"options": [],
+"id": "a67c864edf"
+},
+{
+"kind": "type",
+"prompt": "La réunion à ___ j'ai assisté était longue. (which)",
+"why": "Réunion = feminine.",
+"answers": [
+"laquelle"
+],
+"options": [],
+"id": "93afaeb633"
+},
+{
+"kind": "type",
+"prompt": "Voici ___ je pense. (what)",
+"why": "Object of \"pense\".",
+"answers": [
+"ce que"
+],
+"options": [],
+"id": "01a51f6ef1"
+},
+{
+"kind": "translate",
+"prompt": "What I like is the freedom.",
+"why": "Object of \"aime\" → ce que.",
+"answers": [
+"Ce que j'aime, c'est la liberté"
+],
+"options": [],
+"id": "817b6e7824"
+},
+{
+"kind": "translate",
+"prompt": "That's the reason why I am calling you.",
+"why": "Pour laquelle, because raison is feminine.",
+"answers": [
+"C'est la raison pour laquelle je vous appelle",
+"C'est la raison pour laquelle je t'appelle",
+"C'est pourquoi je vous appelle",
+"C'est pour cette raison que je vous appelle",
+"C'est pour ça que je t'appelle",
+"C'est pour cela que je vous appelle"
+],
+"options": [],
+"id": "7cc20e86c2"
+}
+]
+},
+{
+"id": "prep_verbes",
+"fr": "Verbes + à / de",
+"en": "Verbs followed by à or de",
+"level": "B1",
+"weight": 4,
+"lesson": [
+"+ **à**: aider à, apprendre à, commencer à, réussir à, s'habituer à, hésiter à, inviter à, continuer à.",
+"+ **de**: essayer de, décider de, arrêter de, refuser de, éviter de, permettre de, oublier de, proposer de, avoir besoin de.",
+"+ nothing: vouloir, pouvoir, devoir, aimer, préférer, espérer, il faut."
+],
+"examples": [
+{
+"fr": "Cela permet de gagner du temps et aide à se concentrer.",
+"en": "It saves time and helps you concentrate."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Le télétravail permet ___ gagner du temps.",
+"why": "Permettre de + infinitive.",
+"answers": [
+"de"
+],
+"options": [
+"de",
+"à",
+"pour"
+],
+"id": "a65e52798e"
+},
+{
+"kind": "choice",
+"prompt": "J'ai réussi ___ trouver un emploi.",
+"why": "Réussir à.",
+"answers": [
+"à"
+],
+"options": [
+"à",
+"de",
+"pour"
+],
+"id": "d834d2ca06"
+},
+{
+"kind": "choice",
+"prompt": "Il a décidé ___ changer de métier.",
+"why": "Décider de.",
+"answers": [
+"de"
+],
+"options": [
+"de",
+"à",
+"pour"
+],
+"id": "54ffad89e3"
+},
+{
+"kind": "choice",
+"prompt": "J'espère ___ vous voir bientôt.",
+"why": "Espérer + infinitive, with no preposition.",
+"answers": [
+"(rien)"
+],
+"options": [
+"(rien)",
+"de",
+"à"
+],
+"id": "1d5ef5e977"
+},
+{
+"kind": "choice",
+"prompt": "Elle apprend ___ conduire.",
+"why": "Apprendre à.",
+"answers": [
+"à"
+],
+"options": [
+"à",
+"de",
+"pour"
+],
+"id": "05d3559322"
+},
+{
+"kind": "type",
+"prompt": "Essaie ___ parler plus lentement. (à or de)",
+"why": "Essayer de.",
+"answers": [
+"de"
+],
+"options": [],
+"id": "a6d2fc8fdb"
+},
+{
+"kind": "type",
+"prompt": "Je m'habitue ___ vivre ici. (à or de)",
+"why": "S'habituer à.",
+"answers": [
+"à"
+],
+"options": [],
+"id": "2019a41009"
+},
+{
+"kind": "type",
+"prompt": "N'oublie pas ___ fermer la porte. (à or de)",
+"why": "Oublier de.",
+"answers": [
+"de"
+],
+"options": [],
+"id": "55743ccde4"
+},
+{
+"kind": "translate",
+"prompt": "I tried to call you yesterday.",
+"why": "Essayer de.",
+"answers": [
+"J'ai essayé de t'appeler hier",
+"J'ai essayé de vous appeler hier",
+"Hier, j'ai essayé de t'appeler",
+"Hier, j'ai essayé de vous appeler"
+],
+"options": [],
+"id": "a99e682152"
+},
+{
+"kind": "translate",
+"prompt": "This helps people save money.",
+"why": "Aider quelqu'un à faire quelque chose.",
+"answers": [
+"Cela aide les gens à économiser",
+"Ça aide les gens à économiser",
+"Cela aide les gens à économiser de l'argent",
+"Ça aide les gens à économiser de l'argent",
+"Cela aide les gens à faire des économies",
+"Ça aide les gens à faire des économies",
+"Cela permet aux gens d'économiser"
+],
+"options": [],
+"id": "b4e64c009e"
+}
+]
+},
+{
+"id": "prep_temps_lieu",
+"fr": "Prépositions de lieu et de temps",
+"en": "Prepositions of place & time",
+"level": "A2",
+"weight": 4,
+"lesson": [
+"Countries: **en** France, **en** Ontario; **au** Canada, **au** Québec (masculine), **aux** États-Unis. Cities: **à** Toronto.",
+"**Depuis** + present = still going on: J'habite ici **depuis** 2020. **Pendant** = a finished duration. **Il y a** = ago. **Dans** = from now. **En** = time needed."
+],
+"examples": [
+{
+"fr": "J'habite au Canada depuis trois ans ; je suis arrivé il y a trois ans.",
+"en": "I've lived in Canada for three years; I arrived three years ago."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Elle vit ___ Canada depuis 2019.",
+"why": "Le Canada → au.",
+"answers": [
+"au"
+],
+"options": [
+"au",
+"en",
+"à"
+],
+"id": "d6c7d83ba7"
+},
+{
+"kind": "choice",
+"prompt": "J'étudie le français ___ deux ans.",
+"why": "Still true now: depuis + present.",
+"answers": [
+"depuis"
+],
+"options": [
+"depuis",
+"pendant",
+"il y a"
+],
+"id": "ccad1faf7e"
+},
+{
+"kind": "choice",
+"prompt": "Je suis arrivé ___ trois ans.",
+"why": "Ago = il y a.",
+"answers": [
+"il y a"
+],
+"options": [
+"il y a",
+"depuis",
+"pour"
+],
+"id": "2c5fce84a1"
+},
+{
+"kind": "choice",
+"prompt": "Le bus part ___ dix minutes.",
+"why": "Ten minutes from now: dans.",
+"answers": [
+"dans"
+],
+"options": [
+"dans",
+"en",
+"pendant"
+],
+"id": "0295a4d931"
+},
+{
+"kind": "choice",
+"prompt": "J'ai travaillé à Paris ___ six mois, puis je suis parti.",
+"why": "A finished period: pendant.",
+"answers": [
+"pendant"
+],
+"options": [
+"pendant",
+"depuis",
+"il y a"
+],
+"id": "49ce69edac"
+},
+{
+"kind": "type",
+"prompt": "Il habite ___ États-Unis. (in the)",
+"why": "Plural country → aux.",
+"answers": [
+"aux"
+],
+"options": [],
+"id": "5995299c38"
+},
+{
+"kind": "type",
+"prompt": "J'ai lu ce livre ___ deux jours. (it took me)",
+"why": "Time needed → en.",
+"answers": [
+"en"
+],
+"options": [],
+"id": "937e4fa005"
+},
+{
+"kind": "type",
+"prompt": "Nous allons ___ Montréal ce week-end. (to)",
+"why": "Cities → à.",
+"answers": [
+"à"
+],
+"options": [],
+"id": "d64c5b57c0"
+},
+{
+"kind": "translate",
+"prompt": "I have been working here for five years.",
+"why": "Still true: present + depuis.",
+"answers": [
+"Je travaille ici depuis cinq ans",
+"Ça fait cinq ans que je travaille ici",
+"Cela fait cinq ans que je travaille ici",
+"Il y a cinq ans que je travaille ici"
+],
+"options": [],
+"id": "0083c832f2"
+},
+{
+"kind": "translate",
+"prompt": "I moved to Canada two years ago.",
+"why": "Ago = il y a.",
+"answers": [
+"J'ai déménagé au Canada il y a deux ans",
+"Je suis venu au Canada il y a deux ans",
+"Je suis venue au Canada il y a deux ans",
+"Je suis arrivé au Canada il y a deux ans",
+"Je suis arrivée au Canada il y a deux ans",
+"Il y a deux ans, j'ai déménagé au Canada"
+],
+"options": [],
+"id": "86210fc085"
+}
+]
+},
+{
+"id": "negation",
+"fr": "Négation",
+"en": "Negatives beyond ne…pas",
+"level": "B1",
+"weight": 3,
+"lesson": [
+"ne … **jamais**, **plus**, **rien**, **personne**, **aucun(e)**, **que** (only), **ni … ni**.",
+"In writing, always keep **ne / n'**: Je **ne** sais pas. **Personne n'**est venu. **Rien n'**a changé.",
+"Passé composé: je n'ai **rien** vu, but je n'ai vu **personne**."
+],
+"examples": [
+{
+"fr": "Il ne reste que deux places et personne ne répond.",
+"en": "There are only two places left and nobody answers."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Je n'ai ___ mangé ce matin.",
+"why": "Nothing = rien, before the participle.",
+"answers": [
+"rien"
+],
+"options": [
+"rien",
+"personne",
+"aucun"
+],
+"id": "61b6118993"
+},
+{
+"kind": "choice",
+"prompt": "Tout le monde était malade : ___ n'est venu à la réunion.",
+"why": "Nobody came = personne n'est venu.",
+"answers": [
+"personne"
+],
+"options": [
+"personne",
+"rien",
+"aucune"
+],
+"id": "63fd45254d"
+},
+{
+"kind": "choice",
+"prompt": "Il n'a ___ ami dans cette ville.",
+"why": "Aucun + masculine singular noun.",
+"answers": [
+"aucun"
+],
+"options": [
+"aucun",
+"rien",
+"pas"
+],
+"id": "8b88cc9cad"
+},
+{
+"kind": "choice",
+"prompt": "Elle ne travaille ___ ici ; elle a changé d'emploi.",
+"why": "No longer = ne … plus.",
+"answers": [
+"plus"
+],
+"options": [
+"plus",
+"aucun",
+"rien"
+],
+"id": "edce3152b9"
+},
+{
+"kind": "choice",
+"prompt": "Ce forfait ne coûte ___ dix dollars.",
+"why": "Only = ne … que.",
+"answers": [
+"que"
+],
+"options": [
+"que",
+"rien",
+"plus de"
+],
+"id": "6b830bcd9b"
+},
+{
+"kind": "type",
+"prompt": "Je n'aime ___ le thé ni le café. (neither)",
+"why": "Ni … ni.",
+"answers": [
+"ni"
+],
+"options": [],
+"id": "4540a403a6"
+},
+{
+"kind": "type",
+"prompt": "Nous n'avons vu ___. (nobody)",
+"why": "Personne after the participle.",
+"answers": [
+"personne"
+],
+"options": [],
+"id": "5aede7a300"
+},
+{
+"kind": "type",
+"prompt": "Il n'est ___ allé à Québec. (never)",
+"why": "Ne … jamais.",
+"answers": [
+"jamais"
+],
+"options": [],
+"id": "1e47a85b32"
+},
+{
+"kind": "translate",
+"prompt": "Nothing has changed.",
+"why": "Rien as the subject + ne.",
+"answers": [
+"Rien n'a changé"
+],
+"options": [],
+"id": "6a65add3e5"
+},
+{
+"kind": "translate",
+"prompt": "I don't smoke anymore.",
+"why": "Ne … plus.",
+"answers": [
+"Je ne fume plus"
+],
+"options": [],
+"id": "5f3203a1f3"
+}
+]
+},
+{
+"id": "comparaison",
+"fr": "Comparaison",
+"en": "Comparing",
+"level": "A2",
+"weight": 3,
+"lesson": [
+"**plus / moins / aussi** + adjective + **que**. **plus de / moins de / autant de** + noun + **que**.",
+"bon → **meilleur**; bien → **mieux**. Superlative: **le plus** cher, **la meilleure** solution."
+],
+"examples": [
+{
+"fr": "La vie est moins chère ici, mais il y a autant de travail.",
+"en": "Life is cheaper here, but there's as much work."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Il nous faut une ___ solution.",
+"why": "Before a noun you need the adjective: meilleure.",
+"answers": [
+"meilleure"
+],
+"options": [
+"meilleure",
+"mieux",
+"plus bonne"
+],
+"id": "2c2876bca2"
+},
+{
+"kind": "choice",
+"prompt": "Elle parle ___ que moi.",
+"why": "Adverb with a verb → mieux.",
+"answers": [
+"mieux"
+],
+"options": [
+"mieux",
+"meilleure",
+"plus bien"
+],
+"id": "4657b5189c"
+},
+{
+"kind": "choice",
+"prompt": "Il y a ___ de circulation qu'avant.",
+"why": "Plus de + noun.",
+"answers": [
+"plus"
+],
+"options": [
+"plus",
+"plus que",
+"aussi"
+],
+"id": "88694fc8bd"
+},
+{
+"kind": "choice",
+"prompt": "Le train est ___ rapide que l'autobus.",
+"why": "As + adjective + as → aussi.",
+"answers": [
+"aussi"
+],
+"options": [
+"aussi",
+"autant",
+"autant de"
+],
+"id": "d71978931a"
+},
+{
+"kind": "choice",
+"prompt": "C'est ___ ville du pays.",
+"why": "Superlative: la plus + feminine adjective.",
+"answers": [
+"la plus grande"
+],
+"options": [
+"la plus grande",
+"la plus grand",
+"plus grande"
+],
+"id": "1bb6e8670a"
+},
+{
+"kind": "type",
+"prompt": "Je gagne ___ d'argent que mon frère. (less)",
+"why": "Moins de + noun.",
+"answers": [
+"moins"
+],
+"options": [],
+"id": "92e5f952bd"
+},
+{
+"kind": "type",
+"prompt": "Il y a ___ de femmes que d'hommes. (as many)",
+"why": "Autant de + noun.",
+"answers": [
+"autant"
+],
+"options": [],
+"id": "2a228aaf39"
+},
+{
+"kind": "type",
+"prompt": "C'est le ___ moyen d'apprendre. (best)",
+"why": "Bon → le meilleur.",
+"answers": [
+"meilleur"
+],
+"options": [],
+"id": "a32fb642ba"
+},
+{
+"kind": "translate",
+"prompt": "It's more expensive than before.",
+"why": "Plus + adjective + que.",
+"answers": [
+"C'est plus cher qu'avant",
+"C'est plus cher qu'auparavant"
+],
+"options": [],
+"id": "f3248bd9cb"
+},
+{
+"kind": "translate",
+"prompt": "There are fewer jobs in small towns.",
+"why": "Moins de + noun.",
+"answers": [
+"Il y a moins d'emplois dans les petites villes",
+"Il y a moins de travail dans les petites villes"
+],
+"options": [],
+"id": "9e14e0a34f"
+}
+]
+},
+{
+"id": "questions",
+"fr": "Poser des questions",
+"en": "Asking questions",
+"level": "A2",
+"weight": 5,
+"lesson": [
+"Three ways: **Est-ce que** vous acceptez…? **Acceptez-vous**…? Vous acceptez…? (informal)",
+"**Quel / quelle / quels / quelles** agrees with the noun: **Quels** documents ? **Quelle** est l'adresse ?",
+"With a noun subject: Le prix **comprend-il** les repas ? After a vowel, add -t-: **Y a-t-il** des places ?"
+],
+"examples": [
+{
+"fr": "Y a-t-il des frais supplémentaires et faut-il réserver ?",
+"en": "Are there extra fees and do I need to book?"
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "___ sont les horaires ?",
+"why": "Horaires = masculine plural.",
+"answers": [
+"Quels"
+],
+"options": [
+"Quels",
+"Quelles",
+"Que"
+],
+"id": "b5e79975c3"
+},
+{
+"kind": "choice",
+"prompt": "___ des places disponibles ?",
+"why": "Inversion of il y a → y a-t-il.",
+"answers": [
+"Y a-t-il"
+],
+"options": [
+"Y a-t-il",
+"Y a il",
+"Est-ce qu'y a"
+],
+"id": "54234e9ee2"
+},
+{
+"kind": "choice",
+"prompt": "___ est-ce que je dois payer : par carte ou en argent comptant ?",
+"why": "The way of paying: comment.",
+"answers": [
+"Comment"
+],
+"options": [
+"Comment",
+"Combien",
+"Quel"
+],
+"id": "8ce6b845e2"
+},
+{
+"kind": "choice",
+"prompt": "Est-ce ___ le prix comprend le matériel ?",
+"why": "Est-ce que + subject + verb.",
+"answers": [
+"que"
+],
+"options": [
+"que",
+"qui",
+"quoi"
+],
+"id": "5a98064935"
+},
+{
+"kind": "choice",
+"prompt": "___ temps dure le cours ?",
+"why": "How much time = combien de temps.",
+"answers": [
+"Combien de"
+],
+"options": [
+"Combien de",
+"Comment",
+"Quel de"
+],
+"id": "869d2cb2c1"
+},
+{
+"kind": "type",
+"prompt": "___ est l'adresse exacte ? (what)",
+"why": "Adresse is feminine: quelle.",
+"answers": [
+"quelle"
+],
+"options": [],
+"id": "41642da822"
+},
+{
+"kind": "type",
+"prompt": "___-vous me donner plus de détails ? (pouvoir, polite)",
+"why": "Polite inversion: pourriez-vous.",
+"answers": [
+"pourriez"
+],
+"options": [],
+"id": "b3bc2adacb"
+},
+{
+"kind": "type",
+"prompt": "À ___ heure commence l'atelier ? (what)",
+"why": "Heure is feminine.",
+"answers": [
+"quelle"
+],
+"options": [],
+"id": "f692bca550"
+},
+{
+"kind": "translate",
+"prompt": "What documents do I have to bring?",
+"why": "Documents = masculine plural → quels.",
+"answers": [
+"Quels documents dois-je apporter",
+"Quels documents est-ce que je dois apporter",
+"Quels documents faut-il apporter",
+"Quels documents je dois apporter"
+],
+"options": [],
+"id": "dfb8e683a3"
+},
+{
+"kind": "translate",
+"prompt": "Is it possible to cancel?",
+"why": "Possible de + infinitive.",
+"answers": [
+"Est-il possible d'annuler",
+"Est-ce qu'il est possible d'annuler",
+"Est-ce possible d'annuler",
+"Est-ce que c'est possible d'annuler",
+"C'est possible d'annuler"
+],
+"options": [],
+"id": "dc33c652e0"
+}
+]
+},
+{
+"id": "discours_indirect",
+"fr": "Discours rapporté",
+"en": "Reported speech",
+"level": "B2",
+"weight": 3,
+"lesson": [
+"Il a dit **que**… / Il m'a demandé **si**… / Il m'a dit **de** + infinitive (orders).",
+"After a past verb: présent → **imparfait**; passé composé → **plus-que-parfait**; futur → **conditionnel**."
+],
+"examples": [
+{
+"fr": "Elle a dit qu'elle viendrait et m'a demandé si j'étais prêt.",
+"en": "She said she would come and asked if I was ready."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Il m'a demandé ___ j'étais libre.",
+"why": "A yes/no question → si.",
+"answers": [
+"si"
+],
+"options": [
+"si",
+"que",
+"est-ce que"
+],
+"id": "a1c83bd010"
+},
+{
+"kind": "choice",
+"prompt": "Elle a dit qu'elle ___ malade.",
+"why": "Present → imparfait after a past verb.",
+"answers": [
+"était"
+],
+"options": [
+"était",
+"est été",
+"soit"
+],
+"id": "6f1438ff3c"
+},
+{
+"kind": "choice",
+"prompt": "Le maire a annoncé que la bibliothèque ___ en mai.",
+"why": "Future → conditional after a past verb.",
+"answers": [
+"ouvrirait"
+],
+"options": [
+"ouvrirait",
+"ouvrirais",
+"ouvriraient"
+],
+"id": "e171c05c6b"
+},
+{
+"kind": "choice",
+"prompt": "Le médecin m'a dit ___ me reposer.",
+"why": "Orders: dire de + infinitive.",
+"answers": [
+"de"
+],
+"options": [
+"de",
+"que",
+"à"
+],
+"id": "5aff521020"
+},
+{
+"kind": "choice",
+"prompt": "Il voulait savoir ___ je faisais.",
+"why": "Qu'est-ce que → ce que.",
+"answers": [
+"ce que"
+],
+"options": [
+"ce que",
+"qu'est-ce que",
+"que"
+],
+"id": "f592989727"
+},
+{
+"kind": "type",
+"prompt": "Il a dit qu'il ___ le lendemain. (partir: « Je partirai »)",
+"why": "Future → conditional.",
+"answers": [
+"partirait"
+],
+"options": [],
+"id": "aea34f6687"
+},
+{
+"kind": "type",
+"prompt": "Elle m'a raconté qu'elle ___ son sac. (perdre: « J'ai perdu »)",
+"why": "Passé composé → plus-que-parfait.",
+"answers": [
+"avait perdu"
+],
+"options": [],
+"id": "4ad38a2c88"
+},
+{
+"kind": "type",
+"prompt": "On m'a demandé ___ j'habitais. (where)",
+"why": "Question words stay.",
+"answers": [
+"où"
+],
+"options": [],
+"id": "7acd22d4ee"
+},
+{
+"kind": "translate",
+"prompt": "She told me that she was tired.",
+"why": "Present → imparfait.",
+"answers": [
+"Elle m'a dit qu'elle était fatiguée"
+],
+"options": [],
+"id": "2339f21896"
+},
+{
+"kind": "translate",
+"prompt": "He asked me if I had finished.",
+"why": "Passé composé → plus-que-parfait.",
+"answers": [
+"Il m'a demandé si j'avais fini",
+"Il m'a demandé si j'avais terminé"
+],
+"options": [],
+"id": "4d2f64f49b"
+}
+]
+},
+{
+"id": "passif",
+"fr": "Voix passive",
+"en": "Passive voice",
+"level": "B1",
+"weight": 2,
+"lesson": [
+"**Être** (in the right tense) + participle that **agrees** + **par**: La loi **a été votée par** le Parlement.",
+"Often more natural: **on** (On a construit une école) or a reflexive verb (Ça se vend bien)."
+],
+"examples": [
+{
+"fr": "Le projet a été refusé par la ville.",
+"en": "The project was rejected by the city."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "La maison a ___ vendue.",
+"why": "Passive in the passé composé: a été + participle. \"Été\" never changes.",
+"answers": [
+"été"
+],
+"options": [
+"été",
+"étée",
+"était"
+],
+"id": "dcb95b983e"
+},
+{
+"kind": "choice",
+"prompt": "Ces mesures seront ___ en janvier.",
+"why": "Agrees with mesures (f. pl.).",
+"answers": [
+"appliquées"
+],
+"options": [
+"appliquées",
+"appliqué",
+"appliquer"
+],
+"id": "ac33a0b47c"
+},
+{
+"kind": "choice",
+"prompt": "Le conducteur a été arrêté ___ la police.",
+"why": "By = par.",
+"answers": [
+"par"
+],
+"options": [
+"par",
+"de",
+"avec"
+],
+"id": "09e4897e3b"
+},
+{
+"kind": "choice",
+"prompt": "Les résultats ___ publiés demain.",
+"why": "Future of être + participle.",
+"answers": [
+"seront"
+],
+"options": [
+"seront",
+"sont été",
+"auront"
+],
+"id": "710af021d0"
+},
+{
+"kind": "type",
+"prompt": "La décision ___ prise hier. (être, passé composé)",
+"why": "A été prise.",
+"answers": [
+"a été"
+],
+"options": [],
+"id": "60eb0dbb26"
+},
+{
+"kind": "type",
+"prompt": "Une enquête a été ___. (ouvrir)",
+"why": "Agrees with enquête (f.).",
+"answers": [
+"ouverte"
+],
+"options": [],
+"id": "e77e06dc80"
+},
+{
+"kind": "translate",
+"prompt": "French is spoken here.",
+"why": "\"On\" is the most natural.",
+"answers": [
+"On parle français ici",
+"Ici, on parle français",
+"Le français est parlé ici",
+"Le français se parle ici"
+],
+"options": [],
+"id": "eadd38bb73"
+},
+{
+"kind": "translate",
+"prompt": "The bridge was built in 1930.",
+"why": "A été + construit.",
+"answers": [
+"Le pont a été construit en 1930",
+"On a construit le pont en 1930"
+],
+"options": [],
+"id": "9ed84af53a"
+}
+]
+},
+{
+"id": "gerondif",
+"fr": "Gérondif et participe présent",
+"en": "En + -ant",
+"level": "B1",
+"weight": 2,
+"lesson": [
+"**En** + -ant = while / by doing: J'apprends **en écoutant** la radio. Both actions have the same subject.",
+"Built from \"nous\": nous finissons → finissant. Irregular: étant, ayant, sachant."
+],
+"examples": [
+{
+"fr": "On protège la planète en prenant le vélo.",
+"en": "We protect the planet by taking the bike."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Il s'est blessé en ___ du ski.",
+"why": "En + present participle.",
+"answers": [
+"faisant"
+],
+"options": [
+"faisant",
+"faire",
+"fait"
+],
+"id": "4e2191bdf3"
+},
+{
+"kind": "choice",
+"prompt": "On apprend mieux ___ pratiquant.",
+"why": "By doing = en + -ant.",
+"answers": [
+"en"
+],
+"options": [
+"en",
+"par",
+"à"
+],
+"id": "6a1d33465a"
+},
+{
+"kind": "choice",
+"prompt": "En ___ les transports, on pollue moins.",
+"why": "Nous prenons → prenant.",
+"answers": [
+"prenant"
+],
+"options": [
+"prenant",
+"prendant",
+"prendre"
+],
+"id": "6935646cfd"
+},
+{
+"kind": "choice",
+"prompt": "___ malade, elle est restée chez elle.",
+"why": "Being ill = étant malade.",
+"answers": [
+"Étant"
+],
+"options": [
+"Étant",
+"Être",
+"Ayant"
+],
+"id": "79e0ca8c2f"
+},
+{
+"kind": "type",
+"prompt": "J'écoute des balados en ___. (conduire)",
+"why": "Nous conduisons → conduisant.",
+"answers": [
+"conduisant"
+],
+"options": [],
+"id": "99edcb7f4c"
+},
+{
+"kind": "type",
+"prompt": "En ___ plus tôt, tu aurais eu une place. (arriver)",
+"why": "En arrivant.",
+"answers": [
+"arrivant"
+],
+"options": [],
+"id": "cc65c277f7"
+},
+{
+"kind": "translate",
+"prompt": "I learned French by watching TV.",
+"why": "By doing = en + -ant.",
+"answers": [
+"J'ai appris le français en regardant la télé",
+"J'ai appris le français en regardant la télévision"
+],
+"options": [],
+"id": "3c8a210542"
+},
+{
+"kind": "translate",
+"prompt": "She sings while cooking.",
+"why": "Same subject: en + -ant.",
+"answers": [
+"Elle chante en cuisinant",
+"Elle chante en faisant la cuisine"
+],
+"options": [],
+"id": "dad8078921"
+}
+]
+},
+{
+"id": "cause",
+"fr": "Exprimer la cause",
+"en": "Because, thanks to, due to",
+"level": "B1",
+"weight": 4,
+"lesson": [
+"+ sentence: **parce que, car, puisque, comme** (comme goes first).",
+"+ noun: **à cause de** (bad), **grâce à** (good), **en raison de** (neutral, formal)."
+],
+"examples": [
+{
+"fr": "Grâce à ce cours, j'ai progressé ; en raison de la grève, il est annulé.",
+"en": "Thanks to this course I improved; due to the strike, it's cancelled."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "___ ton aide, j'ai réussi.",
+"why": "A good result + noun → grâce à.",
+"answers": [
+"Grâce à"
+],
+"options": [
+"Grâce à",
+"À cause de",
+"Parce que"
+],
+"id": "2cefa04663"
+},
+{
+"kind": "choice",
+"prompt": "L'école est fermée ___ la tempête.",
+"why": "A noun + bad result → à cause de.",
+"answers": [
+"à cause de"
+],
+"options": [
+"à cause de",
+"parce que",
+"grâce à"
+],
+"id": "60290ff027"
+},
+{
+"kind": "choice",
+"prompt": "___ il pleuvait, nous sommes restés à la maison.",
+"why": "At the start of the sentence: comme.",
+"answers": [
+"Comme"
+],
+"options": [
+"Comme",
+"Car",
+"À cause de"
+],
+"id": "20b894b684"
+},
+{
+"kind": "choice",
+"prompt": "Je ne viendrai pas, ___ je suis malade.",
+"why": "A sentence follows: car.",
+"answers": [
+"car"
+],
+"options": [
+"car",
+"grâce à",
+"à cause de"
+],
+"id": "affde63369"
+},
+{
+"kind": "choice",
+"prompt": "Le vol est retardé ___ mauvais temps.",
+"why": "+ noun, formal: en raison de + le = du.",
+"answers": [
+"en raison du"
+],
+"options": [
+"en raison du",
+"parce que le",
+"puisque le"
+],
+"id": "7d607eaf17"
+},
+{
+"kind": "type",
+"prompt": "___ tu es là, aide-moi ! (since, as we both know)",
+"why": "Puisque gives a reason already known.",
+"answers": [
+"puisque",
+"comme",
+"vu que"
+],
+"options": [],
+"id": "ce3cec0ee2"
+},
+{
+"kind": "type",
+"prompt": "J'ai trouvé un emploi ___ à un ami. (thanks)",
+"why": "Grâce à.",
+"answers": [
+"grâce"
+],
+"options": [],
+"id": "3a4dbc9b27"
+},
+{
+"kind": "type",
+"prompt": "Il est en retard à cause ___ trafic. (de + le)",
+"why": "À cause de + le = du.",
+"answers": [
+"du"
+],
+"options": [],
+"id": "926c666030"
+},
+{
+"kind": "translate",
+"prompt": "The game was cancelled because of the rain.",
+"why": "+ noun.",
+"answers": [
+"Le match a été annulé à cause de la pluie",
+"Le match a été annulé en raison de la pluie"
+],
+"options": [],
+"id": "263a102080"
+},
+{
+"kind": "translate",
+"prompt": "Thanks to the internet, we can learn anywhere.",
+"why": "A good result: grâce à.",
+"answers": [
+"Grâce à Internet, on peut apprendre partout",
+"Grâce à Internet, nous pouvons apprendre partout",
+"Grâce à Internet, on peut apprendre n'importe où",
+"Grâce à internet, on peut apprendre partout"
+],
+"options": [],
+"id": "5970a2fbc0"
+}
+]
+},
+{
+"id": "opposition",
+"fr": "Opposition et concession",
+"en": "However, although, despite",
+"level": "B1",
+"weight": 5,
+"lesson": [
+"Contrast: **mais, par contre, en revanche, alors que, tandis que**.",
+"Concession: **pourtant, cependant, quand même**; **bien que** + subjunctive; **malgré** + noun; **même si** + indicative.",
+"Exam favourite: **Certes**…, **mais**…"
+],
+"examples": [
+{
+"fr": "Bien que ce soit cher, c'est utile. Malgré le prix, j'y vais.",
+"en": "Although it's expensive, it's useful. Despite the price, I'm going."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "___ la pluie, ils sont sortis.",
+"why": "+ noun → malgré.",
+"answers": [
+"Malgré"
+],
+"options": [
+"Malgré",
+"Bien que",
+"Même si"
+],
+"id": "d8d6ab6cb3"
+},
+{
+"kind": "choice",
+"prompt": "___ il soit tard, je continue.",
+"why": "+ subjunctive (soit) → bien que.",
+"answers": [
+"Bien qu'"
+],
+"options": [
+"Bien qu'",
+"Même s'",
+"Malgré qu'il"
+],
+"id": "01a65aad1a"
+},
+{
+"kind": "choice",
+"prompt": "Même si c'___ difficile, je vais essayer.",
+"why": "Même si + indicative.",
+"answers": [
+"est"
+],
+"options": [
+"est",
+"soit",
+"fût"
+],
+"id": "a66bf09a77"
+},
+{
+"kind": "choice",
+"prompt": "Il aime la ville, ___ sa femme préfère la campagne.",
+"why": "Contrast between two facts: alors que.",
+"answers": [
+"alors que"
+],
+"options": [
+"alors que",
+"malgré",
+"bien que"
+],
+"id": "31cf71215c"
+},
+{
+"kind": "choice",
+"prompt": "C'est interdit ; ___, beaucoup de gens le font.",
+"why": "Yet = pourtant.",
+"answers": [
+"pourtant"
+],
+"options": [
+"pourtant",
+"malgré",
+"grâce à"
+],
+"id": "2a8e59baff"
+},
+{
+"kind": "type",
+"prompt": "Bien qu'elle ___ fatiguée, elle travaille. (être)",
+"why": "Bien que + subjunctive.",
+"answers": [
+"soit"
+],
+"options": [],
+"id": "3cc0d0947c"
+},
+{
+"kind": "type",
+"prompt": "___, c'est pratique, mais c'est aussi dangereux. (admittedly)",
+"why": "Certes …, mais …",
+"answers": [
+"certes"
+],
+"options": [],
+"id": "bd9884e1e3"
+},
+{
+"kind": "type",
+"prompt": "Je n'ai pas le temps ; en ___, je peux t'aider demain. (however)",
+"why": "En revanche.",
+"answers": [
+"revanche"
+],
+"options": [],
+"id": "cd0a84a47a"
+},
+{
+"kind": "translate",
+"prompt": "Although it is expensive, many people buy it.",
+"why": "Bien que + subjunctive, or même si + indicative.",
+"answers": [
+"Bien que ce soit cher, beaucoup de gens l'achètent",
+"Même si c'est cher, beaucoup de gens l'achètent",
+"Bien que ce soit cher, beaucoup de personnes l'achètent",
+"Même si c'est cher, beaucoup de personnes l'achètent"
+],
+"options": [],
+"id": "3d83209ca9"
+},
+{
+"kind": "translate",
+"prompt": "Despite the cold, I love winter.",
+"why": "Malgré + noun.",
+"answers": [
+"Malgré le froid, j'adore l'hiver",
+"Malgré le froid, j'aime l'hiver"
+],
+"options": [],
+"id": "590333ac29"
+}
+]
+},
+{
+"id": "but_consequence",
+"fr": "But et conséquence",
+"en": "So that, in order to, so",
+"level": "B1",
+"weight": 4,
+"lesson": [
+"Purpose: **pour / afin de** + infinitive (same person); **pour que / afin que** + subjunctive (different people).",
+"Result: **donc, alors, c'est pourquoi, par conséquent, si bien que** + indicative."
+],
+"examples": [
+{
+"fr": "Je parle lentement pour que tu comprennes ; c'est pourquoi on me suit bien.",
+"en": "I speak slowly so that you understand; that's why people follow me well."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "J'étudie ___ réussir mon examen.",
+"why": "Same person → afin de + infinitive.",
+"answers": [
+"afin de"
+],
+"options": [
+"afin de",
+"afin que",
+"pour que"
+],
+"id": "9d4710ed5a"
+},
+{
+"kind": "choice",
+"prompt": "Parlez plus fort pour que tout le monde ___.",
+"why": "Pour que + subjunctive.",
+"answers": [
+"entende"
+],
+"options": [
+"entende",
+"entend",
+"entendra"
+],
+"id": "6bd105d3ad"
+},
+{
+"kind": "choice",
+"prompt": "Il a raté le bus, ___ il est arrivé en retard.",
+"why": "A result → si bien que.",
+"answers": [
+"si bien qu'"
+],
+"options": [
+"si bien qu'",
+"pour qu'",
+"afin d'"
+],
+"id": "390670e054"
+},
+{
+"kind": "choice",
+"prompt": "Les loyers augmentent ; ___, les jeunes partent.",
+"why": "A result → par conséquent.",
+"answers": [
+"par conséquent"
+],
+"options": [
+"par conséquent",
+"pour que",
+"parce que"
+],
+"id": "4da74beb32"
+},
+{
+"kind": "type",
+"prompt": "Je t'explique pour que tu ___ comprendre. (pouvoir)",
+"why": "Pour que + subjunctive.",
+"answers": [
+"puisses"
+],
+"options": [],
+"id": "8b766ac375"
+},
+{
+"kind": "type",
+"prompt": "C'est ___ je vous écris. (that's why)",
+"why": "C'est pourquoi.",
+"answers": [
+"pourquoi"
+],
+"options": [],
+"id": "50db4173c8"
+},
+{
+"kind": "type",
+"prompt": "Nous économisons ___ de voyager. (in order)",
+"why": "Afin de + infinitive.",
+"answers": [
+"afin"
+],
+"options": [],
+"id": "3c9efaa58e"
+},
+{
+"kind": "translate",
+"prompt": "I am writing to you to complain.",
+"why": "Same person: pour + infinitive.",
+"answers": [
+"Je vous écris pour me plaindre",
+"Je vous écris afin de me plaindre",
+"Je t'écris pour me plaindre"
+],
+"options": [],
+"id": "8e7290204b"
+},
+{
+"kind": "translate",
+"prompt": "We must act so that children have a better future.",
+"why": "Different people: pour que + subjunctive (aient).",
+"answers": [
+"Il faut agir pour que les enfants aient un meilleur avenir",
+"Nous devons agir pour que les enfants aient un meilleur avenir",
+"On doit agir pour que les enfants aient un meilleur avenir",
+"Il faut agir afin que les enfants aient un meilleur avenir"
+],
+"options": [],
+"id": "3ca8e4b30c"
+}
+]
+},
+{
+"id": "argumenter",
+"fr": "Organiser ses arguments",
+"en": "Linking an argument",
+"level": "B1",
+"weight": 5,
+"lesson": [
+"Order: **Tout d'abord… Ensuite… / De plus… Enfin…** Example: **Par exemple, … / Prenons l'exemple de…**",
+"Opinion: **À mon avis, … / Selon moi, … / Je suis convaincu(e) que…** Conclusion: **Pour conclure, … / En somme, …**",
+"\"D'une part\" must be followed by \"d'autre part\"."
+],
+"examples": [
+{
+"fr": "Tout d'abord, c'est écologique. De plus, cela coûte moins cher.",
+"en": "First of all, it's green. Moreover, it costs less."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "___, le vélo est bon pour la santé. Ensuite, il ne pollue pas.",
+"why": "The first argument.",
+"answers": [
+"Tout d'abord"
+],
+"options": [
+"Tout d'abord",
+"Enfin",
+"Par contre"
+],
+"id": "3a291f3b4f"
+},
+{
+"kind": "choice",
+"prompt": "D'une part, c'est rapide ; ___, c'est économique.",
+"why": "D'une part … d'autre part.",
+"answers": [
+"d'autre part"
+],
+"options": [
+"d'autre part",
+"d'un autre",
+"par contre"
+],
+"id": "4f75179273"
+},
+{
+"kind": "choice",
+"prompt": "Le sport est utile. ___, il réduit le stress.",
+"why": "Explains or proves what came before.",
+"answers": [
+"En effet"
+],
+"options": [
+"En effet",
+"Pourtant",
+"Malgré"
+],
+"id": "5347115625"
+},
+{
+"kind": "choice",
+"prompt": "___ moi, cette mesure est nécessaire.",
+"why": "Selon moi = in my view.",
+"answers": [
+"Selon"
+],
+"options": [
+"Selon",
+"À l'avis",
+"D'après de"
+],
+"id": "e39fca3511"
+},
+{
+"kind": "choice",
+"prompt": "___, je pense que les avantages sont plus nombreux.",
+"why": "Closing the argument.",
+"answers": [
+"En conclusion"
+],
+"options": [
+"En conclusion",
+"Par exemple",
+"Tout d'abord"
+],
+"id": "e041a8beae"
+},
+{
+"kind": "type",
+"prompt": "À mon ___, il faut agir maintenant. (opinion)",
+"why": "À mon avis.",
+"answers": [
+"avis"
+],
+"options": [],
+"id": "84644baa43"
+},
+{
+"kind": "type",
+"prompt": "Je suis ___ que c'est possible. (convinced, masc.)",
+"why": "Je suis convaincu que + indicative.",
+"answers": [
+"convaincu"
+],
+"options": [],
+"id": "9077c2c993"
+},
+{
+"kind": "type",
+"prompt": "Prenons l'___ des transports. (example)",
+"why": "Prenons l'exemple de…",
+"answers": [
+"exemple"
+],
+"options": [],
+"id": "3247d1a1a7"
+},
+{
+"kind": "translate",
+"prompt": "In my opinion, public transport should be free.",
+"why": "Conditional for a recommendation.",
+"answers": [
+"À mon avis, les transports en commun devraient être gratuits",
+"Selon moi, les transports en commun devraient être gratuits",
+"À mon avis, le transport en commun devrait être gratuit",
+"Selon moi, le transport en commun devrait être gratuit",
+"À mon avis, les transports publics devraient être gratuits"
+],
+"options": [],
+"id": "2c444f599f"
+},
+{
+"kind": "translate",
+"prompt": "Moreover, it is good for the environment.",
+"why": "De plus opens a new argument.",
+"answers": [
+"De plus, c'est bon pour l'environnement",
+"En outre, c'est bon pour l'environnement",
+"Par ailleurs, c'est bon pour l'environnement"
+],
+"options": [],
+"id": "ee79f432d3"
+}
+]
+},
+{
+"id": "pronominaux",
+"fr": "Verbes pronominaux",
+"en": "Reflexive verbs",
+"level": "A2",
+"weight": 3,
+"lesson": [
+"The pronoun matches the subject: je **me** lève, nous **nous** occupons, ils **se** plaignent.",
+"Infinitive: Je vais **me** reposer. Past: with être → Elle **s'est** installée.",
+"Useful: s'inscrire, se renseigner, se rendre compte, se plaindre, s'occuper de, se passer."
+],
+"examples": [
+{
+"fr": "Nous nous sommes installés ici et nous nous occupons des enfants.",
+"en": "We settled here and we take care of the children."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Je voudrais ___ inscrire à ce cours.",
+"why": "I → m' before a vowel, even with an infinitive.",
+"answers": [
+"m'"
+],
+"options": [
+"m'",
+"s'",
+"me"
+],
+"id": "38895056e4"
+},
+{
+"kind": "choice",
+"prompt": "Nous ___ occupons des enfants.",
+"why": "Nous nous occupons.",
+"answers": [
+"nous"
+],
+"options": [
+"nous",
+"se",
+"vous"
+],
+"id": "e3b26d24ec"
+},
+{
+"kind": "choice",
+"prompt": "Elle s'___ trompée d'adresse.",
+"why": "Reflexive verbs take être.",
+"answers": [
+"est"
+],
+"options": [
+"est",
+"a",
+"ont"
+],
+"id": "290e135ae0"
+},
+{
+"kind": "choice",
+"prompt": "Comment ça s'est ___ ?",
+"why": "Ça s'est passé.",
+"answers": [
+"passé"
+],
+"options": [
+"passé",
+"passée",
+"passer"
+],
+"id": "6375f3b51a"
+},
+{
+"kind": "type",
+"prompt": "Vous ___ levez à quelle heure ? (reflexive pronoun)",
+"why": "Vous vous levez.",
+"answers": [
+"vous"
+],
+"options": [],
+"id": "ff5355acb0"
+},
+{
+"kind": "type",
+"prompt": "Les voisins ___ plaignent du bruit. (reflexive pronoun)",
+"why": "Ils se plaignent.",
+"answers": [
+"se"
+],
+"options": [],
+"id": "cc2dc88750"
+},
+{
+"kind": "type",
+"prompt": "Elle s'est ___ à un cours de yoga. (inscrire)",
+"why": "Agrees with elle.",
+"answers": [
+"inscrite"
+],
+"options": [],
+"id": "dc485f0016"
+},
+{
+"kind": "translate",
+"prompt": "I realized that it was too late.",
+"why": "Se rendre compte; \"rendu\" does not agree here.",
+"answers": [
+"Je me suis rendu compte que c'était trop tard",
+"Je me suis rendu compte qu'il était trop tard",
+"J'ai réalisé que c'était trop tard",
+"J'ai réalisé qu'il était trop tard"
+],
+"options": [],
+"id": "86d0dbdbb2"
+},
+{
+"kind": "translate",
+"prompt": "We have to hurry.",
+"why": "The pronoun matches the subject.",
+"answers": [
+"Nous devons nous dépêcher",
+"Il faut se dépêcher",
+"On doit se dépêcher",
+"Il faut nous dépêcher"
+],
+"options": [],
+"id": "6183a8c86e"
+}
+]
+},
+{
+"id": "possessifs_demonstratifs",
+"fr": "Ce, celui, mon, le mien",
+"en": "This, that one, my, mine",
+"level": "B1",
+"weight": 3,
+"lesson": [
+"**ce / cet / cette / ces** + noun. **Celui, celle, ceux, celles** replace a noun: **celui-ci**, **celui de** Paul, **celle qui**…",
+"**son / sa / ses** agree with the thing owned, not the owner. Before a vowel sound: **mon** amie, **son** opinion.",
+"**leur** (one thing each or shared) / **leurs** (several things)."
+],
+"examples": [
+{
+"fr": "Cet appartement est plus grand que celui de mes parents.",
+"en": "This apartment is bigger than my parents'."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "___ homme est mon voisin.",
+"why": "Before a vowel sound, masculine: cet.",
+"answers": [
+"Cet"
+],
+"options": [
+"Cet",
+"Ce",
+"Cette"
+],
+"id": "f9ad31d5a3"
+},
+{
+"kind": "choice",
+"prompt": "Ma voiture est plus vieille que ___ de Luc.",
+"why": "Voiture is feminine: celle de.",
+"answers": [
+"celle"
+],
+"options": [
+"celle",
+"celui",
+"cela"
+],
+"id": "658ebb5693"
+},
+{
+"kind": "choice",
+"prompt": "Elle m'a donné ___ opinion.",
+"why": "Feminine but starts with a vowel: son opinion.",
+"answers": [
+"son"
+],
+"options": [
+"son",
+"sa",
+"ses"
+],
+"id": "689c7f7efc"
+},
+{
+"kind": "choice",
+"prompt": "Les parents aiment ___ enfants.",
+"why": "Several children → leurs.",
+"answers": [
+"leurs"
+],
+"options": [
+"leurs",
+"leur",
+"ses"
+],
+"id": "63d38a752a"
+},
+{
+"kind": "choice",
+"prompt": "___ qui travaillent la nuit sont fatigués.",
+"why": "Those who = ceux qui.",
+"answers": [
+"Ceux"
+],
+"options": [
+"Ceux",
+"Celui",
+"Ces"
+],
+"id": "835dd8c11c"
+},
+{
+"kind": "type",
+"prompt": "___ quartier est tranquille. (this)",
+"why": "Quartier = masculine, consonant.",
+"answers": [
+"ce"
+],
+"options": [],
+"id": "f5f61a0206"
+},
+{
+"kind": "type",
+"prompt": "Mon téléphone ne marche plus ; tu me prêtes le ___ ? (yours, tu)",
+"why": "Le tien.",
+"answers": [
+"tien"
+],
+"options": [],
+"id": "0596adcc94"
+},
+{
+"kind": "type",
+"prompt": "De tous les films, ___ -ci est le meilleur. (this one)",
+"why": "Celui-ci.",
+"answers": [
+"celui"
+],
+"options": [],
+"id": "1b69c343d9"
+},
+{
+"kind": "translate",
+"prompt": "Those who live downtown don't need a car.",
+"why": "Those who = ceux qui.",
+"answers": [
+"Ceux qui habitent au centre-ville n'ont pas besoin de voiture",
+"Ceux qui vivent au centre-ville n'ont pas besoin de voiture",
+"Ceux qui habitent au centre-ville n'ont pas besoin d'une voiture",
+"Ceux qui vivent au centre-ville n'ont pas besoin d'une voiture"
+],
+"options": [],
+"id": "a946004353"
+},
+{
+"kind": "translate",
+"prompt": "Her apartment is near mine.",
+"why": "Près de + le mien = du mien.",
+"answers": [
+"Son appartement est près du mien"
+],
+"options": [],
+"id": "967c6c1224"
+}
+]
+},
+{
+"id": "homophones",
+"fr": "Homophones",
+"en": "Words that sound the same",
+"level": "A2",
+"weight": 5,
+"lesson": [
+"**a** (has) / **à** (to, at). **ou** (or) / **où** (where). **et** (and) / **est** (is). **ce** / **se**. **ces** / **ses** / **c'est** / **s'est**. **leur** / **leurs**. **on** / **ont**. **son** / **sont**. **sa** / **ça**.",
+"-er or -é? Replace with **vendre / vendu**: \"Il faut vendre\" → travaill**er**; \"J'ai vendu\" → travaill**é**.",
+"**quand** (when) / **quant à** (as for) / **qu'en**."
+],
+"examples": [
+{
+"fr": "Ils ont dit où ils vont ; c'est à côté.",
+"en": "They said where they're going; it's nearby."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Il ___ parlé à son patron.",
+"why": "Il avait parlé works → a.",
+"answers": [
+"a"
+],
+"options": [
+"a",
+"à",
+"as"
+],
+"id": "316cbb91b1"
+},
+{
+"kind": "choice",
+"prompt": "Les enfants ___ fatigués.",
+"why": "Étaient works → sont.",
+"answers": [
+"sont"
+],
+"options": [
+"sont",
+"son",
+"sons"
+],
+"id": "c821b1907e"
+},
+{
+"kind": "choice",
+"prompt": "Il faut ___ avant midi.",
+"why": "Il faut vendre → infinitive.",
+"answers": [
+"arriver"
+],
+"options": [
+"arriver",
+"arrivé",
+"arrivez"
+],
+"id": "02a0d58605"
+},
+{
+"kind": "choice",
+"prompt": "___ une bonne idée.",
+"why": "It is = c'est.",
+"answers": [
+"C'est"
+],
+"options": [
+"C'est",
+"S'est",
+"Ces"
+],
+"id": "587dfeb11d"
+},
+{
+"kind": "choice",
+"prompt": "Tu préfères le thé ___ le café ?",
+"why": "Or = ou, without an accent.",
+"answers": [
+"ou"
+],
+"options": [
+"ou",
+"où",
+"houx"
+],
+"id": "392de963ed"
+},
+{
+"kind": "type",
+"prompt": "Ils ___ réservé une table. (on or ont)",
+"why": "Avaient works → ont.",
+"answers": [
+"ont"
+],
+"options": [],
+"id": "e67e298b79"
+},
+{
+"kind": "type",
+"prompt": "Il ___ trompé. (c'est or s'est)",
+"why": "Reflexive verb: se tromper.",
+"answers": [
+"s'est",
+"s’est"
+],
+"options": [],
+"id": "5e02ed5c5f"
+},
+{
+"kind": "type",
+"prompt": "J'ai ___ toute la journée. (travailler or travaillé)",
+"why": "J'ai vendu → participle.",
+"answers": [
+"travaillé"
+],
+"options": [],
+"id": "88a90302d6"
+},
+{
+"kind": "translate",
+"prompt": "He has to talk to his friends.",
+"why": "Parler (infinitive), à, ses.",
+"answers": [
+"Il doit parler à ses amis",
+"Il doit discuter avec ses amis",
+"Il faut qu'il parle à ses amis"
+],
+"options": [],
+"id": "6b2fb9124c"
+},
+{
+"kind": "translate",
+"prompt": "Where are they going?",
+"why": "Where = où.",
+"answers": [
+"Où vont-ils",
+"Où est-ce qu'ils vont",
+"Ils vont où",
+"Où vont-elles",
+"Où est-ce qu'elles vont"
+],
+"options": [],
+"id": "73df4a36a3"
+}
+]
+},
+{
+"id": "orthographe",
+"fr": "Accents et orthographe",
+"en": "Accents & spelling",
+"level": "A2",
+"weight": 4,
+"lesson": [
+"é = \"ay\": **é**t**é**, soci**é**t**é**. è = \"eh\": probl**è**me, m**è**re. ê often marks a lost s: for**ê**t, h**ô**pital.",
+"Often misspelled: **développement, appartement, environnement, malheureusement, langage, connaître, beaucoup, parmi, quelqu'un, aujourd'hui, professionnel**.",
+"Plurals: -al → **-aux** (journaux), -eau → **-eaux**."
+],
+"examples": [
+{
+"fr": "Malheureusement, l'environnement se dégrade.",
+"en": "Unfortunately, the environment is getting worse."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Le bon mot :",
+"why": "Two n's: environnement.",
+"answers": [
+"environnement"
+],
+"options": [
+"environnement",
+"environement",
+"environment"
+],
+"id": "eed4baec45"
+},
+{
+"kind": "choice",
+"prompt": "Le bon mot :",
+"why": "French spelling: langage, no u.",
+"answers": [
+"langage"
+],
+"options": [
+"langage",
+"language",
+"languague"
+],
+"id": "66cf8af79f"
+},
+{
+"kind": "choice",
+"prompt": "Le bon mot :",
+"why": "One l, two p's, é at the start.",
+"answers": [
+"développement"
+],
+"options": [
+"développement",
+"dévelopement",
+"developpement"
+],
+"id": "ba3607ab3a"
+},
+{
+"kind": "choice",
+"prompt": "Le bon pluriel : des ___",
+"why": "-al → -aux.",
+"answers": [
+"journaux"
+],
+"options": [
+"journaux",
+"journals",
+"journeaux"
+],
+"id": "38aeba258c"
+},
+{
+"kind": "choice",
+"prompt": "Le bon mot :",
+"why": "Never an s.",
+"answers": [
+"parmi"
+],
+"options": [
+"parmi",
+"parmis",
+"par mi"
+],
+"id": "f4dd1e0908"
+},
+{
+"kind": "type",
+"prompt": "Il y a un ___. (problem)",
+"why": "è.",
+"answers": [
+"problème"
+],
+"options": [],
+"id": "dddcf95c0d"
+},
+{
+"kind": "type",
+"prompt": "J'habite dans un petit ___. (apartment)",
+"why": "Two p's.",
+"answers": [
+"appartement"
+],
+"options": [],
+"id": "7e3ee30423"
+},
+{
+"kind": "type",
+"prompt": "La ___ est importante. (health)",
+"why": "é.",
+"answers": [
+"santé"
+],
+"options": [],
+"id": "82ebb20c45"
+},
+{
+"kind": "translate",
+"prompt": "Unfortunately, I cannot come.",
+"why": "Malheureusement: eu-eu.",
+"answers": [
+"Malheureusement, je ne peux pas venir",
+"Malheureusement je ne peux pas venir",
+"Malheureusement, je ne pourrai pas venir"
+],
+"options": [],
+"id": "aa6a82242f"
+},
+{
+"kind": "translate",
+"prompt": "Nowadays, people are always connected.",
+"why": "Aujourd'hui is one word with an apostrophe in it.",
+"answers": [
+"De nos jours, les gens sont toujours connectés",
+"Aujourd'hui, les gens sont toujours connectés",
+"De nos jours, on est toujours connecté"
+],
+"options": [],
+"id": "3de11f4a17"
+}
+]
+},
+{
+"id": "registre",
+"fr": "Tu, vous et ton adapté",
+"en": "Tu / vous & the right tone",
+"level": "B1",
+"weight": 4,
+"lesson": [
+"Formal: **vous**, conditional, **Madame, Monsieur,** and a closing formula. Friend: **tu**, Salut, À bientôt.",
+"Stay consistent: don't mix tu and vous (or ton and votre).",
+"TEF speaking: Section A = **vous**; Section B (a friend) = **tu**."
+],
+"examples": [
+{
+"fr": "Pourriez-vous m'indiquer vos tarifs ?",
+"en": "Could you tell me your rates?"
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Lettre au journal : on commence par…",
+"why": "Formal opening.",
+"answers": [
+"Madame, Monsieur,"
+],
+"options": [
+"Madame, Monsieur,",
+"Salut !",
+"Coucou à tous"
+],
+"id": "794264c0ac"
+},
+{
+"kind": "choice",
+"prompt": "Pour demander poliment à un inconnu :",
+"why": "Vous + conditional.",
+"answers": [
+"Pourriez-vous m'aider ?"
+],
+"options": [
+"Pourriez-vous m'aider ?",
+"Tu peux m'aider ?",
+"Aide-moi !"
+],
+"id": "a400d9faa0"
+},
+{
+"kind": "choice",
+"prompt": "Tu devrais venir avec ___ amis !",
+"why": "Tu → tes.",
+"answers": [
+"tes"
+],
+"options": [
+"tes",
+"vos",
+"votre"
+],
+"id": "b0747d5199"
+},
+{
+"kind": "choice",
+"prompt": "Fin d'une lettre formelle :",
+"why": "Formal closing.",
+"answers": [
+"Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées."
+],
+"options": [
+"Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.",
+"Gros bisous,",
+"À plus !"
+],
+"id": "e0d354a8e7"
+},
+{
+"kind": "choice",
+"prompt": "Message à un ami :",
+"why": "Friendly tone.",
+"answers": [
+"J'ai hâte de te voir !"
+],
+"options": [
+"J'ai hâte de te voir !",
+"Je vous prie d'agréer mes salutations.",
+"Veuillez me répondre."
+],
+"id": "fdddd476fa"
+},
+{
+"kind": "type",
+"prompt": "Je vous remercie de ___ réponse. (your, formal)",
+"why": "Vous → votre.",
+"answers": [
+"votre"
+],
+"options": [],
+"id": "c89b4811bc"
+},
+{
+"kind": "type",
+"prompt": "Si vous voulez, vous pouvez ___ inscrire en ligne. (reflexive, vous)",
+"why": "Vous pouvez vous inscrire.",
+"answers": [
+"vous"
+],
+"options": [],
+"id": "aa8908285b"
+},
+{
+"kind": "translate",
+"prompt": "I am writing to you about your ad.",
+"why": "Formal: vous, votre.",
+"answers": [
+"Je vous écris au sujet de votre annonce",
+"Je vous écris à propos de votre annonce",
+"Je vous écris concernant votre annonce"
+],
+"options": [],
+"id": "ced98c6d4a"
+},
+{
+"kind": "translate",
+"prompt": "Thank you in advance for your answer.",
+"why": "Remercier de / pour.",
+"answers": [
+"Je vous remercie d'avance de votre réponse",
+"Je vous remercie d'avance pour votre réponse",
+"Merci d'avance pour votre réponse",
+"Merci d'avance de votre réponse",
+"Je vous remercie par avance de votre réponse"
+],
+"options": [],
+"id": "79c4355cb3"
+}
+]
+},
+{
+"id": "anglicismes",
+"fr": "Faux amis et calques",
+"en": "False friends & English habits",
+"level": "B1",
+"weight": 4,
+"lesson": [
+"**assister à** = attend (help = aider). **actuellement** = currently (actually = en fait). **rester** = stay (rest = se reposer). **la librairie** = bookstore (library = bibliothèque). **passer un examen** = take an exam (pass = réussir).",
+"Don't translate word for word: I'm 30 = **J'ai** 30 ans. I miss you = **Tu me manques**. It makes sense = **C'est logique**.",
+"Visit a person = **rendre visite à**. Visit a place = **visiter**."
+],
+"examples": [
+{
+"fr": "J'ai assisté à une réunion ; en fait, c'était utile.",
+"en": "I attended a meeting; actually, it was useful."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "J'ai ___ une conférence hier.",
+"why": "Attend = assister à. Attendre = wait for.",
+"answers": [
+"assisté à"
+],
+"options": [
+"assisté à",
+"attendu",
+"assisté"
+],
+"id": "4f32e0ca7e"
+},
+{
+"kind": "choice",
+"prompt": "___, je pensais que tu étais parti.",
+"why": "Actually = en fait.",
+"answers": [
+"En fait"
+],
+"options": [
+"En fait",
+"Actuellement",
+"Présentement"
+],
+"id": "e25733ba37"
+},
+{
+"kind": "choice",
+"prompt": "Je vais ___ mes grands-parents.",
+"why": "A person: rendre visite à.",
+"answers": [
+"rendre visite à"
+],
+"options": [
+"rendre visite à",
+"visiter",
+"visiter à"
+],
+"id": "c40cb2aed1"
+},
+{
+"kind": "choice",
+"prompt": "J'emprunte des livres à la ___.",
+"why": "Library = bibliothèque.",
+"answers": [
+"bibliothèque"
+],
+"options": [
+"bibliothèque",
+"librairie",
+"papeterie"
+],
+"id": "fc3b359ecd"
+},
+{
+"kind": "choice",
+"prompt": "Elle a étudié et elle a ___ son examen. (she got it!)",
+"why": "Pass (succeed) = réussir.",
+"answers": [
+"réussi"
+],
+"options": [
+"réussi",
+"passé à",
+"assisté"
+],
+"id": "15f2217e12"
+},
+{
+"kind": "type",
+"prompt": "J'___ vingt-huit ans. (am)",
+"why": "Age uses avoir.",
+"answers": [
+"ai"
+],
+"options": [],
+"id": "f85c4be07f"
+},
+{
+"kind": "type",
+"prompt": "Tu me ___ beaucoup. (I miss you)",
+"why": "The person missed is the subject.",
+"answers": [
+"manques"
+],
+"options": [],
+"id": "d1068b66ba"
+},
+{
+"kind": "type",
+"prompt": "Je suis malade, je dois me ___. (rest)",
+"why": "Rester = stay.",
+"answers": [
+"reposer"
+],
+"options": [],
+"id": "2304581e46"
+},
+{
+"kind": "translate",
+"prompt": "I miss my family.",
+"why": "The family is the subject.",
+"answers": [
+"Ma famille me manque"
+],
+"options": [],
+"id": "972c408da5"
+},
+{
+"kind": "translate",
+"prompt": "It makes sense.",
+"why": "Not \"ça fait du sens\" in formal French.",
+"answers": [
+"C'est logique",
+"Ça a du sens",
+"Cela a du sens",
+"C'est sensé"
+],
+"options": [],
+"id": "64bf01af10"
+}
+]
+},
+{
+"id": "lexique",
+"fr": "Vocabulaire précis",
+"en": "Precise vocabulary",
+"level": "B1",
+"weight": 5,
+"lesson": [
+"Replace the vague words: **avoir** → posséder, bénéficier de. **faire** → réaliser, effectuer. **dire** → affirmer, expliquer. **chose** → aspect, élément. **bon** → efficace, bénéfique. **problème** → difficulté, obstacle.",
+"B2 graders notice words you don't repeat."
+],
+"examples": [
+{
+"fr": "Cette mesure présente plusieurs avantages.",
+"en": "This measure has several advantages."
+}
+],
+"items": [
+{
+"kind": "choice",
+"prompt": "Cette mesure ___ plusieurs avantages.",
+"why": "Présenter des avantages.",
+"answers": [
+"présente"
+],
+"options": [
+"présente",
+"fait",
+"dit"
+],
+"id": "eb3103d240"
+},
+{
+"kind": "choice",
+"prompt": "Le manque d'argent est un ___ important.",
+"why": "More precise than \"problème\".",
+"answers": [
+"obstacle"
+],
+"options": [
+"obstacle",
+"chose",
+"truc"
+],
+"id": "562c8e383d"
+},
+{
+"kind": "choice",
+"prompt": "Il faut ___ une solution durable.",
+"why": "Trouver une solution.",
+"answers": [
+"trouver"
+],
+"options": [
+"trouver",
+"faire",
+"prendre"
+],
+"id": "9e847838ff"
+},
+{
+"kind": "choice",
+"prompt": "Les réseaux sociaux ___ un rôle essentiel.",
+"why": "Jouer un rôle.",
+"answers": [
+"jouent"
+],
+"options": [
+"jouent",
+"font",
+"prennent"
+],
+"id": "02e63c87fd"
+},
+{
+"kind": "choice",
+"prompt": "Le gouvernement a ___ des mesures.",
+"why": "Prendre des mesures.",
+"answers": [
+"pris"
+],
+"options": [
+"pris",
+"fait",
+"donné"
+],
+"id": "26b8a88a03"
+},
+{
+"kind": "type",
+"prompt": "Le sport est ___ pour la santé. (beneficial, masc.)",
+"why": "Bénéfique pour.",
+"answers": [
+"bénéfique",
+"bon"
+],
+"options": [],
+"id": "7cb65d1aaa"
+},
+{
+"kind": "type",
+"prompt": "Il faut ___ compte des besoins de chacun. (take … into account)",
+"why": "Tenir compte de.",
+"answers": [
+"tenir"
+],
+"options": [],
+"id": "0ba39493aa"
+},
+{
+"kind": "type",
+"prompt": "Cette activité permet de faire des ___. (to meet people)",
+"why": "Faire des rencontres.",
+"answers": [
+"rencontres"
+],
+"options": [],
+"id": "004ee53556"
+},
+{
+"kind": "translate",
+"prompt": "This has a negative impact on health.",
+"why": "Avoir un impact sur.",
+"answers": [
+"Cela a un impact négatif sur la santé",
+"Ça a un impact négatif sur la santé",
+"Cela a un effet négatif sur la santé",
+"Ça a un effet négatif sur la santé",
+"Cela nuit à la santé"
+],
+"options": [],
+"id": "d861fee0fd"
+},
+{
+"kind": "translate",
+"prompt": "We must take the cost into account.",
+"why": "Tenir compte de + le = du.",
+"answers": [
+"Il faut tenir compte du coût",
+"Nous devons tenir compte du coût",
+"On doit tenir compte du coût",
+"Il faut prendre en compte le coût",
+"Nous devons prendre en compte le coût",
+"Il faut prendre le coût en compte"
+],
+"options": [],
+"id": "57a47a8a6f"
+}
+]
+}
+]
