@@ -6,7 +6,11 @@ import Speech
 final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
     static let shared = Speaker()
     @Published private(set) var talking = false
+    /// Every call to the voice goes through this queue: it can wait for the sound system (slow Bluetooth
+    /// headphones, for example), and that must never freeze the window.
+    private let queue = DispatchQueue(label: "voice", qos: .userInitiated)
     private let synth = AVSpeechSynthesizer()
+    private var reading = 0
     private var pending = 0
     private var done: (() -> Void)?
 
@@ -19,29 +23,39 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         done = then
         pending = turns.count
         talking = true
-        let voices = Self.voices(for: language)
-        for (i, t) in turns.enumerated() {
-            let u = AVSpeechUtterance(string: t)
-            u.rate = Float(rate)
-            u.preUtteranceDelay = i == 0 ? 0.05 : 0.25
-            u.voice = voices.first ?? AVSpeechSynthesisVoice(language: "fr-FR")
-            if turns.count > 1, i % 2 == 1 {
-                // A second voice when there is one, otherwise the same one, lower.
-                if voices.count > 1 { u.voice = voices[1] } else { u.pitchMultiplier = 0.8 }
+        let mine = reading
+        queue.async {
+            let voices = Self.voices(for: language)
+            for (i, t) in turns.enumerated() {
+                let u = Line(string: t)
+                u.reading = mine
+                u.rate = Float(rate)
+                u.preUtteranceDelay = i == 0 ? 0.05 : 0.25
+                u.voice = voices.first ?? AVSpeechSynthesisVoice(language: "fr-FR")
+                if turns.count > 1, i % 2 == 1 {
+                    // A second voice when there is one, otherwise the same one, lower.
+                    if voices.count > 1 { u.voice = voices[1] } else { u.pitchMultiplier = 0.8 }
+                }
+                self.synth.speak(u)
             }
-            synth.speak(u)
         }
     }
 
     func stop() {
         done = nil
         pending = 0
-        if synth.isSpeaking { synth.stopSpeaking(at: .immediate) }
+        reading += 1
+        if talking { queue.async { self.synth.stopSpeaking(at: .immediate) } }
         talking = false
     }
 
+    /// Remembers which reading a sentence belongs to, so a late "finished" from an old one is ignored.
+    private final class Line: AVSpeechUtterance { var reading = 0 }
+
     func speechSynthesizer(_ s: AVSpeechSynthesizer, didFinish u: AVSpeechUtterance) {
+        let r = (u as? Line)?.reading
         DispatchQueue.main.async {
+            guard r == self.reading else { return }
             self.pending = max(0, self.pending - 1)
             guard self.pending == 0, self.talking else { return }
             self.talking = false

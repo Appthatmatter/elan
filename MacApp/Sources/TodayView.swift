@@ -174,7 +174,7 @@ struct SessionView: View {
         switch b.kind {
         case .placement: PlacementView(done: done)
         case .fix: FixView(done: done)
-        case .drill: DrillView(skills: b.skills.compactMap { Library.skillByID[$0] }, count: max(8, b.minutes), done: done)
+        case .drill: DrillView(skills: b.skills.compactMap { Library.skillByID[$0] }, count: max(8, min(16, b.minutes)), done: done)
         case .listen: InputView(module: .listen, done: done)
         case .read: InputView(module: .read, done: done)
         case .write, .speak:

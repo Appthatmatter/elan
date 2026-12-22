@@ -64,7 +64,7 @@ enum Engine {
     static func mastery(_ s: SkillState, now: Date) -> Double {
         guard let last = s.last else { return s.p }
         let days = max(0, now.timeIntervalSince(last) / day)
-        return s.p * (0.65 + 0.35 * exp(-days / max(1, s.strength * 3)))
+        return s.p * exp(-0.008 * days * (4 / max(1, s.strength)).squareRoot())
     }
 
     static func recentErrors(_ s: SkillState, now: Date, days: Double = 21) -> Int {
@@ -80,6 +80,8 @@ enum Engine {
         // No fancy B2 grammar while the basics are shaky.
         if skill.level == "B2" { v *= basics < 0.55 ? 0.45 : 0.85 }
         if skill.level == "A2" { v *= 1.1 }
+        // Barely tested? Look closer: the estimate may be wrong.
+        v += 0.12 / Double(1 + s.seen).squareRoot()
         // Already worked on today: move on.
         if let last = s.last, dayKey(last) == dayKey(now), s.seen > 1 { v *= 0.5 }
         return v
@@ -263,6 +265,9 @@ enum Engine {
         return max(0.5, 8 - l) + min(5, days) * 0.9
     }
 
+    private static func input(_ s: Saved, _ now: Date) -> [Module] { [.listen, .read].sorted { urgency($0, s, now: now) > urgency($1, s, now: now) } }
+    private static func output(_ s: Saved, _ now: Date) -> [Module] { [.write, .speak].sorted { urgency($0, s, now: now) > urgency($1, s, now: now) } }
+
     static func plan(_ saved: Saved, skills: [Skill], tasks: [PracticeTask], now: Date) -> DayPlan {
         let key = dayKey(now)
         if !saved.placed {
@@ -283,7 +288,11 @@ enum Engine {
         }
 
         let top = ranked(saved, skills, now: now).prefix(total >= 60 ? 3 : 2).map(\.skill)
-        if let first = top.first {
+        let short = total <= 30
+        // A short day holds one real thing: sometimes that's a text, and the grammar waits.
+        let textToday = short && (nextTask(output(saved, now)[0], saved, tasks)?.skill == .ecrit)
+            && urgency(output(saved, now)[0], saved, now: now) + 0.5 >= urgency(input(saved, now)[0], saved, now: now)
+        if let first = top.first, !textToday {
             let m = total >= 90 ? 18 : total >= 60 ? 13 : 9
             let st = saved.skills[first.id] ?? SkillState()
             let n = recentErrors(st, now: now)
@@ -293,8 +302,7 @@ enum Engine {
             left -= m
         }
 
-        let input: [Module] = [.listen, .read].sorted { urgency($0, saved, now: now) > urgency($1, saved, now: now) }
-        let output: [Module] = [.write, .speak].sorted { urgency($0, saved, now: now) > urgency($1, saved, now: now) }
+        let ins = Self.input(saved, now), outs = Self.output(saved, now)
 
         func reason(_ m: Module) -> String {
             guard let l = level(m, saved) else { return "Not measured yet." }
@@ -313,14 +321,19 @@ enum Engine {
             left -= mins
         }
 
-        if total <= 30 {
-            // Short day: one real thing, input and output in turn.
-            if urgency(output[0], saved, now: now) + 0.5 >= urgency(input[0], saved, now: now) { addOutput(output[0]) } else { addInput(input[0]) }
+        if short {
+            if urgency(outs[0], saved, now: now) + 0.5 >= urgency(ins[0], saved, now: now) { addOutput(outs[0]) } else { addInput(ins[0]) }
         } else {
-            addOutput(output[0])
-            if left >= 8 { addInput(input[0]) }
-            if left >= 14 { addOutput(output[1]) }
-            if left >= 10 { addInput(input[1]) }
+            addOutput(outs[0])
+            if left >= 8 { addInput(ins[0]) }
+            if left >= 14 { addOutput(outs[1]) }
+            if left >= 10 { addInput(ins[1]) }
+            // Long day: a second document, then the next weak spots.
+            if left >= 20 { addInput(ins[0]) }
+            let more = ranked(saved, skills, now: now).dropFirst(3).prefix(3).map(\.skill)
+            if left >= 10, !more.isEmpty {
+                blocks.append(Block(kind: .drill, minutes: min(18, left), title: "A second round", reason: "The next three on your list, while you still have energy.", skills: more.map(\.id)))
+            }
         }
         return DayPlan(day: key, minutes: blocks.map(\.minutes).reduce(0, +), blocks: blocks)
     }
