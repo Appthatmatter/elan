@@ -85,7 +85,7 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         let patterns = [
             "\\((m\\.|f\\.|m\\./f\\.)\\)",   // (m.) (f.)
             "\\(faux ami\\)",
-            "\\((spoken|written|formal|informal|Québec|Quebec|France|fam\\.|oral|écrit)[^)]*\\)",
+            "\\((the|spoken|writing|written|formal|informal|Québec|Quebec|France|fam\\.|oral|écrit)[^)]*\\)",
             "\\((e|le|ne|euse|trice|s)\\)",   // (e) endings
             "\\[[^\\]]*\\]",                  // [past regret] etc.
             "_{2,}",                          // blanks
@@ -94,6 +94,8 @@ final class Speaker: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         for p in patterns {
             t = t.replacingOccurrences(of: p, with: " ", options: .regularExpression)
         }
+        t = t.replacingOccurrences(of: "\\bqqn\\b", with: "quelqu'un", options: .regularExpression)
+        t = t.replacingOccurrences(of: "\\bqqch\\b", with: "quelque chose", options: .regularExpression)
         t = t.replacingOccurrences(of: " / ", with: ", ")
         t = t.replacingOccurrences(of: "→", with: ", ")
         t = t.replacingOccurrences(of: "·", with: ", ")

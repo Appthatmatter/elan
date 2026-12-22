@@ -65,6 +65,11 @@ def mask(fr):
     return " ".join(res) + tail
 
 
+def low_start(fr):
+    """English titles must not be read by the French voice."""
+    return fr.lower().startswith(("the ", "how ", "why "))
+
+
 def cid(*parts):
     return hashlib.sha1("::".join(parts).encode()).hexdigest()[:12]
 
@@ -114,6 +119,8 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.txt"))):
         image = imgs[0] if imgs else ""
         note_id = cid(code, key)
         is_french_front = typ in ("vocab", "phrase") or code == "27" or "(faux ami)" in fr
+        if low_start(fr):
+            is_french_front = False
         if typ == "production":
             cards.append({"id": cid("prod", key), "note": note_id, "deck": code, "kind": "prod", "emoji": emo,
                           "front": fr, "back": en, "exFR": "", "exEN": "", "notes": notes, "gender": "",
