@@ -365,7 +365,7 @@ struct StudyView: View {
                         .foregroundColor(.white)
                         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
                 }
-                Text(L("Dis la réponse à voix haute d'abord 🗣️", "Say the answer out loud first 🗣️"))
+                Text(L("Cherche la réponse, puis vérifie", "Try to remember, then check"))
                     .font(.caption)
                     .foregroundColor(.secondary)
             } else {

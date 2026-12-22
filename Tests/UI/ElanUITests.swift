@@ -73,19 +73,19 @@ final class ElanUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Study now"].waitForExistence(timeout: 60))
         app.tabBars.buttons["Exam"].tap()
         let doc = app.staticTexts["Message sur le répondeur"].firstMatch
-        for _ in 0..<5 where !doc.isHittable { app.swipeUp() }
+        for _ in 0..<14 where !(doc.exists && doc.isHittable) { app.swipeUp(velocity: .slow) }
         doc.tap()
         shot("13-document")
         app.swipeUp()
         shot("14-document-questions")
         app.navigationBars.buttons.firstMatch.tap()
         let write = app.staticTexts["Tâche 1 · Message"].firstMatch
-        for _ in 0..<10 where !write.isHittable { app.swipeUp() }
+        for _ in 0..<20 where !(write.exists && write.isHittable) { app.swipeUp(velocity: .slow) }
         write.tap()
         shot("15-writing")
         app.navigationBars.buttons.firstMatch.tap()
         let talk = app.staticTexts["Tâche 3 · Expression d'un point de vue"].firstMatch
-        for _ in 0..<10 where !talk.isHittable { app.swipeDown() }
-        if talk.isHittable { talk.tap(); shot("16-speaking") }
+        for _ in 0..<20 where !(talk.exists && talk.isHittable) { app.swipeDown(velocity: .slow) }
+        if talk.exists && talk.isHittable { talk.tap(); shot("16-speaking") }
     }
 }
