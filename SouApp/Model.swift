@@ -244,9 +244,11 @@ enum Palette {
 struct CopyGroup: Identifiable {
     let id: String
     let txns: [Txn]
+    /// The category to keep, when the copies are in different ones.
+    var category: String?
     /// Everything but one. The one that stays has your note or photo, if there is one.
     var extra: [String] {
-        let stay = txns.first { $0.memo != nil || $0.receipt != nil } ?? txns[0]
+        let stay = txns.first { $0.memo != nil || $0.receipt != nil } ?? txns.first { $0.categoryID == category } ?? txns[0]
         return txns.map(\.id).filter { $0 != stay.id }
     }
 }
@@ -257,7 +259,7 @@ struct CopyGroup: Identifiable {
 final class Ledger: ObservableObject {
     static let shared = Ledger()
 
-    @Published private(set) var data: SouData { didSet { cache = nil; copyCache = nil } }
+    @Published private(set) var data: SouData { didSet { cache = nil; copyCache = nil; maybeCache = nil } }
     @Published var notice: String?
     @Published var toast: Toast?
     @Published var importing: ImportStage?
@@ -272,6 +274,7 @@ final class Ledger: ObservableObject {
     private var undoStack: [SouData] = []
     private var cache: Cache?
     private var copyCache: [CopyGroup]?
+    private var maybeCache: [CopyGroup]?
     /// The file exists but couldn't be read (rare): never write over it.
     private var readOnly = false
 
@@ -534,6 +537,23 @@ final class Ledger: ObservableObject {
         let out = g.filter { p, l in l.count > max(1, data.kept[p] ?? 0) && !Importer.mayRepeat(l[0].note, l[0].cents) }
             .map { CopyGroup(id: $0.key, txns: $0.value) }.sorted { $0.txns[0].date > $1.txns[0].date }
         copyCache = out
+        return out
+    }
+
+    /// Same minute, amount and name, but in different categories: often one bill that was moved to another category in Fin.
+    /// Only a question, because it can be right. The category of the newest payment with that name is the one to keep.
+    var maybeCopies: [CopyGroup] {
+        if let c = maybeCache { return c }
+        var g: [String: [Txn]] = [:], newest: [String: Txn] = [:]
+        for t in data.txns where !t.note.trimmingCharacters(in: .whitespaces).isEmpty {
+            let p = "any|" + Importer.print(t.date, t.isIncome ? t.cents : -t.cents, t.note, "")
+            g[p, default: []].append(t)
+            let n = t.note.lowercased()
+            if t.date > newest[n]?.date ?? .distantPast { newest[n] = t }
+        }
+        let out = g.filter { p, l in l.count > max(1, data.kept[p] ?? 0) && Set(l.map(\.categoryID)).count == l.count }
+            .map { CopyGroup(id: $0.key, txns: $0.value, category: newest[$0.value[0].note.lowercased()]?.categoryID) }.sorted { $0.txns[0].date > $1.txns[0].date }
+        maybeCache = out
         return out
     }
 

@@ -167,6 +167,24 @@ final class SouTests: XCTestCase {
         XCTAssertEqual(run(csv, into: old, fresh: true, keepCopies: false).data.txns.count, 6)
     }
 
+    /// One bill in two categories at the same minute: asked about, never removed by itself.
+    func testSameBillInTwoCategories() {
+        let csv = "Date,Name,Category,Amount\n2026-09-08T14:37:00Z,Tires,Car,-85.58\n2026-09-08T14:37:00Z,Tires,Shopping,-85.58\n2026-11-08T15:37:00Z,Tires,Car,-85.58\n2026-04-10T18:10:00Z,Tax refund,Tax,261.75\n2026-04-10T18:10:00Z,Tax refund,Tax,281.68\n"
+        let a = run(csv, into: SouData(), keepCopies: false)
+        XCTAssertEqual(a.data.txns.count, 5); XCTAssertTrue(a.plan.copies.isEmpty)
+        let l = ledger()
+        l.change { $0 = a.data }
+        XCTAssertTrue(l.copies.isEmpty); XCTAssertEqual(l.maybeCopies.count, 1)
+        l.removeCopies(l.maybeCopies, keep: [])
+        XCTAssertEqual(l.data.txns.count, 4); XCTAssertTrue(l.maybeCopies.isEmpty)
+        XCTAssertEqual(Set(l.data.txns.filter { $0.note == "Tires" }.map { l.category($0.categoryID)!.name }), ["Car"])
+        let again = run(csv, into: l.data, keepCopies: false)
+        XCTAssertTrue(again.plan.nothingToDo); XCTAssertEqual(again.data.txns.count, 4)
+        l.undo()
+        l.removeCopies(l.maybeCopies, keep: Set(l.maybeCopies.map(\.id)))
+        XCTAssertEqual(l.data.txns.count, 5); XCTAssertTrue(l.maybeCopies.isEmpty, "not asked again")
+    }
+
     func testDeletedStaysDeleted() {
         let csv = "Date,Name,Category,Amount\n2026-05-01T10:00:00Z,Cafe,Food,-3\n2026-05-01T10:00:00Z,Cafe,Food,-3\n2026-05-02T10:00:00Z,Shoes,Shopping,-80\n"
         let l = ledger()

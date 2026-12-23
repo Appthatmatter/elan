@@ -13,6 +13,8 @@ final class SouUITests: XCTestCase {
     }
     private func shot(_ n: String) { usleep(500_000); let a = XCTAttachment(screenshot: app.screenshot()); a.name = n; a.lifetime = .keepAlways; add(a) }
     private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+    /// Scrolls down until it can be tapped.
+    private func reveal(_ id: String) { for _ in 0..<6 where !(any(id).exists && any(id).isHittable) { app.swipeUp(velocity: .slow) } }
     private func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) { let e = any(id); XCTAssertTrue(e.waitForExistence(timeout: 12), id, file: file, line: line); if e.exists { e.tap() } }
     /// Sou remembers the last period chosen.
     private func month() { let b = app.segmentedControls.buttons["Month"].firstMatch; if b.waitForExistence(timeout: 10), !b.isSelected { b.tap(); usleep(500_000) } }
@@ -44,6 +46,7 @@ final class SouUITests: XCTestCase {
     func testCopiesAreFoundAndRemoved() {
         launch(demo: true, ["SOU_COPIES": "1"])
         XCTAssertTrue(any("copies").waitForExistence(timeout: 60))
+        XCTAssertTrue(app.staticTexts["4 payments may be in here twice"].exists)
         month(); shot("05-copies-card")
         tap("copies")
         XCTAssertTrue(any("remove-copies").waitForExistence(timeout: 10))
@@ -58,6 +61,8 @@ final class SouUITests: XCTestCase {
         launch(demo: true)
         XCTAssertTrue(any("add").waitForExistence(timeout: 60))
         month(); shot("10-home-month")
+        tap("home-category"); XCTAssertTrue(app.buttons["Show all"].waitForExistence(timeout: 5)); shot("09-one-category")
+        app.buttons["Show all"].firstMatch.tap()
         tap("add")
         XCTAssertTrue(any("key-1").waitForExistence(timeout: 10))
         shot("11-new-entry")
@@ -73,11 +78,11 @@ final class SouUITests: XCTestCase {
         shot("14-toast")
         app.buttons["Undo"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Undone"].waitForExistence(timeout: 5))
-        any("row").tap()
+        reveal("row"); any("row").tap()
         XCTAssertTrue(app.staticTexts["Edit entry"].waitForExistence(timeout: 5))
         shot("15-edit")
         app.buttons["Cancel"].firstMatch.tap()
-        any("row").press(forDuration: 1.2)
+        reveal("row"); any("row").press(forDuration: 1.2)
         shot("16-menu")
     }
 
@@ -85,7 +90,7 @@ final class SouUITests: XCTestCase {
         launch(demo: true)
         XCTAssertTrue(any("add").waitForExistence(timeout: 60))
         month()
-        tap("calendar"); shot("20-calendar")
+        reveal("calendar"); tap("calendar"); shot("20-calendar")
         tap("previous"); shot("21-last-month")
         app.swipeLeft(); usleep(600_000)
         for p in ["Day", "Week", "Year"] { app.segmentedControls.buttons[p].firstMatch.tap(); shot("22-\(p)") }

@@ -33,6 +33,7 @@ enum Demo {
                 let at = Calendar.current.startOfDay(for: now).addingTimeInterval(Double(-days * 86_400 + 9000))
                 for _ in 0..<2 { d.txns.append(Txn(cents: c, isIncome: false, categoryID: d.findOrCreateCategory("Bills", income: false), note: n, date: at)) }
             }
+            for c in ["Transport", "Shopping"] { d.txns.append(Txn(cents: 8558, isIncome: false, categoryID: d.findOrCreateCategory(c, income: false), note: "Winter tires", date: Calendar.current.startOfDay(for: now).addingTimeInterval(-4 * 86_400 + 9000))) }
         }
         d.dropUnusedDefaults()
         return d

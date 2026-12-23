@@ -73,6 +73,9 @@ struct HomeView: View {
     @State private var confirmDelete = false
     @State private var searching = false
     @State private var showCopies = false
+    /// Tapping a category shows only its entries.
+    @State private var onlyCategory: String?
+    @State private var allCategories = false
 
     enum Show { case all, out, `in` }
     struct EntryRequest: Identifiable { let id = UUID(); var existing: Txn?; var day: Date?; var income = false; var template: Txn? }
@@ -143,13 +146,16 @@ struct HomeView: View {
     }
 
     private var page: some View {
-        let items = list, all = ledger.txns(from: period.start, to: period.end)
+        let all = ledger.txns(from: period.start, to: period.end)
+        let picked = onlyCategory.flatMap { id in all.contains { $0.categoryID == id } ? id : nil }
+        let items = picked == nil ? list : list.filter { $0.categoryID == picked }
         return ScrollView {
             LazyVStack(spacing: 12) {
                 summary(all)
                 copiesCard
                 ReviewCard { sheet = EntryRequest(existing: $0) }
-                if period.isNow, show == .all { UpcomingCard() }
+                categoriesCard(all, picked)
+                if period.isNow, show == .all, picked == nil { UpcomingCard() }
                 if kind == .month { calendarCard(all) }
                 if kind == .year {
                     YearMonths(year: period.start) { m in kindRaw = PeriodKind.month.rawValue; go(to: m) }
@@ -171,13 +177,42 @@ struct HomeView: View {
     private func go(to d: Date) { forward = d > anchor; withAnimation(.easeOut(duration: 0.22)) { anchor = d } }
 
     @ViewBuilder private var copiesCard: some View {
-        let g = ledger.copies
+        let g = ledger.copies + ledger.maybeCopies
         if !g.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text(g.count == 1 ? "1 payment is in here twice" : "\(g.count) payments are in here twice").font(.headline)
+                Text(g.count == 1 ? "1 payment may be in here twice" : "\(g.count) payments may be in here twice").font(.headline)
                 Text("Same minute, same amount, same name.").font(.subheadline).foregroundStyle(.secondary)
                 Button { showCopies = true } label: { Text("Check and remove").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 28) }.buttonStyle(.borderedProminent).accessibilityIdentifier("copies")
             }.frame(maxWidth: .infinity, alignment: .leading).card()
+        }
+    }
+
+    // MARK: Categories
+
+    /// Where the money went, biggest first, as in Fin.
+    @ViewBuilder private func categoriesCard(_ all: [Txn], _ picked: String?) -> some View {
+        let sums = ledger.byCategory(all, income: show == .in), top = max(1, sums.first?.cents ?? 1)
+        let shown = sums.filter { picked == nil || $0.cat.id == picked }
+        if !shown.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text("Categories").font(.headline)
+                    Spacer()
+                    if picked != nil { Button("Show all") { withAnimation { onlyCategory = nil } }.font(.subheadline) }
+                    else if shown.count > 3 { Button(allCategories ? "Less" : "All \(shown.count)") { withAnimation { allCategories.toggle() } }.font(.subheadline) }
+                }
+                ForEach(allCategories || picked != nil ? shown : Array(shown.prefix(3))) { s in
+                    Button { haptic(.soft); withAnimation { onlyCategory = picked == nil ? s.cat.id : nil } } label: {
+                        HStack(spacing: 12) {
+                            Text(s.cat.emoji).font(.title3).frame(width: 38, height: 38).background(ledger.color(s.cat).opacity(0.22), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                            VStack(spacing: 6) {
+                                HStack { Text(s.cat.name).lineLimit(1); Spacer(minLength: 6); Text(ledger.money(s.cents)).monospacedDigit().fixedSize() }.font(.subheadline.weight(.medium))
+                                Bar(value: Double(s.cents) / Double(top), color: ledger.color(s.cat))
+                            }
+                        }.contentShape(Rectangle())
+                    }.buttonStyle(.plain).accessibilityIdentifier("home-category").accessibilityHint(picked == nil ? "Shows only this category" : "Shows everything again")
+                }
+            }.card()
         }
     }
 

@@ -177,19 +177,37 @@ struct CopiesView: View {
     @EnvironmentObject var ledger: Ledger
     @Environment(\.dismiss) private var dismiss
     @State private var keep = Set<String>()
+    /// Copies in two categories: only removed when you turn them on.
+    @State private var also = Set<String>()
+    private func categories(_ g: CopyGroup) -> String { g.txns.compactMap { ledger.category($0.categoryID)?.name }.joined(separator: " and ") }
     var body: some View {
-        let groups = ledger.copies, going = groups.filter { !keep.contains($0.id) }
+        let sure = ledger.copies, maybe = ledger.maybeCopies, groups = sure + maybe
+        let keep = self.keep.union(maybe.map(\.id).filter { !also.contains($0) })
+        let going = groups.filter { !keep.contains($0.id) }
         let n = going.reduce(0) { $0 + $1.extra.count }, sum = going.reduce(0) { $0 + $1.txns[0].signedNet * $1.extra.count }
         NavigationStack {
             VStack(spacing: 0) {
                 List {
                     Section {
-                        ForEach(groups) { g in
-                            Toggle(isOn: Binding(get: { !keep.contains(g.id) }, set: { one in if one { keep.remove(g.id) } else { keep.insert(g.id) } })) {
+                        ForEach(sure) { g in
+                            Toggle(isOn: Binding(get: { !keep.contains(g.id) }, set: { one in if one { self.keep.remove(g.id) } else { self.keep.insert(g.id) } })) {
                                 CopyLabel(name: g.txns[0].name, category: ledger.category(g.txns[0].categoryID)?.name ?? "No name", date: g.txns[0].date, amount: g.txns[0].signedNet, count: g.txns.count)
                             }
                         }
                     } footer: { Text("On = keep only one. Turn it off if you really paid twice, and Sou won't ask again. Copies you remove stay away when you import again.") }
+                    if !maybe.isEmpty {
+                        Section {
+                            ForEach(maybe) { g in
+                                Toggle(isOn: Binding(get: { also.contains(g.id) }, set: { one in if one { also.insert(g.id) } else { also.remove(g.id) } })) {
+                                    VStack(alignment: .leading, spacing: 0) {
+                                        CopyLabel(name: g.txns[0].name, category: "", date: g.txns[0].date, amount: g.txns[0].signedNet, count: g.txns.count)
+                                        Text(categories(g)).font(.caption).foregroundStyle(.secondary)
+                                    }
+                                }
+                            }
+                        } header: { Text("Twice, in different categories").textCase(nil) }
+                        footer: { Text("Maybe one payment, maybe two. Turn it on to keep only one\(maybe.first?.category.flatMap { ledger.category($0)?.name }.map { ", in \($0)" } ?? "").") }
+                    }
                 }
                 VStack(spacing: 6) {
                     Button { ledger.removeCopies(groups, keep: keep); dismiss() } label: {
