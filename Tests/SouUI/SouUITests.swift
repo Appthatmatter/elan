@@ -13,6 +13,7 @@ final class SouUITests: XCTestCase {
     private func shot(_ n: String) { usleep(500_000); let a = XCTAttachment(screenshot: app.screenshot()); a.name = n; a.lifetime = .keepAlways; add(a) }
     private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
     private func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) { let e = any(id); XCTAssertTrue(e.waitForExistence(timeout: 12), id, file: file, line: line); if e.exists { e.tap() } }
+    private func trace() -> String { ((try? String(contentsOfFile: "/tmp/sou-trace.txt", encoding: .utf8)) ?? "nothing").replacingOccurrences(of: "\n", with: " > ") }
     private func tab(_ n: String) { app.tabBars.buttons[n].tap() }
 
     func testImportFromStartToFinish() {
@@ -87,10 +88,10 @@ final class SouUITests: XCTestCase {
         tab("Settings")
         if #available(iOS 16.4, *) { app.open(URL(string: "sou://add?type=income")!) }
         XCTAssertTrue(any("key-1").waitForExistence(timeout: 15), "while running")
-        shot("40-from-link")
+        shot("40-from-link"); print("IMPORT trace A " + trace())
         app.terminate()
         if #available(iOS 16.4, *) { app.open(URL(string: "sou://add")!) }
         XCTAssertTrue(any("key-1").waitForExistence(timeout: 20), "from closed")
-        shot("41-from-closed")
+        shot("41-from-closed"); print("IMPORT trace B " + trace())
     }
 }

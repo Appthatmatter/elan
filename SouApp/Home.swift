@@ -99,16 +99,17 @@ struct HomeView: View {
         .confirmationDialog("Delete \(selected.count) entries?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete \(selected.count)", role: .destructive) { ledger.delete(selected); selected = []; selecting = false }
         }
-        .onChange(of: ledger.quickAdd) { _ in openQuick() }
-        .onAppear(perform: openQuick)
+        .task(id: ledger.quickAdd) { await openQuick() }
     }
 
-    private func openQuick() {
+    /// Runs when Home appears and each time a link, a shortcut or a quick action asks for a new entry.
+    private func openQuick() async {
         guard let i = ledger.quickAdd else { return }
-        ledger.quickAdd = nil
+        Incoming.trace("home sees it")
         searching = false
-        sheet = nil
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { sheet = EntryRequest(income: i) }
+        if sheet != nil { sheet = nil; try? await Task.sleep(nanoseconds: 600_000_000) }
+        sheet = EntryRequest(income: i)
+        ledger.quickAdd = nil
     }
 
     private var list: [Txn] {

@@ -13,7 +13,15 @@ enum Incoming {
     static func open(_ url: URL) {
         if let l = last, l.url == url, Date().timeIntervalSince(l.at) < 3 { return }
         last = (url, Date())
+        trace("got \(url.absoluteString)")
         if url.scheme == "sou" { quick(url.query?.contains("income") ?? false) } else { Ledger.shared.startImport(url) }
+    }
+
+    static func trace(_ s: String) {
+        #if TESTING
+        let f = URL(fileURLWithPath: "/tmp/sou-trace.txt"), old = (try? String(contentsOf: f, encoding: .utf8)) ?? ""
+        try? (old + s + "\n").write(to: f, atomically: true, encoding: .utf8)
+        #endif
     }
 
     /// Home first, then the entry sheet: a sheet can't open on a tab that isn't on screen yet.
@@ -34,6 +42,7 @@ final class SouAppDelegate: NSObject, UIApplicationDelegate {
 }
 final class SouSceneDelegate: NSObject, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        Incoming.trace("scene connects, \(options.urlContexts.count) links")
         options.urlContexts.forEach { Incoming.open($0.url) }
     }
     func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
@@ -61,7 +70,7 @@ struct SouApp: App {
             }
             .environmentObject(ledger)
             .tint(Look.accent(ledger))
-            .onOpenURL { Incoming.open($0) }
+            .onOpenURL { Incoming.trace("onOpenURL"); Incoming.open($0) }
             .onReceive(NotificationCenter.default.publisher(for: .souQuickAction)) { n in quick((n.object as? String)?.hasSuffix("income") ?? false) }
             .sheet(item: $ledger.importing) { _ in ImportSheet().environmentObject(ledger).tint(Look.accent(ledger)) }
             .alert("Sou", isPresented: Binding(get: { ledger.notice != nil }, set: { if !$0 { ledger.notice = nil } })) {
