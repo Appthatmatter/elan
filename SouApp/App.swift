@@ -132,7 +132,7 @@ struct MainTabs: View {
             BudgetsView().tabItem { Label("Budgets", systemImage: "target") }.tag(2)
             SettingsView().tabItem { Label("Settings", systemImage: "gearshape.fill") }.tag(3)
         }
-        .overlay(alignment: .bottom) { ToastView().padding(.bottom, ledger.tab == 0 ? 132 : 62) }
+        .overlay(alignment: .bottom) { ToastView().padding(.bottom, ledger.tab == 0 ? 120 : 62) }
     }
 }
 

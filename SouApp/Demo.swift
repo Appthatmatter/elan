@@ -28,6 +28,12 @@ enum Demo {
         d.settings.budget = 320_000
         d.pins = ["Sam"]
         d.txns.append(Txn(cents: 1847, isIncome: false, categoryID: d.findOrCreateCategory("Other", income: false), note: "NOODLE BAR 214", date: now, review: true))
+        if ProcessInfo.processInfo.environment["SOU_COPIES"] != nil {
+            for (n, c, days) in [("Car insurance", 38_680, 1), ("Home insurance", 3093, 2), ("AI subscription", 3164, 3)] {
+                let at = Calendar.current.startOfDay(for: now).addingTimeInterval(Double(-days * 86_400 + 9000))
+                for _ in 0..<2 { d.txns.append(Txn(cents: c, isIncome: false, categoryID: d.findOrCreateCategory("Bills", income: false), note: n, date: at)) }
+            }
+        }
         d.dropUnusedDefaults()
         return d
     }
@@ -41,6 +47,8 @@ enum Demo {
     2026-05-02T14:00:00Z,Insurance settlement,Car,"13,019.75",CAD,CAD,1.00,-,-
     2026-05-02T15:00:00Z,Car wash,Car,-20,CAD,CAD,1.00,-,-
     2026-05-03T15:00:00Z,Car wash,Car,-20,CAD,CAD,1.00,-,-
+    2026-04-09T13:03:00Z,Phone bill,Phone,-55.24,CAD,CAD,1.00,-,-
+    2026-04-09T13:03:00Z,Phone bill,Phone,-55.24,CAD,CAD,1.00,-,-
     """
 }
 #endif

@@ -134,6 +134,10 @@ struct SouData: Codable {
     var settings = SouSettings()
     /// Words you follow in Insights ("Uber", a person's name…).
     var pins: [String] = []
+    /// Imported rows you deleted in Sou: how many entries of that row may stay (0 = none). The next import leaves the rest out.
+    var limits: [String: Int] = [:]
+    /// Identical entries you looked at and wanted to keep, and how many of them.
+    var kept: [String: Int] = [:]
 
     init() {}
     init(from d: Decoder) throws {
@@ -145,7 +149,25 @@ struct SouData: Codable {
         recurring = (try? c.decode([Recurring].self, forKey: .recurring)) ?? []
         settings = (try? c.decode(SouSettings.self, forKey: .settings)) ?? SouSettings()
         pins = (try? c.decode([String].self, forKey: .pins)) ?? []
+        limits = (try? c.decode([String: Int].self, forKey: .limits)) ?? [:]
+        kept = (try? c.decode([String: Int].self, forKey: .kept)) ?? [:]
         if version < 2 { upgradeToV2() }
+    }
+
+    /// Deletes entries and remembers it, so importing the same file again doesn't bring them back.
+    mutating func remove(_ ids: Set<String>) {
+        let prints = Set(txns.filter { ids.contains($0.id) }.compactMap { $0.importKey.map(Importer.rowPrint) })
+        txns.removeAll { ids.contains($0.id) }
+        guard !prints.isEmpty else { return }
+        var n: [String: Int] = [:]
+        for i in txns.indices {
+            guard let k = txns[i].importKey else { continue }
+            let p = Importer.rowPrint(k)
+            guard prints.contains(p) else { continue }
+            txns[i].importKey = "\(p)#\(n[p, default: 0])"
+            n[p, default: 0] += 1
+        }
+        for p in prints { limits[p] = n[p] ?? 0 }
     }
 
     /// Version 1 counted every money-in inside a spending category as a refund, which hid settlements and rebates from
@@ -218,13 +240,24 @@ enum Palette {
     ]
 }
 
+/// The same entry more than once: same minute, amount, name and category.
+struct CopyGroup: Identifiable {
+    let id: String
+    let txns: [Txn]
+    /// Everything but one. The one that stays has your note or photo, if there is one.
+    var extra: [String] {
+        let stay = txns.first { $0.memo != nil || $0.receipt != nil } ?? txns[0]
+        return txns.map(\.id).filter { $0 != stay.id }
+    }
+}
+
 // MARK: - Store
 
 @MainActor
 final class Ledger: ObservableObject {
     static let shared = Ledger()
 
-    @Published private(set) var data: SouData { didSet { cache = nil } }
+    @Published private(set) var data: SouData { didSet { cache = nil; copyCache = nil } }
     @Published var notice: String?
     @Published var toast: Toast?
     @Published var importing: ImportStage?
@@ -238,6 +271,7 @@ final class Ledger: ObservableObject {
     private let queue = DispatchQueue(label: "sou.save", qos: .userInitiated)
     private var undoStack: [SouData] = []
     private var cache: Cache?
+    private var copyCache: [CopyGroup]?
     /// The file exists but couldn't be read (rare): never write over it.
     private var readOnly = false
 
@@ -486,7 +520,30 @@ final class Ledger: ObservableObject {
     }
     func delete(_ ids: Set<String>) {
         let n = ids.count, one = data.txns.first { ids.contains($0.id) }
-        change(n == 1 ? "Deleted \(one.map { $0.name.isEmpty ? money($0.cents) : $0.name } ?? "")" : "Deleted \(n) entries") { $0.txns.removeAll { ids.contains($0.id) } }
+        change(n == 1 ? "Deleted \(one.map { $0.name.isEmpty ? money($0.cents) : $0.name } ?? "")" : "Deleted \(n) entries") { $0.remove(ids) }
+    }
+
+    /// Entries that are the same down to the minute. Two people tapping a bus card in the same minute are left alone.
+    var copies: [CopyGroup] {
+        if let c = copyCache { return c }
+        var g: [String: [Txn]] = [:]
+        for t in data.txns {
+            let p = t.importKey.map(Importer.rowPrint) ?? Importer.print(t.date, t.isIncome ? t.cents : -t.cents, t.note, category(t.categoryID)?.name ?? "")
+            g[p, default: []].append(t)
+        }
+        let out = g.filter { p, l in l.count > max(1, data.kept[p] ?? 0) && !Importer.mayRepeat(l[0].note, l[0].cents) }
+            .map { CopyGroup(id: $0.key, txns: $0.value) }.sorted { $0.txns[0].date > $1.txns[0].date }
+        copyCache = out
+        return out
+    }
+
+    /// Keeps one entry of each group; the groups in `keep` stay as they are and aren't asked about again.
+    func removeCopies(_ groups: [CopyGroup], keep: Set<String>) {
+        let ids = Set(groups.filter { !keep.contains($0.id) }.flatMap(\.extra))
+        change(ids.isEmpty ? "Kept them all" : "Removed \(ids.count) cop\(ids.count == 1 ? "y" : "ies")") { d in
+            for g in groups where keep.contains(g.id) { d.kept[g.id] = g.txns.count }
+            d.remove(ids)
+        }
     }
     func edit(_ ids: Set<String>, _ toast: String, _ body: (inout Txn) -> Void) {
         change(toast) { d in for i in d.txns.indices where ids.contains(d.txns[i].id) { body(&d.txns[i]) } }

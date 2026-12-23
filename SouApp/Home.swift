@@ -72,6 +72,7 @@ struct HomeView: View {
     @State private var selected = Set<String>()
     @State private var confirmDelete = false
     @State private var searching = false
+    @State private var showCopies = false
 
     enum Show { case all, out, `in` }
     struct EntryRequest: Identifiable { let id = UUID(); var existing: Txn?; var day: Date?; var income = false; var template: Txn? }
@@ -99,6 +100,7 @@ struct HomeView: View {
         .confirmationDialog("Delete \(selected.count) entries?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete \(selected.count)", role: .destructive) { ledger.delete(selected); selected = []; selecting = false }
         }
+        .sheet(isPresented: $showCopies) { CopiesView() }
         .task(id: ledger.quickAdd) { await openQuick() }
     }
 
@@ -127,14 +129,16 @@ struct HomeView: View {
             ZStack(alignment: .bottom) {
                 page.id("\(kindRaw)\(period.start.timeIntervalSince1970)")
                     .transition(.asymmetric(insertion: .move(edge: forward ? .trailing : .leading), removal: .move(edge: forward ? .leading : .trailing)))
-                if selecting { bulkBar } else {
-                    Button { haptic(.medium); sheet = EntryRequest(day: kind == .day ? period.start : nil) } label: {
-                        Image(systemName: "plus").font(.title.weight(.semibold)).foregroundColor(.white).frame(width: 62, height: 62)
-                            .background(Look.accent(ledger), in: Circle()).shadow(color: .black.opacity(0.22), radius: 8, y: 4)
-                    }
-                    .padding(.bottom, 10).accessibilityLabel("Add entry").accessibilityIdentifier("add")
-                }
+                if selecting { bulkBar }
             }.clipped()
+            // Its own row, so it never covers a name or an amount.
+            if !selecting {
+                Button { haptic(.medium); sheet = EntryRequest(day: kind == .day ? period.start : nil) } label: {
+                    Label("Add", systemImage: "plus").font(.headline).foregroundColor(.white).frame(maxWidth: .infinity, minHeight: 48)
+                        .background(Look.accent(ledger), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
+                .padding(.horizontal, 16).padding(.bottom, 8).accessibilityLabel("Add entry").accessibilityIdentifier("add")
+            }
         }
     }
 
@@ -143,17 +147,18 @@ struct HomeView: View {
         return ScrollView {
             LazyVStack(spacing: 12) {
                 summary(all)
+                copiesCard
                 ReviewCard { sheet = EntryRequest(existing: $0) }
                 if period.isNow, show == .all { UpcomingCard() }
                 if kind == .month { calendarCard(all) }
                 if kind == .year {
                     YearMonths(year: period.start) { m in kindRaw = PeriodKind.month.rawValue; go(to: m) }
                 } else if items.isEmpty {
-                    Text(show == .all ? "Nothing here. Tap + to add an entry." : "None in this period.").foregroundStyle(.secondary).padding(.vertical, 40)
+                    Text(show == .all ? "Nothing here. Tap Add to start." : "None in this period.").foregroundStyle(.secondary).padding(.vertical, 40)
                 } else {
                     ForEach(byDay(items)) { g in group(g) }
                 }
-                Color.clear.frame(height: 84)
+                Color.clear.frame(height: selecting ? 84 : 8)
             }.padding(.horizontal, 16).padding(.top, 4)
         }
         .simultaneousGesture(DragGesture(minimumDistance: 30).onEnded { v in
@@ -164,6 +169,17 @@ struct HomeView: View {
 
     private func step(_ n: Int) { let p = period.moved(n); forward = n > 0; haptic(.soft); withAnimation(.easeOut(duration: 0.22)) { anchor = p.isNow ? Date() : p.start.addingTimeInterval(3600) } }
     private func go(to d: Date) { forward = d > anchor; withAnimation(.easeOut(duration: 0.22)) { anchor = d } }
+
+    @ViewBuilder private var copiesCard: some View {
+        let g = ledger.copies
+        if !g.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(g.count == 1 ? "1 payment is in here twice" : "\(g.count) payments are in here twice").font(.headline)
+                Text("Same minute, same amount, same name.").font(.subheadline).foregroundStyle(.secondary)
+                Button { showCopies = true } label: { Text("Check and remove").font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 28) }.buttonStyle(.borderedProminent).accessibilityIdentifier("copies")
+            }.frame(maxWidth: .infinity, alignment: .leading).card()
+        }
+    }
 
     // MARK: Summary
 

@@ -27,8 +27,9 @@ final class SouTests: XCTestCase {
         return ("Date,Name,Category,Amount,Source Currency,Target Currency,Conversion Rate,Latitude,Longitude\n" + lines.joined(separator: "\n") + "\n", cents)
     }
 
-    func run(_ csv: String, into d: SouData, fresh: Bool = false, set: (inout ImportPlan) -> Void = { _ in }) -> (data: SouData, plan: ImportPlan, result: ImportResult) {
+    func run(_ csv: String, into d: SouData, fresh: Bool = false, keepCopies: Bool = true, set: (inout ImportPlan) -> Void = { _ in }) -> (data: SouData, plan: ImportPlan, result: ImportResult) {
         var p = Importer.plan(Importer.parse(csv), name: "fin.csv", into: d)
+        if keepCopies { p = Importer.plan(p.source, name: "fin.csv", into: d, keep: Set(p.copies.map(\.id))) }
         set(&p)
         let r = Importer.apply(p, to: d, fresh: fresh)
         return (r.data, p, r.result)
@@ -122,6 +123,59 @@ final class SouTests: XCTestCase {
         // Starting over gives exactly the file too.
         let f = run(csv, into: d, fresh: true)
         XCTAssertEqual(f.data.txns.count, 400); XCTAssertTrue(f.result.matches)
+    }
+
+    /// Fin's export has some repeating bills twice, down to the minute.
+    func testBillsThatFinExportsTwice() {
+        let head = "Date,Name,Category,Amount\n"
+        let once = ["2026-10-08T08:07:00Z,Car loan,Car,-177", "2026-12-08T09:07:00Z,Car loan,Car,-177", "2026-12-24T07:28:00Z,Car insurance,Car,-386.8", "2026-09-13T06:58:00Z,Phone,Phone,-46.33", "2026-12-09T10:00:00Z,,Travel,-3.3", "2026-12-09T10:00:00Z,,Travel,-3.3"]
+        let csv = head + (once + [once[1], once[2], once[3], once[3]]).joined(separator: "\n")
+        let clean = 17_700 * 2 + 38_680 + 4633 + 660
+
+        // A first import keeps one of each bill, but both bus taps, and says so.
+        let a = run(csv, into: SouData(), keepCopies: false)
+        XCTAssertEqual(a.plan.copies.count, 4); XCTAssertEqual(a.plan.copyCount, 4)
+        XCTAssertEqual(a.data.txns.count, 6); XCTAssertEqual(a.result.leftOut, 4); XCTAssertTrue(a.result.matches)
+        XCTAssertEqual(Ledger.totals(a.data.txns).expense, clean)
+        let again = run(csv, into: Ledger.decode(Ledger.encode(a.data)!)!, keepCopies: false)
+        XCTAssertTrue(again.plan.nothingToDo); XCTAssertTrue(again.plan.copies.isEmpty); XCTAssertEqual(again.data.txns.count, 6)
+
+        // Someone who has them already (imported with Sou 2.0): found without a file, removed, and they stay away.
+        let l = ledger()
+        var old = run(csv, into: SouData()).data
+        old.kept = [:]
+        l.change { $0 = old }
+        XCTAssertEqual(l.data.txns.count, 10); XCTAssertEqual(l.copies.count, 3)
+        l.removeCopies(l.copies, keep: [])
+        XCTAssertEqual(l.data.txns.count, 6); XCTAssertTrue(l.copies.isEmpty); XCTAssertEqual(Ledger.totals(l.data.txns).expense, clean)
+        let next = run(csv + "\n2026-12-26T10:00:00Z,New,Car,-5", into: l.data, keepCopies: false)
+        XCTAssertEqual(next.plan.new.count, 1); XCTAssertEqual(next.plan.gone.count, 0); XCTAssertEqual(next.plan.changed.count, 0); XCTAssertEqual(next.data.txns.count, 7)
+        // Fin repairs its export: the one that's left stays.
+        XCTAssertEqual(run(head + once.joined(separator: "\n"), into: l.data, keepCopies: false).data.txns.count, 6)
+        l.undo()
+        XCTAssertEqual(l.data.txns.count, 10)
+
+        // Importing the same file over the copies cleans up too.
+        let over = run(csv, into: old, keepCopies: false)
+        XCTAssertEqual(over.plan.copyIDs.count, 4); XCTAssertEqual(over.plan.gone.count, 0); XCTAssertEqual(over.data.txns.count, 6); XCTAssertTrue(over.result.matches)
+        // "I really paid twice" is respected and not asked again.
+        let loan = l.copies.first { $0.txns[0].note == "Car loan" }!.id
+        l.removeCopies(l.copies, keep: [loan])
+        XCTAssertEqual(l.data.txns.count, 7); XCTAssertTrue(l.copies.isEmpty)
+        XCTAssertEqual(run(csv, into: l.data, keepCopies: false).data.txns.count, 7)
+        // Starting over with the file gives the clean list.
+        XCTAssertEqual(run(csv, into: old, fresh: true, keepCopies: false).data.txns.count, 6)
+    }
+
+    func testDeletedStaysDeleted() {
+        let csv = "Date,Name,Category,Amount\n2026-05-01T10:00:00Z,Cafe,Food,-3\n2026-05-01T10:00:00Z,Cafe,Food,-3\n2026-05-02T10:00:00Z,Shoes,Shopping,-80\n"
+        let l = ledger()
+        l.change { $0 = self.run(csv, into: SouData()).data }
+        l.delete([l.data.txns.first { $0.note == "Shoes" }!.id])
+        l.delete([l.data.txns.first { $0.note == "Cafe" }!.id])
+        let r = run(csv, into: l.data, keepCopies: false)
+        XCTAssertTrue(r.plan.nothingToDo); XCTAssertEqual(r.data.txns.count, 1); XCTAssertTrue(r.result.matches); XCTAssertEqual(r.result.leftOut, 2)
+        XCTAssertEqual(run(csv, into: l.data, fresh: true).data.txns.count, 3, "starting over brings them back")
     }
 
     func testAPartialFileCannotEmptySou() {

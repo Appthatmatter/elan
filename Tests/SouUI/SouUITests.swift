@@ -33,12 +33,25 @@ final class SouUITests: XCTestCase {
         XCTAssertTrue(any("confirm-import").waitForExistence(timeout: 20))
         shot("02-import-plan")
         tap("confirm-import")
-        XCTAssertTrue(app.staticTexts["Every row is in Sou"].waitForExistence(timeout: 20))
+        XCTAssertTrue(any("left-out").waitForExistence(timeout: 20))
         shot("03-import-done")
         tap("import-done")
         tab("Settings"); tap("settings-import")
         XCTAssertTrue(app.staticTexts["Sou is already up to date"].waitForExistence(timeout: 20))
         shot("04-import-again")
+    }
+
+    func testCopiesAreFoundAndRemoved() {
+        launch(demo: true, ["SOU_COPIES": "1"])
+        XCTAssertTrue(any("copies").waitForExistence(timeout: 60))
+        month(); shot("05-copies-card")
+        tap("copies")
+        XCTAssertTrue(any("remove-copies").waitForExistence(timeout: 10))
+        shot("06-copies")
+        tap("remove-copies")
+        XCTAssertTrue(app.staticTexts["Removed 3 copies"].waitForExistence(timeout: 6))
+        XCTAssertFalse(any("copies").exists)
+        shot("07-copies-gone")
     }
 
     func testAddEditUndo() {

@@ -2,12 +2,13 @@ import Foundation
 
 // MARK: - Reading a file and working out what changed
 //
-// Rule 1: every row of the file is one entry. Identical rows (two bus taps in the same minute) stay separate.
+// Rule 1: every row of the file is one entry. Rows that are identical down to the minute are shown before importing: Fin's
+//         export contains repeating bills twice, so one of each is kept unless you say otherwise. Nothing is left out silently.
 // Rule 2: importing again never doubles anything. Each imported entry remembers its row: minute, amount, name, category
 //         and "#n" for the n-th identical row.
 // Rule 3: a row that is already in Sou in another form (typed by hand, or added by a repeating entry a few hours apart)
 //         is joined to that entry instead of being added a second time.
-// Rule 4: what you change in Sou stays changed. What you change in Fin is updated.
+// Rule 4: what you change or delete in Sou stays that way. What you change in Fin is updated.
 
 struct ImportRow {
     let date: Date
@@ -30,7 +31,18 @@ struct ParsedFile {
 
 struct ImportPlan {
     let fileName: String
+    /// The rows that count: without copies and without rows you deleted in Sou.
     let file: ParsedFile
+    /// Everything in the file.
+    let source: ParsedFile
+    /// Rows the file has more than once, down to the minute.
+    var copies: [RepeatedRow] = []
+    /// The ones to keep as often as the file has them.
+    var keep = Set<String>()
+    /// Copies that are in Sou already and go away.
+    var copyIDs: [String] = []
+    var copyCount: Int { copies.reduce(0) { $0 + (keep.contains($1.id) ? 0 : $1.count - 1) } }
+    var leftOut: Int { source.rows.count - file.rows.count }
     /// (entry id, row index)
     var same: [(String, Int)] = []
     var joined: [(String, Int)] = []
@@ -47,7 +59,13 @@ struct ImportPlan {
 
     var first: Date? { file.rows.map(\.date).min() }
     var last: Date? { file.rows.map(\.date).max() }
-    var nothingToDo: Bool { new.isEmpty && changed.isEmpty && joined.isEmpty && gone.isEmpty && extras.isEmpty }
+    var nothingToDo: Bool { new.isEmpty && changed.isEmpty && joined.isEmpty && gone.isEmpty && extras.isEmpty && copyIDs.isEmpty }
+}
+
+struct RepeatedRow: Identifiable {
+    let id: String
+    let row: ImportRow
+    let count: Int
 }
 
 struct ImportResult {
@@ -58,6 +76,8 @@ struct ImportResult {
     let storedRows: Int, storedIncome: Int, storedExpense: Int
     /// Amounts you changed in Sou on purpose (a marked return, for example).
     let edited: Int
+    /// Rows of the file that were left out: copies, and entries you deleted in Sou.
+    let leftOut: Int
     var complete: Bool { rows == storedRows }
     var matches: Bool { complete && income == storedIncome && expense == storedExpense }
 }
@@ -171,6 +191,12 @@ enum Importer {
         return out
     }
 
+    /// The key without "#n": the same for identical rows.
+    static func rowPrint(_ key: String) -> String { key.lastIndex(of: "#").map { String(key[..<$0]) } ?? key }
+    private static func rowNumber(_ key: String) -> Int { key.lastIndex(of: "#").flatMap { Int(key[key.index(after: $0)...]) } ?? 0 }
+    /// Small amounts without a name (two bus taps in the same minute) can really happen twice.
+    static func mayRepeat(_ name: String, _ cents: Int) -> Bool { name.trimmingCharacters(in: .whitespaces).isEmpty && abs(cents) < 2000 }
+
     static func print(_ d: Date, _ cents: Int, _ name: String, _ cat: String) -> String {
         "\(Int(d.timeIntervalSince1970 / 60))|\(cents)|\(name.trimmingCharacters(in: .whitespaces).lowercased())|\(cat.trimmingCharacters(in: .whitespaces).lowercased())"
     }
@@ -255,8 +281,22 @@ enum Importer {
 
     // MARK: Comparing with what's in Sou (nothing is saved here)
 
-    static func plan(_ file: ParsedFile, name: String, into data: SouData) -> ImportPlan {
-        var p = ImportPlan(fileName: name, file: file)
+    /// `keep` = identical rows to import as often as the file has them; nil = Sou's suggestion.
+    static func plan(_ source: ParsedFile, name: String, into data: SouData, keep: Set<String>? = nil) -> ImportPlan {
+        var file = source
+        if !data.limits.isEmpty { file.rows.removeAll { r in data.limits[rowPrint(r.key)].map { rowNumber(r.key) >= $0 } ?? false } }
+        var count: [String: Int] = [:]
+        for r in file.rows where rowNumber(r.key) > 0 { let k = rowPrint(r.key); count[k] = max(count[k] ?? 0, rowNumber(r.key) + 1) }
+        count = count.filter { $0.value > max(1, data.kept[$0.key] ?? 0) }
+        let copies = file.rows.filter { rowNumber($0.key) == 0 && count[rowPrint($0.key)] != nil }
+            .map { RepeatedRow(id: rowPrint($0.key), row: $0, count: count[rowPrint($0.key)]!) }.sorted { $0.row.date > $1.row.date }
+        let keeping = keep ?? Set(copies.filter { mayRepeat($0.row.name, $0.row.cents) }.map(\.id))
+        let single = Set(copies.map(\.id)).subtracting(keeping)
+        if !single.isEmpty { file.rows.removeAll { rowNumber($0.key) > 0 && single.contains(rowPrint($0.key)) } }
+
+        var p = ImportPlan(fileName: name, file: file, source: source, copies: copies, keep: keeping)
+        let double = Set(data.txns.indices.filter { i in data.txns[i].importKey.map { rowNumber($0) > 0 && single.contains(rowPrint($0)) } ?? false })
+        p.copyIDs = double.map { data.txns[$0].id }
         let cats = Dictionary(data.categories.map { ($0.id, $0.name) }, uniquingKeysWith: { a, _ in a })
         let cal = Calendar.current
         func days(_ d: Date) -> Int { Int((d.timeIntervalSince1970 + Double(cal.timeZone.secondsFromGMT(for: d))) / 86_400) }
@@ -314,7 +354,7 @@ enum Importer {
         }
         // 5. Imported before but not in the file any more: edited in Fin (it has a close match) or deleted there.
         if let a = p.first, let b = p.last {
-            var gone = data.txns.indices.filter { data.txns[$0].importKey != nil && !matched.contains($0) && data.txns[$0].date >= a && data.txns[$0].date <= b }
+            var gone = data.txns.indices.filter { data.txns[$0].importKey != nil && !matched.contains($0) && !double.contains($0) && data.txns[$0].date >= a && data.txns[$0].date <= b }
             func pair(_ rule: (Txn, ImportRow, [Substring]) -> Bool) {
                 open = open.filter { r in
                     guard let g = gone.firstIndex(where: { rule(data.txns[$0], file.rows[r], data.txns[$0].importKey!.split(separator: "|", omittingEmptySubsequences: false)) }) else { return true }
@@ -352,8 +392,16 @@ enum Importer {
 
     // MARK: Applying it
 
-    static func apply(_ p: ImportPlan, to old: SouData, fresh: Bool = false) -> (data: SouData, result: ImportResult) {
-        var d = old
+    static func apply(_ plan: ImportPlan, to old: SouData, fresh: Bool = false) -> (data: SouData, result: ImportResult) {
+        var d = old, p = plan
+        if fresh {
+            // Starting over also brings back what you deleted.
+            var empty = SouData()
+            empty.kept = old.kept
+            p = Importer.plan(plan.source, name: plan.fileName, into: empty, keep: plan.keep)
+            d.limits = [:]
+        }
+        for c in p.copies { if p.keep.contains(c.id) { d.kept[c.id] = c.count } else { d.limits[c.id] = 1 } }
         let rows = p.file.rows
         var added = 0, updated = 0
         var cache: [String: String] = [:]
@@ -396,7 +444,7 @@ enum Importer {
             d.txns[i].cents = abs(row.cents); d.txns[i].isIncome = row.cents > 0; d.txns[i].note = row.name; d.txns[i].date = row.date; d.txns[i].importKey = row.key
             updated += 1
         }
-        var drop = Set<String>()
+        var drop = Set(p.copyIDs)
         if p.removeGone { drop.formUnion(p.gone) }
         if p.removeExtras { drop.formUnion(p.extras) }
         d.txns.removeAll { drop.contains($0.id) }
@@ -412,7 +460,7 @@ enum Importer {
         let edited = mine.filter { cents[$0.importKey!] != ($0.isIncome ? $0.cents : -$0.cents) }.count
         return ImportResult(fileName: p.fileName, rows: p.file.rows.count, added: added, updated: updated, removed: removed, own: d.txns.count - mine.count,
                             income: p.file.income, expense: p.file.expense, storedRows: mine.count,
-                            storedIncome: mine.reduce(0) { $0 + ($1.isIncome ? $1.cents : 0) }, storedExpense: mine.reduce(0) { $0 + ($1.isIncome ? 0 : $1.cents) }, edited: edited)
+                            storedIncome: mine.reduce(0) { $0 + ($1.isIncome ? $1.cents : 0) }, storedExpense: mine.reduce(0) { $0 + ($1.isIncome ? 0 : $1.cents) }, edited: edited, leftOut: p.leftOut)
     }
 }
 

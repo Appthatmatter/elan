@@ -39,9 +39,19 @@ private struct PlanView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(nothing ? "Sou is already up to date" : ledger.data.txns.isEmpty ? "\(f.rows.count.formatted()) entries, ready to import" : "\(changes) change\(changes == 1 ? "" : "s") to bring in")
                             .font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
-                        if let a = plan.first, let b = plan.last { Text("\(f.rows.count.formatted()) rows, \(a.formatted(date: .abbreviated, time: .omitted)) to \(b.formatted(date: .abbreviated, time: .omitted))").foregroundStyle(.secondary) }
+                        if let a = plan.first, let b = plan.last { Text("\(plan.source.rows.count.formatted()) rows\(plan.leftOut > 0 ? ", \(plan.leftOut) left out" : ""), \(a.formatted(date: .abbreviated, time: .omitted)) to \(b.formatted(date: .abbreviated, time: .omitted))").foregroundStyle(.secondary) }
                     }.padding(.vertical, 4)
                     row("Money in", ledger.money(f.income)); row("Money out", ledger.money(f.expense))
+                }
+                if !plan.copies.isEmpty {
+                    Section {
+                        ForEach(plan.copies) { c in
+                            Toggle(isOn: Binding(get: { !plan.keep.contains(c.id) }, set: { one in choose(c.id, one) })) {
+                                CopyLabel(name: c.row.name, category: c.row.category, date: c.row.date, amount: c.row.cents, count: c.count)
+                            }
+                        }
+                    } header: { Text(plan.copies.count == 1 ? "In the file more than once" : "\(plan.copies.count) are in the file more than once").textCase(nil) }
+                    footer: { Text("Same minute, amount and name. On = Sou keeps only one. Turn it off if you really paid twice.") }
                 }
                 if !ledger.data.txns.isEmpty {
                     Section {
@@ -75,7 +85,15 @@ private struct PlanView: View {
         } message: { Text("Categories, budgets and repeating entries stay. A backup is made first.") }
     }
 
-    private var changes: Int { plan.new.count + plan.changed.count + plan.joined.count + (plan.removeGone ? plan.gone.count : 0) + (plan.removeExtras ? plan.extras.count : 0) }
+    private func choose(_ id: String, _ one: Bool) {
+        var k = plan.keep
+        if one { k.remove(id) } else { k.insert(id) }
+        var p = Importer.plan(plan.source, name: plan.fileName, into: ledger.data, keep: k)
+        p.removeGone = p.removeGone && plan.removeGone
+        p.removeExtras = p.removeExtras && plan.removeExtras
+        plan = p
+    }
+    private var changes: Int { plan.copyIDs.count + plan.new.count + plan.changed.count + plan.joined.count + (plan.removeGone ? plan.gone.count : 0) + (plan.removeExtras ? plan.extras.count : 0) }
     private func row(_ a: String, _ b: String) -> some View { HStack { Text(a); Spacer(); Text(b).monospacedDigit().foregroundStyle(.secondary) } }
     private func more(_ t: String, _ n: Int, _ rows: [ImportRow]) -> some View {
         DisclosureGroup {
@@ -102,7 +120,7 @@ private struct DoneView: View {
         let tidy = ledger.tidyItems().count
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Label(r.complete ? "Every row is in Sou" : "Some rows are missing", systemImage: r.complete ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                Label(r.complete ? (r.leftOut == 0 ? "Every row is in Sou" : "Import complete") : "Some rows are missing", systemImage: r.complete ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                     .font(.title2.bold()).foregroundStyle(r.complete ? Look.income : Look.over).accessibilityIdentifier("import-result")
                 VStack(spacing: 10) {
                     head("", "File", "Sou")
@@ -112,6 +130,7 @@ private struct DoneView: View {
                 }.card()
                 if r.edited > 0 { Text("\(r.edited) amount\(r.edited == 1 ? "" : "s") differ because you changed them in Sou. Your version was kept.").foregroundStyle(.secondary) }
                 Text(summary).foregroundStyle(.secondary)
+                if r.leftOut > 0 { Text("\(r.leftOut) row\(r.leftOut == 1 ? "" : "s") left out: copies in the file, or entries you deleted in Sou.").foregroundStyle(.secondary).accessibilityIdentifier("left-out") }
                 if tidy > 0 {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Sou noticed \(tidy) thing\(tidy == 1 ? "" : "s") to tidy").font(.headline)
@@ -137,6 +156,51 @@ private struct DoneView: View {
     private func head(_ a: String, _ b: String, _ c: String) -> some View { HStack { Text(a); Spacer(); Text(b).frame(width: 110, alignment: .trailing); Text(c).frame(width: 110, alignment: .trailing) }.font(.footnote).foregroundStyle(.secondary) }
     private func line(_ a: String, _ b: String, _ c: String, _ ok: Bool) -> some View {
         HStack { Text(a).lineLimit(1); Spacer(minLength: 4); Text(b).frame(width: 110, alignment: .trailing); Text(c).fontWeight(.semibold).foregroundStyle(ok ? Look.income : Look.warn).frame(width: 110, alignment: .trailing) }.font(.subheadline).monospacedDigit().lineLimit(1).minimumScaleFactor(0.8)
+    }
+}
+
+/// Name, moment and "$386.80 × 2".
+struct CopyLabel: View {
+    @EnvironmentObject var ledger: Ledger
+    let name: String, category: String, date: Date, amount: Int, count: Int
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(name.isEmpty ? category : name).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+            Text("\(ledger.money(amount, sign: true)) × \(count)").font(.subheadline.weight(.semibold)).monospacedDigit()
+            Text(date.formatted(date: .abbreviated, time: .shortened)).font(.caption).foregroundStyle(.secondary)
+        }.padding(.vertical, 2)
+    }
+}
+
+/// Entries that are in Sou more than once, down to the minute.
+struct CopiesView: View {
+    @EnvironmentObject var ledger: Ledger
+    @Environment(\.dismiss) private var dismiss
+    @State private var keep = Set<String>()
+    var body: some View {
+        let groups = ledger.copies, going = groups.filter { !keep.contains($0.id) }
+        let n = going.reduce(0) { $0 + $1.extra.count }, sum = going.reduce(0) { $0 + $1.txns[0].signedNet * $1.extra.count }
+        NavigationStack {
+            VStack(spacing: 0) {
+                List {
+                    Section {
+                        ForEach(groups) { g in
+                            Toggle(isOn: Binding(get: { !keep.contains(g.id) }, set: { one in if one { keep.remove(g.id) } else { keep.insert(g.id) } })) {
+                                CopyLabel(name: g.txns[0].name, category: ledger.category(g.txns[0].categoryID)?.name ?? "No name", date: g.txns[0].date, amount: g.txns[0].signedNet, count: g.txns.count)
+                            }
+                        }
+                    } footer: { Text("On = keep only one. Turn it off if you really paid twice, and Sou won't ask again. Copies you remove stay away when you import again.") }
+                }
+                VStack(spacing: 6) {
+                    Button { ledger.removeCopies(groups, keep: keep); dismiss() } label: {
+                        Text(n == 0 ? "Keep them all" : "Remove \(n) cop\(n == 1 ? "y" : "ies")").font(.headline).frame(maxWidth: .infinity, minHeight: 36)
+                    }.buttonStyle(.borderedProminent).accessibilityIdentifier("remove-copies")
+                    if n > 0 { Text("Together \(ledger.money(sum, sign: true)). You can undo it.").font(.footnote).foregroundStyle(.secondary) }
+                }.padding(16).background(.bar)
+            }
+            .navigationTitle("In here twice").navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+        }
     }
 }
 
