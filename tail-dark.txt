@@ -1,0 +1,40 @@
+    t =    41.92s     Check for interrupting elements affecting "search" Other
+    t =    42.16s     Synthesize event
+    t =    42.52s     Wait for io.github.elanfr.Sou to idle
+    t =    43.06s Waiting 12.0s for "search-field" Any to exist
+    t =    44.13s     Checking `Expect predicate `existsNoRetry == 1` for object "search-field" Any`
+    t =    44.13s         Checking existence of `"search-field" Any`
+    t =    45.41s Checking existence of `"search-field" Any`
+    t =    46.42s Tap "search-field" Any
+    t =    46.42s     Wait for io.github.elanfr.Sou to idle
+    t =    47.56s     Find the "search-field" Any
+    t =    50.25s     Check for interrupting elements affecting "search-field" TextField
+    t =    50.68s     Synthesize event
+    t =    51.03s     Wait for io.github.elanfr.Sou to idle
+    t =    51.04s Type 'sam' into Target Application 'io.github.elanfr.Sou'
+    t =    51.04s     Wait for io.github.elanfr.Sou to idle
+    t =    51.05s     Find the Target Application 'io.github.elanfr.Sou'
+    t =    51.59s     Check for interrupting elements affecting "Sou" Application
+    t =    52.34s     Synthesize event
+    t =    52.45s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    53.02s     Wait for io.github.elanfr.Sou to idle
+    t =    55.15s Find the Target Application 'io.github.elanfr.Sou'
+    t =    55.73s Added attachment named '23-search'
+    t =    55.74s Tear Down
+Test Case '-[SouUITests.SouUITests testPeriodsAndSearch]' passed (56.538 seconds).
+Test Suite 'SouUITests' passed at 2026-12-23 06:24:34.125.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 414.820 (414.827) seconds
+Test Suite 'SouUITests.xctest' passed at 2026-12-23 06:24:34.127.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 414.820 (414.833) seconds
+Test Suite 'All tests' passed at 2026-12-23 06:24:34.130.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 414.820 (414.839) seconds
+2026-12-23 06:24:36.570 xcodebuild[39173:103311] [MT] IDETestOperationsObserverDebug: 433.203 elapsed -- Testing started completed.
+2026-12-23 06:24:36.570 xcodebuild[39173:103311] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-23 06:24:36.570 xcodebuild[39173:103311] [MT] IDETestOperationsObserverDebug: 433.203 sec, +433.203 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/elan/elan/out-dark.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

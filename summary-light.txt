@@ -1,0 +1,38 @@
+	 Executed 21 tests, with 0 failures (0 unexpected) in 3.156 (3.234) seconds
+	 Executed 21 tests, with 0 failures (0 unexpected) in 3.156 (3.235) seconds
+	 Executed 21 tests, with 0 failures (0 unexpected) in 3.156 (3.238) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 359.424 (359.434) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 359.424 (359.440) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 359.424 (359.443) seconds
+** TEST SUCCEEDED **
+IMPORT 2038 rows in 120 ms
+IMPORT trace A scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > onOpenURL > got sou://add?type=income > scene gets 1 links > home sees it > 
+IMPORT trace B scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > onOpenURL > got sou://add?type=income > scene gets 1 links > home sees it > scene connects, 1 links > got sou://add > onOpenURL > home sees it > 
+SPEED 24 months of 12,000 entries: 304 ms
+Test Case '-[SouTests.SouTests testAPartialFileCannotEmptySou]' passed (0.211 seconds).
+Test Case '-[SouTests.SouTests testApplePayEntriesFindTheirCategory]' passed (0.041 seconds).
+Test Case '-[SouTests.SouTests testBillsThatFinExportsTwice]' passed (0.037 seconds).
+Test Case '-[SouTests.SouTests testCleansUpAfterOlderVersions]' passed (0.112 seconds).
+Test Case '-[SouTests.SouTests testDamagedFileFallsBackToTheBackup]' passed (0.015 seconds).
+Test Case '-[SouTests.SouTests testDeletedStaysDeleted]' passed (0.006 seconds).
+Test Case '-[SouTests.SouTests testEveryRowArrivesExactly]' passed (0.548 seconds).
+Test Case '-[SouTests.SouTests testExportComesBackTheSame]' passed (0.262 seconds).
+Test Case '-[SouTests.SouTests testFindsBills]' passed (0.015 seconds).
+Test Case '-[SouTests.SouTests testKeypad]' passed (0.017 seconds).
+Test Case '-[SouTests.SouTests testNextExportOnlyBringsWhatChanged]' passed (0.274 seconds).
+Test Case '-[SouTests.SouTests testOldFilesOpenAndAreUpgraded]' passed (0.006 seconds).
+Test Case '-[SouTests.SouTests testOtherFiles]' passed (0.015 seconds).
+Test Case '-[SouTests.SouTests testReceipts]' passed (0.024 seconds).
+Test Case '-[SouTests.SouTests testRefundsReturnsAndTotals]' passed (0.008 seconds).
+Test Case '-[SouTests.SouTests testRepeatDates]' passed (0.003 seconds).
+Test Case '-[SouTests.SouTests testRepeatingEntriesAndFinNeverDouble]' passed (0.006 seconds).
+Test Case '-[SouTests.SouTests testSameBillInTwoCategories]' passed (0.005 seconds).
+Test Case '-[SouTests.SouTests testSpeedWithYearsOfData]' passed (1.540 seconds).
+Test Case '-[SouTests.SouTests testTidy]' passed (0.008 seconds).
+Test Case '-[SouTests.SouTests testUndo]' passed (0.005 seconds).
+Test Case '-[SouUITests.SouUITests testAddEditUndo]' passed (173.215 seconds).
+Test Case '-[SouUITests.SouUITests testCopiesAreFoundAndRemoved]' passed (24.622 seconds).
+Test Case '-[SouUITests.SouUITests testImportFromStartToFinish]' passed (29.797 seconds).
+Test Case '-[SouUITests.SouUITests testLinkOpensANewEntry]' passed (37.476 seconds).
+Test Case '-[SouUITests.SouUITests testOtherTabs]' passed (44.175 seconds).
+Test Case '-[SouUITests.SouUITests testPeriodsAndSearch]' passed (50.139 seconds).

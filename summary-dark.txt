@@ -1,0 +1,12 @@
+	 Executed 6 tests, with 0 failures (0 unexpected) in 414.820 (414.827) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 414.820 (414.833) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 414.820 (414.839) seconds
+** TEST SUCCEEDED **
+IMPORT trace A scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > onOpenURL > got sou://add?type=income > scene gets 1 links > home sees it > scene connects, 1 links > got sou://add > onOpenURL > home sees it > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > onOpenURL > got sou://add?type=income > scene gets 1 links > home sees it > 
+IMPORT trace B scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > onOpenURL > got sou://add?type=income > scene gets 1 links > home sees it > scene connects, 1 links > got sou://add > onOpenURL > home sees it > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > scene connects, 0 links > onOpenURL > got sou://add?type=income > scene gets 1 links > home sees it > scene connects, 1 links > got sou://add > onOpenURL > home sees it > 
+Test Case '-[SouUITests.SouUITests testAddEditUndo]' passed (186.679 seconds).
+Test Case '-[SouUITests.SouUITests testCopiesAreFoundAndRemoved]' passed (33.616 seconds).
+Test Case '-[SouUITests.SouUITests testImportFromStartToFinish]' passed (38.350 seconds).
+Test Case '-[SouUITests.SouUITests testLinkOpensANewEntry]' passed (42.010 seconds).
+Test Case '-[SouUITests.SouUITests testOtherTabs]' passed (57.627 seconds).
+Test Case '-[SouUITests.SouUITests testPeriodsAndSearch]' passed (56.538 seconds).
