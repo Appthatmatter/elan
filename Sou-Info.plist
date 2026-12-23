@@ -16,6 +16,7 @@
 				<string>public.comma-separated-values-text</string>
 				<string>public.tab-separated-values-text</string>
 				<string>public.plain-text</string>
+				<string>public.json</string>
 			</array>
 		</dict>
 	</array>
@@ -48,6 +49,8 @@
 		</dict>
 	</array>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
-	<false/>
+	<true/>
+	<key>UIFileSharingEnabled</key>
+	<true/>
 </dict>
 </plist>
