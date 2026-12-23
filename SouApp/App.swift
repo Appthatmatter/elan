@@ -46,6 +46,7 @@ final class SouSceneDelegate: NSObject, UIWindowSceneDelegate {
         options.urlContexts.forEach { Incoming.open($0.url) }
     }
     func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
+        Incoming.trace("scene gets \(contexts.count) links")
         contexts.forEach { Incoming.open($0.url) }
     }
     func windowScene(_ scene: UIWindowScene, performActionFor item: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {

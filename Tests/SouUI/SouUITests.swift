@@ -6,6 +6,7 @@ final class SouUITests: XCTestCase {
     private func launch(demo: Bool, _ extra: [String: String] = [:]) {
         continueAfterFailure = true
         app.launchEnvironment["SOU_DIR"] = UUID().uuidString
+        XCUIDevice.shared.orientation = .portrait
         if demo { app.launchEnvironment["SOU_DEMO"] = "1" }
         for (k, v) in extra { app.launchEnvironment[k] = v }
         app.launch()
@@ -13,6 +14,14 @@ final class SouUITests: XCTestCase {
     private func shot(_ n: String) { usleep(500_000); let a = XCTAttachment(screenshot: app.screenshot()); a.name = n; a.lifetime = .keepAlways; add(a) }
     private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
     private func tap(_ id: String, file: StaticString = #filePath, line: UInt = #line) { let e = any(id); XCTAssertTrue(e.waitForExistence(timeout: 12), id, file: file, line: line); if e.exists { e.tap() } }
+    /// Sou remembers the last period chosen.
+    private func month() { let b = app.segmentedControls.buttons["Month"].firstMatch; if b.waitForExistence(timeout: 10), !b.isSelected { b.tap(); usleep(500_000) } }
+    /// The way iOS opens a link from another app, with its "Open in Sou?" question.
+    private func openLink(_ s: String) {
+        if #available(iOS 16.4, *) { XCUIDevice.shared.system.open(URL(string: s)!) }
+        let ok = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Open"].firstMatch
+        if ok.waitForExistence(timeout: 6) { ok.tap() }
+    }
     private func trace() -> String { ((try? String(contentsOfFile: "/tmp/sou-trace.txt", encoding: .utf8)) ?? "nothing").replacingOccurrences(of: "\n", with: " > ") }
     private func tab(_ n: String) { app.tabBars.buttons[n].tap() }
 
@@ -35,7 +44,7 @@ final class SouUITests: XCTestCase {
     func testAddEditUndo() {
         launch(demo: true)
         XCTAssertTrue(any("add").waitForExistence(timeout: 60))
-        shot("10-home-month")
+        month(); shot("10-home-month")
         tap("add")
         XCTAssertTrue(any("key-1").waitForExistence(timeout: 10))
         shot("11-new-entry")
@@ -62,6 +71,7 @@ final class SouUITests: XCTestCase {
     func testPeriodsAndSearch() {
         launch(demo: true)
         XCTAssertTrue(any("add").waitForExistence(timeout: 60))
+        month()
         tap("calendar"); shot("20-calendar")
         tap("previous"); shot("21-last-month")
         app.swipeLeft(); usleep(600_000)
@@ -86,11 +96,11 @@ final class SouUITests: XCTestCase {
         launch(demo: true)
         XCTAssertTrue(any("add").waitForExistence(timeout: 60))
         tab("Settings")
-        if #available(iOS 16.4, *) { app.open(URL(string: "sou://add?type=income")!) }
+        openLink("sou://add?type=income")
         XCTAssertTrue(any("key-1").waitForExistence(timeout: 15), "while running")
         shot("40-from-link"); print("IMPORT trace A " + trace())
         app.terminate()
-        if #available(iOS 16.4, *) { app.open(URL(string: "sou://add")!) }
+        openLink("sou://add")
         XCTAssertTrue(any("key-1").waitForExistence(timeout: 20), "from closed")
         shot("41-from-closed"); print("IMPORT trace B " + trace())
     }
