@@ -113,7 +113,9 @@ enum Importer {
 
     static func parse(_ text: String) -> ParsedFile {
         var out = ParsedFile()
-        let head = String(text.prefix { $0 != "\n" && $0 != "\r" })
+        // The separator is read from the line with the column names (bank files start with lines about the account).
+        let lines = text.prefix(4000).split(whereSeparator: \.isNewline).prefix(15)
+        let head = lines.first { l in l.lowercased().contains("date") && l.contains { ",;\t".contains($0) } } ?? lines.first ?? ""
         let counts: [(Character, Int)] = [",", ";", "\t"].map { c in (c, head.filter { $0 == c }.count) }
         let recs = records(text, sep: counts.max { $0.1 < $1.1 }?.0 ?? ",")
         guard let first = recs.first else { out.problem = "The file is empty."; return out }

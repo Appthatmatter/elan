@@ -60,13 +60,13 @@ private struct PlanView: View {
                 if !ledger.data.txns.isEmpty {
                     Section {
                         Button("Start over with only this file…", role: .destructive) { fresh = true }
-                    } footer: { Text("Removes everything in Sou first, including the \(plan.ownCount) entries that only exist here.") }
+                    } footer: { Text(plan.ownCount == 0 ? "Removes everything in Sou first, then loads the file." : "Removes everything in Sou first, including the \(plan.ownCount) entries that only exist here.") }
                 }
             }
             VStack(spacing: 6) {
                 Button { ledger.finishImport(plan) } label: { Text(nothing ? "Done" : ledger.data.txns.isEmpty ? "Import" : "Update Sou").font(.headline).frame(maxWidth: .infinity, minHeight: 36) }
                     .buttonStyle(.borderedProminent).accessibilityIdentifier("confirm-import")
-                Text("A backup is made first, and you can undo it.").font(.footnote).foregroundStyle(.secondary)
+                if !nothing { Text("A backup is made first, and you can undo it.").font(.footnote).foregroundStyle(.secondary) }
             }.padding(16).background(.bar)
         }
         .navigationTitle(plan.fileName)

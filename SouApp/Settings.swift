@@ -160,7 +160,7 @@ struct RecurringView: View {
         .sheet(item: $editing) { RecurringEditor(rule: $0) }
     }
     private func line(_ c: Category?, _ a: String, _ b: String, _ cents: Int) -> some View {
-        HStack(spacing: 12) { Badge(category: c, size: 34); VStack(alignment: .leading, spacing: 2) { Text(a).lineLimit(1); Text(b).font(.caption).foregroundStyle(.secondary) }; Spacer(); Text(ledger.money(cents, sign: true)).monospacedDigit() }.contentShape(Rectangle())
+        HStack(spacing: 12) { Badge(category: c, size: 34); VStack(alignment: .leading, spacing: 2) { Text(a).lineLimit(1); Text(b).font(.caption).foregroundStyle(.secondary) }; Spacer(minLength: 4); Text(ledger.money(cents, sign: true)).monospacedDigit().lineLimit(1).fixedSize() }.contentShape(Rectangle())
     }
 }
 

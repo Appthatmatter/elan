@@ -181,10 +181,11 @@ struct EntrySheet: View {
 
     private var dateRow: some View {
         HStack(spacing: 8) {
-            chip("Today", Calendar.current.isDateInToday(date)) { move(to: Date()) }
-            chip("Yesterday", Calendar.current.isDateInYesterday(date)) { move(to: Date().addingTimeInterval(-86_400)) }
+            // Only the useful shortcut: both next to the picker are wider than the screen.
+            if Calendar.current.isDateInToday(date) { chip("Yesterday", false) { move(to: Date().addingTimeInterval(-86_400)) } }
+            else { chip("Today", false) { move(to: Date()) } }
             Spacer(minLength: 0)
-            DatePicker("Date", selection: $date).labelsHidden().fixedSize()
+            DatePicker("Date", selection: $date).labelsHidden()
         }
     }
     private func chip(_ t: String, _ on: Bool, _ a: @escaping () -> Void) -> some View {

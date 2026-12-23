@@ -4,6 +4,25 @@ import SwiftUI
 extension Notification.Name { static let souQuickAction = Notification.Name("souQuickAction") }
 enum QuickAction { static var pending: String? }
 
+/// A file or a sou:// link handed to Sou. It can arrive through SwiftUI or through the scene, also when Sou wasn't running:
+/// whichever comes first counts, the second one is ignored.
+@MainActor
+enum Incoming {
+    private static var last: (url: URL, at: Date)?
+
+    static func open(_ url: URL) {
+        if let l = last, l.url == url, Date().timeIntervalSince(l.at) < 3 { return }
+        last = (url, Date())
+        if url.scheme == "sou" { quick(url.query?.contains("income") ?? false) } else { Ledger.shared.startImport(url) }
+    }
+
+    /// Home first, then the entry sheet: a sheet can't open on a tab that isn't on screen yet.
+    static func quick(_ income: Bool) {
+        Ledger.shared.tab = 0
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { Ledger.shared.quickAdd = income }
+    }
+}
+
 /// Home Screen quick actions (long-press the app icon).
 final class SouAppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, configurationForConnecting session: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
@@ -14,6 +33,12 @@ final class SouAppDelegate: NSObject, UIApplicationDelegate {
     }
 }
 final class SouSceneDelegate: NSObject, UIWindowSceneDelegate {
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        options.urlContexts.forEach { Incoming.open($0.url) }
+    }
+    func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
+        contexts.forEach { Incoming.open($0.url) }
+    }
     func windowScene(_ scene: UIWindowScene, performActionFor item: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
         NotificationCenter.default.post(name: .souQuickAction, object: item.type)
         completionHandler(true)
@@ -36,9 +61,7 @@ struct SouApp: App {
             }
             .environmentObject(ledger)
             .tint(Look.accent(ledger))
-            .onOpenURL { url in
-                if url.scheme == "sou" { quick(url.query?.contains("income") ?? false) } else { ledger.startImport(url) }
-            }
+            .onOpenURL { Incoming.open($0) }
             .onReceive(NotificationCenter.default.publisher(for: .souQuickAction)) { n in quick((n.object as? String)?.hasSuffix("income") ?? false) }
             .sheet(item: $ledger.importing) { _ in ImportSheet().environmentObject(ledger).tint(Look.accent(ledger)) }
             .alert("Sou", isPresented: Binding(get: { ledger.notice != nil }, set: { if !$0 { ledger.notice = nil } })) {
@@ -67,7 +90,7 @@ struct SouApp: App {
         }
     }
 
-    private func quick(_ income: Bool) { ledger.tab = 0; ledger.quickAdd = income }
+    private func quick(_ income: Bool) { Incoming.quick(income) }
 
     private func unlock() {
         let c = LAContext()
@@ -99,7 +122,7 @@ struct MainTabs: View {
             BudgetsView().tabItem { Label("Budgets", systemImage: "target") }.tag(2)
             SettingsView().tabItem { Label("Settings", systemImage: "gearshape.fill") }.tag(3)
         }
-        .overlay(alignment: .bottom) { ToastView().padding(.bottom, 62) }
+        .overlay(alignment: .bottom) { ToastView().padding(.bottom, ledger.tab == 0 ? 132 : 62) }
     }
 }
 

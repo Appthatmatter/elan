@@ -86,7 +86,11 @@ final class SouUITests: XCTestCase {
         XCTAssertTrue(any("add").waitForExistence(timeout: 60))
         tab("Settings")
         if #available(iOS 16.4, *) { app.open(URL(string: "sou://add?type=income")!) }
-        XCTAssertTrue(any("key-1").waitForExistence(timeout: 15))
+        XCTAssertTrue(any("key-1").waitForExistence(timeout: 15), "while running")
         shot("40-from-link")
+        app.terminate()
+        if #available(iOS 16.4, *) { app.open(URL(string: "sou://add")!) }
+        XCTAssertTrue(any("key-1").waitForExistence(timeout: 20), "from closed")
+        shot("41-from-closed")
     }
 }

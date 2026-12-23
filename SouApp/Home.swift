@@ -123,7 +123,7 @@ struct HomeView: View {
             }.pickerStyle(.segmented).padding(.horizontal, 16).padding(.top, 4)
             Stepper2(title: period.title, sub: period.subtitle ?? (period.isNow ? nil : "Tap to go back to now"), canGoOn: period.moved(1).start < Date().addingTimeInterval(400 * 86_400), step: step) { go(to: Date()) }
                 .padding(.horizontal, 6)
-            ZStack(alignment: .bottomTrailing) {
+            ZStack(alignment: .bottom) {
                 page.id("\(kindRaw)\(period.start.timeIntervalSince1970)")
                     .transition(.asymmetric(insertion: .move(edge: forward ? .trailing : .leading), removal: .move(edge: forward ? .leading : .trailing)))
                 if selecting { bulkBar } else {
@@ -131,7 +131,7 @@ struct HomeView: View {
                         Image(systemName: "plus").font(.title.weight(.semibold)).foregroundColor(.white).frame(width: 62, height: 62)
                             .background(Look.accent(ledger), in: Circle()).shadow(color: .black.opacity(0.22), radius: 8, y: 4)
                     }
-                    .padding(.trailing, 18).padding(.bottom, 14).accessibilityLabel("Add entry").accessibilityIdentifier("add")
+                    .padding(.bottom, 10).accessibilityLabel("Add entry").accessibilityIdentifier("add")
                 }
             }.clipped()
         }
