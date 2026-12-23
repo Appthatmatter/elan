@@ -1,0 +1,45 @@
+	 Executed 24 tests, with 0 failures (0 unexpected) in 1085.639 (1085.738) seconds
+	 Executed 24 tests, with 0 failures (0 unexpected) in 1085.639 (1085.741) seconds
+	 Executed 24 tests, with 0 failures (0 unexpected) in 1085.639 (1085.744) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 417.116 (417.137) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 417.116 (417.147) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 417.116 (417.155) seconds
+** TEST SUCCEEDED **
+2026-12-23 00:26:21.063100+0000 Elan[17566:145348] [asset] #FactoryInstall Unable to query results, error: 5
+2026-12-23 00:26:21.065652+0000 Elan[17566:157271] [asset] #FactoryInstall Unable to query results, error: 5
+POOL quiz 1367 dictation 1446
+POOL sound 19088 samples for C'est pas grave.
+POOL sound 31333 samples for le livre, les livres
+POOL voice com.apple.voice.compact.fr-CA.Amelie
+Test Case '-[ElanTests.ElanTests testBacklogPausesNewCards]' passed (8.443 seconds).
+Test Case '-[ElanTests.ElanTests testBackupRoundTrip]' passed (1.615 seconds).
+Test Case '-[ElanTests.ElanTests testBaseComesFirst]' passed (0.224 seconds).
+Test Case '-[ElanTests.ElanTests testButtonsMatchAnki]' passed (0.256 seconds).
+Test Case '-[ElanTests.ElanTests testComprehensionAnswersAreValid]' passed (0.015 seconds).
+Test Case '-[ElanTests.ElanTests testDamagedProgressFileIsRestored]' passed (0.662 seconds).
+Test Case '-[ElanTests.ElanTests testDialogueTurns]' passed (0.012 seconds).
+Test Case '-[ElanTests.ElanTests testDictationMarks]' passed (0.011 seconds).
+Test Case '-[ElanTests.ElanTests testDrillsHaveEnoughGoodSentences]' passed (5.130 seconds).
+Test Case '-[ElanTests.ElanTests testForecastPutsTomorrowsCardsTomorrow]' passed (0.332 seconds).
+Test Case '-[ElanTests.ElanTests testGarbageIsRefused]' passed (0.012 seconds).
+Test Case '-[ElanTests.ElanTests testImportedBaseIsMerged]' passed (11.922 seconds).
+Test Case '-[ElanTests.ElanTests testIntervalsAreOrdered]' passed (3.840 seconds).
+Test Case '-[ElanTests.ElanTests testListeningSectionsHaveAudio]' passed (9.160 seconds).
+Test Case '-[ElanTests.ElanTests testNewFormatPackage]' passed (0.012 seconds).
+Test Case '-[ElanTests.ElanTests testOldDoubleImportIsMerged]' passed (12.232 seconds).
+Test Case '-[ElanTests.ElanTests testOldProgressKeepsItsPlace]' passed (0.522 seconds).
+Test Case '-[ElanTests.ElanTests testOneYear]' passed (433.673 seconds).
+Test Case '-[ElanTests.ElanTests testOwnDeckIsNotDoubled]' passed (19.918 seconds).
+Test Case '-[ElanTests.ElanTests testSigningDateIsRead]' passed (0.034 seconds).
+Test Case '-[ElanTests.ElanTests testStaircaseInRealLife]' passed (437.424 seconds).
+Test Case '-[ElanTests.ElanTests testStaircaseOrder]' passed (135.582 seconds).
+Test Case '-[ElanTests.ElanTests testUndoAnswerAndLesson]' passed (0.222 seconds).
+Test Case '-[ElanTests.ElanTests testVoiceProducesSound]' passed (4.388 seconds).
+Test Case '-[ElanUITests.ElanUITests testExamTasks]' passed (149.977 seconds).
+Test Case '-[ElanUITests.ElanUITests testStudyFlow]' passed (172.848 seconds).
+Test Case '-[ElanUITests.ElanUITests testTabs]' passed (94.291 seconds).
+YEAR 15 a day: 2059 cards, 39 blocks, 0 interrupted
+YEAR 35 a day: 2909 cards, 61 blocks, 0 interrupted
+YEAR answers/day median 93 p90 138 max 282 | all cards seen on day 220 | log 29161
+YEAR deck list 26.2 ms | backup 3073 KB in 1412 ms
+YEAR staircase B0 29 30 35 03 04 36 25 22 22r 05 05r 06 06r 31 28 31r 01 02 07 07r 34 27 37 34r 33 10 11 10r 11r 12 13 12r 13r 17 18 17r 18r 08 09 08r 09r 26 16 14 16r 14r 15 19 20 15r 19r 20r 21 23 21r 23r 32 24 32r 24r
