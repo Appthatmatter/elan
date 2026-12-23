@@ -150,7 +150,7 @@ struct ToastView: View {
             .padding(.horizontal, 20)
             .transition(.move(edge: .bottom).combined(with: .opacity))
             .task(id: t.id) {
-                try? await Task.sleep(nanoseconds: t.canUndo ? 5_000_000_000 : 1_500_000_000)
+                try? await Task.sleep(nanoseconds: t.canUndo ? 8_000_000_000 : 1_500_000_000)
                 if ledger.toast?.id == t.id { withAnimation { ledger.toast = nil } }
             }
             .accessibilityIdentifier("toast")
@@ -170,7 +170,15 @@ enum Look {
     @MainActor static func accent(_ l: Ledger) -> Color {
         let i = l.data.settings.theme ?? 0
         let c = Palette.accents[Palette.accents.indices.contains(i) ? i : 0].color
-        return c
+        // On black the same colour needs to be a little lighter to stay easy to read.
+        return Color(uiColor: UIColor { t in
+            let base = UIColor(c)
+            guard t.userInterfaceStyle == .dark else { return base }
+            var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+            base.getRed(&r, green: &g, blue: &b, alpha: &a)
+            let k: CGFloat = 0.20
+            return UIColor(red: r + (1 - r) * k, green: g + (1 - g) * k, blue: b + (1 - b) * k, alpha: 1)
+        })
     }
 }
 
